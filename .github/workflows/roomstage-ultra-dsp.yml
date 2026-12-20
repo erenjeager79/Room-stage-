@@ -1,0 +1,1080 @@
+name: RoomStage Cinema Ultra - DSP Experimental Patch 1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roomstage-ultra-dsp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  ultra:
+
+    name: Ultra DSP Patch and APK Build
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 60
+
+    steps:
+
+      # =====================================================
+      # 01 - ORIGINAL SOURCE
+      # =====================================================
+
+      - name: Download RoomStage source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: true
+          persist-credentials: false
+
+      # =====================================================
+      # 02 - PROJECT VALIDATION
+      # =====================================================
+
+      - name: Validate existing RoomStage architecture
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p ultra-output/apk
+          mkdir -p ultra-output/reports
+          mkdir -p ultra-output/patch
+
+          JAVA_DIR="source/app/src/main/java/in/roomstage/cinema"
+
+          echo "JAVA_DIR=$JAVA_DIR" >> "$GITHUB_ENV"
+
+          echo "======================================"
+          echo " ROOMSTAGE CINEMA ULTRA DSP PATCH 1"
+          echo "======================================"
+
+          test -f source/settings.gradle
+          test -f source/build.gradle
+          test -f source/app/build.gradle
+
+          test -f "$JAVA_DIR/AudioEngine.java"
+          test -f "$JAVA_DIR/Binaural.java"
+          test -f "$JAVA_DIR/BinauralEnhanced.java"
+          test -f "$JAVA_DIR/MasterDynamics.java"
+          test -f "$JAVA_DIR/AmbienceSteerer.java"
+          test -f "$JAVA_DIR/DialogueClarity.java"
+          test -f "$JAVA_DIR/Scene.java"
+
+          HRTF="source/app/src/main/assets/sadie-d1-grid.bin"
+
+          test -s "$HRTF"
+
+          sha256sum "$HRTF" \
+            > ultra-output/reports/HRTF-ORIGINAL.sha256
+
+          cp "$JAVA_DIR/BinauralEnhanced.java" \
+            "$RUNNER_TEMP/BinauralEnhanced.original.java"
+
+          echo "Original HRTF fingerprint:"
+
+          cat ultra-output/reports/HRTF-ORIGINAL.sha256
+
+          echo "Original application files verified"
+
+          echo "Repository commit: $GITHUB_SHA"
+
+      # =====================================================
+      # 03 - RENDERER INTEGRATION AUDIT
+      # =====================================================
+
+      - name: LIVE RENDERER AND DSP INTEGRATION REPORT
+        id: audit
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          from pathlib import Path
+          import os
+          import re
+
+          directory = Path(os.environ["JAVA_DIR"])
+
+          reports = Path("ultra-output/reports")
+
+          lines = []
+
+          def log(text=""):
+              print(text)
+              lines.append(str(text))
+
+          log("ROOMSTAGE LIVE RENDERER REPORT")
+          log("=" * 58)
+
+          enhanced_users = []
+          standard_users = []
+
+          for path in sorted(directory.glob("*.java")):
+
+              text = path.read_text(
+                  encoding="utf-8"
+              )
+
+              clean = re.sub(
+                  r'/\*.*?\*/',
+                  '',
+                  text,
+                  flags=re.S
+              )
+
+              clean = re.sub(
+                  r'//[^\n]*',
+                  '',
+                  clean
+              )
+
+              log("")
+              log(path.name)
+
+              log(
+                  "Source lines: "
+                  + str(len(text.splitlines()))
+              )
+
+              if path.name not in (
+                  "BinauralEnhanced.java",
+                  "Binaural.java"
+              ):
+
+                  if re.search(
+                      r'\bBinauralEnhanced\b',
+                      clean
+                  ):
+
+                      enhanced_users.append(path.name)
+
+                  if re.search(
+                      r'\bBinaural\s*\.\s*Processor\b',
+                      clean
+                  ):
+
+                      standard_users.append(path.name)
+
+              for number, line in enumerate(
+                  text.splitlines(),
+                  1
+              ):
+
+                  if re.search(
+                      r'\bBinauralEnhanced\b|'
+                      r'\bBinaural\s*\.\s*Processor\b|'
+                      r'\bBinaural\s*\.\s*Bank\b|'
+                      r'\bAmbienceSteerer\s*\.\s*Settings\b',
+                      line
+                  ):
+
+                      if path.name in (
+                          "Binaural.java",
+                          "BinauralEnhanced.java"
+                      ):
+                          continue
+
+                      log(
+                          "  L"
+                          + str(number)
+                          + ": "
+                          + line.strip()[:350]
+                      )
+
+          log("")
+          log("ENHANCED RENDERER REFERENCES")
+          log(str(enhanced_users))
+
+          log("")
+          log("STANDARD PROCESSOR REFERENCES")
+          log(str(standard_users))
+
+          log("")
+          log("GRADLE BUILD CONFIGURATION")
+          log("-" * 58)
+
+          for path in [
+              Path("source/build.gradle"),
+              Path("source/app/build.gradle"),
+              Path("source/settings.gradle")
+          ]:
+
+              log("")
+              log(str(path))
+
+              text = path.read_text(
+                  encoding="utf-8"
+              )
+
+              for line in text.splitlines():
+
+                  if re.search(
+                      r'com.android.application|'
+                      r'com.android.tools.build:gradle|'
+                      r'compileSdk|targetSdk|minSdk|'
+                      r'versionCode|versionName|'
+                      r'namespace|applicationId|'
+                      r'buildToolsVersion|'
+                      r'JavaVersion|'
+                      r'include\s|'
+                      r'jvmTarget',
+                      line
+                  ):
+
+                      log("  " + line.strip()[:240])
+
+          report = "\n".join(lines)
+
+          (
+              reports /
+              "LIVE-RENDERER-REPORT.txt"
+          ).write_text(
+              report,
+              encoding="utf-8"
+          )
+
+          with open(
+              os.environ["GITHUB_OUTPUT"],
+              "a",
+              encoding="utf-8"
+          ) as output:
+
+              output.write(
+                  "enhanced="
+                  + (
+                      "true"
+                      if enhanced_users
+                      else "false"
+                  )
+                  + "\n"
+              )
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a",
+              encoding="utf-8"
+          ) as summary:
+
+              summary.write(
+                  "## RoomStage Live Renderer Report\n\n"
+              )
+
+              summary.write("```text\n")
+
+              summary.write(
+                  report[:30000].replace("```", "'''")
+              )
+
+              summary.write("\n```\n")
+
+          PYTHON
+
+      # =====================================================
+      # 04 - VERIFY RENDERER RELEVANCE
+      # =====================================================
+
+      - name: Verify enhanced renderer references
+        shell: bash
+        env:
+          ENHANCED: ${{ steps.audit.outputs.enhanced }}
+        run: |
+          set -euo pipefail
+
+          if [ "$ENHANCED" != "true" ]; then
+
+            echo "::error::BinauralEnhanced.java is not directly referenced by other application Java files."
+
+            echo "The Enhanced class may be a host-only prototype."
+
+            echo "Inspect AudioEngine.java and Binaural.java."
+
+            echo "No application DSP modifications performed."
+
+            exit 1
+
+          fi
+
+          echo "Enhanced renderer references detected."
+
+          echo "Runtime selection still requires verification."
+
+      # =====================================================
+      # 05 - APPLY ULTRA DSP MODIFICATION
+      # =====================================================
+
+      - name: Apply sample-continuous ambience rendering
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          from pathlib import Path
+          import os
+          import re
+          import difflib
+
+          source = (
+              Path(os.environ["JAVA_DIR"])
+              / "BinauralEnhanced.java"
+          )
+
+          original = source.read_text(
+              encoding="utf-8"
+          )
+
+          text = original
+
+          if "ULTRA_TEMPORAL_AMBIENCE_V1" in text:
+
+              raise SystemExit(
+                  "Ultra patch already present."
+              )
+
+          required = [
+              "public static final int B=256,N=512;",
+              "private void render(Bank bank,float[] out,float g)",
+              "private final float[] old=",
+              "steerer.process(",
+              "bank.surroundR!=null",
+              "peakWithDialogue(",
+              "dynamics.process(",
+              "public void process(float[] input,float[] output)"
+          ]
+
+          for marker in required:
+
+              if marker not in text:
+
+                  raise SystemExit(
+                      "Source compatibility check failed: "
+                      + marker
+                  )
+
+          def replace_once(old, new, name):
+
+              global text
+
+              count = text.count(old)
+
+              if count != 1:
+
+                  raise SystemExit(
+                      f"{name}: expected one match, "
+                      f"found {count}. "
+                      "Stopping without modifying original source."
+                  )
+
+              text = text.replace(old, new, 1)
+
+              print("PATCH APPLIED:", name)
+
+          # -----------------------------------------------
+          # Introduce preallocated interpolation buffers.
+          # -----------------------------------------------
+
+          marker = (
+              "private final float[] "
+              "old=new float[B*2],fresh=new float[B*2];"
+          )
+
+          fields = """
+
+            /*
+             * ULTRA_TEMPORAL_AMBIENCE_V1
+             *
+             * Experimental sample-continuous interpolation
+             * of the linked movie ambience contribution.
+             *
+             * No additional audio buffering.
+             * Original HRTF assets remain unchanged.
+             */
+
+            private final float[] ultraPreviousRender =
+                new float[B * 2];
+
+            private float ultraPreviousGain = 1.0f;
+
+            private boolean ultraGainInitialized = false;
+
+            public volatile float ultraGainStart = 1.0f;
+
+            public volatile float ultraGainEnd = 1.0f;
+
+          """
+
+          replace_once(
+              marker,
+              marker + fields,
+              "Allocate reusable interpolation buffer"
+          )
+
+          # -----------------------------------------------
+          # Reset all newly introduced state.
+          # -----------------------------------------------
+
+          reset_old = "dialogueSignal=false;steerer.reset();"
+
+          reset_new = """
+            dialogueSignal=false;
+            steerer.reset();
+
+            ultraPreviousGain=1.0f;
+            ultraGainInitialized=false;
+
+            ultraGainStart=1.0f;
+            ultraGainEnd=1.0f;
+
+            java.util.Arrays.fill(
+                ultraPreviousRender,
+                0.0f
+            );
+          """
+
+          replace_once(
+              reset_old,
+              reset_new,
+              "Reset temporal ambience state"
+          )
+
+          # -----------------------------------------------
+          # New rendering helper.
+          # -----------------------------------------------
+
+          helper = """
+
+            /**
+             * Retains original rendering when:
+             * - This is not a split surround bank.
+             * - The ambience gain is constant.
+             *
+             * Otherwise renders gain endpoints and performs
+             * a sample-wise linked stereo transition.
+             *
+             * The renderer is linear in g for a fixed bank.
+             * Front, dialogue and bass paths are shared.
+             *
+             * Additional computation occurs only when
+             * the split-bank gain changes.
+             */
+            private void renderUltra(
+                Bank bank,
+                float[] destination,
+                float startGain,
+                float endGain
+            ) {
+
+                render(
+                    bank,
+                    destination,
+                    endGain
+                );
+
+                if (bank.surroundR == null) {
+                    return;
+                }
+
+                if (startGain == endGain) {
+                    return;
+                }
+
+                render(
+                    bank,
+                    ultraPreviousRender,
+                    startGain
+                );
+
+                final float inverseBlock =
+                    1.0f / B;
+
+                for (int n = 0; n < B; n++) {
+
+                    final int index = n * 2;
+
+                    final float t =
+                        (n + 1) * inverseBlock;
+
+                    if (n == B - 1) {
+                        continue;
+                    }
+
+                    final float oldLeft =
+                        ultraPreviousRender[index];
+
+                    final float oldRight =
+                        ultraPreviousRender[index + 1];
+
+                    destination[index] =
+                        oldLeft +
+                        (
+                            destination[index] -
+                            oldLeft
+                        ) * t;
+
+                    destination[index + 1] =
+                        oldRight +
+                        (
+                            destination[index + 1] -
+                            oldRight
+                        ) * t;
+                }
+            }
+
+          """
+
+          process_marker = (
+              "public void process(float[] input,float[] output){"
+          )
+
+          replace_once(
+              process_marker,
+              helper + "\n  " + process_marker,
+              "Add temporal ambience renderer"
+          )
+
+          # -----------------------------------------------
+          # Validate and remember linked gain endpoints.
+          # -----------------------------------------------
+
+          gain_old = "steerGain=g;"
+
+          gain_new = """
+
+            if (!Float.isFinite(g)) {
+                g = 1.0f;
+            }
+
+            final float ultraStartGain =
+                ultraGainInitialized
+                    ? ultraPreviousGain
+                    : g;
+
+            ultraPreviousGain = g;
+
+            ultraGainInitialized = true;
+
+            ultraGainStart = ultraStartGain;
+
+            ultraGainEnd = g;
+
+            steerGain = g;
+
+          """
+
+          replace_once(
+              gain_old,
+              gain_new,
+              "Record previous and current steering gain"
+          )
+
+          # -----------------------------------------------
+          # Replace only the actual render calls.
+          # -----------------------------------------------
+
+          render_old = (
+              "render(current,old,g);"
+              "if(target!=null)render(target,fresh,g);"
+          )
+
+          render_new = """
+
+            renderUltra(
+                current,
+                old,
+                ultraStartGain,
+                g
+            );
+
+            if (target != null) {
+
+                renderUltra(
+                    target,
+                    fresh,
+                    ultraStartGain,
+                    g
+                );
+            }
+
+          """
+
+          replace_once(
+              render_old,
+              render_new,
+              "Integrate sample-continuous surround gain"
+          )
+
+          # -----------------------------------------------
+          # Include both gain endpoints in peak estimate.
+          # -----------------------------------------------
+
+          peak_old = (
+              "float cg=Math.max("
+              "current.peakWithDialogue("
+              "dialogue.blockMaxMix,g),"
+              "control.peakWithDialogue("
+              "dialogue.blockMaxMix,g)),"
+              "dg=Math.max("
+              "Math.max(current.dryL,current.dryR),"
+              "Math.max(control.dryL,control.dryR));"
+          )
+
+          peak_new = """
+
+            float cg = Math.max(
+
+                current.peakWithDialogue(
+                    dialogue.blockMaxMix,
+                    g
+                ),
+
+                control.peakWithDialogue(
+                    dialogue.blockMaxMix,
+                    g
+                )
+            );
+
+            if (ultraStartGain != g) {
+
+                final float previousBound =
+                    Math.max(
+
+                        current.peakWithDialogue(
+                            dialogue.blockMaxMix,
+                            ultraStartGain
+                        ),
+
+                        control.peakWithDialogue(
+                            dialogue.blockMaxMix,
+                            ultraStartGain
+                        )
+                    );
+
+                cg = Math.max(cg, previousBound);
+            }
+
+            float dg = Math.max(
+
+                Math.max(
+                    current.dryL,
+                    current.dryR
+                ),
+
+                Math.max(
+                    control.dryL,
+                    control.dryR
+                )
+            );
+
+          """
+
+          replace_once(
+              peak_old,
+              peak_new,
+              "Expand dynamics estimate across gain endpoints"
+          )
+
+          # -----------------------------------------------
+          # Validate unchanged architectural constants.
+          # -----------------------------------------------
+
+          invariant_lines = [
+              "public static final int B=256,N=512;",
+              "private static final float SURR51_W=.09f;",
+              "private static final float SURR71_W=.12f;",
+              "data.interpolate(az,el,l,r);",
+              "public static final int PEAK_GRID=33;"
+          ]
+
+          for invariant in invariant_lines:
+
+              if invariant not in text:
+
+                  raise SystemExit(
+                      "Architecture invariant missing: "
+                      + invariant
+                  )
+
+          if text.count("{") != text.count("}"):
+
+              raise SystemExit(
+                  "Java brace validation failed"
+              )
+
+          patch = "".join(
+              difflib.unified_diff(
+
+                  original.splitlines(keepends=True),
+
+                  text.splitlines(keepends=True),
+
+                  fromfile="a/" + source.as_posix(),
+
+                  tofile="b/" + source.as_posix()
+              )
+          )
+
+          if not patch:
+
+              raise SystemExit(
+                  "No source changes generated"
+              )
+
+          source.write_text(
+              text,
+              encoding="utf-8"
+          )
+
+          output = Path("ultra-output/patch")
+
+          (
+              output /
+              "RoomStage-Ultra-DSP-1.patch"
+          ).write_text(
+              patch,
+              encoding="utf-8"
+          )
+
+          (
+              output /
+              "BinauralEnhanced.java"
+          ).write_text(
+              text,
+              encoding="utf-8"
+          )
+
+          print("")
+          print("====================================")
+          print("ULTRA DSP PATCH APPLIED")
+          print("====================================")
+          print("Original source remains in Git history.")
+          print("HRTF bank has not been modified.")
+          print("Existing matrix coefficients preserved.")
+          print("Existing capture system untouched.")
+          print("Existing dialogue implementation untouched.")
+          print("Existing master dynamics unchanged.")
+          print("Runtime performance requires testing.")
+
+          PYTHON
+
+      # =====================================================
+      # 06 - VERIFY SOURCE CHANGES
+      # =====================================================
+
+      - name: Verify DSP modifications and HRTF integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          sha256sum -c \
+            ultra-output/reports/HRTF-ORIGINAL.sha256
+
+          git diff --stat \
+            | tee ultra-output/reports/SOURCE-CHANGES.txt
+
+          git diff --name-only \
+            | tee ultra-output/reports/MODIFIED-FILES.txt
+
+          EXPECTED="$JAVA_DIR/BinauralEnhanced.java"
+
+          ACTUAL="$(git diff --name-only)"
+
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+
+            echo "::error::Unexpected tracked source changes"
+
+            exit 1
+
+          fi
+
+          echo "Only BinauralEnhanced.java was modified."
+
+          grep -q \
+            "ULTRA_TEMPORAL_AMBIENCE_V1" \
+            "$EXPECTED"
+
+          grep -q \
+            "renderUltra(" \
+            "$EXPECTED"
+
+          grep -q \
+            "ultraPreviousGain" \
+            "$EXPECTED"
+
+          echo "Structural patch verification completed."
+
+      # =====================================================
+      # 07 - JAVA ENVIRONMENT
+      # =====================================================
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # =====================================================
+      # 08 - GRADLE
+      # =====================================================
+
+      - name: Setup standalone Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      # =====================================================
+      # 09 - SDK ENVIRONMENT
+      # =====================================================
+
+      - name: Inspect Android build environment
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+
+          test -d "$SDK"
+
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+          echo "Android platforms"
+
+          ls "$SDK/platforms"
+
+          echo "Android build tools"
+
+          ls "$SDK/build-tools"
+
+          java -version
+
+          gradle --version
+
+      # =====================================================
+      # 10 - BUILD EXPERIMENTAL APK
+      # =====================================================
+
+      - name: Compile RoomStage Cinema Ultra
+        id: compile
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd source
+
+          gradle :app:assembleDebug \
+            --no-daemon \
+            --console=plain \
+            --stacktrace \
+            2>&1 | tee \
+            "$GITHUB_WORKSPACE/ultra-output/reports/BUILD-LOG.txt"
+
+      # =====================================================
+      # 11 - TEST DISCOVERY
+      # =====================================================
+
+      - name: Discover available Gradle unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd source
+
+          REPORTS="$GITHUB_WORKSPACE/ultra-output/reports"
+
+          gradle :app:tasks \
+            --all \
+            --no-daemon \
+            --console=plain \
+            > "$REPORTS/GRADLE-TASKS.txt"
+
+          if grep -q "testDebugUnitTest" \
+            "$REPORTS/GRADLE-TASKS.txt"; then
+
+            gradle :app:testDebugUnitTest \
+              --no-daemon \
+              --console=plain \
+              --stacktrace \
+              2>&1 | tee \
+              "$REPORTS/GRADLE-UNIT-TESTS.txt"
+
+          else
+
+            echo "No standard Gradle debug unit test task found."
+
+          fi
+
+          echo "Standalone host DSP tests require separate execution."
+
+      # =====================================================
+      # 12 - PACKAGE GENERATED APK
+      # =====================================================
+
+      - name: Package experimental APK
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          from pathlib import Path
+          import hashlib
+          import shutil
+          import zipfile
+
+          directory = Path(
+              "source/app/build/outputs/apk"
+          )
+
+          output = Path("ultra-output/apk")
+
+          apks = sorted([
+              p for p in directory.rglob("*.apk")
+              if "debug" in str(p).lower()
+              and "androidtest" not in str(p).lower()
+          ])
+
+          if not apks:
+
+              raise SystemExit(
+                  "No debug APK found."
+              )
+
+          original_hrtf = Path(
+              "source/app/src/main/assets/"
+              "sadie-d1-grid.bin"
+          ).read_bytes()
+
+          hashes = []
+
+          for index, apk in enumerate(apks, 1):
+
+              name = (
+                  "RoomStage-Cinema-Ultra-"
+                  f"Experimental-P1-{index}.apk"
+              )
+
+              destination = output / name
+
+              shutil.copy2(
+                  apk,
+                  destination
+              )
+
+              with zipfile.ZipFile(destination) as packaged:
+
+                  path = "assets/sadie-d1-grid.bin"
+
+                  if path not in packaged.namelist():
+
+                      raise SystemExit(
+                          "HRTF asset missing in APK."
+                      )
+
+                  embedded = packaged.read(path)
+
+                  if embedded != original_hrtf:
+
+                      raise SystemExit(
+                          "HRTF integrity verification failed."
+                      )
+
+              checksum = hashlib.sha256(
+                  destination.read_bytes()
+              ).hexdigest()
+
+              hashes.append(
+                  checksum + "  " + name
+              )
+
+              print("APK CREATED:", name)
+
+              print(
+                  "Size:",
+                  round(
+                      destination.stat().st_size
+                      / 1048576,
+                      2
+                  ),
+                  "MB"
+              )
+
+              print(
+                  "HRTF asset identical to repository source."
+              )
+
+          (
+              output / "SHA256SUMS.txt"
+          ).write_text(
+              "\n".join(hashes),
+              encoding="utf-8"
+          )
+
+          PYTHON
+
+      # =====================================================
+      # 13 - DOWNLOAD APK
+      # =====================================================
+
+      - name: Upload RoomStage Ultra APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-Experimental-P1
+          path: ultra-output/apk/
+          retention-days: 30
+          if-no-files-found: error
+
+      # =====================================================
+      # 14 - DOWNLOAD PATCHED SOURCE
+      # =====================================================
+
+      - name: Upload DSP source patch
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-DSP-Source-P1
+          path: ultra-output/patch/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # =====================================================
+      # 15 - DOWNLOAD DIAGNOSTICS
+      # =====================================================
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-Diagnostics-P1
+          path: ultra-output/reports/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # =====================================================
+      # 16 - SUMMARY
+      # =====================================================
+
+      - name: Final build summary
+        if: always()
+        shell: bash
+        env:
+          COMPILE_RESULT: ${{ steps.compile.outcome }}
+          RENDERER_REFERENCE: ${{ steps.audit.outputs.enhanced }}
+        run: |
+          {
+            echo "## RoomStage Cinema Ultra Experimental P1"
+            echo ""
+            echo "| Component | Result |"
+            echo "|---|---|"
+            echo "| Enhanced renderer references | $RENDERER_REFERENCE |"
+            echo "| APK compilation step | $COMPILE_RESULT |"
+            echo "| Physical device testing | Not performed |"
+            echo "| Acoustic measurements | Not performed |"
+            echo "| DSP performance benchmarks | Not performed |"
+            echo "| Runtime renderer selection | Not verified |"
+            echo ""
+            echo "Experimental temporal ambience smoothing."
+            echo ""
+            echo "Review all workflow steps before installation."
+          } >> "$GITHUB_STEP_SUMMARY"
