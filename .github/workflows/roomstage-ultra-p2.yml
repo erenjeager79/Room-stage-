@@ -1,0 +1,314 @@
+name: RoomStage Cinema Ultra - P2 Lookahead Limiter
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/roomstage-ultra-p2.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roomstage-p2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  p2:
+    name: Patch, benchmark and build P2
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+
+      - name: Download source
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preserve original and report DSP users
+        shell: bash
+        run: |
+          set -euo pipefail
+          J=source/app/src/main/java/in/roomstage/cinema
+          echo "J=$J" >> "$GITHUB_ENV"
+          mkdir -p out/apk out/reports out/patch bench/orig
+          test -f "$J/MasterDynamics.java"
+          cp "$J/MasterDynamics.java" bench/orig/MasterDynamics.java
+          sha256sum source/app/src/main/assets/sadie-d1-grid.bin > out/reports/HRTF.sha256
+          {
+            echo "## Who uses the DSP classes (copy this to Arena AI)"
+            echo '```text'
+            grep -n -E "new (MasterDynamics|BinauralEnhanced\.Processor|Binaural\.Processor)\b" "$J"/*.java || echo "no matches"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Apply P2 lookahead limiter to MasterDynamics
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+          from pathlib import Path
+          import os, difflib
+
+          p = Path(os.environ["J"]) / "MasterDynamics.java"
+          orig = p.read_text(encoding="utf-8")
+          t = orig
+          if "ULTRA_LOOKAHEAD_P2" in t:
+              raise SystemExit("P2 already present")
+
+          def rep(old, new, name):
+              global t
+              c = t.count(old)
+              if c != 1:
+                  raise SystemExit(f"{name}: expected 1 match, found {c}. Source differs; nothing changed.")
+              t = t.replace(old, new, 1)
+              print("OK:", name)
+
+          FIELDS = r'''
+           // ULTRA_LOOKAHEAD_P2: experimental stereo-linked lookahead sample-peak limiter.
+           // Runs after user volume, before the original knee/limiter (kept as backstop).
+           // |out|<=CEILING by construction: sliding-window minimum of required gain,
+           // box-smoothed over the same window, audio delayed by window-1 frames.
+           // Not true-peak. Not hearing protection.
+           public static volatile boolean ULTRA_LOOKAHEAD=true;
+           public static final double ULTRA_LOOKAHEAD_SECONDS=.002;
+           private final int ultraW;private final float[] ultraDL,ultraDR;
+           private final double[] ultraQv,ultraHist;private final long[] ultraQi;
+           private int ultraHead,ultraCount,ultraDpos,ultraHpos;private long ultraN;
+           private double ultraSum,ultraGain=1;private float ultraOutL,ultraOutR;
+           public int ultraLatencyFrames(){return ULTRA_LOOKAHEAD?ultraW-1:0;}
+          '''
+
+          CTOR = r'''
+            ultraW=Math.max(2,(int)Math.round(rate*ULTRA_LOOKAHEAD_SECONDS)+1);
+            ultraDL=new float[ultraW];ultraDR=new float[ultraW];
+            ultraQv=new double[ultraW];ultraQi=new long[ultraW];ultraHist=new double[ultraW];
+            ultraReset();
+          '''
+
+          LOOP = r'''
+              double ultraG=1;
+              if(ULTRA_LOOKAHEAD){ultraProcess(l,r,s.protection);l=ultraOutL;r=channels==2?ultraOutR:ultraOutL;ultraG=ultraGain;}
+          '''
+
+          METHODS = r'''
+           private void ultraReset(){
+            java.util.Arrays.fill(ultraDL,0);java.util.Arrays.fill(ultraDR,0);
+            java.util.Arrays.fill(ultraQv,1);java.util.Arrays.fill(ultraQi,0);
+            java.util.Arrays.fill(ultraHist,1);ultraSum=ultraW;
+            ultraHead=ultraCount=ultraDpos=ultraHpos=0;ultraN=0;ultraGain=1;ultraOutL=ultraOutR=0;
+           }
+           private void ultraProcess(float l,float r,boolean protect){
+            final int w=ultraW;
+            float pk=Math.max(Math.abs(l),Math.abs(r));
+            double need=protect&&pk>CEILING?CEILING/(double)pk:1.0;
+            ultraDL[ultraDpos]=l;ultraDR[ultraDpos]=r;
+            int rd=ultraDpos+1;if(rd==w)rd=0;
+            float dl=ultraDL[rd],dr=ultraDR[rd];ultraDpos=rd;
+            long n=ultraN++;
+            while(ultraCount>0&&ultraQi[ultraHead]<=n-w){if(++ultraHead==w)ultraHead=0;ultraCount--;}
+            while(ultraCount>0){int tl=ultraHead+ultraCount-1;if(tl>=w)tl-=w;if(ultraQv[tl]<need)break;ultraCount--;}
+            int ins=ultraHead+ultraCount;if(ins>=w)ins-=w;ultraQv[ins]=need;ultraQi[ins]=n;ultraCount++;
+            double mn=ultraQv[ultraHead];
+            ultraSum+=mn-ultraHist[ultraHpos];ultraHist[ultraHpos]=mn;
+            if(++ultraHpos==w){ultraHpos=0;double sum=0;for(int k=0;k<w;k++)sum+=ultraHist[k];ultraSum=sum;}
+            double sm=Math.min(1,ultraSum/w);
+            if(sm<ultraGain)ultraGain=sm;else ultraGain+=(sm-ultraGain)*releaseAlpha;
+            if(ultraGain>sm)ultraGain=sm;
+            ultraOutL=(float)(dl*ultraGain);ultraOutR=(float)(dr*ultraGain);
+           }
+          '''
+
+          a = "private boolean wasLeveler,wasProtection;private final float[] pcmScratch;"
+          rep(a, a + FIELDS, "fields")
+          a = "pcmScratch=new float[STEP*count];"
+          rep(a, a + CTOR, "constructor")
+          a = "limitedSamples=processedFrames=0;}"
+          rep(a, "limitedSamples=processedFrames=0;ultraReset();}", "reset")
+          a = "userVolume+=volumeStep;l*=userVolume;r*=userVolume;"
+          rep(a, a + LOOP, "lookahead stage")
+          rep("if(needed<.999999f)limitedSamples++;worstLimiter=Math.min(worstLimiter,limiter);",
+              "if(needed<.999999f||ultraG<.999999)limitedSamples++;worstLimiter=Math.min(worstLimiter,limiter*ultraG);",
+              "limiter meter")
+          rep("stepWorstLimiter=Math.min(stepWorstLimiter,limiter);",
+              "stepWorstLimiter=Math.min(stepWorstLimiter,limiter*ultraG);",
+              "feedback peak gate")
+          a = "private static float finite(float v)"
+          rep(a, METHODS + " " + a, "methods")
+
+          if t.count("{") != t.count("}"):
+              raise SystemExit("Brace check failed")
+
+          p.write_text(t, encoding="utf-8")
+          diff = "".join(difflib.unified_diff(orig.splitlines(True), t.splitlines(True),
+                         "a/" + p.as_posix(), "b/" + p.as_posix()))
+          Path("out/patch/RoomStage-Ultra-P2.patch").write_text(diff, encoding="utf-8")
+          Path("out/patch/MasterDynamics.java").write_text(t, encoding="utf-8")
+          print("P2 applied. Only MasterDynamics.java changed.")
+          PYTHON
+
+          test "$(git diff --name-only)" = "$J/MasterDynamics.java"
+
+      - name: Write benchmark harness
+        shell: bash
+        run: |
+          cat > bench/UltraDynamicsBench.java <<'JAVA'
+          package in.roomstage.cinema;
+          import java.util.Locale;
+          public final class UltraDynamicsBench {
+           static final int SR=48000,B=256;
+           static final MasterDynamics.Settings S=new MasterDynamics.Settings(true,false,1f,0f);
+           static String f(double v,int d){return String.format(Locale.ROOT,"%."+d+"f",v);}
+           static float[] run(float[] in){MasterDynamics d=new MasterDynamics(SR,2,S);float[] y=in.clone();int fr=in.length/2;
+            for(int i=0;i<fr;i+=B){int n=Math.min(B,fr-i);d.process(y,i*2,n,1f,S);}return y;}
+           static float[] sine(double hz,double amp,double sec){int n=(int)Math.round(SR*sec);float[] x=new float[2*n];
+            for(int i=0;i<n;i++){float v=(float)(amp*Math.sin(2*Math.PI*hz*i/SR));x[2*i]=v;x[2*i+1]=v;}return x;}
+           static long seed=12345;
+           static double rnd(){seed=seed*6364136223846793005L+1442695040888963407L;return ((seed>>>11)*(1.0/(1L<<53)))*2-1;}
+           static double maxAbs(float[] y){double m=0;for(float v:y)m=Math.max(m,Math.abs(v));return m;}
+           static double db(double r){return 10*Math.log10(Math.max(1e-30,r));}
+           static double hf(float[] y){double w0=2*Math.PI*10000/SR,al=Math.sin(w0)/(2*0.7071),c=Math.cos(w0),a0=1+al;
+            double b0=(1+c)/2/a0,b1=-(1+c)/a0,b2=b0,a1=-2*c/a0,a2=(1-al)/a0;
+            double x1=0,x2=0,y1=0,y2=0,u1=0,u2=0,v1=0,v2=0,e=0;int fr=y.length/2;
+            for(int i=0;i<fr;i++){double xi=y[2*i];double yo=b0*xi+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=xi;y2=y1;y1=yo;
+             double vo=b0*yo+b1*u1+b2*u2-a1*v1-a2*v2;u2=u1;u1=yo;v2=v1;v1=vo;if(i>=4800)e+=vo*vo;}
+            return db(e/(fr-4800));}
+           public static void main(String[] a){
+            int nf=SR;float[] x=new float[2*nf];
+            for(int i=0;i<nf;i++){x[2*i]=(float)(.1*rnd());x[2*i+1]=(float)(.1*rnd());}
+            float[] y=run(x);int L=0;double bv=-1e300;
+            for(int lag=0;lag<=480;lag++){double s=0;for(int i=0;i+lag<nf;i++)s+=(double)x[2*i]*y[2*(i+lag)];if(s>bv){bv=s;L=lag;}}
+            double sxy=0,sxx=0;for(int i=4800;i+L<nf;i++){sxy+=(double)x[2*i]*y[2*(i+L)];sxx+=(double)x[2*i]*x[2*i];}
+            double g=sxy/sxx,res=0,sig=0;
+            for(int i=4800;i+L<nf;i++)for(int c=0;c<2;c++){double e=y[2*(i+L)+c]-g*x[2*i+c];res+=e*e;sig+=g*g*x[2*i+c]*(double)x[2*i+c];}
+            System.out.println("latency_frames="+L);
+            System.out.println("latency_ms="+f(L*1000.0/SR,3));
+            System.out.println("transparency_residual_db="+f(db(res/sig),1));
+            float[] ys=run(sine(1000,2.0,2.0));int n0=SR,N=SR;double dc=0,ss=0,cc=0;
+            for(int i=0;i<N;i++)dc+=ys[2*(n0+i)];dc/=N;
+            for(int i=0;i<N;i++){double t=2*Math.PI*1000*(n0+i)/SR,v=ys[2*(n0+i)]-dc;ss+=v*Math.sin(t);cc+=v*Math.cos(t);}
+            ss*=2.0/N;cc*=2.0/N;double fund=0,resid=0;
+            for(int i=0;i<N;i++){double t=2*Math.PI*1000*(n0+i)/SR,fv=ss*Math.sin(t)+cc*Math.cos(t),v=ys[2*(n0+i)]-dc;fund+=fv*fv;resid+=(v-fv)*(v-fv);}
+            System.out.println("sine_peak="+f(maxAbs(ys),6));
+            System.out.println("sine_thdn_db="+f(db(resid/fund),1));
+            int nm=SR*3;float[] m=new float[2*nm];
+            for(int i=0;i<nm;i++){double t=(double)i/SR,v=.55*Math.sin(2*Math.PI*50*t),ph=t%0.5;
+             if(ph<.004){double w=.5-.5*Math.cos(2*Math.PI*ph/.004);v+=1.4*w*Math.sin(2*Math.PI*2500*t);}
+             m[2*i]=(float)v;m[2*i+1]=(float)v;}
+            float[] ym=run(m);
+            System.out.println("movie_peak="+f(maxAbs(ym),6));
+            System.out.println("movie_hf_splatter_dbfs="+f(hf(ym),1));
+            System.out.println("movie_input_hf_dbfs="+f(hf(m),1));
+            seed=777;int nn=SR*2;float[] z=new float[2*nn];
+            for(int i=0;i<nn;i++)for(int c=0;c<2;c++){double v=0;for(int k=0;k<4;k++)v+=rnd();z[2*i+c]=(float)(.5*v);}
+            System.out.println("noise_peak="+f(maxAbs(run(z)),6));
+            float[] q=sine(440,.5,.1);q[1000]=Float.NaN;q[2001]=Float.POSITIVE_INFINITY;
+            boolean ok=true;for(float v:run(q))if(!Float.isFinite(v))ok=false;
+            System.out.println("nan_safe="+ok);
+           }
+          }
+          JAVA
+
+      - name: Run benchmark - original vs P2
+        shell: bash
+        run: |
+          set -euo pipefail
+          javac -d bench/out-orig bench/orig/MasterDynamics.java bench/UltraDynamicsBench.java
+          javac -d bench/out-new "$J/MasterDynamics.java" bench/UltraDynamicsBench.java
+          java -cp bench/out-orig in.roomstage.cinema.UltraDynamicsBench | tee bench/orig.txt
+          java -cp bench/out-new in.roomstage.cinema.UltraDynamicsBench | tee bench/new.txt
+          python3 <<'PYTHON'
+          import os
+          def load(p):
+              return dict(l.strip().split("=",1) for l in open(p) if "=" in l)
+          o, n = load("bench/orig.txt"), load("bench/new.txt")
+          rows = [
+            ("latency_frames","Added latency (frames)"),
+            ("latency_ms","Added latency (ms)"),
+            ("transparency_residual_db","Quiet signal residual dB (lower = cleaner)"),
+            ("sine_peak","Overdriven sine: max sample"),
+            ("sine_thdn_db","Overdriven sine: THD+N dB (lower = cleaner)"),
+            ("movie_peak","Bass + transients: max sample"),
+            ("movie_hf_splatter_dbfs","Bass + transients: energy >10 kHz dBFS (lower = cleaner)"),
+            ("movie_input_hf_dbfs","(input energy >10 kHz, reference)"),
+            ("noise_peak","Loud noise: max sample"),
+            ("nan_safe","NaN/Inf input safe"),
+          ]
+          out = ["## P2 benchmark (copy this table to Arena AI)", "",
+                 "| Test | Original 0.5.4 | P2 lookahead |", "|---|---|---|"]
+          for k, label in rows:
+              out.append(f"| {label} | {o.get(k,'?')} | {n.get(k,'?')} |")
+          fails = []
+          for k in ("sine_peak","movie_peak","noise_peak"):
+              if float(n[k]) > 0.944 + 1e-5: fails.append(k + " exceeds 0.944")
+          if float(n["transparency_residual_db"]) > -80: fails.append("not transparent below ceiling")
+          if n["nan_safe"] != "true": fails.append("NaN unsafe")
+          if n["latency_frames"] != "96": fails.append("unexpected latency " + n["latency_frames"])
+          out += ["", "Safety gates: " + ("PASSED" if not fails else "FAILED: " + "; ".join(fails)),
+                  "", "Host-side synthetic test only. Not a device or listening test."]
+          text = "\n".join(out)
+          print(text)
+          open("out/reports/P2-BENCHMARK.md","w").write(text)
+          open(os.environ["GITHUB_STEP_SUMMARY"],"a").write(text + "\n")
+          if fails:
+              raise SystemExit("P2 failed safety gates; APK not built.")
+          PYTHON
+
+      - name: Setup Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Build APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd source
+          gradle :app:assembleDebug --no-daemon --console=plain --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/out/reports/BUILD-LOG.txt"
+
+      - name: Package APK and verify HRTF
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+          from pathlib import Path
+          import shutil, zipfile, hashlib
+          apks = sorted(p for p in Path("source/app/build/outputs/apk").rglob("*.apk")
+                        if "debug" in str(p).lower() and "androidtest" not in str(p).lower())
+          if not apks:
+              raise SystemExit("No debug APK found")
+          hrtf = Path("source/app/src/main/assets/sadie-d1-grid.bin").read_bytes()
+          for i, apk in enumerate(apks, 1):
+              dst = Path("out/apk") / f"RoomStage-Cinema-Ultra-P2-{i}.apk"
+              shutil.copy2(apk, dst)
+              with zipfile.ZipFile(dst) as z:
+                  if z.read("assets/sadie-d1-grid.bin") != hrtf:
+                      raise SystemExit("HRTF mismatch in APK")
+              print(dst.name, round(dst.stat().st_size/1048576, 2), "MB, HRTF identical,",
+                    hashlib.sha256(dst.read_bytes()).hexdigest())
+          PYTHON
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-P2-APK
+          path: out/apk/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload patch and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-P2-Patch-and-Reports
+          path: |
+            out/patch/
+            out/reports/
+          if-no-files-found: warn
+          retention-days: 30
