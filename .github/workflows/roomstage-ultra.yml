@@ -352,4 +352,746 @@ jobs:
       # AUTOMATIC PROJECT RECOVERY
       # =====================================================
 
-      - name: Detect Android 
+      - name: Detect Android source or recover ZIP project
+        id: discover
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          import os
+          import shutil
+          import zipfile
+          import stat
+
+          from pathlib import Path
+
+          root = Path(
+              os.environ["GITHUB_WORKSPACE"]
+          ).resolve()
+
+          extraction = (
+              Path(os.environ["RUNNER_TEMP"])
+              / "roomstage-source"
+          )
+
+          extraction.mkdir(
+              parents=True,
+              exist_ok=True
+          )
+
+          ignored = {
+              ".git",
+              ".gradle",
+              "build",
+              "node_modules",
+              ".idea",
+              "ultra-reports",
+              "ultra-apk"
+          }
+
+          settings_names = {
+              "settings.gradle",
+              "settings.gradle.kts"
+          }
+
+          build_names = {
+              "build.gradle",
+              "build.gradle.kts"
+          }
+
+          def scan(base):
+
+              candidates = {}
+
+              for p in base.rglob("*"):
+
+                  if not p.is_file():
+                      continue
+
+                  if p.is_symlink():
+                      continue
+
+                  relative = p.relative_to(base)
+
+                  if any(
+                      part in ignored
+                      for part in relative.parts
+                  ):
+                      continue
+
+                  if p.name not in (
+                      settings_names | build_names
+                  ):
+                      continue
+
+                  project = p.parent
+
+                  score = 0
+
+                  has_settings = any(
+                      (project / name).is_file()
+                      for name in settings_names
+                  )
+
+                  has_build = any(
+                      (project / name).is_file()
+                      for name in build_names
+                  )
+
+                  has_wrapper = (
+                      project / "gradlew"
+                  ).is_file()
+
+                  has_app = (
+                      project /
+                      "app/src/main/AndroidManifest.xml"
+                  ).is_file()
+
+                  has_manifest = (
+                      project /
+                      "src/main/AndroidManifest.xml"
+                  ).is_file()
+
+                  if not (
+                      has_settings
+                      or has_app
+                      or has_manifest
+                  ):
+                      continue
+
+                  if has_settings:
+                      score += 200
+
+                  if has_build:
+                      score += 30
+
+                  if has_wrapper:
+                      score += 60
+
+                  if has_app:
+                      score += 150
+
+                  if has_manifest:
+                      score += 40
+
+                  if project == base:
+                      score += 10
+
+                  candidates[project] = score
+
+              return candidates
+
+          candidates = scan(root)
+
+          if not candidates:
+
+              print("No unpacked Android project found.")
+              print("Searching source ZIP archives...")
+
+              archives = [
+                  p for p in root.rglob("*")
+                  if p.is_file()
+                  and not p.is_symlink()
+                  and p.suffix.lower() == ".zip"
+                  and ".git" not in p.parts
+              ]
+
+              for index, archive in enumerate(archives[:10]):
+
+                  print("Checking:", archive.name)
+
+                  destination = (
+                      extraction / f"project-{index}"
+                  ).resolve()
+
+                  try:
+
+                      with zipfile.ZipFile(archive) as z:
+
+                          entries = z.infolist()
+
+                          if len(entries) > 30000:
+                              print("Too many ZIP entries")
+                              continue
+
+                          total_size = sum(
+                              obj.file_size
+                              for obj in entries
+                          )
+
+                          if total_size > 1073741824:
+                              print("Archive exceeds 1 GiB limit")
+                              continue
+
+                          contains_build = any(
+                              Path(obj.filename).name
+                              in (
+                                  settings_names |
+                                  build_names
+                              )
+                              for obj in entries
+                          )
+
+                          if not contains_build:
+                              print("Not a Gradle source ZIP")
+                              continue
+
+                          destination.mkdir(
+                              parents=True,
+                              exist_ok=True
+                          )
+
+                          for obj in entries:
+
+                              name = obj.filename
+
+                              if "\\" in name:
+                                  raise ValueError(
+                                      "Invalid ZIP path"
+                                  )
+
+                              target = (
+                                  destination / name
+                              ).resolve()
+
+                              if not target.is_relative_to(
+                                  destination
+                              ):
+                                  raise ValueError(
+                                      "Unsafe archive path"
+                                  )
+
+                              mode = obj.external_attr >> 16
+
+                              if stat.S_ISLNK(mode):
+                                  raise ValueError(
+                                      "Symlink not permitted"
+                                  )
+
+                              if obj.is_dir():
+
+                                  target.mkdir(
+                                      parents=True,
+                                      exist_ok=True
+                                  )
+
+                                  continue
+
+                              target.parent.mkdir(
+                                  parents=True,
+                                  exist_ok=True
+                              )
+
+                              with z.open(obj) as source:
+
+                                  with open(target, "wb") as out:
+
+                                      shutil.copyfileobj(
+                                          source,
+                                          out
+                                      )
+
+                      found = scan(destination)
+
+                      if found:
+
+                          candidates.update(found)
+
+                          print(
+                              "Android source recovered from ZIP"
+                          )
+
+                          break
+
+                  except Exception as e:
+
+                      print("Archive error:", str(e))
+
+          if not candidates:
+
+              print("")
+              print("===================================")
+              print("NO BUILDABLE GRADLE PROJECT FOUND")
+              print("===================================")
+              print("Check the repository discovery report.")
+              print("Source may be missing or stored elsewhere.")
+
+              with open(
+                  os.environ["GITHUB_OUTPUT"],
+                  "a"
+              ) as output:
+
+                  output.write("found=false\n")
+
+              with open(
+                  os.environ["GITHUB_STEP_SUMMARY"],
+                  "a"
+              ) as summary:
+
+                  summary.write(
+                      "\n## Android project not located\n"
+                  )
+
+                  summary.write(
+                      "Review the repository scan above.\n"
+                  )
+
+              raise SystemExit(0)
+
+          projects = sorted(
+              candidates.items(),
+              key=lambda entry: (
+                  -entry[1],
+                  len(str(entry[0]))
+              )
+          )
+
+          print("")
+          print("ANDROID PROJECT CANDIDATES")
+
+          for project, score in projects:
+
+              print(f"Score {score}: {project}")
+
+          project = projects[0][0]
+
+          if any(
+              char in str(project)
+              for char in ["\r", "\n"]
+          ):
+              raise SystemExit("Invalid project path")
+
+          wrapper = (
+              (project / "gradlew").is_file()
+              and
+              (
+                  project /
+                  "gradle/wrapper/gradle-wrapper.jar"
+              ).is_file()
+              and
+              (
+                  project /
+                  "gradle/wrapper/gradle-wrapper.properties"
+              ).is_file()
+          )
+
+          print("")
+          print("SELECTED PROJECT:", project)
+          print("COMPLETE GRADLE WRAPPER:", wrapper)
+
+          with open(
+              os.environ["GITHUB_ENV"],
+              "a"
+          ) as env:
+
+              env.write(
+                  "PROJECT_DIR=" + str(project) + "\n"
+              )
+
+              env.write(
+                  "USE_WRAPPER=" +
+                  str(wrapper).lower() +
+                  "\n"
+              )
+
+          with open(
+              os.environ["GITHUB_OUTPUT"],
+              "a"
+          ) as output:
+
+              output.write("found=true\n")
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a"
+          ) as summary:
+
+              summary.write(
+                  "\n## Android project located\n\n"
+              )
+
+              summary.write(
+                  f"Gradle wrapper available: {wrapper}\n\n"
+              )
+
+          PYTHON
+
+      # =====================================================
+      # DSP SOURCE ANALYSIS
+      # =====================================================
+
+      - name: ROOMSTAGE DSP ENGINE MAP
+        if: steps.discover.outputs.found == 'true'
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          import os
+          import re
+
+          from pathlib import Path
+
+          project = Path(os.environ["PROJECT_DIR"])
+
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+
+          report = []
+
+          keywords = [
+              "hrtf",
+              "hrir",
+              "binaural",
+              "sadie",
+              "ku100",
+              "limiter",
+              "leveler",
+              "surround",
+              "matrix",
+              "shizuku",
+              "audiorecord",
+              "audiotrack",
+              "headtracking",
+              "ambience",
+              "dialogue",
+              "convolution",
+              "watchdog",
+              "dsp",
+              "audiomix",
+              "preamp",
+              "rms",
+              "speakerposition"
+          ]
+
+          report.append("ROOMSTAGE DSP ENGINE MAP")
+          report.append("==============================")
+
+          for p in sorted(project.rglob("*")):
+
+              if not p.is_file() or p.is_symlink():
+                  continue
+
+              if p.suffix.lower() not in {
+                  ".kt",
+                  ".java",
+                  ".c",
+                  ".cpp",
+                  ".h",
+                  ".hpp"
+              }:
+                  continue
+
+              if p.stat().st_size > 4000000:
+                  continue
+
+              if any(
+                  part in {
+                      "build",
+                      ".gradle",
+                      ".git"
+                  }
+                  for part in p.relative_to(project).parts
+              ):
+                  continue
+
+              text = p.read_text(
+                  encoding="utf-8",
+                  errors="ignore"
+              )
+
+              matched = [
+                  word for word in keywords
+                  if word in text.lower()
+              ]
+
+              if not matched:
+                  continue
+
+              report.append("")
+
+              report.append(
+                  str(p.relative_to(project))
+              )
+
+              report.append(
+                  "Lines: " + str(len(text.splitlines()))
+              )
+
+              report.append(
+                  "Features: " + ", ".join(matched)
+              )
+
+              methods = re.findall(
+                  r"\b(?:fun|class|object|struct|"
+                  r"void|float|double|bool)"
+                  r"\s+([A-Za-z_][A-Za-z0-9_]*)",
+                  text
+              )
+
+              if methods:
+
+                  report.append(
+                      "Methods: " +
+                      ", ".join(methods[:35])
+                  )
+
+          result = "\n".join(report)
+
+          print(result[:25000])
+
+          (
+              root /
+              "ultra-reports" /
+              "DSP-ENGINE-MAP.txt"
+          ).write_text(result, encoding="utf-8")
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a",
+              encoding="utf-8"
+          ) as summary:
+
+              summary.write("\n## DSP Engine Map\n\n")
+
+              summary.write("```text\n")
+
+              summary.write(
+                  result[:18000].replace("```", "'''")
+              )
+
+              summary.write("\n```\n")
+
+          PYTHON
+
+      # =====================================================
+      # ANDROID SDK
+      # =====================================================
+
+      - name: Verify Android SDK
+        if: steps.discover.outputs.found == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+
+          echo "Installed Android platforms"
+
+          ls "$SDK/platforms"
+
+          echo "Installed Build Tools"
+
+          ls "$SDK/build-tools"
+
+          echo "Installed NDK versions"
+
+          ls "$SDK/ndk" || true
+
+          echo "Java version"
+
+          java -version
+
+          echo "Fallback Gradle version"
+
+          gradle --version
+
+      # =====================================================
+      # BUILD APK
+      # =====================================================
+
+      - name: Compile RoomStage APK
+        if: steps.discover.outputs.found == 'true'
+        id: compile
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd "$PROJECT_DIR"
+
+          echo "Selected Android project"
+
+          pwd
+
+          ls -la
+
+          if [ "$USE_WRAPPER" = "true" ]; then
+
+            echo "Using original Gradle wrapper"
+
+            chmod +x gradlew
+
+            sed -i 's/\r$//' gradlew
+
+            GRADLE_COMMAND="./gradlew"
+
+          else
+
+            echo "Original wrapper missing"
+
+            echo "Using standalone Gradle 8.13"
+
+            GRADLE_COMMAND="gradle"
+
+          fi
+
+          "$GRADLE_COMMAND" --version
+
+          echo "Starting APK compilation"
+
+          "$GRADLE_COMMAND" assembleDebug \
+            --no-daemon \
+            --stacktrace \
+            --console=plain \
+            2>&1 | tee \
+            "$GITHUB_WORKSPACE/ultra-reports/BUILD-LOG.txt"
+
+      # =====================================================
+      # APK DISCOVERY
+      # =====================================================
+
+      - name: Collect compiled APK
+        if: steps.compile.outcome == 'success'
+        shell: bash
+        run: |
+          python3 <<'PYTHON'
+
+          import os
+          import shutil
+          import hashlib
+
+          from pathlib import Path
+
+          project = Path(os.environ["PROJECT_DIR"])
+
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+
+          destination = root / "ultra-apk"
+
+          apks = []
+
+          for p in project.rglob("*.apk"):
+
+              if p.is_symlink():
+                  continue
+
+              relative = p.relative_to(project).as_posix()
+
+              if "build/outputs/apk/" not in relative:
+                  continue
+
+              if "debug" not in relative.lower():
+                  continue
+
+              if "androidtest" in relative.lower():
+                  continue
+
+              apks.append(p)
+
+          if not apks:
+
+              raise SystemExit(
+                  "No compiled debug APK detected."
+              )
+
+          hashes = []
+
+          for index, apk in enumerate(apks, 1):
+
+              name = f"RoomStage-{index}-{apk.name}"
+
+              target = destination / name
+
+              shutil.copy2(apk, target)
+
+              digest = hashlib.sha256()
+
+              with target.open("rb") as stream:
+
+                  for chunk in iter(
+                      lambda: stream.read(1048576),
+                      b""
+                  ):
+
+                      digest.update(chunk)
+
+              hashes.append(
+                  digest.hexdigest() + "  " + name
+              )
+
+              print("APK READY:", name)
+
+              print(
+                  "SIZE:",
+                  round(
+                      target.stat().st_size / 1048576,
+                      2
+                  ),
+                  "MB"
+              )
+
+          (
+              destination / "SHA256SUMS.txt"
+          ).write_text(
+              "\n".join(hashes),
+              encoding="utf-8"
+          )
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a"
+          ) as summary:
+
+              summary.write(
+                  "\n## APK BUILD SUCCESSFUL\n\n"
+              )
+
+              summary.write(
+                  f"Generated {len(apks)} debug APK(s).\n"
+              )
+
+              summary.write(
+                  "Device and audio testing not performed.\n"
+              )
+
+          PYTHON
+
+      # =====================================================
+      # DOWNLOAD APK
+      # =====================================================
+
+      - name: Upload RoomStage APK
+        if: steps.compile.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-APK-${{ github.run_number }}
+          path: ultra-apk/
+          retention-days: 30
+          if-no-files-found: error
+
+      # =====================================================
+      # DOWNLOAD DIAGNOSTICS
+      # =====================================================
+
+      - name: Upload all diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Reports-${{ github.run_number }}
+          path: ultra-reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+      # =====================================================
+      # FINAL BUILD STATUS
+      # =====================================================
+
+      - name: Verify project discovery
+        if: always() && steps.discover.outputs.found == 'false'
+        shell: bash
+        run: |
+          echo "::error::No Android source project located."
+          echo "Repository discovery report is available."
+          echo "Copy the repository scan into Arena AI."
+          exit 1
