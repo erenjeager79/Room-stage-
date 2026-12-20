@@ -352,4 +352,4 @@ jobs:
       # AUTOMATIC PROJECT RECOVERY
       # =====================================================
 
-      - name: Detect Android background: 
+      - name: Detect Android 
