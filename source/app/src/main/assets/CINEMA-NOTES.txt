@@ -1,0 +1,30 @@
+RoomStage Cinema 0.10 corrective leveler preview.
+Android 14/API34 and Android 16/API36 background capture profiles.
+5.1-style and 7.1-style Movie modes process captured STEREO, not discrete movie channels.
+Use Shizuku via wireless debugging/ADB; normal mixed PCM stereo from your player.
+Passthrough/direct USB/offload/protected paths may be unsupported.
+Stop the old RoomStage effect before enabling Cinema. Low system volume.
+Run Silence test; if original audio remains audible, STOP.
+No on-device installation, routing, UI, latency, listening or compatibility testing was performed by the builder.
+Generic measured HRTFs; no KZ-specific EQ or hearing calibration.
+
+Ship 1: auto-preamp/linked sample limiter and RMS leveler default ON.
+Open Dynamics in the Spatial scene card for independent toggles and strength.
+Target -18 dBFS RMS, gain .178..2, 2 s EMA, ~0.6 s glide, silence floor .0005.
+Protection ceiling .944 (~-0.5 dBFS), 80 ms release, linked tanh knee .95 before limiter.
+Not true-peak or hearing protection; cannot repair source clipping.
+Spatial bypass leaves master dynamics active. No additional buffering or lookahead.
+Real-device toggle sound, lip sync, background and battery acceptance remain untested.
+
+Ship 2: Dialogue clarity on derived Center-mid before HRTF. Default OFF, strength 50%.
+Full EQ: -4 dB near 300 Hz, +4 dB near 3.2 kHz on that stem only; 100 ms wet ramp.
+Only 5.1/7.1-style movies. Centered music/effects are affected; no dialogue extraction.
+Complete binaural mix response is phase-dependent; forward/clear speech is not certified.
+Ship 1 algorithm, scene matrices and measured HRTFs retained. No reflections added.
+
+0.10 replaces the slow controller with 10 ms measurement smoothing, asymmetric
+8 ms detector attack / 350 ms release and 12 ms gain reduction / 1.5 s recovery.
+200 ms recovery hold; 0.35 dB deadband; 600 ms silence rearm; retained boost
+returns toward unity in silence, never raises previously attenuated gain.
+2 s RMS retained for telemetry only. Existing protection code unchanged.
+No lookahead; first transient overshoot remains possible. Input meter still moves.

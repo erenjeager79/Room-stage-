@@ -1,0 +1,5 @@
+PASS: APK CRC, all 6 packaged assets byte-identical to delivered0.11; v2/v3 verification, zipalign, package/version12 and matching certificate.
+APK bytes: 631678
+SHA256: b7aeff30af66db41dfb2d4aead2d557530a22addb944dc777814868415c9d158
+Certificate SHA256: f7317495a0e9e38d20610d1fd66289309717bba3a39c177c4118acaa5c31327a
+No device/install/listening execution.

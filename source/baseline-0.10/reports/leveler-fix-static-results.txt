@@ -1,0 +1,2 @@
+PASS: same-harness quiet/loud and pause comparison: new 50–100ms RMS is closer to target; stale positive boost is removed after sustained silence. Synthetic only.
+PASS: corrective controller constants/state handling; exact existing peak-limiter/knee/preamp code sections; frozen renderer/dialogue/scope/platform/manifest and source hashes; actual local/helper paths; helper version/update warning; no normal-loop allocation/I/O; APK identity/CRC/private-key exclusion. STATIC ONLY.

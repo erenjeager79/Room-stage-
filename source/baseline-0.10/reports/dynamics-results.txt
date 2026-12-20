@@ -1,0 +1,112 @@
+PASS dynamics: pair ON / strength 100% defaults
+PASS dynamics: settings roundtrip
+PASS dynamics: invalid settings bounded: null
+PASS dynamics: invalid settings bounded: 
+PASS dynamics: invalid settings bounded: x
+PASS dynamics: invalid settings bounded: DYN1,1,1,NaN
+PASS dynamics: invalid settings bounded: DYN1,no,1,.4
+PASS dynamics: invalid settings bounded: DYN1,0,1,2
+PASS dynamics: 8000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 8000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: RMS EMA has measured 2s time constant
+PASS dynamics: linked leveler preserves L/R ratio
+PASS dynamics: strength interpolates correction around unity
+PASS dynamics: auto-preamp uses chain gain estimate
+PASS dynamics: predictable gain overload handled by preamp without sample limiter duty
+PASS dynamics: hot/nonfinite input is finite and bounded by .944 ceiling
+PASS dynamics: soft knee and peak gain are stereo-linked
+PASS dynamics: limiter gain releases with 80ms time constant
+PASS dynamics: 32-frame gain updates interpolate per sample without zipper steps
+PASS dynamics: leveler OFF starts a glide, not a gain jump
+PASS dynamics: PCM16 1ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: PCM16 2ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: multichannel format is NOT_SET
+PASS dynamics: unsupported channel count passes original PCM words through
+PASS dynamics: oversized frame count is rejected without integer overflow
+PASS dynamics: mode 9 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 9 actually executes master dynamics
+PASS dynamics: mode 9 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 9 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 9 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 9 rapid live toggles remain finite and sample-bounded
+PASS dynamics: mode 10 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 10 actually executes master dynamics
+PASS dynamics: mode 10 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 10 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 10 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 10 rapid live toggles remain finite and sample-bounded
+PASS dynamics: prepared filter response estimates known unity/fourfold chain gain
+PASS dynamics: master dynamics never resurrects all-muted audio
+PASS: 111 Ship 1 current-dynamics/format/integration checks. No Android/device/listening/latency/battery validation.

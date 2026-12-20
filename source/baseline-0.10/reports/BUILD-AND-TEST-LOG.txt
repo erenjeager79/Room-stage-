@@ -1,0 +1,673 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+Note: app/src/main/java/in/roomstage/cinema/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Created build/RoomStage-Cinema-0.10-LevelerFix-preview.apk (local development signature).
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+PASS FFT overlap-save matches direct 4-path FIR; max error=2.3283064365386963E-9
+PASS left impulse routes to designated ear only
+PASS bypass has gain compensation and fixed 128-sample alignment
+PASS nonfinite/huge input sanitation and linked −1 dBFS sample ceiling
+PASS filter replacement crossfades without abrupt reset; max step=2.4419278E-6
+PASS zero filter / mute becomes silent
+PASS in-place tail block and reset are safe
+PASS measured grid node interpolation is exact
+PASS azimuth wrap is continuous
+PASS elevation/azimuth boundaries remain finite
+PASS single-object input uses half-gain L+R, not fabricated isolated vocals
+PASS listener right turn maps front source to measured left-ear direction
+PASS source mute removes only corresponding stereo channel path
+PASS solo selection removes non-solo source path
+PASS ambience width changes actual binaural filters
+PASS Sub assignment enables warmed input low-pass path
+PASS resampler 32000 → 48000 frame count
+PASS resampler 32000 preserves 1 kHz amplitude: 0.14141047729489123
+PASS resampler 44100 → 48000 frame count
+PASS resampler 44100 preserves 1 kHz amplitude: 0.1414104966942111
+PASS resampler 48000 → 48000 frame count
+PASS resampler 48000 preserves 1 kHz amplitude: 0.141410475265591
+PASS resampler 96000 → 48000 frame count
+PASS resampler 96000 preserves 1 kHz amplitude: 0.14141029721624457
+PASS resampler 192000 → 48000 frame count
+PASS resampler 192000 preserves 1 kHz amplitude: 0.14141021385326652
+PASS resampler 384000 → 48000 frame count
+PASS resampler 384000 preserves 1 kHz amplitude: 0.14141269374863194
+PASS downsampling suppresses 30 kHz alias energy
+PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
+PASS scene/preset serialization round trip
+PASS malformed scene falls back to safe defaults
+PASS scene snapshots are independent
+HOST benchmark: 90.571373 ms / 1000 blocks (NOT Android/device performance)
+PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
+PASS scope specification: global mode has no selected-app UID
+PASS scope specification: global mode permits different apps' media without package selection
+PASS scope specification: client output excluded
+PASS scope specification: shell helper output excluded
+PASS scope specification: voice, alarm and notification usages not selected
+PASS scope specification: game and unknown usages not selected
+PASS scope specification: invalid negative UID not selected
+PASS scope specification: both explicit Android UID-exclusion rules required
+PASS scope specification: exclusion list cannot be mutated through returned array
+PASS scope specification: restricted mode selects only approved target UID
+PASS scope specification: restricted mode retains usage and output-UID guards
+PASS scope specification: approved package variant: com.google.android.youtube
+PASS scope specification: approved package variant: com.google.android.apps.youtube.music
+PASS scope specification: approved package variant: com.stash.app
+PASS scope specification: approved package variant: com.stash.app.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic
+PASS scope specification: approved package variant: com.mochyy.mochymusic.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic.profileable
+PASS scope specification: approved package variant: com.mochyy.mochymusic.fast
+PASS scope specification: arbitrary package scope refused
+PASS scope specification: null scope refused
+PASS scope specification: global scope cannot smuggle a target UID
+PASS scope specification: self capture target refused
+PASS scope specification: shell capture target refused
+PASS scope specification: privileged UID target refused
+PASS scope specification: privileged owner UID refused
+PASS scope specification: fixed media usage and exclusive-route constants
+PASS: 27 capture-scope specification checks. NOT Android routing/capture validation.
+PASS platform profile: Android 14 tablet accepted
+PASS platform profile: Android 16 phone accepted
+PASS platform profile: un-audited Android 15 not silently enabled by a range check
+PASS platform profile: older background profile refused
+PASS platform profile: future profile not silently enabled
+PASS platform profile: negative profile refused
+PASS platform profile: unknown profile refused
+PASS platform profile: tablet profile points to audited Android 14 tag
+PASS platform profile: phone profile points to audited Android 16 tag
+PASS platform profile: unknown profile not described as audited
+PASS platform profile: requirement explains both enabled versions
+PASS: 11 platform-profile specification checks. NOT device compatibility/capture validation.
+PASS four-corner: four-corner profile stays front-led at 15% rear, not equal-weight duplicate stereo
+PASS four-corner: four distinct corners plus separate listener index
+PASS four-corner: only four assigned speakers active by default
+PASS four-corner: front and rear use actual different HRTF directions
+PASS four-corner: inactive vocal solo cannot silently disable the live stereo path
+PASS four-corner: ROOM2 saves rear share and all corner controls
+PASS four-corner: ROOM1 migration preserves listener at new index, not Rear Left
+PASS four-corner: legacy preset keeps settings while rear coordinates receive safe defaults
+PASS four-corner: zero rear share is exactly the front-only stereo filter
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.0
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.15
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.5
+PASS four-corner: rear share slider changes actual measured filters
+PASS four-corner: Rear Left mute removes only left-derived rear contribution
+PASS four-corner: rear solo auditions real assigned left input only
+PASS four-corner: Rear Right position controls affect right-input filtering, not left
+PASS four-corner: new scene is not falsely acknowledged before DSP crossfade
+PASS four-corner: DSP acknowledgement becomes current after filter crossfade completes
+PASS: 18 four-corner DSP/scene checks. Capture, layout and naturalness NOT device-verified.
+PASS full-scene: fresh scene defaults to simultaneous routing
+PASS full-scene: Vocal assigned and enabled together
+PASS full-scene: Center assigned and enabled together
+PASS full-scene: Front Left assigned and enabled together
+PASS full-scene: Front Right assigned and enabled together
+PASS full-scene: Ambience assigned and enabled together
+PASS full-scene: Sub assigned and enabled together
+PASS full-scene: Rear Left assigned and enabled together
+PASS full-scene: Rear Right assigned and enabled together
+PASS full-scene: Top above listener, Sub low, Ambience behind
+PASS full-scene: ROOM2 preserves full scene plus all controls
+PASS full-scene: old ROOM2 four-corner presets keep their routing
+PASS full-scene: old stereo presets keep their routing
+PASS full-scene: mixed-band overlap-save matches direct full+LP convolution; max error=2.988016944982519E-9
+PASS full-scene: equal high/low routes reconstruct the unfiltered signal (complementary split)
+PASS full-scene: full and low correction FIRs coexist; whole scene is not low-passed
+PASS full-scene: solo Vocal has actual audio, not just a drawn node
+PASS full-scene: mute Vocal removes its actual contribution
+PASS full-scene: position Vocal changes measured FIRs
+PASS full-scene: level Vocal changes FIR gain
+PASS full-scene: solo Center has actual audio, not just a drawn node
+PASS full-scene: mute Center removes its actual contribution
+PASS full-scene: position Center changes measured FIRs
+PASS full-scene: level Center changes FIR gain
+PASS full-scene: solo Front Left has actual audio, not just a drawn node
+PASS full-scene: mute Front Left removes its actual contribution
+PASS full-scene: position Front Left changes measured FIRs
+PASS full-scene: level Front Left changes FIR gain
+PASS full-scene: solo Front Right has actual audio, not just a drawn node
+PASS full-scene: mute Front Right removes its actual contribution
+PASS full-scene: position Front Right changes measured FIRs
+PASS full-scene: level Front Right changes FIR gain
+PASS full-scene: solo Ambience has actual audio, not just a drawn node
+PASS full-scene: mute Ambience removes its actual contribution
+PASS full-scene: position Ambience changes measured FIRs
+PASS full-scene: level Ambience changes FIR gain
+PASS full-scene: solo Sub has actual audio, not just a drawn node
+PASS full-scene: mute Sub removes its actual contribution
+PASS full-scene: position Sub changes measured FIRs
+PASS full-scene: level Sub changes FIR gain
+PASS full-scene: solo Rear Left has actual audio, not just a drawn node
+PASS full-scene: mute Rear Left removes its actual contribution
+PASS full-scene: position Rear Left changes measured FIRs
+PASS full-scene: level Rear Left changes FIR gain
+PASS full-scene: solo Rear Right has actual audio, not just a drawn node
+PASS full-scene: mute Rear Right removes its actual contribution
+PASS full-scene: position Rear Right changes measured FIRs
+PASS full-scene: level Rear Right changes FIR gain
+PASS full-scene: all eight feeds sum linearly; solo/mute do not boost remaining feeds
+PASS full-scene: Sub solo contains only separate low-pass contribution
+PASS full-scene: Sub rejects high frequencies; 3kHz/50Hz=0.04352819122861893
+PASS full-scene: mono material cancels in side-derived Ambience
+PASS full-scene: stereo-side material reaches Ambience
+PASS full-scene: zero Ambience width cancels coincident opposite side sends
+PASS full-scene: anti-phase input cancels in mono-mid Vocal
+PASS full-scene: centered content reaches Vocal
+PASS full-scene: all mute silences wet and compensated bypass
+PASS full-scene: listener facing changes the full scene
+PASS full-scene: rear-share slider changes full-scene filters
+PASS full-scene: co-located full scene has .92 high + .08 LP correction, not multiplied loudness
+PASS full-scene: mixed-band bypass compensation is finite, bounded and accounts for LP correction
+PASS full-scene: full scene transitions to retained Sub-only route
+PASS full-scene: Sub-only transitions back to full mixed-band scene
+PASS full-scene: live spatial bypass retains finite protected output
+PASS full-scene: mixed path preserves sanitation and linked sample ceiling
+PASS: 65 full-scene DSP/scene checks. NOT device layout, capture, listening or Android performance verification.
+PASS cinema: 5.1-style has exactly six/eight active virtual sources
+PASS cinema: 5.1-style starts with conservative defaults
+PASS cinema: 5.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 5.1-style label states stereo-derived
+PASS cinema: 5.1-style source 0 defaults to ear height
+PASS cinema: 5.1-style source 1 defaults to ear height
+PASS cinema: 5.1-style source 2 defaults to ear height
+PASS cinema: 5.1-style source 3 defaults to ear height
+PASS cinema: 5.1-style source 4 defaults to ear height
+PASS cinema: 5.1-style source 5 defaults to ear height
+PASS cinema: 5.1-style source 6 defaults to ear height
+PASS cinema: 5.1-style source 7 defaults to ear height
+PASS cinema: 5.1-style front/back locations correct
+PASS cinema: 5.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 5.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 5.1-style source 0 solo produces audio
+PASS cinema: 5.1-style mute 0 changes actual filters
+PASS cinema: 5.1-style position 0 changes actual filters
+PASS cinema: 5.1-style level 0 changes actual filters
+PASS cinema: 5.1-style source 2 solo produces audio
+PASS cinema: 5.1-style mute 2 changes actual filters
+PASS cinema: 5.1-style position 2 changes actual filters
+PASS cinema: 5.1-style level 2 changes actual filters
+PASS cinema: 5.1-style source 3 solo produces audio
+PASS cinema: 5.1-style mute 3 changes actual filters
+PASS cinema: 5.1-style position 3 changes actual filters
+PASS cinema: 5.1-style level 3 changes actual filters
+PASS cinema: 5.1-style source 5 solo produces audio
+PASS cinema: 5.1-style mute 5 changes actual filters
+PASS cinema: 5.1-style position 5 changes actual filters
+PASS cinema: 5.1-style level 5 changes actual filters
+PASS cinema: 5.1-style source 6 solo produces audio
+PASS cinema: 5.1-style mute 6 changes actual filters
+PASS cinema: 5.1-style position 6 changes actual filters
+PASS cinema: 5.1-style level 6 changes actual filters
+PASS cinema: 5.1-style source 7 solo produces audio
+PASS cinema: 5.1-style mute 7 changes actual filters
+PASS cinema: 5.1-style position 7 changes actual filters
+PASS cinema: 5.1-style level 7 changes actual filters
+PASS cinema: 5.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 5.1-style mono cancels from difference source 6
+PASS cinema: 5.1-style anti-phase material reaches difference source 6
+PASS cinema: 5.1-style zero difference level silences source 6
+PASS cinema: 5.1-style mono cancels from difference source 7
+PASS cinema: 5.1-style anti-phase material reaches difference source 7
+PASS cinema: 5.1-style zero difference level silences source 7
+PASS cinema: 5.1-style anti-phase cancels from center mid
+PASS cinema: 5.1-style mono reaches center mid
+PASS cinema: 5.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 5.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 5.1-style all mute silences wet and compensated bypass
+PASS cinema: 5.1-style facing changes filter geometry
+PASS cinema: 5.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 5.1-style bypass energy compensation finite and <=1
+PASS cinema: 5.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 5.1-style bypass settles with bounded output
+PASS cinema: inactive 5.1 side solo does not mute the active scene
+PASS cinema: 7.1-style has exactly six/eight active virtual sources
+PASS cinema: 7.1-style starts with conservative defaults
+PASS cinema: 7.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 7.1-style label states stereo-derived
+PASS cinema: 7.1-style source 0 defaults to ear height
+PASS cinema: 7.1-style source 1 defaults to ear height
+PASS cinema: 7.1-style source 2 defaults to ear height
+PASS cinema: 7.1-style source 3 defaults to ear height
+PASS cinema: 7.1-style source 4 defaults to ear height
+PASS cinema: 7.1-style source 5 defaults to ear height
+PASS cinema: 7.1-style source 6 defaults to ear height
+PASS cinema: 7.1-style source 7 defaults to ear height
+PASS cinema: 7.1-style front/back locations correct
+PASS cinema: 7.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 7.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 7.1-style source 0 solo produces audio
+PASS cinema: 7.1-style mute 0 changes actual filters
+PASS cinema: 7.1-style position 0 changes actual filters
+PASS cinema: 7.1-style level 0 changes actual filters
+PASS cinema: 7.1-style source 1 solo produces audio
+PASS cinema: 7.1-style mute 1 changes actual filters
+PASS cinema: 7.1-style position 1 changes actual filters
+PASS cinema: 7.1-style level 1 changes actual filters
+PASS cinema: 7.1-style source 2 solo produces audio
+PASS cinema: 7.1-style mute 2 changes actual filters
+PASS cinema: 7.1-style position 2 changes actual filters
+PASS cinema: 7.1-style level 2 changes actual filters
+PASS cinema: 7.1-style source 3 solo produces audio
+PASS cinema: 7.1-style mute 3 changes actual filters
+PASS cinema: 7.1-style position 3 changes actual filters
+PASS cinema: 7.1-style level 3 changes actual filters
+PASS cinema: 7.1-style source 4 solo produces audio
+PASS cinema: 7.1-style mute 4 changes actual filters
+PASS cinema: 7.1-style position 4 changes actual filters
+PASS cinema: 7.1-style level 4 changes actual filters
+PASS cinema: 7.1-style source 5 solo produces audio
+PASS cinema: 7.1-style mute 5 changes actual filters
+PASS cinema: 7.1-style position 5 changes actual filters
+PASS cinema: 7.1-style level 5 changes actual filters
+PASS cinema: 7.1-style source 6 solo produces audio
+PASS cinema: 7.1-style mute 6 changes actual filters
+PASS cinema: 7.1-style position 6 changes actual filters
+PASS cinema: 7.1-style level 6 changes actual filters
+PASS cinema: 7.1-style source 7 solo produces audio
+PASS cinema: 7.1-style mute 7 changes actual filters
+PASS cinema: 7.1-style position 7 changes actual filters
+PASS cinema: 7.1-style level 7 changes actual filters
+PASS cinema: 7.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 7.1-style mono cancels from difference source 1
+PASS cinema: 7.1-style anti-phase material reaches difference source 1
+PASS cinema: 7.1-style zero difference level silences source 1
+PASS cinema: 7.1-style mono cancels from difference source 4
+PASS cinema: 7.1-style anti-phase material reaches difference source 4
+PASS cinema: 7.1-style zero difference level silences source 4
+PASS cinema: 7.1-style mono cancels from difference source 6
+PASS cinema: 7.1-style anti-phase material reaches difference source 6
+PASS cinema: 7.1-style zero difference level silences source 6
+PASS cinema: 7.1-style mono cancels from difference source 7
+PASS cinema: 7.1-style anti-phase material reaches difference source 7
+PASS cinema: 7.1-style zero difference level silences source 7
+PASS cinema: 7.1-style anti-phase cancels from center mid
+PASS cinema: 7.1-style mono reaches center mid
+PASS cinema: 7.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 7.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 7.1-style all mute silences wet and compensated bypass
+PASS cinema: 7.1-style facing changes filter geometry
+PASS cinema: 7.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 7.1-style bypass energy compensation finite and <=1
+PASS cinema: 7.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 7.1-style bypass settles with bounded output
+PASS cinema: 7.1 zero back share silences backs
+PASS cinema: 7.1 back share changes actual filters
+PASS cinema: 5.1/7.1 produce distinct processing, not just different labels
+PASS cinema: movie switch not falsely acknowledged before eight blocks
+PASS cinema: movie switch acknowledged at completed eight-block crossfade
+PASS cinema: rapid mode changes settle on newest bank
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.5
+PASS: 149 Cinema matrix/DSP/scene checks. NOT on-device capture, UI, listening, latency or compatibility verification.
+PASS dynamics: pair ON / strength 100% defaults
+PASS dynamics: settings roundtrip
+PASS dynamics: invalid settings bounded: null
+PASS dynamics: invalid settings bounded: 
+PASS dynamics: invalid settings bounded: x
+PASS dynamics: invalid settings bounded: DYN1,1,1,NaN
+PASS dynamics: invalid settings bounded: DYN1,no,1,.4
+PASS dynamics: invalid settings bounded: DYN1,0,1,2
+PASS dynamics: 8000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 8000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: RMS EMA has measured 2s time constant
+PASS dynamics: linked leveler preserves L/R ratio
+PASS dynamics: strength interpolates correction around unity
+PASS dynamics: auto-preamp uses chain gain estimate
+PASS dynamics: predictable gain overload handled by preamp without sample limiter duty
+PASS dynamics: hot/nonfinite input is finite and bounded by .944 ceiling
+PASS dynamics: soft knee and peak gain are stereo-linked
+PASS dynamics: limiter gain releases with 80ms time constant
+PASS dynamics: 32-frame gain updates interpolate per sample without zipper steps
+PASS dynamics: leveler OFF starts a glide, not a gain jump
+PASS dynamics: PCM16 1ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: PCM16 2ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: multichannel format is NOT_SET
+PASS dynamics: unsupported channel count passes original PCM words through
+PASS dynamics: oversized frame count is rejected without integer overflow
+PASS dynamics: mode 9 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 9 actually executes master dynamics
+PASS dynamics: mode 9 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 9 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 9 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 9 rapid live toggles remain finite and sample-bounded
+PASS dynamics: mode 10 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 10 actually executes master dynamics
+PASS dynamics: mode 10 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 10 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 10 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 10 rapid live toggles remain finite and sample-bounded
+PASS dynamics: prepared filter response estimates known unity/fourfold chain gain
+PASS dynamics: master dynamics never resurrects all-muted audio
+PASS: 111 Ship 1 current-dynamics/format/integration checks. No Android/device/listening/latency/battery validation.
+PASS fix: 8000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.17591962209483755dB
+PASS fix: 8000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/1ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 8000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/1ch loud restart after silence uses fresh detection, 0.33363404913747297dB
+PASS fix: 8000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 8000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 1.4432823990055288dB
+PASS fix: 8000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/2ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 8000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/2ch loud restart after silence uses fresh detection, 1.5793922219241376dB
+PASS fix: 8000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.19187403930275296dB
+PASS fix: 44100Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/1ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 44100Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/1ch loud restart after silence uses fresh detection, 0.32656796598287247dB
+PASS fix: 44100Hz/1ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/1ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 1.4661381765398187dB
+PASS fix: 44100Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/2ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 44100Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/2ch loud restart after silence uses fresh detection, 1.6005495738992406dB
+PASS fix: 44100Hz/2ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/2ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.19420508384530089dB
+PASS fix: 48000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/1ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 48000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/1ch loud restart after silence uses fresh detection, 0.32758413511451023dB
+PASS fix: 48000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 1.4664088148991616dB
+PASS fix: 48000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/2ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 48000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/2ch loud restart after silence uses fresh detection, 1.6088889104807527dB
+PASS fix: 48000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.20021757313587002dB
+PASS fix: 96000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/1ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 96000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/1ch loud restart after silence uses fresh detection, -0.32466667564904195dB
+PASS fix: 96000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 1.4729754915837576dB
+PASS fix: 96000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/2ch sudden quiet passage does not get immediate recovery boost
+PASS fix: 96000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/2ch loud restart after silence uses fresh detection, 0.9566135242587155dB
+PASS fix: 96000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: repeated speech/pause/loud cycles do not retain seconds of excessive loudness
+PASS fix: repeated cycles retain bounded stable gain
+LIMITATION: first 0–20ms of abrupt 28.5dB source step is +13.67dB relative RMS target; no lookahead/zero-overshoot promise.
+PASS fix: first onset still obeys sample ceiling (not steady RMS target)
+PASS fix: both OFF remains exact below-full-scale passthrough
+PASS fix: new controller + existing protection never exceeds .944 on tested hot input
+PASS fix: reset clears new detector/hold/pause states
+PASS fix: rapid toggles/strength/chain-estimate changes remain finite and sample-bounded
+PASS fix: actual mode 9 live-master path settles loud section within 2dB RMS target
+PASS fix: actual mode 10 live-master path settles loud section within 2dB RMS target
+PASS: 97 corrective sequence/pause/recovery/actual-path checks. Not Android capture/listening/latency/battery acceptance.
+protection-off quiet10s->loud RMS 0-20ms = 0.464291 (+11.34 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.143455 (+1.13 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.113079 (-0.93 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.122931 (-0.21 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.129560 (+0.25 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.584418 (+13.33 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.181785 (+3.19 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.128739 (+0.19 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.129262 (+0.23 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.130387 (+0.30 dB relative to -18dBFS target)
+gain after quiet = 1.921037
+gain after 2s silence = 1.000081 detector=-120.00 dBFS
+after silence loud 50-100ms RMS = 0.130731 (+0.33 dB relative target)
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+protection-off quiet10s->loud RMS 0-20ms = 0.709792 (+15.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.707791 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.707694 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.707568 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.706023 (+14.98 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.802782 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.802110 (+16.08 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.797974 (+16.04 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.786231 (+15.91 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.735923 (+15.34 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 2.000000 detector=-33.47 dBFS
+after silence loud 50-100ms RMS = 0.707694 (+15.00 dB relative target)
+PASS dialogue: new control defaults OFF / saved strength 50%, preserving Ship1 sound
+PASS dialogue: settings roundtrip
+PASS dialogue: settings bounded: null
+PASS dialogue: settings bounded: 
+PASS dialogue: settings bounded: DIA1,wrong,.4
+PASS dialogue: settings bounded: DIA1,1,NaN
+PASS dialogue: settings bounded: DIA1,0,-8
+PASS dialogue: settings bounded: DIA1,1,7
+PASS dialogue: full-strength de-mud near 300 Hz is about -4 dB
+PASS dialogue: full-strength presence near 3.2 kHz is about +4 dB
+PASS dialogue: presence bell covers the 2–5 kHz region
+PASS dialogue: filter returns to unity at DC/Nyquist boundaries
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 0.5, -0.09934535580675875 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 1.0, -0.1833345699498493 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 0.5, -0.3841422215147886 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 1.0, -0.728794245510158 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 0.5, -1.7533207105913649 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 1.0, -3.944899290077676 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 0.5, -0.09962157566788296 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 1.0, 0.03520695583258182 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 0.5, 1.1221022766776934 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 1.0, 2.2960820675326445 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 0.5, 2.1913898577269624 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 1.0, 3.9445987994090776 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 0.5, 1.282245768419434 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 1.0, 2.4653631084431997 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 0.5, 0.23351186062186935 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 1.0, 0.5004097866278505 dB
+PASS dialogue: enable begins 100 ms linear wet ramp
+PASS dialogue: enable reaches exact full wet in 100ms
+PASS dialogue: disable reaches exact dry in 100ms
+PASS dialogue: settled OFF returns exact zero correction
+PASS dialogue: reset clears EQ and automation state
+PASS dialogue: production filter/ramp agrees with independent difference equation, max error=1.8423567255121398E-9
+PASS dialogue: bypassed filters remain warm before enable
+PASS dialogue: pathological input/rapid strength changes cannot poison EQ state
+PASS dialogue: mode 9 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 9 center clarity changes actual rendered audio
+MEASURE mode 9 complete-mix RMS ratio EQ/Off: 300Hz=0.9524641351883942, 3200Hz=0.9103566299950164
+PASS dialogue: mode 9 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 9 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 9 source 2 solo is untouched by center EQ
+PASS dialogue: mode 9 source 3 solo is untouched by center EQ
+PASS dialogue: mode 9 source 5 solo is untouched by center EQ
+PASS dialogue: mode 9 source 6 solo is untouched by center EQ
+PASS dialogue: mode 9 source 7 solo is untouched by center EQ
+PASS dialogue: mode 9 center mute removes all clarity contribution
+PASS dialogue: mode 9 spatial bypass excludes center correction
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 9 center position changes corrected center sound
+PASS dialogue: mode 9 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 9 pre-render center correction matches independent HRIR convolution, max error=6.268933528535969E-9
+PASS dialogue: mode 9 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 9 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 9 rapid live clarity toggles remain finite/bounded
+PASS dialogue: mode 10 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 10 center clarity changes actual rendered audio
+MEASURE mode 10 complete-mix RMS ratio EQ/Off: 300Hz=0.9501756292033449, 3200Hz=0.9020837970803571
+PASS dialogue: mode 10 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 10 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 10 source 1 solo is untouched by center EQ
+PASS dialogue: mode 10 source 2 solo is untouched by center EQ
+PASS dialogue: mode 10 source 3 solo is untouched by center EQ
+PASS dialogue: mode 10 source 4 solo is untouched by center EQ
+PASS dialogue: mode 10 source 5 solo is untouched by center EQ
+PASS dialogue: mode 10 source 6 solo is untouched by center EQ
+PASS dialogue: mode 10 source 7 solo is untouched by center EQ
+PASS dialogue: mode 10 center mute removes all clarity contribution
+PASS dialogue: mode 10 spatial bypass excludes center correction
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 10 center position changes corrected center sound
+PASS dialogue: mode 10 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 10 pre-render center correction matches independent HRIR convolution, max error=6.312668904967511E-9
+PASS dialogue: mode 10 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 10 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 10 rapid live clarity toggles remain finite/bounded
+PASS dialogue: legacy mode 0 remains unchanged by clarity control
+PASS dialogue: legacy mode 1 remains unchanged by clarity control
+PASS dialogue: legacy mode 2 remains unchanged by clarity control
+PASS dialogue: legacy mode 3 remains unchanged by clarity control
+PASS dialogue: legacy mode 4 remains unchanged by clarity control
+PASS dialogue: legacy mode 5 remains unchanged by clarity control
+PASS dialogue: legacy mode 6 remains unchanged by clarity control
+PASS dialogue: legacy mode 7 remains unchanged by clarity control
+PASS dialogue: legacy mode 8 remains unchanged by clarity control
+PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 461.76 ms, Ship1 495.27 ms. Not Android timing or battery data.
+Allocation-counter empty-probe overhead: 48 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 0: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 1: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 2: observed 48 bytes, minus probe overhead = 0 bytes.
+PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
+0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
+HOST 10000 blocks / 53.33s audio: clarity OFF 486.43ms; ON 555.22ms. Host timing only, not Android cost/latency/battery.
+HOST clarity ON 10000 blocks pass 0: observed 48, probe overhead 48, net 0 bytes.
+HOST clarity ON 10000 blocks pass 1: observed 48, probe overhead 48, net 0 bytes.
+HOST clarity ON 10000 blocks pass 2: observed 48, probe overhead 48, net 0 bytes.
+PASS: active Ship2 host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.
+1eb938406f24248ee21c56ccbc88b4a6155910f476690428d47cefd0ed88a1a1  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF
+PASS: same-harness quiet/loud and pause comparison: new 50–100ms RMS is closer to target; stale positive boost is removed after sustained silence. Synthetic only.
+PASS: corrective controller constants/state handling; exact existing peak-limiter/knee/preamp code sections; frozen renderer/dialogue/scope/platform/manifest and source hashes; actual local/helper paths; helper version/update warning; no normal-loop allocation/I/O; APK identity/CRC/private-key exclusion. STATIC ONLY.
+PASS: pinned Android 16 source SHA-256 for 9 files and 35 source signature/constant/attribution checks. SOURCE AUDIT ONLY; reflection/access, OEM behavior and audio routing NOT executed.
+PASS: streaming static safeguards, shared API34/API36 profile gate plus shell-only/API-shape preflight, global-media or restricted-UID exclusive route, explicit app+shell output exclusions, death/watchdog/stop cleanup paths, foreground/noisy controls, permission gates, scope consent, portrait lock, background task lifecycle, wake lock, optional four-source package queries, vendored dependency hashes. STATIC CHECKS ONLY; no Binder/audio execution.
+PASS: bank hash/header/dimensions, measured-data attribution, bounded PCM pool, static control bindings, no DSP-loop allocations/I/O, no network/storage permissions, APK contents/integrity, no signing keys in APK.
+These checks do not prove installation, touch/UI behavior, Android decoding, or actual headphone output.

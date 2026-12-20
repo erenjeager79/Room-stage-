@@ -1,0 +1,6 @@
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 504.00 ms, Ship1 545.33 ms. Not Android timing or battery data.
+Allocation-counter empty-probe overhead: 48 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 0: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 1: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 2: observed 48 bytes, minus probe overhead = 0 bytes.
+PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.

@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=RoomStage Cinema Preview
+Signer #1 certificate SHA-256 digest: f7317495a0e9e38d20610d1fd66289309717bba3a39c177c4118acaa5c31327a
+Signer #1 certificate SHA-1 digest: a959e0e7901892a4a6dc9ff81201b79e6f6e6146
+Signer #1 certificate MD5 digest: f73f301e27c6cd7d4b2e0f1e9041c7cd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: d19dfe544faa504ee7bc38daa11c0adf97bf857061014471fa0e1598f81bcafe
+Signer #1 public key SHA-1 digest: 7fec6f92b3c661276fb8482b4a2c8f32881ab053
+Signer #1 public key MD5 digest: eb899c85ff0c341472e4c3c4ecb5b300

@@ -1,0 +1,15 @@
+Verifying alignment of build/RoomStage-Cinema-0.12-ContinuousOutput-preview.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    1790 res/drawable/ic_app.xml (OK - compressed)
+    2320 resources.arsc (OK)
+    3181 assets/CINEMA-NOTES.txt (OK - compressed)
+    4458 assets/HRTF-PROVENANCE.json (OK - compressed)
+    6883 assets/LICENSE-APACHE-2.0.txt (OK - compressed)
+   10880 assets/NOTICE.txt (OK - compressed)
+   12755 assets/SHIZUKU-LICENSE.txt (OK - compressed)
+   13434 assets/sadie-d1-grid.bin (OK - compressed)
+  514879 classes.dex (OK - compressed)
+  623171 META-INF/DEVELOPM.SF (OK - compressed)
+  623874 META-INF/DEVELOPM.RSA (OK - compressed)
+  625011 META-INF/MANIFEST.MF (OK - compressed)
+Verification succesful

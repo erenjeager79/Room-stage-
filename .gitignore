@@ -1,0 +1,11 @@
+# generated build output
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+# private signing keys - never commit
+.dev-signing/
+*.pk8
+*.jks
+*.keystore

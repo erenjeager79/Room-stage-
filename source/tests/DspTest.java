@@ -1,0 +1,36 @@
+import in.roomstage.cinema.*;
+import java.util.*;import java.io.*;
+public final class DspTest {
+ static int checks=0;static void ok(boolean condition,String msg){if(!condition)throw new AssertionError(msg);checks++;System.out.println("PASS "+msg);}
+ static double maxError(float[] a,float[] b){double e=0;for(int i=0;i<a.length;i++)e=Math.max(e,Math.abs(a[i]-b[i]));return e;}
+ static float[][] diag(float v){float[][] h=new float[4][256];h[0][0]=h[3][0]=v;return h;}
+ static float[] impulse(Binaural.Bank bank,int path){float[] r=bank.r[path].clone(),i=bank.i[path].clone();new Binaural.FFT().run(r,i,true);return r;}
+ public static void main(String[] args)throws Exception{
+  Random rng=new Random(7219);int frames=256*24;float[][] h=new float[4][256];for(int p=0;p<4;p++)for(int n=0;n<256;n++)h[p][n]=(rng.nextFloat()-.5f)*.012f;
+  float[] signal=new float[frames*2],actual=new float[frames*2],reference=new float[frames*2],block=new float[512],out=new float[512];for(int i=0;i<signal.length;i++)signal[i]=(rng.nextFloat()-.5f)*.1f;
+  Binaural.Processor dsp=new Binaural.Processor(new Binaural.Bank(h,1,true));
+  for(int n=0;n<frames;n++)for(int ear=0;ear<2;ear++){double sum=0;for(int src=0;src<2;src++)for(int k=0;k<256&&k<=n;k++)sum+=signal[(n-k)*2+src]*h[src*2+ear][k];reference[n*2+ear]=(float)sum;}
+  for(int p=0;p<frames;p+=256){System.arraycopy(signal,p*2,block,0,512);dsp.process(block,out);System.arraycopy(out,0,actual,p*2,512);}
+  double error=maxError(actual,reference);ok(error<2e-6,"FFT overlap-save matches direct 4-path FIR; max error="+error);
+  dsp=new Binaural.Processor(new Binaural.Bank(diag(.5f),1,true));Arrays.fill(block,0);block[0]=.1f;dsp.process(block,out);ok(Math.abs(out[0]-.05f)<1e-6&&Math.abs(out[1])<1e-7,"left impulse routes to designated ear only");
+  dsp=new Binaural.Processor(new Binaural.Bank(diag(.5f),1,false));Arrays.fill(block,0);block[0]=.1f;dsp.process(block,out);ok(Math.abs(out[256]-.05f)<1e-6&&Math.abs(out[0])<1e-7,"bypass has gain compensation and fixed 128-sample alignment");
+  dsp=new Binaural.Processor(new Binaural.Bank(diag(1),1,true));for(int n=0;n<512;n++)block[n]=(n%2==0?1:-1)*100;block[0]=Float.NaN;block[1]=Float.POSITIVE_INFINITY;block[2]=Float.MAX_VALUE;
+  for(int p=0;p<25;p++){dsp.process(block,out);for(float v:out)if(!Float.isFinite(v)||Math.abs(v)>.891252f)throw new AssertionError("Unsafe output "+v);}ok(true,"nonfinite/huge input sanitation and linked −1 dBFS sample ceiling");
+  dsp=new Binaural.Processor(new Binaural.Bank(diag(.5f),1,true));Arrays.fill(block,.01f);dsp.process(block,out);dsp.pending=new Binaural.Bank(new float[4][256],1,true);float last=out[510],jump=0;for(int p=0;p<10;p++){dsp.process(block,out);for(int n=0;n<256;n++){jump=Math.max(jump,Math.abs(out[n*2]-last));last=out[n*2];}}ok(jump<.0001,"filter replacement crossfades without abrupt reset; max step="+jump);ok(Math.abs(out[510])<1e-7,"zero filter / mute becomes silent");
+  dsp.reset();Arrays.fill(block,0);dsp.process(block,block);ok(Float.isFinite(block[0])&&Math.abs(block[0])<1e-7,"in-place tail block and reset are safe");
+  try(InputStream in=new FileInputStream(args[0])){Binaural.Dataset data=new Binaural.Dataset(in);float[] l=new float[256],r=new float[256];data.interpolate(0,0,l,r);for(int n=0;n<256;n++)if(Math.abs(l[n]-data.ir[((6*24)*2)*256+n])>1e-7)throw new AssertionError("Grid mismatch");ok(true,"measured grid node interpolation is exact");float[] near=new float[256],other=new float[256];data.interpolate(359.999,0,near,other);ok(maxError(near,l)<.001,"azimuth wrap is continuous");data.interpolate(-90,110,near,other);for(float v:near)if(!Float.isFinite(v))throw new AssertionError();ok(true,"elevation/azimuth boundaries remain finite");
+   Scene s=new Scene();s.mode=1;s.x[0]=0;s.y[0]=s.y[Scene.LISTENER];s.z[0]=1.2f;s.facing=0;s.trim=0;Binaural.Bank front=Binaural.Bank.prepare(data,s);float[] f=impulse(front,0);for(int n=0;n<256;n++)l[n]*=.5f;ok(maxError(Arrays.copyOf(f,256),l)<1e-6,"single-object input uses half-gain L+R, not fabricated isolated vocals");
+   s.facing=90;Binaural.Bank turned=Binaural.Bank.prepare(data,s);s.facing=0;s.x[0]=-1.2f;s.z[0]=0;Binaural.Bank left=Binaural.Bank.prepare(data,s);ok(maxError(turned.r[0],left.r[0])<1e-6,"listener right turn maps front source to measured left-ear direction");
+   s.mode=0;s.mute[2]=true;Binaural.Bank muted=Binaural.Bank.prepare(data,s);double e=0;for(float v:muted.r[0])e+=v*v;ok(e==0,"source mute removes only corresponding stereo channel path");s.mute[2]=false;s.solo[3]=true;muted=Binaural.Bank.prepare(data,s);e=0;for(float v:muted.r[0])e+=v*v;ok(e==0,"solo selection removes non-solo source path");
+   s.mode=5;Arrays.fill(s.solo,false);s.width=0;Binaural.Bank narrow=Binaural.Bank.prepare(data,s);s.width=1;Binaural.Bank wide=Binaural.Bank.prepare(data,s);ok(maxError(narrow.r[0],wide.r[0])>.01,"ambience width changes actual binaural filters");
+   s.mode=6;Binaural.Bank sub=Binaural.Bank.prepare(data,s);ok(sub.lowpass,"Sub assignment enables warmed input low-pass path");
+  }
+  for(int rate:new int[]{32000,44100,48000,96000,192000,384000}){final int[] count={0};final double[] energy={0};AudioEngine.Resampler rs=new AudioEngine.Resampler(rate,(l,r)->{int n=count[0]++;if(n>1000&&n<47000)energy[0]+=l*l;});for(int n=0;n<rate;n++){float v=(float)(.2*Math.sin(2*Math.PI*1000*n/rate));rs.push(v,v);}rs.finish();ok(count[0]==48000,"resampler "+rate+" → 48000 frame count");double rms=Math.sqrt(energy[0]/45999);ok(Math.abs(rms-.141421)<.002,"resampler "+rate+" preserves 1 kHz amplitude: "+rms);}
+  final double[] alias={0};final int[] nc={0};AudioEngine.Resampler rs=new AudioEngine.Resampler(96000,(l,r)->{if(nc[0]++>1000)alias[0]+=l*l;});for(int n=0;n<96000;n++){float v=(float)(.2*Math.sin(2*Math.PI*30000*n/96000));rs.push(v,v);}rs.finish();ok(Math.sqrt(alias[0]/47000)<.002,"downsampling suppresses 30 kHz alias energy");
+  double low=lowpassRms(50),high=lowpassRms(1000);ok(high/low<.15&&high/low>.10,"Sub one-pole low-pass response ratio 1kHz/50Hz="+(high/low));
+  Scene s=new Scene();s.x[0]=-1.7f;s.facing=135;s.mute[3]=true;s.mode=5;s.width=.6f;String encoded=s.encode();ok(Scene.decode(encoded).encode().equals(encoded),"scene/preset serialization round trip");ok(Scene.decode("garbage").encode().equals(new Scene().encode()),"malformed scene falls back to safe defaults");Scene copy=s.copy();s.x[0]=3;ok(copy.x[0]==-1.7f&&copy.mute[3],"scene snapshots are independent");
+  long start=System.nanoTime();dsp=new Binaural.Processor(new Binaural.Bank(diag(.1f),.5f,true));Arrays.fill(block,.01f);for(int p=0;p<1000;p++)dsp.process(block,out);double ms=(System.nanoTime()-start)/1e6;System.out.println("HOST benchmark: "+ms+" ms / 1000 blocks (NOT Android/device performance)");
+  System.out.println("PASS: "+checks+" DSP/routing/resampler/preset checks. Device playback and listening NOT tested.");
+ }
+ static double lowpassRms(int hz){Binaural.Processor p=new Binaural.Processor(new Binaural.Bank(diag(1),.1f,true,true));float[] in=new float[512],out=new float[512];double energy=0;int count=0;for(int block=0;block<120;block++){for(int n=0;n<256;n++){float v=(float)Math.sin(2*Math.PI*hz*(block*256+n)/48000.0);in[n*2]=in[n*2+1]=v;}p.process(in,out);if(block>20)for(float v:out){energy+=v*v;count++;}}return Math.sqrt(energy/count);}
+}

@@ -1,0 +1,129 @@
+MEASURE screenshot-style 8000Hz/1ch output windows [-33.45549614227866, -33.44396141484472, -33.38450691102415, -33.3297545576165, -33.2725786902587, -33.1664971546966, -33.04916356772271, -32.945697027416244, -32.80488719378028, -32.63498297672656, -32.483977172431004, -32.315993565768636]; gain 0.2476 control -0.199
+BASELINE FAIL: 8000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.272578690258698
+BASELINE FAIL: 8000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/1ch windows 384 p95 abs-error 13.988 dB worst 14.103 range 14.003 dB
+MEASURE whole-timeline 8000Hz/1ch all-window p95 14.089 worst 14.165; visible200ms-meter p95 9.663 worst 10.726 dB (NO transition exclusion)
+BASELINE FAIL: 8000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 8000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 8000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=13.98804287229622
+BASELINE FAIL: 8000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 8000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 8000Hz/1ch sustained silence removes positive gain
+PASS continuous: 8000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/1ch p95 12.687 worst 13.535 dB
+BASELINE FAIL: 8000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 8000Hz/2ch output windows [-33.41083808773955, -33.39998434059251, -33.3411892994246, -33.28707597642653, -33.230516673662414, -33.12503122999644, -33.00827578818874, -32.9053676472725, -32.76509691329812, -32.59571540736878, -32.44521534133064, -32.27771953244402]; gain 0.2881 control -0.175
+BASELINE FAIL: 8000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.230516673662414
+BASELINE FAIL: 8000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/2ch windows 384 p95 abs-error 13.964 dB worst 14.067 range 13.990 dB
+MEASURE whole-timeline 8000Hz/2ch all-window p95 14.065 worst 14.128; visible200ms-meter p95 9.626 worst 10.690 dB (NO transition exclusion)
+BASELINE FAIL: 8000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 8000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 8000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.964179397930558
+BASELINE FAIL: 8000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 8000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 8000Hz/2ch sustained silence removes positive gain
+PASS continuous: 8000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/2ch p95 12.687 worst 13.535 dB
+BASELINE FAIL: 8000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/1ch output windows [-33.478665073544065, -33.47576774760462, -33.4250262578301, -33.36012002738266, -33.3041818718334, -33.21108011296935, -33.08792307728699, -32.97832618014302, -32.85023268724189, -32.68156905397824, -32.51990120267105, -32.35987459287695]; gain 0.2463 control -0.222
+BASELINE FAIL: 44100Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.3041818718334
+BASELINE FAIL: 44100Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/1ch windows 384 p95 abs-error 14.027 dB worst 14.146 range 14.004 dB
+MEASURE whole-timeline 44100Hz/1ch all-window p95 14.126 worst 14.192; visible200ms-meter p95 9.709 worst 10.764 dB (NO transition exclusion)
+BASELINE FAIL: 44100Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 44100Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 44100Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=14.027433730969094
+BASELINE FAIL: 44100Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 44100Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 44100Hz/1ch sustained silence removes positive gain
+PASS continuous: 44100Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/1ch p95 12.634 worst 13.550 dB
+BASELINE FAIL: 44100Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/2ch output windows [-33.4282592717662, -33.426185088938894, -33.37621078215549, -33.31204837595316, -33.256828866418545, -33.16442092387214, -33.04193643661924, -32.93299028444472, -32.805524658154795, -32.63746895480852, -32.47639015047997, -32.316931979981085]; gain 0.2868 control -0.196
+BASELINE FAIL: 44100Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.256828866418545
+BASELINE FAIL: 44100Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/2ch windows 384 p95 abs-error 14.001 dB worst 14.105 range 13.989 dB
+MEASURE whole-timeline 44100Hz/2ch all-window p95 14.100 worst 14.151; visible200ms-meter p95 9.668 worst 10.724 dB (NO transition exclusion)
+BASELINE FAIL: 44100Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 44100Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 44100Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=14.00126949141535
+BASELINE FAIL: 44100Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 44100Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 44100Hz/2ch sustained silence removes positive gain
+PASS continuous: 44100Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/2ch p95 12.634 worst 13.549 dB
+BASELINE FAIL: 44100Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/1ch output windows [-33.47271712251853, -33.469918529573455, -33.41935245012502, -33.354282223898636, -33.298311108467274, -33.205433672132244, -33.08220890566288, -32.97246523574258, -32.844563313257055, -32.67595970334919, -32.51409273012806, -32.35415523730283]; gain 0.2465 control -0.216
+BASELINE FAIL: 48000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.298311108467274
+BASELINE FAIL: 48000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/1ch windows 384 p95 abs-error 14.021 dB worst 14.140 range 14.004 dB
+MEASURE whole-timeline 48000Hz/1ch all-window p95 14.120 worst 14.186; visible200ms-meter p95 9.694 worst 10.758 dB (NO transition exclusion)
+BASELINE FAIL: 48000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 48000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 48000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=14.021066696202261
+BASELINE FAIL: 48000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 48000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 48000Hz/1ch sustained silence removes positive gain
+PASS continuous: 48000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/1ch p95 12.637 worst 13.549 dB
+BASELINE FAIL: 48000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/2ch output windows [-33.42099367360182, -33.41909803064917, -33.36937617302517, -33.3051244830406, -33.24994421110376, -33.157830280533645, -33.03534562859359, -32.926318060112585, -32.79910706575343, -32.63117246054618, -32.469953669858526, -32.31064174125722]; gain 0.2870 control -0.191
+BASELINE FAIL: 48000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.24994421110376
+BASELINE FAIL: 48000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/2ch windows 384 p95 abs-error 13.996 dB worst 14.099 range 13.988 dB
+MEASURE whole-timeline 48000Hz/2ch all-window p95 14.095 worst 14.144; visible200ms-meter p95 9.652 worst 10.718 dB (NO transition exclusion)
+BASELINE FAIL: 48000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 48000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 48000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.996016914147521
+BASELINE FAIL: 48000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 48000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 48000Hz/2ch sustained silence removes positive gain
+PASS continuous: 48000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/2ch p95 12.637 worst 13.549 dB
+BASELINE FAIL: 48000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/1ch output windows [-33.52632661469355, -33.519659296682775, -33.46585233140049, -33.39575204008553, -33.33558448197831, -33.24013209995708, -33.11282945524009, -32.998635124386844, -32.868322496514566, -32.69672338057267, -32.53047243097704, -32.36786603717261]; gain 0.2462 control -0.135
+BASELINE FAIL: 96000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.335584481978309
+BASELINE FAIL: 96000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/1ch windows 384 p95 abs-error 13.941 dB worst 14.141 range 14.087 dB
+MEASURE whole-timeline 96000Hz/1ch all-window p95 14.039 worst 14.189; visible200ms-meter p95 9.695 worst 10.755 dB (NO transition exclusion)
+BASELINE FAIL: 96000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 96000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 96000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=13.941215508764088
+BASELINE FAIL: 96000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 96000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 96000Hz/1ch sustained silence removes positive gain
+PASS continuous: 96000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/1ch p95 12.631 worst 13.546 dB
+BASELINE FAIL: 96000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/2ch output windows [-33.484933773795476, -33.47723465322677, -33.422430320940336, -33.35136300672019, -33.29026102218015, -33.19390657474151, -33.06572961474759, -32.95068916199388, -32.81956018333721, -32.6471707527773, -32.480153976027154, -32.31680844265946]; gain 0.2869 control -0.062
+BASELINE FAIL: 96000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.290261022180147
+BASELINE FAIL: 96000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/2ch windows 384 p95 abs-error 13.868 dB worst 14.086 range 14.105 dB
+MEASURE whole-timeline 96000Hz/2ch all-window p95 13.967 worst 14.136; visible200ms-meter p95 9.640 worst 10.699 dB (NO transition exclusion)
+BASELINE FAIL: 96000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 96000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 96000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.868343752264856
+BASELINE FAIL: 96000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 96000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 96000Hz/2ch sustained silence removes positive gain
+PASS continuous: 96000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/2ch p95 12.631 worst 13.548 dB
+BASELINE FAIL: 96000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE actual mode 9 clarity false dynamic p95 7.057 worst 7.113 dB
+BASELINE FAIL: actual mode 9 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 9 clarity true dynamic p95 7.054 worst 7.067 dB
+BASELINE FAIL: actual mode 9 clarity true dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity false dynamic p95 7.054 worst 7.066 dB
+BASELINE FAIL: actual mode 10 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity true dynamic p95 7.054 worst 7.071 dB
+BASELINE FAIL: actual mode 10 clarity true dynamic p95 <2.5dB after128ms
+BASELINE: 92 continuous changing-output checks. Actual float output; NOT listening/device validation. Baseline mode=true

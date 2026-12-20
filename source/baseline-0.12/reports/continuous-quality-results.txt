@@ -1,0 +1,46 @@
+MEASURE quality 8000Hz 20Hz-tone output -17.839dBFS THD2-7 0.7813%
+PASS quality: 8000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 20Hz tone target within .5dB
+MEASURE quality 8000Hz 40Hz-tone output -17.959dBFS THD2-7 0.1122%
+PASS quality: 8000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 40Hz tone target within .5dB
+MEASURE quality 8000Hz 80Hz-tone output -17.991dBFS THD2-7 0.0155%
+PASS quality: 8000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 80Hz tone target within .5dB
+MEASURE quality 8000Hz 200Hz-tone output -17.989dBFS THD2-7 0.0016%
+PASS quality: 8000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 200Hz tone target within .5dB
+MEASURE quality 8000Hz 997Hz-tone output -18.026dBFS THD2-7 0.0000%
+PASS quality: 8000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 997Hz tone target within .5dB
+MEASURE quality 48000Hz 20Hz-tone output -17.841dBFS THD2-7 0.7980%
+PASS quality: 48000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 20Hz tone target within .5dB
+MEASURE quality 48000Hz 40Hz-tone output -17.958dBFS THD2-7 0.1101%
+PASS quality: 48000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 40Hz tone target within .5dB
+MEASURE quality 48000Hz 80Hz-tone output -17.989dBFS THD2-7 0.0142%
+PASS quality: 48000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 80Hz tone target within .5dB
+MEASURE quality 48000Hz 200Hz-tone output -17.998dBFS THD2-7 0.0010%
+PASS quality: 48000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 200Hz tone target within .5dB
+MEASURE quality 48000Hz 997Hz-tone output -18.009dBFS THD2-7 0.0000%
+PASS quality: 48000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 997Hz tone target within .5dB
+MEASURE quality 96000Hz 20Hz-tone output -17.841dBFS THD2-7 0.7984%
+PASS quality: 96000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 20Hz tone target within .5dB
+MEASURE quality 96000Hz 40Hz-tone output -17.959dBFS THD2-7 0.1101%
+PASS quality: 96000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 40Hz tone target within .5dB
+MEASURE quality 96000Hz 80Hz-tone output -17.989dBFS THD2-7 0.0141%
+PASS quality: 96000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 80Hz tone target within .5dB
+MEASURE quality 96000Hz 200Hz-tone output -17.998dBFS THD2-7 0.0009%
+PASS quality: 96000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 200Hz tone target within .5dB
+MEASURE quality 96000Hz 997Hz-tone output -18.013dBFS THD2-7 0.0000%
+PASS quality: 96000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 997Hz tone target within .5dB
+PASS: 30 steady-tone output/distortion checks; not acoustic/perceptual acceptance.

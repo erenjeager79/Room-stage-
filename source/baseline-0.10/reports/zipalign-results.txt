@@ -1,0 +1,15 @@
+Verifying alignment of build/RoomStage-Cinema-0.10-LevelerFix-preview.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    1783 res/drawable/ic_app.xml (OK - compressed)
+    2312 resources.arsc (OK)
+    3173 assets/CINEMA-NOTES.txt (OK - compressed)
+    4450 assets/HRTF-PROVENANCE.json (OK - compressed)
+    6875 assets/LICENSE-APACHE-2.0.txt (OK - compressed)
+   10872 assets/NOTICE.txt (OK - compressed)
+   12747 assets/SHIZUKU-LICENSE.txt (OK - compressed)
+   13426 assets/sadie-d1-grid.bin (OK - compressed)
+  514871 classes.dex (OK - compressed)
+  621327 META-INF/DEVELOPM.SF (OK - compressed)
+  622029 META-INF/DEVELOPM.RSA (OK - compressed)
+  623167 META-INF/MANIFEST.MF (OK - compressed)
+Verification succesful

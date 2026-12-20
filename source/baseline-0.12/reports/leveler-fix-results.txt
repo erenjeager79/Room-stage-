@@ -1,0 +1,100 @@
+PASS fix: 8000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.9112214573981072dB
+PASS fix: 8000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 8000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/1ch loud restart after silence uses fresh detection, -0.6595709983110721dB
+PASS fix: 8000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 8000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.2771104528054805dB
+PASS fix: 8000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 8000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/2ch loud restart after silence uses fresh detection, 0.520636694223493dB
+PASS fix: 8000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.8463186716780848dB
+PASS fix: 44100Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 44100Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/1ch loud restart after silence uses fresh detection, -0.7422996552072479dB
+PASS fix: 44100Hz/1ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/1ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.2996871414848819dB
+PASS fix: 44100Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 44100Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/2ch loud restart after silence uses fresh detection, 0.40937222912397603dB
+PASS fix: 44100Hz/2ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/2ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.7339392342747362dB
+PASS fix: 48000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 48000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/1ch loud restart after silence uses fresh detection, -0.7395286113645001dB
+PASS fix: 48000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.19958776435108566dB
+PASS fix: 48000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 48000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/2ch loud restart after silence uses fresh detection, 0.40831371103888625dB
+PASS fix: 48000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.2801792724050507dB
+PASS fix: 96000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 96000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/1ch loud restart after silence uses fresh detection, -0.8378040885646005dB
+PASS fix: 96000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.1810784457809dB
+PASS fix: 96000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 96000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/2ch loud restart after silence uses fresh detection, 0.2880365977081023dB
+PASS fix: 96000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/2ch OFF finite ramp still reaches exact unity
+MEASURE repeated cycles loud RMS target error=1.2978962573460335dB feedback=-10.592122dB
+PASS fix: repeated speech/pause/loud cycles do not retain seconds of excessive loudness
+PASS fix: repeated cycles retain bounded stable gain
+LIMITATION: first 0–20ms of abrupt 28.5dB source step is +9.44dB relative RMS target; no lookahead/zero-overshoot promise.
+PASS fix: first onset still obeys sample ceiling (not steady RMS target)
+PASS fix: both OFF remains exact below-full-scale passthrough
+PASS fix: new controller + existing protection never exceeds .944 on tested hot input
+PASS fix: reset clears new detector/hold/pause states
+PASS fix: rapid toggles/strength/chain-estimate changes remain finite and sample-bounded
+PASS fix: actual mode 9 live-master path settles loud section within 2dB RMS target
+PASS fix: actual mode 10 live-master path settles loud section within 2dB RMS target
+PASS: 97 corrective sequence/pause/recovery/actual-path checks. Not Android capture/listening/latency/battery acceptance.

@@ -1,0 +1,1 @@
+2f2724fb4fc249818f0d1527bc59ed2a7297057c851ab39ae89dad4ced848add  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF

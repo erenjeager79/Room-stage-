@@ -1,0 +1,12 @@
+{
+  "app/src/main/java/in/roomstage/cinema/Binaural.java": "9fb3d47f85819d6d83f797c4928e3d1b4dd2b85d7fd7c0e4fc4ea94453ed03c9",
+  "app/src/main/java/in/roomstage/cinema/DialogueClarity.java": "b6beff02df2b711e8bf8a0cd2ba2565b62e35a9c3f4ce9843b7b07daf99a02ed",
+  "app/src/main/java/in/roomstage/cinema/StreamProtocol.java": "9f4b9c2624b4ea253cf1255ecd5d552e3975c641a7cd75fbc5d896eab725472d",
+  "app/src/main/java/in/roomstage/cinema/Scene.java": "6e2447797710b60e93ae2377014d7a75669bb96f27435c07e735d86e5c967596",
+  "app/src/main/java/in/roomstage/cinema/RoomView.java": "386686fee51e1d8e884fc55c9b1f422286fb1910e2c834eacbe5fa32ef50031d",
+  "app/src/main/java/in/roomstage/cinema/CaptureScope.java": "f9bd7f1758900e174d0a2e90856fba606c82621889933e7d7816283ad263d19c",
+  "app/src/main/java/in/roomstage/cinema/PlatformSupport.java": "9e8cafd3deb98b62dd42ffbd233bc7aa3351c6eff43a7dd96398c4f6ee67dcaf",
+  "app/src/main/AndroidManifest.xml": "ed0e18b82769b727cbdc3cbf30f61e7ad08406827057188a2da9fb9339fec891",
+  "app/src/main/assets/sadie-d1-grid.bin": "0a712356afe67627193aeb20352254dc4631c6bb9aae6c859268065838c9179e",
+  "app/src/main/assets/HRTF-PROVENANCE.json": "1f9f820adf3fff3b1d211e0169822f981b5c8b8e84ff49a854dbd1ce531a6b5c"
+}

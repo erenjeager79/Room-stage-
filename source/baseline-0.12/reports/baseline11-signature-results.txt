@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=RoomStage Cinema Preview
+Signer #1 certificate SHA-256 digest: f7317495a0e9e38d20610d1fd66289309717bba3a39c177c4118acaa5c31327a
+Signer #1 certificate SHA-1 digest: a959e0e7901892a4a6dc9ff81201b79e6f6e6146
+Signer #1 certificate MD5 digest: f73f301e27c6cd7d4b2e0f1e9041c7cd

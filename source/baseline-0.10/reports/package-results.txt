@@ -1,0 +1,3 @@
+PASS: streaming static safeguards, shared API34/API36 profile gate plus shell-only/API-shape preflight, global-media or restricted-UID exclusive route, explicit app+shell output exclusions, death/watchdog/stop cleanup paths, foreground/noisy controls, permission gates, scope consent, portrait lock, background task lifecycle, wake lock, optional four-source package queries, vendored dependency hashes. STATIC CHECKS ONLY; no Binder/audio execution.
+PASS: bank hash/header/dimensions, measured-data attribution, bounded PCM pool, static control bindings, no DSP-loop allocations/I/O, no network/storage permissions, APK contents/integrity, no signing keys in APK.
+These checks do not prove installation, touch/UI behavior, Android decoding, or actual headphone output.

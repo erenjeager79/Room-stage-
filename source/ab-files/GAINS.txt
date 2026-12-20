@@ -1,0 +1,12 @@
+RoomStage Stage-2 A/B files — PROCEDURAL synthetic excerpts, not real media.
+Renderer-focused pair: dynamics protection/leveler OFF, low level, no limiter events.
+Each enhanced file = raw enhanced output x COMMON x MATCH; baseline = raw x COMMON.
+COMMON is identical for both; MATCH = one constant linked-stereo gain over the whole excerpt.
+Listening NOT performed by the builder (no playback available in this environment).
+
+01-voice-diffuse: common x1.000000 (both), match x0.999647 (enh only), rawDelta=-0.003 dB, residual=0.000000 dB
+02-centered-dialogue: common x1.000000 (both), match x1.000000 (enh only), rawDelta=-0.000 dB, residual=-0.000000 dB
+03-wide-music: common x1.000000 (both), match x1.000845 (enh only), rawDelta=+0.007 dB, residual=0.000000 dB
+04-bass-movie: common x1.000000 (both), match x0.999918 (enh only), rawDelta=-0.001 dB, residual=-0.000000 dB
+05-diffuse-tails: common x1.000000 (both), match x0.990386 (enh only), rawDelta=-0.084 dB, residual=0.000000 dB
+06-hard-transitions: common x1.000000 (both), match x0.991399 (enh only), rawDelta=-0.075 dB, residual=0.000000 dB

@@ -1,0 +1,1169 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+Note: app/src/main/java/in/roomstage/cinema/MainActivity.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Created build/RoomStage-Cinema-0.12-ContinuousOutput-preview.apk (local development signature).
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+PASS FFT overlap-save matches direct 4-path FIR; max error=2.3283064365386963E-9
+PASS left impulse routes to designated ear only
+PASS bypass has gain compensation and fixed 128-sample alignment
+PASS nonfinite/huge input sanitation and linked −1 dBFS sample ceiling
+PASS filter replacement crossfades without abrupt reset; max step=2.4419278E-6
+PASS zero filter / mute becomes silent
+PASS in-place tail block and reset are safe
+PASS measured grid node interpolation is exact
+PASS azimuth wrap is continuous
+PASS elevation/azimuth boundaries remain finite
+PASS single-object input uses half-gain L+R, not fabricated isolated vocals
+PASS listener right turn maps front source to measured left-ear direction
+PASS source mute removes only corresponding stereo channel path
+PASS solo selection removes non-solo source path
+PASS ambience width changes actual binaural filters
+PASS Sub assignment enables warmed input low-pass path
+PASS resampler 32000 → 48000 frame count
+PASS resampler 32000 preserves 1 kHz amplitude: 0.14141047729489123
+PASS resampler 44100 → 48000 frame count
+PASS resampler 44100 preserves 1 kHz amplitude: 0.1414104966942111
+PASS resampler 48000 → 48000 frame count
+PASS resampler 48000 preserves 1 kHz amplitude: 0.141410475265591
+PASS resampler 96000 → 48000 frame count
+PASS resampler 96000 preserves 1 kHz amplitude: 0.14141029721624457
+PASS resampler 192000 → 48000 frame count
+PASS resampler 192000 preserves 1 kHz amplitude: 0.14141021385326652
+PASS resampler 384000 → 48000 frame count
+PASS resampler 384000 preserves 1 kHz amplitude: 0.14141269374863194
+PASS downsampling suppresses 30 kHz alias energy
+PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
+PASS scene/preset serialization round trip
+PASS malformed scene falls back to safe defaults
+PASS scene snapshots are independent
+HOST benchmark: 113.87501 ms / 1000 blocks (NOT Android/device performance)
+PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
+PASS scope specification: global mode has no selected-app UID
+PASS scope specification: global mode permits different apps' media without package selection
+PASS scope specification: client output excluded
+PASS scope specification: shell helper output excluded
+PASS scope specification: voice, alarm and notification usages not selected
+PASS scope specification: game and unknown usages not selected
+PASS scope specification: invalid negative UID not selected
+PASS scope specification: both explicit Android UID-exclusion rules required
+PASS scope specification: exclusion list cannot be mutated through returned array
+PASS scope specification: restricted mode selects only approved target UID
+PASS scope specification: restricted mode retains usage and output-UID guards
+PASS scope specification: approved package variant: com.google.android.youtube
+PASS scope specification: approved package variant: com.google.android.apps.youtube.music
+PASS scope specification: approved package variant: com.stash.app
+PASS scope specification: approved package variant: com.stash.app.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic
+PASS scope specification: approved package variant: com.mochyy.mochymusic.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic.profileable
+PASS scope specification: approved package variant: com.mochyy.mochymusic.fast
+PASS scope specification: arbitrary package scope refused
+PASS scope specification: null scope refused
+PASS scope specification: global scope cannot smuggle a target UID
+PASS scope specification: self capture target refused
+PASS scope specification: shell capture target refused
+PASS scope specification: privileged UID target refused
+PASS scope specification: privileged owner UID refused
+PASS scope specification: fixed media usage and exclusive-route constants
+PASS: 27 capture-scope specification checks. NOT Android routing/capture validation.
+PASS platform profile: Android 14 tablet accepted
+PASS platform profile: Android 16 phone accepted
+PASS platform profile: un-audited Android 15 not silently enabled by a range check
+PASS platform profile: older background profile refused
+PASS platform profile: future profile not silently enabled
+PASS platform profile: negative profile refused
+PASS platform profile: unknown profile refused
+PASS platform profile: tablet profile points to audited Android 14 tag
+PASS platform profile: phone profile points to audited Android 16 tag
+PASS platform profile: unknown profile not described as audited
+PASS platform profile: requirement explains both enabled versions
+PASS: 11 platform-profile specification checks. NOT device compatibility/capture validation.
+PASS four-corner: four-corner profile stays front-led at 15% rear, not equal-weight duplicate stereo
+PASS four-corner: four distinct corners plus separate listener index
+PASS four-corner: only four assigned speakers active by default
+PASS four-corner: front and rear use actual different HRTF directions
+PASS four-corner: inactive vocal solo cannot silently disable the live stereo path
+PASS four-corner: ROOM2 saves rear share and all corner controls
+PASS four-corner: ROOM1 migration preserves listener at new index, not Rear Left
+PASS four-corner: legacy preset keeps settings while rear coordinates receive safe defaults
+PASS four-corner: zero rear share is exactly the front-only stereo filter
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.0
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.15
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.5
+PASS four-corner: rear share slider changes actual measured filters
+PASS four-corner: Rear Left mute removes only left-derived rear contribution
+PASS four-corner: rear solo auditions real assigned left input only
+PASS four-corner: Rear Right position controls affect right-input filtering, not left
+PASS four-corner: new scene is not falsely acknowledged before DSP crossfade
+PASS four-corner: DSP acknowledgement becomes current after filter crossfade completes
+PASS: 18 four-corner DSP/scene checks. Capture, layout and naturalness NOT device-verified.
+PASS full-scene: fresh scene defaults to simultaneous routing
+PASS full-scene: Vocal assigned and enabled together
+PASS full-scene: Center assigned and enabled together
+PASS full-scene: Front Left assigned and enabled together
+PASS full-scene: Front Right assigned and enabled together
+PASS full-scene: Ambience assigned and enabled together
+PASS full-scene: Sub assigned and enabled together
+PASS full-scene: Rear Left assigned and enabled together
+PASS full-scene: Rear Right assigned and enabled together
+PASS full-scene: Top above listener, Sub low, Ambience behind
+PASS full-scene: ROOM2 preserves full scene plus all controls
+PASS full-scene: old ROOM2 four-corner presets keep their routing
+PASS full-scene: old stereo presets keep their routing
+PASS full-scene: mixed-band overlap-save matches direct full+LP convolution; max error=2.988016944982519E-9
+PASS full-scene: equal high/low routes reconstruct the unfiltered signal (complementary split)
+PASS full-scene: full and low correction FIRs coexist; whole scene is not low-passed
+PASS full-scene: solo Vocal has actual audio, not just a drawn node
+PASS full-scene: mute Vocal removes its actual contribution
+PASS full-scene: position Vocal changes measured FIRs
+PASS full-scene: level Vocal changes FIR gain
+PASS full-scene: solo Center has actual audio, not just a drawn node
+PASS full-scene: mute Center removes its actual contribution
+PASS full-scene: position Center changes measured FIRs
+PASS full-scene: level Center changes FIR gain
+PASS full-scene: solo Front Left has actual audio, not just a drawn node
+PASS full-scene: mute Front Left removes its actual contribution
+PASS full-scene: position Front Left changes measured FIRs
+PASS full-scene: level Front Left changes FIR gain
+PASS full-scene: solo Front Right has actual audio, not just a drawn node
+PASS full-scene: mute Front Right removes its actual contribution
+PASS full-scene: position Front Right changes measured FIRs
+PASS full-scene: level Front Right changes FIR gain
+PASS full-scene: solo Ambience has actual audio, not just a drawn node
+PASS full-scene: mute Ambience removes its actual contribution
+PASS full-scene: position Ambience changes measured FIRs
+PASS full-scene: level Ambience changes FIR gain
+PASS full-scene: solo Sub has actual audio, not just a drawn node
+PASS full-scene: mute Sub removes its actual contribution
+PASS full-scene: position Sub changes measured FIRs
+PASS full-scene: level Sub changes FIR gain
+PASS full-scene: solo Rear Left has actual audio, not just a drawn node
+PASS full-scene: mute Rear Left removes its actual contribution
+PASS full-scene: position Rear Left changes measured FIRs
+PASS full-scene: level Rear Left changes FIR gain
+PASS full-scene: solo Rear Right has actual audio, not just a drawn node
+PASS full-scene: mute Rear Right removes its actual contribution
+PASS full-scene: position Rear Right changes measured FIRs
+PASS full-scene: level Rear Right changes FIR gain
+PASS full-scene: all eight feeds sum linearly; solo/mute do not boost remaining feeds
+PASS full-scene: Sub solo contains only separate low-pass contribution
+PASS full-scene: Sub rejects high frequencies; 3kHz/50Hz=0.04352819122861893
+PASS full-scene: mono material cancels in side-derived Ambience
+PASS full-scene: stereo-side material reaches Ambience
+PASS full-scene: zero Ambience width cancels coincident opposite side sends
+PASS full-scene: anti-phase input cancels in mono-mid Vocal
+PASS full-scene: centered content reaches Vocal
+PASS full-scene: all mute silences wet and compensated bypass
+PASS full-scene: listener facing changes the full scene
+PASS full-scene: rear-share slider changes full-scene filters
+PASS full-scene: co-located full scene has .92 high + .08 LP correction, not multiplied loudness
+PASS full-scene: mixed-band bypass compensation is finite, bounded and accounts for LP correction
+PASS full-scene: full scene transitions to retained Sub-only route
+PASS full-scene: Sub-only transitions back to full mixed-band scene
+PASS full-scene: live spatial bypass retains finite protected output
+PASS full-scene: mixed path preserves sanitation and linked sample ceiling
+PASS: 65 full-scene DSP/scene checks. NOT device layout, capture, listening or Android performance verification.
+PASS cinema: 5.1-style has exactly six/eight active virtual sources
+PASS cinema: 5.1-style starts with conservative defaults
+PASS cinema: 5.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 5.1-style label states stereo-derived
+PASS cinema: 5.1-style source 0 defaults to ear height
+PASS cinema: 5.1-style source 1 defaults to ear height
+PASS cinema: 5.1-style source 2 defaults to ear height
+PASS cinema: 5.1-style source 3 defaults to ear height
+PASS cinema: 5.1-style source 4 defaults to ear height
+PASS cinema: 5.1-style source 5 defaults to ear height
+PASS cinema: 5.1-style source 6 defaults to ear height
+PASS cinema: 5.1-style source 7 defaults to ear height
+PASS cinema: 5.1-style front/back locations correct
+PASS cinema: 5.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 5.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 5.1-style source 0 solo produces audio
+PASS cinema: 5.1-style mute 0 changes actual filters
+PASS cinema: 5.1-style position 0 changes actual filters
+PASS cinema: 5.1-style level 0 changes actual filters
+PASS cinema: 5.1-style source 2 solo produces audio
+PASS cinema: 5.1-style mute 2 changes actual filters
+PASS cinema: 5.1-style position 2 changes actual filters
+PASS cinema: 5.1-style level 2 changes actual filters
+PASS cinema: 5.1-style source 3 solo produces audio
+PASS cinema: 5.1-style mute 3 changes actual filters
+PASS cinema: 5.1-style position 3 changes actual filters
+PASS cinema: 5.1-style level 3 changes actual filters
+PASS cinema: 5.1-style source 5 solo produces audio
+PASS cinema: 5.1-style mute 5 changes actual filters
+PASS cinema: 5.1-style position 5 changes actual filters
+PASS cinema: 5.1-style level 5 changes actual filters
+PASS cinema: 5.1-style source 6 solo produces audio
+PASS cinema: 5.1-style mute 6 changes actual filters
+PASS cinema: 5.1-style position 6 changes actual filters
+PASS cinema: 5.1-style level 6 changes actual filters
+PASS cinema: 5.1-style source 7 solo produces audio
+PASS cinema: 5.1-style mute 7 changes actual filters
+PASS cinema: 5.1-style position 7 changes actual filters
+PASS cinema: 5.1-style level 7 changes actual filters
+PASS cinema: 5.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 5.1-style mono cancels from difference source 6
+PASS cinema: 5.1-style anti-phase material reaches difference source 6
+PASS cinema: 5.1-style zero difference level silences source 6
+PASS cinema: 5.1-style mono cancels from difference source 7
+PASS cinema: 5.1-style anti-phase material reaches difference source 7
+PASS cinema: 5.1-style zero difference level silences source 7
+PASS cinema: 5.1-style anti-phase cancels from center mid
+PASS cinema: 5.1-style mono reaches center mid
+PASS cinema: 5.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 5.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 5.1-style all mute silences wet and compensated bypass
+PASS cinema: 5.1-style facing changes filter geometry
+PASS cinema: 5.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 5.1-style bypass energy compensation finite and <=1
+PASS cinema: 5.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 5.1-style bypass settles with bounded output
+PASS cinema: inactive 5.1 side solo does not mute the active scene
+PASS cinema: 7.1-style has exactly six/eight active virtual sources
+PASS cinema: 7.1-style starts with conservative defaults
+PASS cinema: 7.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 7.1-style label states stereo-derived
+PASS cinema: 7.1-style source 0 defaults to ear height
+PASS cinema: 7.1-style source 1 defaults to ear height
+PASS cinema: 7.1-style source 2 defaults to ear height
+PASS cinema: 7.1-style source 3 defaults to ear height
+PASS cinema: 7.1-style source 4 defaults to ear height
+PASS cinema: 7.1-style source 5 defaults to ear height
+PASS cinema: 7.1-style source 6 defaults to ear height
+PASS cinema: 7.1-style source 7 defaults to ear height
+PASS cinema: 7.1-style front/back locations correct
+PASS cinema: 7.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 7.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 7.1-style source 0 solo produces audio
+PASS cinema: 7.1-style mute 0 changes actual filters
+PASS cinema: 7.1-style position 0 changes actual filters
+PASS cinema: 7.1-style level 0 changes actual filters
+PASS cinema: 7.1-style source 1 solo produces audio
+PASS cinema: 7.1-style mute 1 changes actual filters
+PASS cinema: 7.1-style position 1 changes actual filters
+PASS cinema: 7.1-style level 1 changes actual filters
+PASS cinema: 7.1-style source 2 solo produces audio
+PASS cinema: 7.1-style mute 2 changes actual filters
+PASS cinema: 7.1-style position 2 changes actual filters
+PASS cinema: 7.1-style level 2 changes actual filters
+PASS cinema: 7.1-style source 3 solo produces audio
+PASS cinema: 7.1-style mute 3 changes actual filters
+PASS cinema: 7.1-style position 3 changes actual filters
+PASS cinema: 7.1-style level 3 changes actual filters
+PASS cinema: 7.1-style source 4 solo produces audio
+PASS cinema: 7.1-style mute 4 changes actual filters
+PASS cinema: 7.1-style position 4 changes actual filters
+PASS cinema: 7.1-style level 4 changes actual filters
+PASS cinema: 7.1-style source 5 solo produces audio
+PASS cinema: 7.1-style mute 5 changes actual filters
+PASS cinema: 7.1-style position 5 changes actual filters
+PASS cinema: 7.1-style level 5 changes actual filters
+PASS cinema: 7.1-style source 6 solo produces audio
+PASS cinema: 7.1-style mute 6 changes actual filters
+PASS cinema: 7.1-style position 6 changes actual filters
+PASS cinema: 7.1-style level 6 changes actual filters
+PASS cinema: 7.1-style source 7 solo produces audio
+PASS cinema: 7.1-style mute 7 changes actual filters
+PASS cinema: 7.1-style position 7 changes actual filters
+PASS cinema: 7.1-style level 7 changes actual filters
+PASS cinema: 7.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 7.1-style mono cancels from difference source 1
+PASS cinema: 7.1-style anti-phase material reaches difference source 1
+PASS cinema: 7.1-style zero difference level silences source 1
+PASS cinema: 7.1-style mono cancels from difference source 4
+PASS cinema: 7.1-style anti-phase material reaches difference source 4
+PASS cinema: 7.1-style zero difference level silences source 4
+PASS cinema: 7.1-style mono cancels from difference source 6
+PASS cinema: 7.1-style anti-phase material reaches difference source 6
+PASS cinema: 7.1-style zero difference level silences source 6
+PASS cinema: 7.1-style mono cancels from difference source 7
+PASS cinema: 7.1-style anti-phase material reaches difference source 7
+PASS cinema: 7.1-style zero difference level silences source 7
+PASS cinema: 7.1-style anti-phase cancels from center mid
+PASS cinema: 7.1-style mono reaches center mid
+PASS cinema: 7.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 7.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 7.1-style all mute silences wet and compensated bypass
+PASS cinema: 7.1-style facing changes filter geometry
+PASS cinema: 7.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 7.1-style bypass energy compensation finite and <=1
+PASS cinema: 7.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 7.1-style bypass settles with bounded output
+PASS cinema: 7.1 zero back share silences backs
+PASS cinema: 7.1 back share changes actual filters
+PASS cinema: 5.1/7.1 produce distinct processing, not just different labels
+PASS cinema: movie switch not falsely acknowledged before eight blocks
+PASS cinema: movie switch acknowledged at completed eight-block crossfade
+PASS cinema: rapid mode changes settle on newest bank
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.5
+PASS: 149 Cinema matrix/DSP/scene checks. NOT on-device capture, UI, listening, latency or compatibility verification.
+PASS dynamics: pair ON / strength 100% defaults
+PASS dynamics: settings roundtrip
+PASS dynamics: invalid settings bounded: null
+PASS dynamics: invalid settings bounded: 
+PASS dynamics: invalid settings bounded: x
+PASS dynamics: invalid settings bounded: DYN1,1,1,NaN
+PASS dynamics: invalid settings bounded: DYN1,no,1,.4
+PASS dynamics: invalid settings bounded: DYN1,0,1,2
+PASS dynamics: 8000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 8000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: RMS EMA has measured 2s time constant
+PASS dynamics: linked leveler preserves L/R ratio
+PASS dynamics: strength interpolates correction around unity
+PASS dynamics: auto-preamp uses chain gain estimate
+PASS dynamics: predictable gain overload handled by preamp without sample limiter duty
+PASS dynamics: hot/nonfinite input is finite and bounded by .944 ceiling
+PASS dynamics: soft knee and peak gain are stereo-linked
+PASS dynamics: limiter gain releases with 80ms time constant
+PASS dynamics: 32-frame gain updates interpolate per sample without zipper steps
+PASS dynamics: leveler OFF starts a glide, not a gain jump
+PASS dynamics: PCM16 1ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: PCM16 2ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: multichannel format is NOT_SET
+PASS dynamics: unsupported channel count passes original PCM words through
+PASS dynamics: oversized frame count is rejected without integer overflow
+PASS dynamics: mode 9 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 9 actually executes master dynamics
+PASS dynamics: mode 9 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 9 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 9 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 9 rapid live toggles remain finite and sample-bounded
+PASS dynamics: mode 10 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 10 actually executes master dynamics
+PASS dynamics: mode 10 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 10 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 10 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 10 rapid live toggles remain finite and sample-bounded
+PASS dynamics: prepared filter response estimates known unity/fourfold chain gain
+PASS dynamics: master dynamics never resurrects all-muted audio
+PASS: 111 Ship 1 current-dynamics/format/integration checks. No Android/device/listening/latency/battery validation.
+MEASURE screenshot-style 8000Hz/1ch output windows [-29.583017472635873, -19.365357625095633, -17.23225280384448, -18.082500577118996, -18.019631703290568, -17.986965468666362, -17.97764316699783, -17.997528312142546, -17.994418323545716, -17.976459414276032, -17.990654941996773, -17.999857519360877]; gain 1.2734 control 2.099
+PASS continuous: 8000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.023540585723967666
+PASS continuous: 8000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/1ch windows 384 p95 abs-error 0.116 dB worst 0.640 range 0.726 dB
+MEASURE whole-timeline 8000Hz/1ch all-window p95 3.788 worst 10.421; visible200ms-meter p95 0.773 worst 0.998 dB (NO transition exclusion)
+PASS continuous: 8000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 8000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 8000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.11647755064251086
+PASS continuous: 8000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 8000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 8000Hz/1ch sustained silence removes positive gain
+PASS continuous: 8000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/1ch p95 0.056 worst 0.082 dB
+PASS continuous: 8000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 8000Hz/2ch output windows [-29.57944043831125, -19.36375369763092, -17.232574558566206, -18.08252971552311, -18.019621002906646, -17.986954186255325, -17.977631868187352, -17.997517050774864, -17.9944070696467, -17.976448125267545, -17.990643652316297, -17.999846263480105]; gain 1.4753 control 3.377
+PASS continuous: 8000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.02355187473245479
+PASS continuous: 8000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/2ch windows 384 p95 abs-error 0.116 dB worst 0.640 range 0.725 dB
+MEASURE whole-timeline 8000Hz/2ch all-window p95 3.649 worst 10.416; visible200ms-meter p95 0.773 worst 0.947 dB (NO transition exclusion)
+PASS continuous: 8000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 8000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 8000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.11647756367472795
+PASS continuous: 8000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 8000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 8000Hz/2ch sustained silence removes positive gain
+PASS continuous: 8000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/2ch p95 0.056 worst 0.082 dB
+PASS continuous: 8000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/1ch output windows [-29.52765541406172, -19.357241097520838, -17.27196638439864, -18.051684762985385, -18.02161787477231, -18.002524714131688, -17.985964594255602, -17.998631717970685, -18.007154002320327, -17.989206848869365, -17.991781192769267, -18.008141205373025]; gain 1.2721 control 2.091
+PASS continuous: 44100Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.021617874772310586
+PASS continuous: 44100Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/1ch windows 384 p95 abs-error 0.139 dB worst 0.607 range 0.664 dB
+MEASURE whole-timeline 44100Hz/1ch all-window p95 4.301 worst 10.387; visible200ms-meter p95 0.801 worst 1.289 dB (NO transition exclusion)
+PASS continuous: 44100Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 44100Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 44100Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.1389084235145539
+PASS continuous: 44100Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 44100Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 44100Hz/1ch sustained silence removes positive gain
+PASS continuous: 44100Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/1ch p95 0.050 worst 0.065 dB
+PASS continuous: 44100Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/2ch output windows [-29.52797901114762, -19.357381671913167, -17.27194197340216, -18.051681402060296, -18.0216178479898, -18.002524916177666, -17.985964786533252, -17.998631923497697, -18.00715420893748, -17.989207057470868, -17.991781401436697, -18.00814141232703]; gain 1.4739 control 3.369
+PASS continuous: 44100Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.021617847989798378
+PASS continuous: 44100Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/2ch windows 384 p95 abs-error 0.139 dB worst 0.718 range 1.326 dB
+MEASURE whole-timeline 44100Hz/2ch all-window p95 4.119 worst 10.387; visible200ms-meter p95 0.801 worst 1.148 dB (NO transition exclusion)
+PASS continuous: 44100Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 44100Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 44100Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.1389084303937942
+PASS continuous: 44100Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 44100Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 44100Hz/2ch sustained silence removes positive gain
+PASS continuous: 44100Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/2ch p95 0.050 worst 0.065 dB
+PASS continuous: 44100Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/1ch output windows [-29.526850682044042, -19.356278008102215, -17.27162482267891, -18.053272262765084, -18.02036695681221, -17.998233879626984, -17.981549473453622, -17.994058108632636, -18.002761235515166, -17.98486037968277, -17.987225554519085, -18.003668231153462]; gain 1.2728 control 2.095
+PASS continuous: 48000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.0203669568122109
+PASS continuous: 48000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/1ch windows 384 p95 abs-error 0.129 dB worst 0.607 range 0.665 dB
+MEASURE whole-timeline 48000Hz/1ch all-window p95 4.300 worst 10.386; visible200ms-meter p95 0.807 worst 1.288 dB (NO transition exclusion)
+PASS continuous: 48000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 48000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 48000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.12919276196392815
+PASS continuous: 48000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 48000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 48000Hz/1ch sustained silence removes positive gain
+PASS continuous: 48000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/1ch p95 0.052 worst 0.064 dB
+PASS continuous: 48000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/2ch output windows [-29.52512315409347, -19.3555043114708, -17.271760501965968, -18.05329011943778, -18.02036685292033, -17.99823239764306, -17.98154798097456, -17.994056608273507, -18.002759748943383, -17.98485888567322, -17.987224060543845, -18.003666744271182]; gain 1.4746 control 3.374
+PASS continuous: 48000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.020366852920329137
+PASS continuous: 48000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/2ch windows 384 p95 abs-error 0.129 dB worst 0.713 range 1.320 dB
+MEASURE whole-timeline 48000Hz/2ch all-window p95 4.110 worst 10.386; visible200ms-meter p95 0.807 worst 1.148 dB (NO transition exclusion)
+PASS continuous: 48000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 48000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 48000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.1291927624142879
+PASS continuous: 48000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 48000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 48000Hz/2ch sustained silence removes positive gain
+PASS continuous: 48000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/2ch p95 0.052 worst 0.064 dB
+PASS continuous: 48000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/1ch output windows [-29.525506534672875, -19.355440831416793, -17.272890643343167, -18.052876510708845, -18.0202197815327, -17.9992157846415, -17.982083068952434, -17.99367921280764, -18.00338685655165, -17.98577676836315, -17.986959348175255, -18.00384035893615]; gain 1.2727 control 2.095
+PASS continuous: 96000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.020219781532698988
+PASS continuous: 96000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/1ch windows 384 p95 abs-error 0.138 dB worst 0.607 range 0.664 dB
+MEASURE whole-timeline 96000Hz/1ch all-window p95 4.298 worst 10.386; visible200ms-meter p95 0.816 worst 1.370 dB (NO transition exclusion)
+PASS continuous: 96000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 96000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 96000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.13779719842477434
+PASS continuous: 96000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 96000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 96000Hz/1ch sustained silence removes positive gain
+PASS continuous: 96000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/1ch p95 0.051 worst 0.065 dB
+PASS continuous: 96000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/2ch output windows [-29.52318438907153, -19.354423849674852, -17.273059011408936, -18.052899894923186, -18.02021972494083, -17.999213952801348, -17.98208121792413, -17.99367736539413, -18.00338500435759, -17.985774914161624, -17.98695749383982, -18.00383850692117]; gain 1.4746 control 3.373
+PASS continuous: 96000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.02021972494083002
+PASS continuous: 96000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/2ch windows 384 p95 abs-error 0.138 dB worst 0.803 range 1.410 dB
+MEASURE whole-timeline 96000Hz/2ch all-window p95 4.284 worst 10.386; visible200ms-meter p95 0.804 worst 1.216 dB (NO transition exclusion)
+PASS continuous: 96000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 96000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 96000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.137797201975971
+PASS continuous: 96000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 96000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 96000Hz/2ch sustained silence removes positive gain
+PASS continuous: 96000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/2ch p95 0.051 worst 0.065 dB
+PASS continuous: 96000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE actual mode 9 clarity false dynamic p95 0.045 worst 0.052 dB
+PASS continuous: actual mode 9 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 9 clarity true dynamic p95 0.044 worst 0.051 dB
+PASS continuous: actual mode 9 clarity true dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity false dynamic p95 0.045 worst 0.052 dB
+PASS continuous: actual mode 10 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity true dynamic p95 0.044 worst 0.052 dB
+PASS continuous: actual mode 10 clarity true dynamic p95 <2.5dB after128ms
+PASS: 92 continuous changing-output checks. Actual float output; NOT listening/device validation. Baseline mode=false
+MEASURE quality 8000Hz 20Hz-tone output -17.839dBFS THD2-7 0.7813%
+PASS quality: 8000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 20Hz tone target within .5dB
+MEASURE quality 8000Hz 40Hz-tone output -17.959dBFS THD2-7 0.1122%
+PASS quality: 8000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 40Hz tone target within .5dB
+MEASURE quality 8000Hz 80Hz-tone output -17.991dBFS THD2-7 0.0155%
+PASS quality: 8000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 80Hz tone target within .5dB
+MEASURE quality 8000Hz 200Hz-tone output -17.989dBFS THD2-7 0.0016%
+PASS quality: 8000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 200Hz tone target within .5dB
+MEASURE quality 8000Hz 997Hz-tone output -18.026dBFS THD2-7 0.0000%
+PASS quality: 8000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 997Hz tone target within .5dB
+MEASURE quality 48000Hz 20Hz-tone output -17.841dBFS THD2-7 0.7980%
+PASS quality: 48000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 20Hz tone target within .5dB
+MEASURE quality 48000Hz 40Hz-tone output -17.958dBFS THD2-7 0.1101%
+PASS quality: 48000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 40Hz tone target within .5dB
+MEASURE quality 48000Hz 80Hz-tone output -17.989dBFS THD2-7 0.0142%
+PASS quality: 48000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 80Hz tone target within .5dB
+MEASURE quality 48000Hz 200Hz-tone output -17.998dBFS THD2-7 0.0010%
+PASS quality: 48000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 200Hz tone target within .5dB
+MEASURE quality 48000Hz 997Hz-tone output -18.009dBFS THD2-7 0.0000%
+PASS quality: 48000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 997Hz tone target within .5dB
+MEASURE quality 96000Hz 20Hz-tone output -17.841dBFS THD2-7 0.7984%
+PASS quality: 96000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 20Hz tone target within .5dB
+MEASURE quality 96000Hz 40Hz-tone output -17.959dBFS THD2-7 0.1101%
+PASS quality: 96000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 40Hz tone target within .5dB
+MEASURE quality 96000Hz 80Hz-tone output -17.989dBFS THD2-7 0.0141%
+PASS quality: 96000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 80Hz tone target within .5dB
+MEASURE quality 96000Hz 200Hz-tone output -17.998dBFS THD2-7 0.0009%
+PASS quality: 96000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 200Hz tone target within .5dB
+MEASURE quality 96000Hz 997Hz-tone output -18.013dBFS THD2-7 0.0000%
+PASS quality: 96000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 997Hz tone target within .5dB
+PASS: 30 steady-tone output/distortion checks; not acoustic/perceptual acceptance.
+MEASURE 8000Hz/1ch inputAmp 0.120 output -18.038dBFS target -18 error +0.038dB feedback +3.389dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+MEASURE 8000Hz/1ch inputAmp 0.250 output -17.956dBFS target -18 error -0.044dB feedback -2.904dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+MEASURE 8000Hz/1ch inputAmp 0.700 output -17.980dBFS target -18 error -0.020dB feedback -11.872dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+PASS target: 8000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 8000Hz/1ch quiet target does not override +6dB cap
+PASS target: 8000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 8000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 8000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 8000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 8000Hz/2ch inputAmp 0.120 output -18.035dBFS target -18 error +0.035dB feedback +4.670dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+MEASURE 8000Hz/2ch inputAmp 0.250 output -17.957dBFS target -18 error -0.043dB feedback -1.627dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+MEASURE 8000Hz/2ch inputAmp 0.700 output -17.980dBFS target -18 error -0.020dB feedback -10.593dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+PASS target: 8000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 8000Hz/2ch quiet target does not override +6dB cap
+PASS target: 8000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 8000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 8000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 8000Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 44100Hz/1ch inputAmp 0.120 output -18.008dBFS target -18 error +0.008dB feedback +3.420dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+MEASURE 44100Hz/1ch inputAmp 0.250 output -17.991dBFS target -18 error -0.009dB feedback -2.939dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+MEASURE 44100Hz/1ch inputAmp 0.700 output -17.993dBFS target -18 error -0.007dB feedback -11.884dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+PASS target: 44100Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 44100Hz/1ch quiet target does not override +6dB cap
+PASS target: 44100Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 44100Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 44100Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 44100Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 44100Hz/2ch inputAmp 0.120 output -18.006dBFS target -18 error +0.006dB feedback +4.700dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+MEASURE 44100Hz/2ch inputAmp 0.250 output -17.991dBFS target -18 error -0.009dB feedback -1.660dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+MEASURE 44100Hz/2ch inputAmp 0.700 output -17.993dBFS target -18 error -0.007dB feedback -10.606dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+PASS target: 44100Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 44100Hz/2ch quiet target does not override +6dB cap
+PASS target: 44100Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 44100Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 44100Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 44100Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 48000Hz/1ch inputAmp 0.120 output -18.004dBFS target -18 error +0.004dB feedback +3.423dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+MEASURE 48000Hz/1ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -2.939dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+MEASURE 48000Hz/1ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -11.883dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+PASS target: 48000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 48000Hz/1ch quiet target does not override +6dB cap
+PASS target: 48000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 48000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 48000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 48000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 48000Hz/2ch inputAmp 0.120 output -18.002dBFS target -18 error +0.002dB feedback +4.703dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+MEASURE 48000Hz/2ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -1.660dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+MEASURE 48000Hz/2ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -10.604dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+PASS target: 48000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 48000Hz/2ch quiet target does not override +6dB cap
+PASS target: 48000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 48000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 48000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 48000Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 96000Hz/1ch inputAmp 0.120 output -18.006dBFS target -18 error +0.006dB feedback +3.421dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+MEASURE 96000Hz/1ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -2.939dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+MEASURE 96000Hz/1ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -11.883dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+PASS target: 96000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 96000Hz/1ch quiet target does not override +6dB cap
+PASS target: 96000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 96000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 96000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 96000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 96000Hz/2ch inputAmp 0.120 output -18.003dBFS target -18 error +0.003dB feedback +4.702dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+MEASURE 96000Hz/2ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -1.660dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+MEASURE 96000Hz/2ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -10.604dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+PASS target: 96000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 96000Hz/2ch quiet target does not override +6dB cap
+PASS target: 96000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 96000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 96000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 96000Hz/2ch actual filter-headroom attenuation remains active
+PASS target: measured-output tracking works on two-tone speech-like envelope, not just one sine
+PASS target: real measured-output servo controls full level correction
+PASS target: overloaded source explicitly reports PEAK LIMITED
+PASS target: post-limiter meter verified during heavy limiting
+PASS target: positive feedback cannot chase safety-limiter attenuation
+PASS target: unreachable loud target explicitly reports CUT LIMIT
+PASS target: output target respects minimum .178 level gain
+PASS target: cut-limit anti-windup prevents runaway negative integration
+PASS target: partial strength honestly reports fixed target not enforced
+PASS target: OFF still returns to exact unity with measured meter active
+PASS target: reset clears output detector/servo state
+PASS target: stable signal output variation over 20s remains below .25dB in test
+PASS target: repeated changing passages retain full-authority correction within gain bounds
+PASS target: actual mode 9 clarity false measured final samples track fixed target: -18.002925403084333dBFS
+PASS target: actual mode 9 exposes tracking status
+PASS target: actual mode 9 clarity true measured final samples track fixed target: -18.005082202210765dBFS
+PASS target: actual mode 9 exposes tracking status
+PASS target: actual mode 10 clarity false measured final samples track fixed target: -18.00335031876568dBFS
+PASS target: actual mode 10 exposes tracking status
+PASS target: actual mode 10 clarity true measured final samples track fixed target: -18.00473842076723dBFS
+PASS target: actual mode 10 exposes tracking status
+PASS: 165 output-target/meter/anti-windup/strength/stability/actual-path checks. NOT Android, acoustic SPL, listening or latency validation.
+PASS fix: 8000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.9112214573981072dB
+PASS fix: 8000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 8000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/1ch loud restart after silence uses fresh detection, -0.6595709983110721dB
+PASS fix: 8000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 8000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.2771104528054805dB
+PASS fix: 8000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 8000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 8000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 8000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 8000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 8000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 8000Hz/2ch loud restart after silence uses fresh detection, 0.520636694223493dB
+PASS fix: 8000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 8000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 8000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.8463186716780848dB
+PASS fix: 44100Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 44100Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/1ch loud restart after silence uses fresh detection, -0.7422996552072479dB
+PASS fix: 44100Hz/1ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/1ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 44100Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.2996871414848819dB
+PASS fix: 44100Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 44100Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 44100Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 44100Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 44100Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 44100Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 44100Hz/2ch loud restart after silence uses fresh detection, 0.40937222912397603dB
+PASS fix: 44100Hz/2ch silence never raises previously attenuated gain
+PASS fix: 44100Hz/2ch subfloor noise cannot pump gain
+PASS fix: 44100Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.7339392342747362dB
+PASS fix: 48000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 48000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/1ch loud restart after silence uses fresh detection, -0.7395286113645001dB
+PASS fix: 48000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 48000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed -0.19958776435108566dB
+PASS fix: 48000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 48000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 48000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 48000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 48000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 48000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 48000Hz/2ch loud restart after silence uses fresh detection, 0.40831371103888625dB
+PASS fix: 48000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 48000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 48000Hz/2ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/1ch quiet->loud controlled within 2dB target during 50–100ms, observed -1.2801792724050507dB
+PASS fix: 96000Hz/1ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/1ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 96000Hz/1ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/1ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/1ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/1ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/1ch loud restart after silence uses fresh detection, -0.8378040885646005dB
+PASS fix: 96000Hz/1ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/1ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/1ch OFF finite ramp still reaches exact unity
+PASS fix: 96000Hz/2ch quiet->loud controlled within 2dB target during 50–100ms, observed 0.1810784457809dB
+PASS fix: 96000Hz/2ch loud onset rapidly removes retained quiet boost
+PASS fix: 96000Hz/2ch continuous correction promptly removes attenuation on quiet passage (supersedes 0.10/0.11 slow recovery policy)
+PASS fix: 96000Hz/2ch sustained quiet material recovers gradually within +6dB cap
+PASS fix: 96000Hz/2ch brief 200ms speech pause holds gain
+PASS fix: 96000Hz/2ch sustained silence bleeds positive boost to unity
+PASS fix: 96000Hz/2ch sustained silence invalidates stale RMS estimate
+PASS fix: 96000Hz/2ch loud restart after silence uses fresh detection, 0.2880365977081023dB
+PASS fix: 96000Hz/2ch silence never raises previously attenuated gain
+PASS fix: 96000Hz/2ch subfloor noise cannot pump gain
+PASS fix: 96000Hz/2ch OFF finite ramp still reaches exact unity
+MEASURE repeated cycles loud RMS target error=1.2978962573460335dB feedback=-10.592122dB
+PASS fix: repeated speech/pause/loud cycles do not retain seconds of excessive loudness
+PASS fix: repeated cycles retain bounded stable gain
+LIMITATION: first 0–20ms of abrupt 28.5dB source step is +9.44dB relative RMS target; no lookahead/zero-overshoot promise.
+PASS fix: first onset still obeys sample ceiling (not steady RMS target)
+PASS fix: both OFF remains exact below-full-scale passthrough
+PASS fix: new controller + existing protection never exceeds .944 on tested hot input
+PASS fix: reset clears new detector/hold/pause states
+PASS fix: rapid toggles/strength/chain-estimate changes remain finite and sample-bounded
+PASS fix: actual mode 9 live-master path settles loud section within 2dB RMS target
+PASS fix: actual mode 10 live-master path settles loud section within 2dB RMS target
+PASS: 97 corrective sequence/pause/recovery/actual-path checks. Not Android capture/listening/latency/battery acceptance.
+protection-off quiet10s->loud RMS 0-20ms = 0.268981 (+6.59 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.108282 (-1.31 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.116155 (-0.70 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.126185 (+0.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.126418 (+0.04 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.346690 (+8.80 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.114470 (-0.83 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.103111 (-1.73 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.115547 (-0.74 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.126299 (+0.03 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 1.000088 detector=-120.00 dBFS
+after silence loud 50-100ms RMS = 0.115617 (-0.74 dB relative target)
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+protection-off quiet10s->loud RMS 0-20ms = 0.709792 (+15.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.707791 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.707694 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.707568 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.706023 (+14.98 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.802782 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.802110 (+16.08 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.797974 (+16.04 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.786231 (+15.91 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.735923 (+15.34 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 2.000000 detector=-33.47 dBFS
+after silence loud 50-100ms RMS = 0.707694 (+15.00 dB relative target)
+PASS dialogue: new control defaults OFF / saved strength 50%, preserving Ship1 sound
+PASS dialogue: settings roundtrip
+PASS dialogue: settings bounded: null
+PASS dialogue: settings bounded: 
+PASS dialogue: settings bounded: DIA1,wrong,.4
+PASS dialogue: settings bounded: DIA1,1,NaN
+PASS dialogue: settings bounded: DIA1,0,-8
+PASS dialogue: settings bounded: DIA1,1,7
+PASS dialogue: full-strength de-mud near 300 Hz is about -4 dB
+PASS dialogue: full-strength presence near 3.2 kHz is about +4 dB
+PASS dialogue: presence bell covers the 2–5 kHz region
+PASS dialogue: filter returns to unity at DC/Nyquist boundaries
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 0.5, -0.09934535580675875 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 1.0, -0.1833345699498493 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 0.5, -0.3841422215147886 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 1.0, -0.728794245510158 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 0.5, -1.7533207105913649 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 1.0, -3.944899290077676 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 0.5, -0.09962157566788296 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 1.0, 0.03520695583258182 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 0.5, 1.1221022766776934 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 1.0, 2.2960820675326445 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 0.5, 2.1913898577269624 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 1.0, 3.9445987994090776 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 0.5, 1.282245768419434 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 1.0, 2.4653631084431997 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 0.5, 0.23351186062186935 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 1.0, 0.5004097866278505 dB
+PASS dialogue: enable begins 100 ms linear wet ramp
+PASS dialogue: enable reaches exact full wet in 100ms
+PASS dialogue: disable reaches exact dry in 100ms
+PASS dialogue: settled OFF returns exact zero correction
+PASS dialogue: reset clears EQ and automation state
+PASS dialogue: production filter/ramp agrees with independent difference equation, max error=1.8423567255121398E-9
+PASS dialogue: bypassed filters remain warm before enable
+PASS dialogue: pathological input/rapid strength changes cannot poison EQ state
+PASS dialogue: mode 9 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 9 center clarity changes actual rendered audio
+MEASURE mode 9 complete-mix RMS ratio EQ/Off: 300Hz=0.9524641351883942, 3200Hz=0.9103566299950164
+PASS dialogue: mode 9 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 9 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 9 source 2 solo is untouched by center EQ
+PASS dialogue: mode 9 source 3 solo is untouched by center EQ
+PASS dialogue: mode 9 source 5 solo is untouched by center EQ
+PASS dialogue: mode 9 source 6 solo is untouched by center EQ
+PASS dialogue: mode 9 source 7 solo is untouched by center EQ
+PASS dialogue: mode 9 center mute removes all clarity contribution
+PASS dialogue: mode 9 spatial bypass excludes center correction
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 9 center position changes corrected center sound
+PASS dialogue: mode 9 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 9 pre-render center correction matches independent HRIR convolution, max error=6.268933528535969E-9
+PASS dialogue: mode 9 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 9 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 9 rapid live clarity toggles remain finite/bounded
+PASS dialogue: mode 10 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 10 center clarity changes actual rendered audio
+MEASURE mode 10 complete-mix RMS ratio EQ/Off: 300Hz=0.9501756292033449, 3200Hz=0.9020837970803571
+PASS dialogue: mode 10 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 10 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 10 source 1 solo is untouched by center EQ
+PASS dialogue: mode 10 source 2 solo is untouched by center EQ
+PASS dialogue: mode 10 source 3 solo is untouched by center EQ
+PASS dialogue: mode 10 source 4 solo is untouched by center EQ
+PASS dialogue: mode 10 source 5 solo is untouched by center EQ
+PASS dialogue: mode 10 source 6 solo is untouched by center EQ
+PASS dialogue: mode 10 source 7 solo is untouched by center EQ
+PASS dialogue: mode 10 center mute removes all clarity contribution
+PASS dialogue: mode 10 spatial bypass excludes center correction
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 10 center position changes corrected center sound
+PASS dialogue: mode 10 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 10 pre-render center correction matches independent HRIR convolution, max error=6.312668904967511E-9
+PASS dialogue: mode 10 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 10 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 10 rapid live clarity toggles remain finite/bounded
+PASS dialogue: legacy mode 0 remains unchanged by clarity control
+PASS dialogue: legacy mode 1 remains unchanged by clarity control
+PASS dialogue: legacy mode 2 remains unchanged by clarity control
+PASS dialogue: legacy mode 3 remains unchanged by clarity control
+PASS dialogue: legacy mode 4 remains unchanged by clarity control
+PASS dialogue: legacy mode 5 remains unchanged by clarity control
+PASS dialogue: legacy mode 6 remains unchanged by clarity control
+PASS dialogue: legacy mode 7 remains unchanged by clarity control
+PASS dialogue: legacy mode 8 remains unchanged by clarity control
+PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 504.00 ms, Ship1 545.33 ms. Not Android timing or battery data.
+Allocation-counter empty-probe overhead: 48 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 0: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 1: observed 48 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 2: observed 48 bytes, minus probe overhead = 0 bytes.
+PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
+0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
+HOST 10000 blocks / 53.33s audio: clarity OFF 527.32ms; ON 616.11ms. Host timing only, not Android cost/latency/battery.
+HOST clarity ON 10000 blocks pass 0: observed 48, probe overhead 48, net 0 bytes.
+HOST clarity ON 10000 blocks pass 1: observed 48, probe overhead 48, net 0 bytes.
+HOST clarity ON 10000 blocks pass 2: observed 48, probe overhead 48, net 0 bytes.
+PASS: active Ship2 host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.
+2f2724fb4fc249818f0d1527bc59ed2a7297057c851ab39ae89dad4ced848add  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+MEASURE screenshot-style 8000Hz/1ch output windows [-33.45549614227866, -33.44396141484472, -33.38450691102415, -33.3297545576165, -33.2725786902587, -33.1664971546966, -33.04916356772271, -32.945697027416244, -32.80488719378028, -32.63498297672656, -32.483977172431004, -32.315993565768636]; gain 0.2476 control -0.199
+BASELINE FAIL: 8000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.272578690258698
+BASELINE FAIL: 8000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/1ch windows 384 p95 abs-error 13.988 dB worst 14.103 range 14.003 dB
+MEASURE whole-timeline 8000Hz/1ch all-window p95 14.089 worst 14.165; visible200ms-meter p95 9.663 worst 10.726 dB (NO transition exclusion)
+BASELINE FAIL: 8000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 8000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 8000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=13.98804287229622
+BASELINE FAIL: 8000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 8000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 8000Hz/1ch sustained silence removes positive gain
+PASS continuous: 8000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/1ch p95 12.687 worst 13.535 dB
+BASELINE FAIL: 8000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 8000Hz/2ch output windows [-33.41083808773955, -33.39998434059251, -33.3411892994246, -33.28707597642653, -33.230516673662414, -33.12503122999644, -33.00827578818874, -32.9053676472725, -32.76509691329812, -32.59571540736878, -32.44521534133064, -32.27771953244402]; gain 0.2881 control -0.175
+BASELINE FAIL: 8000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.230516673662414
+BASELINE FAIL: 8000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/2ch windows 384 p95 abs-error 13.964 dB worst 14.067 range 13.990 dB
+MEASURE whole-timeline 8000Hz/2ch all-window p95 14.065 worst 14.128; visible200ms-meter p95 9.626 worst 10.690 dB (NO transition exclusion)
+BASELINE FAIL: 8000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 8000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 8000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.964179397930558
+BASELINE FAIL: 8000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 8000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 8000Hz/2ch sustained silence removes positive gain
+PASS continuous: 8000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/2ch p95 12.687 worst 13.535 dB
+BASELINE FAIL: 8000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/1ch output windows [-33.478665073544065, -33.47576774760462, -33.4250262578301, -33.36012002738266, -33.3041818718334, -33.21108011296935, -33.08792307728699, -32.97832618014302, -32.85023268724189, -32.68156905397824, -32.51990120267105, -32.35987459287695]; gain 0.2463 control -0.222
+BASELINE FAIL: 44100Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.3041818718334
+BASELINE FAIL: 44100Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/1ch windows 384 p95 abs-error 14.027 dB worst 14.146 range 14.004 dB
+MEASURE whole-timeline 44100Hz/1ch all-window p95 14.126 worst 14.192; visible200ms-meter p95 9.709 worst 10.764 dB (NO transition exclusion)
+BASELINE FAIL: 44100Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 44100Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 44100Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=14.027433730969094
+BASELINE FAIL: 44100Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 44100Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 44100Hz/1ch sustained silence removes positive gain
+PASS continuous: 44100Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/1ch p95 12.634 worst 13.550 dB
+BASELINE FAIL: 44100Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/2ch output windows [-33.4282592717662, -33.426185088938894, -33.37621078215549, -33.31204837595316, -33.256828866418545, -33.16442092387214, -33.04193643661924, -32.93299028444472, -32.805524658154795, -32.63746895480852, -32.47639015047997, -32.316931979981085]; gain 0.2868 control -0.196
+BASELINE FAIL: 44100Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.256828866418545
+BASELINE FAIL: 44100Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/2ch windows 384 p95 abs-error 14.001 dB worst 14.105 range 13.989 dB
+MEASURE whole-timeline 44100Hz/2ch all-window p95 14.100 worst 14.151; visible200ms-meter p95 9.668 worst 10.724 dB (NO transition exclusion)
+BASELINE FAIL: 44100Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 44100Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 44100Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=14.00126949141535
+BASELINE FAIL: 44100Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 44100Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 44100Hz/2ch sustained silence removes positive gain
+PASS continuous: 44100Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/2ch p95 12.634 worst 13.549 dB
+BASELINE FAIL: 44100Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/1ch output windows [-33.47271712251853, -33.469918529573455, -33.41935245012502, -33.354282223898636, -33.298311108467274, -33.205433672132244, -33.08220890566288, -32.97246523574258, -32.844563313257055, -32.67595970334919, -32.51409273012806, -32.35415523730283]; gain 0.2465 control -0.216
+BASELINE FAIL: 48000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.298311108467274
+BASELINE FAIL: 48000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/1ch windows 384 p95 abs-error 14.021 dB worst 14.140 range 14.004 dB
+MEASURE whole-timeline 48000Hz/1ch all-window p95 14.120 worst 14.186; visible200ms-meter p95 9.694 worst 10.758 dB (NO transition exclusion)
+BASELINE FAIL: 48000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 48000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 48000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=14.021066696202261
+BASELINE FAIL: 48000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 48000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 48000Hz/1ch sustained silence removes positive gain
+PASS continuous: 48000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/1ch p95 12.637 worst 13.549 dB
+BASELINE FAIL: 48000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/2ch output windows [-33.42099367360182, -33.41909803064917, -33.36937617302517, -33.3051244830406, -33.24994421110376, -33.157830280533645, -33.03534562859359, -32.926318060112585, -32.79910706575343, -32.63117246054618, -32.469953669858526, -32.31064174125722]; gain 0.2870 control -0.191
+BASELINE FAIL: 48000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.24994421110376
+BASELINE FAIL: 48000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/2ch windows 384 p95 abs-error 13.996 dB worst 14.099 range 13.988 dB
+MEASURE whole-timeline 48000Hz/2ch all-window p95 14.095 worst 14.144; visible200ms-meter p95 9.652 worst 10.718 dB (NO transition exclusion)
+BASELINE FAIL: 48000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 48000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 48000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.996016914147521
+BASELINE FAIL: 48000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 48000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 48000Hz/2ch sustained silence removes positive gain
+PASS continuous: 48000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/2ch p95 12.637 worst 13.549 dB
+BASELINE FAIL: 48000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/1ch output windows [-33.52632661469355, -33.519659296682775, -33.46585233140049, -33.39575204008553, -33.33558448197831, -33.24013209995708, -33.11282945524009, -32.998635124386844, -32.868322496514566, -32.69672338057267, -32.53047243097704, -32.36786603717261]; gain 0.2462 control -0.135
+BASELINE FAIL: 96000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.335584481978309
+BASELINE FAIL: 96000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/1ch windows 384 p95 abs-error 13.941 dB worst 14.141 range 14.087 dB
+MEASURE whole-timeline 96000Hz/1ch all-window p95 14.039 worst 14.189; visible200ms-meter p95 9.695 worst 10.755 dB (NO transition exclusion)
+BASELINE FAIL: 96000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 96000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 96000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=13.941215508764088
+BASELINE FAIL: 96000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 96000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/1ch short true silence holds gain, never chases -18
+BASELINE FAIL: 96000Hz/1ch sustained silence removes positive gain
+PASS continuous: 96000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/1ch p95 12.631 worst 13.546 dB
+BASELINE FAIL: 96000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/2ch output windows [-33.484933773795476, -33.47723465322677, -33.422430320940336, -33.35136300672019, -33.29026102218015, -33.19390657474151, -33.06572961474759, -32.95068916199388, -32.81956018333721, -32.6471707527773, -32.480153976027154, -32.31680844265946]; gain 0.2869 control -0.062
+BASELINE FAIL: 96000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=15.290261022180147
+BASELINE FAIL: 96000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/2ch windows 384 p95 abs-error 13.868 dB worst 14.086 range 14.105 dB
+MEASURE whole-timeline 96000Hz/2ch all-window p95 13.967 worst 14.136; visible200ms-meter p95 9.640 worst 10.699 dB (NO transition exclusion)
+BASELINE FAIL: 96000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+BASELINE FAIL: 96000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+BASELINE FAIL: 96000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=13.868343752264856
+BASELINE FAIL: 96000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+BASELINE FAIL: 96000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/2ch short true silence holds gain, never chases -18
+BASELINE FAIL: 96000Hz/2ch sustained silence removes positive gain
+PASS continuous: 96000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/2ch p95 12.631 worst 13.548 dB
+BASELINE FAIL: 96000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE actual mode 9 clarity false dynamic p95 7.057 worst 7.113 dB
+BASELINE FAIL: actual mode 9 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 9 clarity true dynamic p95 7.054 worst 7.067 dB
+BASELINE FAIL: actual mode 9 clarity true dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity false dynamic p95 7.054 worst 7.066 dB
+BASELINE FAIL: actual mode 10 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity true dynamic p95 7.054 worst 7.071 dB
+BASELINE FAIL: actual mode 10 clarity true dynamic p95 <2.5dB after128ms
+BASELINE: 92 continuous changing-output checks. Actual float output; NOT listening/device validation. Baseline mode=true
+PASS: full-authority actual-output control without settling/recovery hold; bounded correction, downward-only onset guard and peak/silence anti-windup; shared honest output meter; live dialog/main/helper wiring; exact peak-protection code preservation; frozen renderer/dialogue/scope/manifest; local path unchanged; helper path only meter aliases changed; helper version12; no normal-loop allocation; APK markers/CRC/key exclusion. STATIC ONLY.
+PASS: pinned Android 16 source SHA-256 for 9 files and 35 source signature/constant/attribution checks. SOURCE AUDIT ONLY; reflection/access, OEM behavior and audio routing NOT executed.
+PASS: streaming static safeguards, shared API34/API36 profile gate plus shell-only/API-shape preflight, global-media or restricted-UID exclusive route, explicit app+shell output exclusions, death/watchdog/stop cleanup paths, foreground/noisy controls, permission gates, scope consent, portrait lock, background task lifecycle, wake lock, optional four-source package queries, vendored dependency hashes. STATIC CHECKS ONLY; no Binder/audio execution.
+PASS: bank hash/header/dimensions, measured-data attribution, bounded PCM pool, static control bindings, no DSP-loop allocations/I/O, no network/storage permissions, APK contents/integrity, no signing keys in APK.
+These checks do not prove installation, touch/UI behavior, Android decoding, or actual headphone output.

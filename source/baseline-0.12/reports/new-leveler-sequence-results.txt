@@ -1,0 +1,13 @@
+protection-off quiet10s->loud RMS 0-20ms = 0.268981 (+6.59 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.108282 (-1.31 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.116155 (-0.70 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.126185 (+0.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.126418 (+0.04 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.346690 (+8.80 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.114470 (-0.83 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.103111 (-1.73 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.115547 (-0.74 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.126299 (+0.03 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 1.000088 detector=-120.00 dBFS
+after silence loud 50-100ms RMS = 0.115617 (-0.74 dB relative target)

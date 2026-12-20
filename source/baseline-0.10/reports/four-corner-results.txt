@@ -1,0 +1,19 @@
+PASS four-corner: four-corner profile stays front-led at 15% rear, not equal-weight duplicate stereo
+PASS four-corner: four distinct corners plus separate listener index
+PASS four-corner: only four assigned speakers active by default
+PASS four-corner: front and rear use actual different HRTF directions
+PASS four-corner: inactive vocal solo cannot silently disable the live stereo path
+PASS four-corner: ROOM2 saves rear share and all corner controls
+PASS four-corner: ROOM1 migration preserves listener at new index, not Rear Left
+PASS four-corner: legacy preset keeps settings while rear coordinates receive safe defaults
+PASS four-corner: zero rear share is exactly the front-only stereo filter
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.0
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.15
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.5
+PASS four-corner: rear share slider changes actual measured filters
+PASS four-corner: Rear Left mute removes only left-derived rear contribution
+PASS four-corner: rear solo auditions real assigned left input only
+PASS four-corner: Rear Right position controls affect right-input filtering, not left
+PASS four-corner: new scene is not falsely acknowledged before DSP crossfade
+PASS four-corner: DSP acknowledgement becomes current after filter crossfade completes
+PASS: 18 four-corner DSP/scene checks. Capture, layout and naturalness NOT device-verified.

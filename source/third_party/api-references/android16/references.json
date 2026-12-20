@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/audiopolicy/AudioMixingRule.java",
+    "file": "AudioMixingRule.java",
+    "sha256": "446ebb89d9a651104325f4d7ddde8870d1994f88605b4d73e81c3238ab643dc6"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/audiopolicy/AudioMix.java",
+    "file": "AudioMix.java",
+    "sha256": "b03a552f327087af90396c9e3456cb5490b3734dd6e3d670a2a6aafb34fde6a4"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/audiopolicy/AudioPolicy.java",
+    "file": "AudioPolicy.java",
+    "sha256": "994534b88706f567ab0c0fa500148644e94bbded2eefa64ad8d7f646412353f1"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/AudioManager.java",
+    "file": "AudioManager.java",
+    "sha256": "bac21f143f9618263bab68f6876d17f26bf9b6aa903b260f728c8965fd0980cf"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/AudioRecord.java",
+    "file": "AudioRecord.java",
+    "sha256": "538f4a1273d55d4ab7aadb1902f2c3d3836ac3ff2bd4f99002dd3c9355431281"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/AudioTrack.java",
+    "file": "AudioTrack.java",
+    "sha256": "03cba677e98c05d2e506bb8c8319a5a7e9d7552cef1f78009daae1fdc6dfad9f"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/packages/Shell/AndroidManifest.xml",
+    "file": "AndroidManifest.xml",
+    "sha256": "c2f0a695f0818ed727ecbd879e604839c610507de6ecf551c4ceb91113df0751"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/media/java/android/media/AudioAttributes.java",
+    "file": "AudioAttributes.java",
+    "sha256": "6faceef807addfa6cbec825af4de89a014851b2af0b1523f8d2480c94ea86454"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-16.0.0_r1/core/java/android/app/ActivityThread.java",
+    "file": "ActivityThread.java",
+    "sha256": "a096f6bd38a1e632a3226bee4673cd7c0f13384ad04e4e66ed49d402d17603f5"
+  }
+]

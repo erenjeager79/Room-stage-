@@ -1,0 +1,129 @@
+MEASURE screenshot-style 8000Hz/1ch output windows [-29.583017472635873, -19.365357625095633, -17.23225280384448, -18.082500577118996, -18.019631703290568, -17.986965468666362, -17.97764316699783, -17.997528312142546, -17.994418323545716, -17.976459414276032, -17.990654941996773, -17.999857519360877]; gain 1.2734 control 2.099
+PASS continuous: 8000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.023540585723967666
+PASS continuous: 8000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/1ch windows 384 p95 abs-error 0.116 dB worst 0.640 range 0.726 dB
+MEASURE whole-timeline 8000Hz/1ch all-window p95 3.788 worst 10.421; visible200ms-meter p95 0.773 worst 0.998 dB (NO transition exclusion)
+PASS continuous: 8000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 8000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 8000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.11647755064251086
+PASS continuous: 8000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 8000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 8000Hz/1ch sustained silence removes positive gain
+PASS continuous: 8000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/1ch p95 0.056 worst 0.082 dB
+PASS continuous: 8000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 8000Hz/2ch output windows [-29.57944043831125, -19.36375369763092, -17.232574558566206, -18.08252971552311, -18.019621002906646, -17.986954186255325, -17.977631868187352, -17.997517050774864, -17.9944070696467, -17.976448125267545, -17.990643652316297, -17.999846263480105]; gain 1.4753 control 3.377
+PASS continuous: 8000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.02355187473245479
+PASS continuous: 8000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 8000Hz/2ch windows 384 p95 abs-error 0.116 dB worst 0.640 range 0.725 dB
+MEASURE whole-timeline 8000Hz/2ch all-window p95 3.649 worst 10.416; visible200ms-meter p95 0.773 worst 0.947 dB (NO transition exclusion)
+PASS continuous: 8000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 8000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 8000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.11647756367472795
+PASS continuous: 8000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 8000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 8000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 8000Hz/2ch sustained silence removes positive gain
+PASS continuous: 8000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 8000Hz/2ch p95 0.056 worst 0.082 dB
+PASS continuous: 8000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/1ch output windows [-29.52765541406172, -19.357241097520838, -17.27196638439864, -18.051684762985385, -18.02161787477231, -18.002524714131688, -17.985964594255602, -17.998631717970685, -18.007154002320327, -17.989206848869365, -17.991781192769267, -18.008141205373025]; gain 1.2721 control 2.091
+PASS continuous: 44100Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.021617874772310586
+PASS continuous: 44100Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/1ch windows 384 p95 abs-error 0.139 dB worst 0.607 range 0.664 dB
+MEASURE whole-timeline 44100Hz/1ch all-window p95 4.301 worst 10.387; visible200ms-meter p95 0.801 worst 1.289 dB (NO transition exclusion)
+PASS continuous: 44100Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 44100Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 44100Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.1389084235145539
+PASS continuous: 44100Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 44100Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 44100Hz/1ch sustained silence removes positive gain
+PASS continuous: 44100Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/1ch p95 0.050 worst 0.065 dB
+PASS continuous: 44100Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 44100Hz/2ch output windows [-29.52797901114762, -19.357381671913167, -17.27194197340216, -18.051681402060296, -18.0216178479898, -18.002524916177666, -17.985964786533252, -17.998631923497697, -18.00715420893748, -17.989207057470868, -17.991781401436697, -18.00814141232703]; gain 1.4739 control 3.369
+PASS continuous: 44100Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.021617847989798378
+PASS continuous: 44100Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 44100Hz/2ch windows 384 p95 abs-error 0.139 dB worst 0.718 range 1.326 dB
+MEASURE whole-timeline 44100Hz/2ch all-window p95 4.119 worst 10.387; visible200ms-meter p95 0.801 worst 1.148 dB (NO transition exclusion)
+PASS continuous: 44100Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 44100Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 44100Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.1389084303937942
+PASS continuous: 44100Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 44100Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 44100Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 44100Hz/2ch sustained silence removes positive gain
+PASS continuous: 44100Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 44100Hz/2ch p95 0.050 worst 0.065 dB
+PASS continuous: 44100Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/1ch output windows [-29.526850682044042, -19.356278008102215, -17.27162482267891, -18.053272262765084, -18.02036695681221, -17.998233879626984, -17.981549473453622, -17.994058108632636, -18.002761235515166, -17.98486037968277, -17.987225554519085, -18.003668231153462]; gain 1.2728 control 2.095
+PASS continuous: 48000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.0203669568122109
+PASS continuous: 48000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/1ch windows 384 p95 abs-error 0.129 dB worst 0.607 range 0.665 dB
+MEASURE whole-timeline 48000Hz/1ch all-window p95 4.300 worst 10.386; visible200ms-meter p95 0.807 worst 1.288 dB (NO transition exclusion)
+PASS continuous: 48000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 48000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 48000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.12919276196392815
+PASS continuous: 48000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 48000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 48000Hz/1ch sustained silence removes positive gain
+PASS continuous: 48000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/1ch p95 0.052 worst 0.064 dB
+PASS continuous: 48000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 48000Hz/2ch output windows [-29.52512315409347, -19.3555043114708, -17.271760501965968, -18.05329011943778, -18.02036685292033, -17.99823239764306, -17.98154798097456, -17.994056608273507, -18.002759748943383, -17.98485888567322, -17.987224060543845, -18.003666744271182]; gain 1.4746 control 3.374
+PASS continuous: 48000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.020366852920329137
+PASS continuous: 48000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 48000Hz/2ch windows 384 p95 abs-error 0.129 dB worst 0.713 range 1.320 dB
+MEASURE whole-timeline 48000Hz/2ch all-window p95 4.110 worst 10.386; visible200ms-meter p95 0.807 worst 1.148 dB (NO transition exclusion)
+PASS continuous: 48000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 48000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 48000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.1291927624142879
+PASS continuous: 48000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 48000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 48000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 48000Hz/2ch sustained silence removes positive gain
+PASS continuous: 48000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 48000Hz/2ch p95 0.052 worst 0.064 dB
+PASS continuous: 48000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/1ch output windows [-29.525506534672875, -19.355440831416793, -17.272890643343167, -18.052876510708845, -18.0202197815327, -17.9992157846415, -17.982083068952434, -17.99367921280764, -18.00338685655165, -17.98577676836315, -17.986959348175255, -18.00384035893615]; gain 1.2727 control 2.095
+PASS continuous: 96000Hz/1ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.020219781532698988
+PASS continuous: 96000Hz/1ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/1ch windows 384 p95 abs-error 0.138 dB worst 0.607 range 0.664 dB
+MEASURE whole-timeline 96000Hz/1ch all-window p95 4.298 worst 10.386; visible200ms-meter p95 0.816 worst 1.370 dB (NO transition exclusion)
+PASS continuous: 96000Hz/1ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 96000Hz/1ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 96000Hz/1ch changing passages p95 abs error <3dB outside first100ms; observed=0.13779719842477434
+PASS continuous: 96000Hz/1ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 96000Hz/1ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/1ch short true silence holds gain, never chases -18
+PASS continuous: 96000Hz/1ch sustained silence removes positive gain
+PASS continuous: 96000Hz/1ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/1ch p95 0.051 worst 0.065 dB
+PASS continuous: 96000Hz/1ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE screenshot-style 96000Hz/2ch output windows [-29.52318438907153, -19.354423849674852, -17.273059011408936, -18.052899894923186, -18.02021972494083, -17.999213952801348, -17.98208121792413, -17.99367736539413, -18.00338500435759, -17.985774914161624, -17.98695749383982, -18.00383850692117]; gain 1.4746 control 3.373
+PASS continuous: 96000Hz/2ch loud-to-quiet: every 50ms window after 200ms within 2dB, worst=0.02021972494083002
+PASS continuous: 96000Hz/2ch removes stale attenuation and actually amplifies reachable quiet section
+MEASURE changing 96000Hz/2ch windows 384 p95 abs-error 0.138 dB worst 0.803 range 1.410 dB
+MEASURE whole-timeline 96000Hz/2ch all-window p95 4.284 worst 10.386; visible200ms-meter p95 0.804 worst 1.216 dB (NO transition exclusion)
+PASS continuous: 96000Hz/2ch ALL independently measured 50ms windows including abrupt transitions have p95 abs error <4.5dB
+PASS continuous: 96000Hz/2ch shared visible output meter p95 <3dB across ALL changing windows including transitions
+PASS continuous: 96000Hz/2ch changing passages p95 abs error <3dB outside first100ms; observed=0.137797201975971
+PASS continuous: 96000Hz/2ch no sustained >5dB dip/overshoot beyond first100ms
+PASS continuous: 96000Hz/2ch genuinely unreachable quiet segment reports boost cap
+PASS continuous: 96000Hz/2ch short true silence holds gain, never chases -18
+PASS continuous: 96000Hz/2ch sustained silence removes positive gain
+PASS continuous: 96000Hz/2ch restart recovers without stale gain
+MEASURE multi-tone 96000Hz/2ch p95 0.051 worst 0.065 dB
+PASS continuous: 96000Hz/2ch multi-tone changing envelope p95 <3dB after150ms
+MEASURE actual mode 9 clarity false dynamic p95 0.045 worst 0.052 dB
+PASS continuous: actual mode 9 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 9 clarity true dynamic p95 0.044 worst 0.051 dB
+PASS continuous: actual mode 9 clarity true dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity false dynamic p95 0.045 worst 0.052 dB
+PASS continuous: actual mode 10 clarity false dynamic p95 <2.5dB after128ms
+MEASURE actual mode 10 clarity true dynamic p95 0.044 worst 0.052 dB
+PASS continuous: actual mode 10 clarity true dynamic p95 <2.5dB after128ms
+PASS: 92 continuous changing-output checks. Actual float output; NOT listening/device validation. Baseline mode=false

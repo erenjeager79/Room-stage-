@@ -1,0 +1,28 @@
+{
+  "retrieved": "2026-11-26",
+  "archive_url": "https://codeload.github.com/realidkroo/Mochy-Music/zip/refs/heads/main",
+  "archive_sha256": "e27dc5110b6c988620b535f4f9b9defdf13a2f116e9b009131b75ae92dd4d37f",
+  "note": "Mutable upstream branch, NOT the user installed version. Source inspected only; no Mochy code compiled/copied into RoomStage. Options may differ on device.",
+  "files": [
+    {
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/app/src/main/kotlin/com/mochyy/mochymusic/extensions/PlayerExt.kt",
+      "sha256": "6c7089066447a879caf2a7b5a2e20d1441a8293ad17539889ab38d153a62dd22"
+    },
+    {
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/app/src/main/kotlin/com/mochyy/mochymusic/playback/MusicService.kt",
+      "sha256": "ab06afde0a7c60b5b131675ed792f0a7ad2b90437b6c548bd19e9d6a8d42510c"
+    },
+    {
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/app/src/main/kotlin/com/mochyy/mochymusic/playback/audio/pass/MixerPass.kt",
+      "sha256": "d4fb1485a8f87f026b4ee3fb2f10fdc3ade7e3703a80d8c969c163a007b5298f"
+    },
+    {
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/app/src/main/res/values/audiopass_strings.xml",
+      "sha256": "736d544120632e221a802eaa150e74e6c76cb389afdb3b6ce4ec3436eaac6452"
+    },
+    {
+      "url": "https://github.com/realidkroo/Mochy-Music/blob/main/app/src/main/res/values/mochy_strings.xml",
+      "sha256": "109ee572654e84edab380d9a05b3b51997ce2c1774d9831ef5e99737ebfa688b"
+    }
+  ]
+}

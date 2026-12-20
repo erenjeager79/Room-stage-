@@ -1,0 +1,190 @@
+MEASURE 8000Hz/1ch inputAmp 0.120 output -18.038dBFS target -18 error +0.038dB feedback +3.389dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+MEASURE 8000Hz/1ch inputAmp 0.250 output -17.956dBFS target -18 error -0.044dB feedback -2.904dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+MEASURE 8000Hz/1ch inputAmp 0.700 output -17.980dBFS target -18 error -0.020dB feedback -11.872dB status 0
+PASS target: 8000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 8000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/1ch reports actual target tracking
+PASS target: 8000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 8000Hz/1ch quiet target does not override +6dB cap
+PASS target: 8000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 8000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 8000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 8000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 8000Hz/2ch inputAmp 0.120 output -18.035dBFS target -18 error +0.035dB feedback +4.670dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+MEASURE 8000Hz/2ch inputAmp 0.250 output -17.957dBFS target -18 error -0.043dB feedback -1.627dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+MEASURE 8000Hz/2ch inputAmp 0.700 output -17.980dBFS target -18 error -0.020dB feedback -10.593dB status 0
+PASS target: 8000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 8000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 8000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 8000Hz/2ch reports actual target tracking
+PASS target: 8000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 8000Hz/2ch quiet target does not override +6dB cap
+PASS target: 8000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 8000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 8000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 8000Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 44100Hz/1ch inputAmp 0.120 output -18.008dBFS target -18 error +0.008dB feedback +3.420dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+MEASURE 44100Hz/1ch inputAmp 0.250 output -17.991dBFS target -18 error -0.009dB feedback -2.939dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+MEASURE 44100Hz/1ch inputAmp 0.700 output -17.993dBFS target -18 error -0.007dB feedback -11.884dB status 0
+PASS target: 44100Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 44100Hz/1ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/1ch reports actual target tracking
+PASS target: 44100Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 44100Hz/1ch quiet target does not override +6dB cap
+PASS target: 44100Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 44100Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 44100Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 44100Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 44100Hz/2ch inputAmp 0.120 output -18.006dBFS target -18 error +0.006dB feedback +4.700dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+MEASURE 44100Hz/2ch inputAmp 0.250 output -17.991dBFS target -18 error -0.009dB feedback -1.660dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+MEASURE 44100Hz/2ch inputAmp 0.700 output -17.993dBFS target -18 error -0.007dB feedback -10.606dB status 0
+PASS target: 44100Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 44100Hz/2ch meter matches independent final-output sample EMA
+PASS target: 44100Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 44100Hz/2ch reports actual target tracking
+PASS target: 44100Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 44100Hz/2ch quiet target does not override +6dB cap
+PASS target: 44100Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 44100Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 44100Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 44100Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 48000Hz/1ch inputAmp 0.120 output -18.004dBFS target -18 error +0.004dB feedback +3.423dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+MEASURE 48000Hz/1ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -2.939dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+MEASURE 48000Hz/1ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -11.883dB status 0
+PASS target: 48000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 48000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/1ch reports actual target tracking
+PASS target: 48000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 48000Hz/1ch quiet target does not override +6dB cap
+PASS target: 48000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 48000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 48000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 48000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 48000Hz/2ch inputAmp 0.120 output -18.002dBFS target -18 error +0.002dB feedback +4.703dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+MEASURE 48000Hz/2ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -1.660dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+MEASURE 48000Hz/2ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -10.604dB status 0
+PASS target: 48000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 48000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 48000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 48000Hz/2ch reports actual target tracking
+PASS target: 48000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 48000Hz/2ch quiet target does not override +6dB cap
+PASS target: 48000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 48000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 48000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 48000Hz/2ch actual filter-headroom attenuation remains active
+MEASURE 96000Hz/1ch inputAmp 0.120 output -18.006dBFS target -18 error +0.006dB feedback +3.421dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+MEASURE 96000Hz/1ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -2.939dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+MEASURE 96000Hz/1ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -11.883dB status 0
+PASS target: 96000Hz/1ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 96000Hz/1ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/1ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/1ch reports actual target tracking
+PASS target: 96000Hz/1ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 96000Hz/1ch quiet target does not override +6dB cap
+PASS target: 96000Hz/1ch boost-cap anti-windup holds feedback trim
+PASS target: 96000Hz/1ch silence freezes/rearms feedback instead of chasing target
+PASS target: 96000Hz/1ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 96000Hz/1ch actual filter-headroom attenuation remains active
+MEASURE 96000Hz/2ch inputAmp 0.120 output -18.003dBFS target -18 error +0.003dB feedback +4.702dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.12
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+MEASURE 96000Hz/2ch inputAmp 0.250 output -17.990dBFS target -18 error -0.010dB feedback -1.660dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.25
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+MEASURE 96000Hz/2ch inputAmp 0.700 output -17.991dBFS target -18 error -0.009dB feedback -10.604dB status 0
+PASS target: 96000Hz/2ch reachable output within .35dB of fixed target at amplitude 0.7
+PASS target: 96000Hz/2ch meter matches independent final-output sample EMA
+PASS target: 96000Hz/2ch error sign/magnitude are target minus measured output
+PASS target: 96000Hz/2ch reports actual target tracking
+PASS target: 96000Hz/2ch unreachable quiet signal explicitly reports BOOST LIMIT
+PASS target: 96000Hz/2ch quiet target does not override +6dB cap
+PASS target: 96000Hz/2ch boost-cap anti-windup holds feedback trim
+PASS target: 96000Hz/2ch silence freezes/rearms feedback instead of chasing target
+PASS target: 96000Hz/2ch target closes over applied auto-preamp gain, not raw input meter
+PASS target: 96000Hz/2ch actual filter-headroom attenuation remains active
+PASS target: measured-output tracking works on two-tone speech-like envelope, not just one sine
+PASS target: real measured-output servo controls full level correction
+PASS target: overloaded source explicitly reports PEAK LIMITED
+PASS target: post-limiter meter verified during heavy limiting
+PASS target: positive feedback cannot chase safety-limiter attenuation
+PASS target: unreachable loud target explicitly reports CUT LIMIT
+PASS target: output target respects minimum .178 level gain
+PASS target: cut-limit anti-windup prevents runaway negative integration
+PASS target: partial strength honestly reports fixed target not enforced
+PASS target: OFF still returns to exact unity with measured meter active
+PASS target: reset clears output detector/servo state
+PASS target: stable signal output variation over 20s remains below .25dB in test
+PASS target: repeated changing passages retain full-authority correction within gain bounds
+PASS target: actual mode 9 clarity false measured final samples track fixed target: -18.002925403084333dBFS
+PASS target: actual mode 9 exposes tracking status
+PASS target: actual mode 9 clarity true measured final samples track fixed target: -18.005082202210765dBFS
+PASS target: actual mode 9 exposes tracking status
+PASS target: actual mode 10 clarity false measured final samples track fixed target: -18.00335031876568dBFS
+PASS target: actual mode 10 exposes tracking status
+PASS target: actual mode 10 clarity true measured final samples track fixed target: -18.00473842076723dBFS
+PASS target: actual mode 10 exposes tracking status
+PASS: 165 output-target/meter/anti-windup/strength/stability/actual-path checks. NOT Android, acoustic SPL, listening or latency validation.
