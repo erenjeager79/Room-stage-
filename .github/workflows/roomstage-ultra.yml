@@ -1,4 +1,4 @@
-name: RoomStage Ultra - APK Builder and Engine Analyzer
+name: RoomStage Ultra - Auto Recovery APK Builder V2
 
 on:
   workflow_dispatch:
@@ -7,26 +7,19 @@ on:
     branches:
       - main
       - master
-    paths-ignore:
-      - "**/*.md"
 
 permissions:
   contents: read
 
 concurrency:
-  group: roomstage-build-${{ github.ref }}
+  group: roomstage-${{ github.ref }}
   cancel-in-progress: true
-
-env:
-  PROJECT_NAME: RoomStage-Ultra
-  JAVA_VERSION: "17"
-  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8"
 
 jobs:
 
   build:
 
-    name: Analyze Engine and Build Android APK
+    name: Discover Recover and Build RoomStage
 
     runs-on: ubuntu-latest
 
@@ -35,772 +28,286 @@ jobs:
     steps:
 
       # =====================================================
-      # 01 - DOWNLOAD SOURCE
+      # DOWNLOAD REPOSITORY
       # =====================================================
 
-      - name: Download RoomStage source code
+      - name: Download repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
           lfs: true
 
       # =====================================================
-      # 02 - CREATE OUTPUT DIRECTORIES
+      # REPOSITORY DISCOVERY
       # =====================================================
 
-      - name: Initialize RoomStage build environment
+      - name: FULL REPOSITORY SCAN - COPY THIS REPORT
         shell: bash
         run: |
-          set -euo pipefail
+          mkdir -p ultra-reports
+          mkdir -p ultra-apk
 
-          mkdir -p "$GITHUB_WORKSPACE/ultra-output/apk"
-          mkdir -p "$GITHUB_WORKSPACE/ultra-output/reports"
-
-          echo "================================================"
-          echo " ROOMSTAGE ULTRA AUTOMATED BUILD SYSTEM"
-          echo "================================================"
-
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF_NAME"
-          echo "Commit: $GITHUB_SHA"
-
-          echo "Build environment initialized"
-
-          df -h
-
-      # =====================================================
-      # 03 - JAVA ENVIRONMENT
-      # =====================================================
-
-      - name: Install Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
-
-            # =====================================================
-      # 04 - ANDROID SDK - CORRECTED VERSION
-      # =====================================================
-
-      - name: Detect preinstalled Android SDK
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          echo "========================================"
-          echo " ROOMSTAGE ULTRA SDK INITIALIZATION"
-          echo "========================================"
-
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-
-          if [ ! -d "$SDK" ]; then
-            echo "::error::Android SDK directory not found"
-            exit 1
-          fi
-
-          echo "Android SDK: $SDK"
-
-          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
-
-          if [ -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
-
-            MANAGER="$SDK/cmdline-tools/latest/bin/sdkmanager"
-
-          else
-
-            MANAGER="$(find "$SDK/cmdline-tools" \
-              -type f \
-              -name sdkmanager \
-              | sort -V \
-              | tail -n 1)"
-
-          fi
-
-          if [ -z "${MANAGER:-}" ] || [ ! -x "$MANAGER" ]; then
-            echo "::error::sdkmanager executable not found"
-            exit 1
-          fi
-
-          echo "SDK Manager: $MANAGER"
-
-          echo "SDK_MANAGER=$MANAGER" >> "$GITHUB_ENV"
-
-          echo "$(dirname "$MANAGER")" >> "$GITHUB_PATH"
-          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
-
-          "$MANAGER" --version
-
-          echo "Installed Android platforms:"
-
-          ls -la "$SDK/platforms" || true
-
-          echo "Installed Android build tools:"
-
-          ls -la "$SDK/build-tools" || true
-
-          echo "Java environment:"
-
-          java -version
-
-      - name: Accept Android SDK licenses
-        shell: bash
-        run: |
-          set -eu
-
-          echo "Processing Android SDK licenses..."
-
-          set +o pipefail
-
-          yes | "$SDK_MANAGER" \
-            --sdk_root="$ANDROID_HOME" \
-            --licenses \
-            > "$RUNNER_TEMP/android-licenses.log" 2>&1 || {
-              tail -n 40 "$RUNNER_TEMP/android-licenses.log"
-              exit 1
-            }
-
-          set -o pipefail
-
-          tail -n 8 "$RUNNER_TEMP/android-licenses.log"
-
-          echo "SDK license command completed"
-
-      - name: Install required Android SDK packages
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          echo "========================================"
-          echo " CHECKING ANDROID SDK PACKAGES"
-          echo "========================================"
-
-          PACKAGES=()
-
-          for API in 34 35 36; do
-
-            if [ -f "$ANDROID_HOME/platforms/android-$API/android.jar" ]; then
-
-              echo "Android API $API already installed"
-
-            else
-
-              echo "Android API $API requires installation"
-
-              PACKAGES+=("platforms;android-$API")
-
-            fi
-
-          done
-
-          for VERSION in 34.0.0 35.0.0 36.0.0; do
-
-            if [ -x "$ANDROID_HOME/build-tools/$VERSION/aapt2" ]; then
-
-              echo "Build tools $VERSION already installed"
-
-            else
-
-              echo "Build tools $VERSION requires installation"
-
-              PACKAGES+=("build-tools;$VERSION")
-
-            fi
-
-          done
-
-          if [ ! -x "$ANDROID_HOME/platform-tools/adb" ]; then
-
-            PACKAGES+=("platform-tools")
-
-          fi
-
-          if [ "${#PACKAGES[@]}" -gt 0 ]; then
-
-            echo "Installing missing SDK packages..."
-
-            "$SDK_MANAGER" \
-              --sdk_root="$ANDROID_HOME" \
-              --install "${PACKAGES[@]}"
-
-          else
-
-            echo "All requested SDK packages already available"
-
-          fi
-
-          echo "Android SDK package check completed"
-
-      - name: Verify Android SDK installation
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          echo "========================================"
-          echo " ANDROID SDK FINAL VERIFICATION"
-          echo "========================================"
-
-          for API in 34 35 36; do
-
-            if [ -f "$ANDROID_HOME/platforms/android-$API/android.jar" ]; then
-
-              echo "PASS: Android API $API"
-
-            else
-
-              echo "::error::Android API $API installation failed"
-
-              exit 1
-
-            fi
-
-          done
-
-          echo "Available build tools:"
-
-          ls "$ANDROID_HOME/build-tools"
-
-          echo "Available NDK versions:"
-
-          ls "$ANDROID_HOME/ndk" || true
-
-          echo "Available CMake versions:"
-
-          ls "$ANDROID_HOME/cmake" || true
-
-          echo "Available disk space:"
-
-          df -h /
-
-          echo "========================================"
-          echo " ANDROID BUILD ENVIRONMENT READY"
-          echo "========================================"
-
-          {
-            echo "## Android SDK Environment"
-            echo ""
-            echo "| Component | Status |"
-            echo "|---|---|"
-            echo "| Android 14 API 34 | Installed |"
-            echo "| Android 15 API 35 | Installed |"
-            echo "| Android 16 API 36 | Installed |"
-            echo "| SDK Manager | Detected |"
-            echo "| SDK Environment | Ready |"
-          } >> "$GITHUB_STEP_SUMMARY"
-      # =====================================================
-      # 05 - GRADLE
-      # =====================================================
-
-      - name: Configure Gradle and caching
-        uses: gradle/actions/setup-gradle@v4
-
-      # =====================================================
-      # 06 - SOURCE CODE ANALYZER
-      # =====================================================
-
-      - name: Analyze RoomStage audio engine
-        shell: bash
-        run: |
           python3 <<'PYTHON'
 
-          from pathlib import Path
           import os
-          import re
-          import hashlib
+          import zipfile
+
+          from pathlib import Path
+          from collections import Counter
 
           root = Path(os.environ["GITHUB_WORKSPACE"])
 
-          output = root / "ultra-output" / "reports"
-
           report = []
 
-          def write(text=""):
+          def log(text=""):
+              print(text)
               report.append(str(text))
 
           ignored = {
               ".git",
               ".gradle",
               ".idea",
-              "build",
-              "ultra-output",
               "node_modules",
-              ".cxx"
+              "ultra-reports",
+              "ultra-apk"
           }
 
           files = []
 
-          for path in root.rglob("*"):
+          for p in root.rglob("*"):
 
-              if path.is_symlink():
+              if p.is_symlink():
                   continue
 
-              if not path.is_file():
+              if not p.is_file():
                   continue
 
-              relative = path.relative_to(root)
+              relative = p.relative_to(root)
 
-              if any(part in ignored for part in relative.parts):
+              if any(
+                  part in ignored
+                  for part in relative.parts
+              ):
                   continue
 
-              files.append(path)
+              files.append(p)
 
           files.sort()
 
-          source_extensions = {
+          log("====================================")
+          log("ROOMSTAGE REPOSITORY DISCOVERY")
+          log("====================================")
+
+          log("Repository: " + os.environ["GITHUB_REPOSITORY"])
+
+          log("Commit: " + os.environ["GITHUB_SHA"])
+
+          log("")
+
+          log("TOTAL FILES: " + str(len(files)))
+
+          log("")
+
+          log("ROOT DIRECTORY CONTENTS")
+          log("------------------------------------")
+
+          for item in sorted(root.iterdir()):
+
+              if item.name in ignored:
+                  continue
+
+              kind = (
+                  "DIRECTORY"
+                  if item.is_dir()
+                  else "FILE"
+              )
+
+              log(f"{kind}: {item.name}")
+
+          log("")
+          log("SOURCE FILE COUNTS")
+          log("------------------------------------")
+
+          counts = Counter(
+              p.suffix.lower()
+              for p in files
+          )
+
+          for ext in [
               ".kt",
+              ".kts",
               ".java",
               ".cpp",
-              ".cc",
               ".c",
               ".h",
               ".hpp",
-              ".rs"
-          }
+              ".xml",
+              ".gradle",
+              ".zip",
+              ".apk",
+              ".aab",
+              ".so",
+              ".bin",
+              ".wav",
+              ".md",
+              ".js",
+              ".ts",
+              ".tsx",
+              ".dart"
+          ]:
 
-          sources = [
-              p for p in files
-              if p.suffix.lower() in source_extensions
-          ]
+              log(f"{ext}: {counts[ext]}")
 
-          write("ROOMSTAGE ULTRA ENGINE ANALYSIS")
-          write("=" * 65)
-          write("")
+          log("")
+          log("ANDROID BUILD FILES")
+          log("------------------------------------")
 
-          write("Repository: " + os.environ["GITHUB_REPOSITORY"])
-          write("Commit: " + os.environ["GITHUB_SHA"])
-
-          write("")
-          write("PROJECT STATISTICS")
-          write("-" * 65)
-
-          write(f"Total files: {len(files)}")
-          write(f"Source files: {len(sources)}")
-
-          for extension in sorted(source_extensions):
-
-              matching = [
-                  p for p in sources
-                  if p.suffix.lower() == extension
-              ]
-
-              write(f"{extension}: {len(matching)} files")
-
-          write("")
-          write("BUILD CONFIGURATION FILES")
-          write("-" * 65)
-
-          build_names = {
-              "build.gradle",
-              "build.gradle.kts",
+          important = {
+              "gradlew",
+              "gradlew.bat",
+              "gradle-wrapper.jar",
+              "gradle-wrapper.properties",
               "settings.gradle",
               "settings.gradle.kts",
-              "gradle-wrapper.properties",
-              "libs.versions.toml",
-              "CMakeLists.txt",
+              "build.gradle",
+              "build.gradle.kts",
               "AndroidManifest.xml",
-              "gradlew"
+              "CMakeLists.txt",
+              "libs.versions.toml",
+              "gradle.properties",
+              "package.json",
+              "pubspec.yaml"
           }
 
-          for path in files:
+          found = False
 
-              if path.name in build_names:
-                  write(path.relative_to(root))
+          for p in files:
 
-          write("")
-          write("ANDROID BUILD VERSION INFORMATION")
-          write("-" * 65)
+              if p.name in important:
 
-          for path in files:
+                  log(str(p.relative_to(root)))
+                  found = True
 
-              if path.name not in {
-                  "build.gradle",
-                  "build.gradle.kts",
-                  "libs.versions.toml"
+          if not found:
+              log("NO RECOGNIZED BUILD FILES FOUND")
+
+          log("")
+          log("ARCHIVES AND INSTALLABLE FILES")
+          log("------------------------------------")
+
+          for p in files:
+
+              if p.suffix.lower() not in {
+                  ".zip",
+                  ".apk",
+                  ".aab",
+                  ".7z",
+                  ".rar",
+                  ".gz"
               }:
                   continue
 
-              text = path.read_text(
-                  encoding="utf-8",
-                  errors="ignore"
+              size = p.stat().st_size / 1048576
+
+              log(
+                  f"{p.relative_to(root)} "
+                  f"({size:.2f} MB)"
               )
 
-              write("")
-              write(path.relative_to(root))
+              if p.suffix.lower() == ".zip":
 
-              for line in text.splitlines():
+                  try:
 
-                  if re.search(
-                      r"\b(compileSdk|minSdk|targetSdk|"
-                      r"versionCode|versionName|"
-                      r"ndkVersion|applicationId|"
-                      r"namespace|agp)\b",
-                      line
-                  ):
+                      with zipfile.ZipFile(p) as z:
 
-                      clean = line.strip()
+                          entries = z.namelist()
 
-                      if len(clean) < 180:
-                          write("  " + clean)
-
-          categories = {
-
-              "HRTF AND BINAURAL RENDERING": [
-                  "hrtf",
-                  "hrir",
-                  "binaural",
-                  "sadie",
-                  "ku100",
-                  "impulseresponse"
-              ],
-
-              "CONVOLUTION AND FILTERING": [
-                  "convolution",
-                  "convolver",
-                  "fft",
-                  "firtap",
-                  "biquad",
-                  "iirfilter",
-                  "interpolate"
-              ],
-
-              "AUDIO CAPTURE AND ROUTING": [
-                  "audiorecord",
-                  "audiotrack",
-                  "shizuku",
-                  "audiopolicy",
-                  "loopback",
-                  "audiomix",
-                  "captureprofile"
-              ],
-
-              "SURROUND AND STEREO MATRIX": [
-                  "surround",
-                  "stereomatrix",
-                  "ambience",
-                  "midside",
-                  "steering",
-                  "rearleft",
-                  "sideleft",
-                  "topcenter"
-              ],
-
-              "DYNAMICS AND LIMITER": [
-                  "limiter",
-                  "leveler",
-                  "compressor",
-                  "loudness",
-                  "preamp",
-                  "rms",
-                  "peakgain",
-                  "ceiling"
-              ],
-
-              "DIALOGUE PROCESSING": [
-                  "dialogue",
-                  "dialog",
-                  "centermid",
-                  "clarity",
-                  "centerspeaker"
-              ],
-
-              "HEAD TRACKING AND ORIENTATION": [
-                  "headtracking",
-                  "quaternion",
-                  "rotationvector",
-                  "gyroscope",
-                  "azimuth",
-                  "elevation",
-                  "recenter"
-              ],
-
-              "SPEAKER POSITIONING AND 3D": [
-                  "speakerposition",
-                  "speakerlayout",
-                  "canvas",
-                  "camera",
-                  "vector3",
-                  "speakerstate"
-              ],
-
-              "REAL TIME AUDIO ENGINE": [
-                  "processblock",
-                  "processaudio",
-                  "audiocallback",
-                  "renderblock",
-                  "renderstereo",
-                  "oboe",
-                  "aaudio",
-                  "audiothread",
-                  "dspengine"
-              ],
-
-              "SAFETY AND WATCHDOG": [
-                  "watchdog",
-                  "silencetest",
-                  "feedback",
-                  "emergencystop",
-                  "exclusion"
-              ],
-
-              "SETTINGS AND PRESETS": [
-                  "sharedpreferences",
-                  "datastore",
-                  "preset",
-                  "preferences",
-                  "settingsstate"
-              ]
-
-          }
-
-          source_cache = {}
-
-          for path in sources:
-
-              if path.stat().st_size > 3000000:
-                  continue
-
-              source_cache[path] = path.read_text(
-                  encoding="utf-8",
-                  errors="ignore"
-              )
-
-          for category, keywords in categories.items():
-
-              write("")
-              write(category)
-              write("-" * 65)
-
-              matches = []
-
-              for path, text in source_cache.items():
-
-                  lower = text.lower()
-
-                  found = [
-                      key for key in keywords
-                      if key in lower
-                  ]
-
-                  if found:
-                      matches.append(
-                          (
-                              len(found),
-                              path,
-                              found
+                          log(
+                              f"  ZIP entries: {len(entries)}"
                           )
-                      )
 
-              matches.sort(
-                  key=lambda item: (
-                      -item[0],
-                      str(item[1])
-                  )
-              )
+                          for entry in entries[:15]:
+                              log("    " + entry)
 
-              if not matches:
-                  write("No keyword matches detected")
+                          build_entries = [
+                              name
+                              for name in entries
+                              if Path(name).name in important
+                          ]
 
-              for count, path, found in matches[:25]:
+                          for entry in build_entries[:30]:
+                              log("  BUILD: " + entry)
 
-                  write(str(path.relative_to(root)))
-                  write("  Keywords: " + ", ".join(found))
+                  except Exception as e:
 
-          write("")
-          write("HRTF AND AUDIO ASSET INVENTORY")
-          write("-" * 65)
+                      log("  ZIP error: " + str(e))
 
-          asset_extensions = {
-              ".sofa",
-              ".wav",
-              ".pcm",
-              ".bin",
-              ".hrtf",
-              ".hrir",
-              ".dat"
-          }
+          log("")
+          log("AUDIO ENGINE SOURCE FILES")
+          log("------------------------------------")
 
-          asset_count = 0
+          keywords = [
+              "audio",
+              "hrtf",
+              "hrir",
+              "sadie",
+              "render",
+              "binaural",
+              "speaker",
+              "surround",
+              "spatial",
+              "capture",
+              "shizuku",
+              "matrix",
+              "limiter",
+              "leveler",
+              "dialogue",
+              "dsp",
+              "engine",
+              "tracking",
+              "roomstage",
+              "convolution"
+          ]
 
-          for path in files:
+          for p in files:
 
-              relative = path.relative_to(root)
-
-              if path.suffix.lower() not in asset_extensions:
+              if p.suffix.lower() not in {
+                  ".kt",
+                  ".java",
+                  ".cpp",
+                  ".c",
+                  ".h",
+                  ".hpp"
+              }:
                   continue
 
-              asset_count += 1
+              if any(
+                  keyword in p.name.lower()
+                  for keyword in keywords
+              ):
+                  log(str(p.relative_to(root)))
 
-              if asset_count > 150:
-                  continue
+          log("")
+          log("FIRST 120 PROJECT FILES")
+          log("------------------------------------")
 
-              digest = hashlib.sha256()
+          for p in files[:120]:
 
-              with path.open("rb") as stream:
+              log(str(p.relative_to(root)))
 
-                  while True:
+          log("")
+          log("END OF REPOSITORY REPORT")
 
-                      chunk = stream.read(1024 * 1024)
+          text = "\n".join(report)
 
-                      if not chunk:
-                          break
-
-                      digest.update(chunk)
-
-              write(str(relative))
-              write(f"  Size: {path.stat().st_size} bytes")
-              write(f"  SHA256: {digest.hexdigest()}")
-
-          write(f"Total matching audio assets: {asset_count}")
-
-          write("")
-          write("SOURCE STRUCTURE AND DSP METHOD INDEX")
-          write("-" * 65)
-
-          declaration = re.compile(
-              r"^\s*"
-              r"(?:(?:public|private|internal|protected|"
-              r"override|suspend|inline|open|abstract|"
-              r"data|sealed|final|static)\s+)*"
-              r"(?:class|object|interface|fun|struct|enum)"
-              r"\s+([A-Za-z_][A-Za-z0-9_]*)"
-          )
-
-          cpp_method = re.compile(
-              r"^\s*(?:void|float|double|int|bool|"
-              r"int32_t|size_t)\s+"
-              r"([A-Za-z_][A-Za-z0-9_:]*)\s*\("
-          )
-
-          for path, text in source_cache.items():
-
-              write("")
-              write(str(path.relative_to(root)))
-
-              lines = text.splitlines()
-
-              write(f"  Lines: {len(lines)}")
-
-              declarations = 0
-
-              for number, line in enumerate(lines, 1):
-
-                  match = declaration.search(line)
-
-                  if not match:
-                      match = cpp_method.search(line)
-
-                  if match:
-
-                      write(
-                          f"  L{number}: {match.group(1)}"
-                      )
-
-                      declarations += 1
-
-                      if declarations >= 120:
-                          break
-
-          write("")
-          write("ANDROID MANIFEST PERMISSIONS")
-          write("-" * 65)
-
-          for path in files:
-
-              if path.name != "AndroidManifest.xml":
-                  continue
-
-              text = path.read_text(
-                  encoding="utf-8",
-                  errors="ignore"
-              )
-
-              write(str(path.relative_to(root)))
-
-              permissions = re.findall(
-                  r'<uses-permission[^>]*'
-                  r'android:name\s*=\s*"([^"]+)"',
-                  text
-              )
-
-              for permission in permissions:
-                  write("  " + permission)
-
-          write("")
-          write("ANALYSIS LIMITATIONS")
-          write("-" * 65)
-
-          write("This is static keyword-based analysis.")
-          write("Matches do not prove feature correctness.")
-          write("No acoustic performance is inferred.")
-          write("No physical Android device tests performed.")
-          write("No audio source files were modified.")
-
-          analysis = "\n".join(report)
-
-          summary_path = output / "ROOMSTAGE-ENGINE-REPORT.txt"
-
-          summary_path.write_text(
-              analysis,
+          (
+              root /
+              "ultra-reports" /
+              "REPOSITORY-SCAN.txt"
+          ).write_text(
+              text,
               encoding="utf-8"
           )
-
-          compact = []
-
-          compact.append("ROOMSTAGE SOURCE MAP")
-          compact.append("=" * 50)
-
-          compact.append(
-              f"Source files: {len(sources)}"
-          )
-
-          for path, text in source_cache.items():
-
-              keywords = [
-                  "hrtf",
-                  "limiter",
-                  "leveler",
-                  "surround",
-                  "shizuku",
-                  "audiotrack",
-                  "audiorecord",
-                  "binaural",
-                  "dspengine",
-                  "headtracking",
-                  "ambience",
-                  "convolution",
-                  "dialogue"
-              ]
-
-              matched = [
-                  key for key in keywords
-                  if key in text.lower()
-              ]
-
-              if matched:
-
-                  compact.append("")
-                  compact.append(
-                      str(path.relative_to(root))
-                  )
-
-                  compact.append(
-                      "Lines: " +
-                      str(len(text.splitlines()))
-                  )
-
-                  compact.append(
-                      "Features: " +
-                      ", ".join(matched)
-                  )
-
-          compact_text = "\n".join(compact)
-
-          (output / "COPY-TO-ARENA-AI.txt").write_text(
-              compact_text,
-              encoding="utf-8"
-          )
-
-          print(compact_text[:20000])
 
           with open(
               os.environ["GITHUB_STEP_SUMMARY"],
@@ -809,400 +316,40 @@ jobs:
           ) as summary:
 
               summary.write(
-                  "## RoomStage Ultra Engine Analysis\n\n"
-              )
-
-              summary.write(
-                  f"- Source files: {len(sources)}\n"
-              )
-
-              summary.write(
-                  f"- Audio assets: {asset_count}\n\n"
+                  "## RoomStage Repository Discovery\n\n"
               )
 
               summary.write("```text\n")
 
               summary.write(
-                  compact_text[:15000]
-                  .replace("```", "'''")
+                  text[:30000].replace("```", "'''")
               )
 
               summary.write("\n```\n")
 
-          print("ENGINE ANALYSIS COMPLETE")
-
           PYTHON
 
       # =====================================================
-      # 07 - LOCATE ACTUAL ANDROID PROJECT
+      # JAVA
       # =====================================================
 
-      - name: Detect Android project directory
-        id: detect
-        shell: bash
-        run: |
-          python3 <<'PYTHON'
-
-          from pathlib import Path
-          import os
-
-          root = Path(os.environ["GITHUB_WORKSPACE"])
-
-          candidates = []
-
-          for wrapper in root.rglob("gradlew"):
-
-              if not wrapper.is_file():
-                  continue
-
-              if wrapper.is_symlink():
-                  continue
-
-              relative = wrapper.relative_to(root)
-
-              if any(
-                  x in relative.parts
-                  for x in [
-                      ".git",
-                      ".gradle",
-                      "build",
-                      "node_modules"
-                  ]
-              ):
-                  continue
-
-              project = wrapper.parent
-
-              settings = (
-                  (project / "settings.gradle").exists()
-                  or
-                  (project / "settings.gradle.kts").exists()
-              )
-
-              if not settings:
-                  continue
-
-              score = 0
-
-              if project == root:
-                  score += 100
-
-              if (project / "app").is_dir():
-                  score += 50
-
-              if (
-                  project /
-                  "app/src/main/AndroidManifest.xml"
-              ).is_file():
-                  score += 100
-
-              candidates.append(
-                  (score, str(project))
-              )
-
-          if not candidates:
-
-              raise SystemExit(
-                  "No complete Gradle project found. "
-                  "Check the source report for missing files."
-              )
-
-          candidates.sort(reverse=True)
-
-          project_dir = candidates[0][1]
-
-          if "\n" in project_dir or "\r" in project_dir:
-              raise SystemExit("Invalid project directory")
-
-          print("Android project directory:")
-          print(project_dir)
-
-          with open(
-              os.environ["GITHUB_ENV"],
-              "a",
-              encoding="utf-8"
-          ) as env:
-
-              env.write(
-                  "PROJECT_DIR=" + project_dir + "\n"
-              )
-
-          PYTHON
-
-      # =====================================================
-      # 08 - PREPARE BUILD
-      # =====================================================
-
-      - name: Prepare Gradle wrapper
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd "$PROJECT_DIR"
-
-          chmod +x gradlew
-
-          sed -i 's/\r$//' gradlew
-
-          ./gradlew --version \
-            | tee "$GITHUB_WORKSPACE/ultra-output/reports/GRADLE-VERSION.txt"
-
-      # =====================================================
-      # 09 - FIND AVAILABLE BUILD TASKS
-      # =====================================================
-
-      - name: Inspect available Android build tasks
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd "$PROJECT_DIR"
-
-          ./gradlew tasks \
-            --all \
-            --no-daemon \
-            --console=plain \
-            2>&1 | tee \
-            "$GITHUB_WORKSPACE/ultra-output/reports/BUILD-TASKS.txt"
-
-      # =====================================================
-      # 10 - RUN TESTS
-      # =====================================================
-
-      - name: Run existing Android unit tests
-        id: tests
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd "$PROJECT_DIR"
-
-          REPORTS="$GITHUB_WORKSPACE/ultra-output/reports"
-
-          if grep -q "testDebugUnitTest" \
-            "$REPORTS/BUILD-TASKS.txt"; then
-
-            ./gradlew testDebugUnitTest \
-              --stacktrace \
-              --no-daemon \
-              --console=plain \
-              2>&1 | tee "$REPORTS/UNIT-TESTS.txt"
-
-          else
-
-            echo "No standard testDebugUnitTest task found" \
-              | tee "$REPORTS/UNIT-TESTS.txt"
-
-          fi
-
-      # =====================================================
-      # 11 - BUILD APK
-      # =====================================================
-
-      - name: Compile RoomStage Android APK
-        id: compile
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd "$PROJECT_DIR"
-
-          REPORTS="$GITHUB_WORKSPACE/ultra-output/reports"
-
-          echo "Starting Android APK compilation"
-
-          ./gradlew assembleDebug \
-            --stacktrace \
-            --no-daemon \
-            --console=plain \
-            2>&1 | tee "$REPORTS/APK-BUILD-LOG.txt"
-
-          echo "Gradle compilation finished"
-
-      # =====================================================
-      # 12 - COLLECT APK FILES
-      # =====================================================
-
-      - name: Collect generated APK files
-        shell: bash
-        run: |
-          python3 <<'PYTHON'
-
-          from pathlib import Path
-          import os
-          import shutil
-          import hashlib
-
-          project = Path(os.environ["PROJECT_DIR"])
-
-          output = (
-              Path(os.environ["GITHUB_WORKSPACE"])
-              / "ultra-output"
-              / "apk"
-          )
-
-          apks = []
-
-          for apk in project.rglob("*.apk"):
-
-              if apk.is_symlink():
-                  continue
-
-              relative = str(
-                  apk.relative_to(project)
-              ).replace("\\", "/")
-
-              if "build/outputs/apk/" not in relative:
-                  continue
-
-              if "debug" not in relative.lower():
-                  continue
-
-              if "androidtest" in relative.lower():
-                  continue
-
-              apks.append(apk)
-
-          if not apks:
-              raise SystemExit(
-                  "Gradle finished but no debug APK was located."
-              )
-
-          checksums = []
-
-          for index, apk in enumerate(sorted(apks), 1):
-
-              filename = (
-                  f"RoomStage-{index}-"
-                  f"{apk.name}"
-              )
-
-              destination = output / filename
-
-              shutil.copy2(apk, destination)
-
-              digest = hashlib.sha256()
-
-              with destination.open("rb") as stream:
-
-                  while True:
-
-                      chunk = stream.read(1048576)
-
-                      if not chunk:
-                          break
-
-                      digest.update(chunk)
-
-              size_mb = (
-                  destination.stat().st_size
-                  / 1024 / 1024
-              )
-
-              print(
-                  f"APK: {filename} | "
-                  f"Size: {size_mb:.2f} MB"
-              )
-
-              checksums.append(
-                  digest.hexdigest()
-                  + "  "
-                  + filename
-              )
-
-          (output / "SHA256SUMS.txt").write_text(
-              "\n".join(checksums),
-              encoding="utf-8"
-          )
-
-          with open(
-              os.environ["GITHUB_STEP_SUMMARY"],
-              "a",
-              encoding="utf-8"
-          ) as summary:
-
-              summary.write(
-                  "\n## APK Compilation Successful\n\n"
-              )
-
-              summary.write(
-                  f"Generated APK files: {len(apks)}\n\n"
-              )
-
-              summary.write(
-                  "Download the RoomStage APK artifact below.\n"
-              )
-
-              summary.write(
-                  "Build type: Debug. "
-                  "Physical device verification not performed.\n"
-              )
-
-          PYTHON
-
-      # =====================================================
-      # 13 - UPLOAD APK
-      # =====================================================
-
-      - name: Download RoomStage APK
-        uses: actions/upload-artifact@v4
+      - name: Install Java 17
+        uses: actions/setup-java@v4
         with:
-          name: RoomStage-APK-${{ github.run_number }}
-          path: ultra-output/apk/
-          if-no-files-found: error
-          retention-days: 30
+          distribution: temurin
+          java-version: "17"
 
       # =====================================================
-      # 14 - GENERATE FINAL STATUS
+      # GRADLE FALLBACK
       # =====================================================
 
-      - name: Generate build status report
-        if: always()
-        shell: bash
-        env:
-          TEST_RESULT: ${{ steps.tests.outcome }}
-          BUILD_RESULT: ${{ steps.compile.outcome }}
-        run: |
-          mkdir -p ultra-output/reports
-
-          {
-            echo "ROOMSTAGE ULTRA BUILD STATUS"
-            echo "============================"
-            echo ""
-            echo "Repository: $GITHUB_REPOSITORY"
-            echo "Commit: $GITHUB_SHA"
-            echo "Build number: $GITHUB_RUN_NUMBER"
-            echo "Unit test step: $TEST_RESULT"
-            echo "Compilation step: $BUILD_RESULT"
-            echo ""
-            echo "Device testing: NOT PERFORMED"
-            echo "Acoustic testing: NOT PERFORMED"
-            echo "DSP modifications: NONE"
-            echo "Build profile: DEBUG"
-          } | tee ultra-output/reports/BUILD-STATUS.txt
-
-          {
-            echo ""
-            echo "## Build Results"
-            echo ""
-            echo "| Check | Result |"
-            echo "|---|---|"
-            echo "| Unit test step | $TEST_RESULT |"
-            echo "| APK compilation | $BUILD_RESULT |"
-            echo "| Device verification | Not performed |"
-            echo "| DSP modifications | None |"
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      # =====================================================
-      # 15 - UPLOAD REPORTS EVEN WHEN BUILD FAILS
-      # =====================================================
-
-      - name: Download Engine Analysis and Build Reports
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Install fallback Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          name: RoomStage-Engine-Reports-${{ github.run_number }}
-          path: ultra-output/reports/
-          if-no-files-found: warn
-          retention-days: 30
+          gradle-version: "8.13"
+
+      # =====================================================
+      # AUTOMATIC PROJECT RECOVERY
+      # =====================================================
+
+      - name: Detect Android background: 
