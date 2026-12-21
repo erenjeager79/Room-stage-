@@ -1,0 +1,1636 @@
+name: RoomStage Cinema Ultra 0.6.0 RC
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/roomstage-ultra-060.yml"
+      - "ultra/UltraDSP.java"
+      - "ultra/UltraPanel.java"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: roomstage-ultra-060-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Ultra P4-P9 Complete APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+
+    env:
+      J: source/app/src/main/java/in/roomstage/cinema
+      A: source/app/src/main/assets
+
+    steps:
+
+      - name: 01 Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+
+      - name: 02 Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 03 Initialize Ultra 0.6.0
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p out/apk
+          mkdir -p out/reports
+          mkdir -p out/source
+          mkdir -p work
+          mkdir -p bench/classes
+
+          test -f ultra/UltraDSP.java
+          test -f ultra/UltraPanel.java
+
+          test -f "$J/ShellStream.java"
+          test -f "$J/MasterDynamics.java"
+          test -f "$J/BinauralEnhanced.java"
+
+          test -f "$A/sadie-d1-grid.bin"
+
+          git rev-parse HEAD \
+            > out/reports/SOURCE-COMMIT.txt
+
+          sha256sum "$A/sadie-d1-grid.bin" \
+            > out/reports/HRTF.sha256
+
+          echo "# RoomStage Cinema Ultra 0.6.0 RC" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "P4-P9 experimental integration build" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 04 Automatically retrieve successful P3.1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import json
+          import pathlib
+          import subprocess
+
+          repo=os.environ["GITHUB_REPOSITORY"]
+          branch=os.environ["GITHUB_REF_NAME"]
+
+          def api(path):
+              return json.loads(
+                  subprocess.check_output(
+                      ["gh","api",path],
+                      text=True
+                  )
+              )
+
+          runs=api(
+              f"repos/{repo}/actions/workflows/"
+              "roomstage-ultra-p31.yml/runs"
+              "?status=success&per_page=50"
+          )["workflow_runs"]
+
+          found=None
+
+          for run in runs:
+
+              if run.get("head_branch")!=branch:
+                  continue
+
+              if run.get("event") not in (
+                  "push","workflow_dispatch"
+              ):
+                  continue
+
+              if run.get("path")!=(
+                  ".github/workflows/"
+                  "roomstage-ultra-p31.yml"
+              ):
+                  continue
+
+              if (
+                  run.get("head_repository") or {}
+              ).get("full_name")!=repo:
+                  continue
+
+              sha=run["head_sha"]
+
+              result=subprocess.run(
+                  [
+                      "git","merge-base",
+                      "--is-ancestor",sha,"HEAD"
+                  ]
+              )
+
+              if result.returncode:
+                  continue
+
+              artifacts=api(
+                  f"repos/{repo}/actions/runs/"
+                  f"{run['id']}/artifacts?per_page=100"
+              )["artifacts"]
+
+              for artifact in artifacts:
+
+                  if (
+                      artifact["name"]
+                      =="RoomStage-Ultra-P31-Patch-and-Reports"
+                      and not artifact["expired"]
+                  ):
+
+                      found={
+                          "id":artifact["id"],
+                          "run":run["id"],
+                          "sha":sha,
+                          "url":run["html_url"]
+                      }
+
+                      break
+
+              if found:
+                  break
+
+          if not found:
+              raise SystemExit(
+                  "P3.1 artifact unavailable. "
+                  "Rerun the successful P3.1 workflow "
+                  "then rerun this workflow."
+              )
+
+          pathlib.Path(
+              "work/p31.json"
+          ).write_text(
+              json.dumps(found,indent=2)
+          )
+
+          print(json.dumps(found,indent=2))
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],"a"
+          ) as f:
+
+              f.write(
+                  "\n## Previous build dependency\n\n"
+              )
+
+              f.write(
+                  f"P3.1 run [{found['run']}]"
+                  f"({found['url']})\n\n"
+              )
+          PY
+
+          ID=$(python3 -c \
+            'import json;print(json.load(open("work/p31.json"))["id"])')
+
+          gh api \
+            "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" \
+            > work/p31.zip
+
+          test -s work/p31.zip
+
+      - name: 05 Restore P2 and P3.1 processing
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import json
+          import pathlib
+          import zipfile
+          import subprocess
+
+          j=pathlib.Path(os.environ["J"])
+
+          info=json.loads(
+              pathlib.Path("work/p31.json").read_text()
+          )
+
+          sha=info["sha"]
+
+          wanted={
+              "MasterDynamics.java":"ULTRA_LOOKAHEAD_P2",
+              "ShellStream.java":"ULTRA_SPATIAL_SYNC_P3"
+          }
+
+          with zipfile.ZipFile("work/p31.zip") as z:
+
+              for name,marker in wanted.items():
+
+                  path=j/name
+
+                  original=subprocess.check_output(
+                      [
+                          "git","show",
+                          f"{sha}:{path.as_posix()}"
+                      ]
+                  )
+
+                  if original!=path.read_bytes():
+                      raise SystemExit(
+                          f"{name} changed since P3.1. "
+                          "Rebuild P3.1 first."
+                      )
+
+                  files=[
+                      f for f in z.infolist()
+                      if (
+                          pathlib.PurePosixPath(
+                              f.filename
+                          ).name==name
+                          and f.file_size<500000
+                      )
+                  ]
+
+                  if len(files)!=1:
+                      raise SystemExit(
+                          "Cannot identify "+name
+                      )
+
+                  content=z.read(
+                      files[0]
+                  ).decode("utf-8")
+
+                  if marker not in content:
+                      raise SystemExit(
+                          "Missing marker "+marker
+                      )
+
+                  if (
+                      "package in.roomstage.cinema;"
+                      not in content
+                  ):
+                      raise SystemExit(
+                          "Unexpected Java package"
+                      )
+
+                  path.write_text(content)
+
+                  print("RESTORED:",name)
+          PY
+
+          cp ultra/UltraDSP.java "$J/UltraDSP.java"
+          cp ultra/UltraPanel.java "$J/UltraPanel.java"
+
+          echo "- P2 limiter imported" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- P3.1 synchronization imported" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 06 Integrate Ultra processing and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import re
+          import pathlib
+
+          j=pathlib.Path(os.environ["J"])
+
+          def read(name):
+              return (j/name).read_text()
+
+          def write(name,text):
+              (j/name).write_text(text)
+
+          def replace(text,old,new,label):
+
+              count=text.count(old)
+
+              if count!=1:
+
+                  raise SystemExit(
+                      f"{label}: expected one anchor, "
+                      f"found {count}"
+                  )
+
+              print("PASS:",label)
+
+              return text.replace(old,new,1)
+
+          # ----------------------------------------
+          # BinauralEnhanced processor integration.
+          # ----------------------------------------
+
+          src=read("BinauralEnhanced.java")
+
+          processor=re.search(
+              r'\bclass\s+Processor\s*\{',
+              src
+          )
+
+          if not processor:
+              raise SystemExit(
+                  "Cannot locate enhanced Processor"
+              )
+
+          pos=processor.end()
+
+          extension="""
+
+            // ROOMSTAGE_ULTRA_060
+            private final UltraDSP ultra060 =
+                new UltraDSP();
+
+            public void ultraRender(
+                float[] input,
+                float[] output) {
+
+              float savedOffset=ambienceGainDb;
+
+              ambienceGainDb=ultra060.analyze(
+                  input,
+                  ambienceEnabled,
+                  savedOffset);
+
+              try {
+
+                process(input,output);
+
+              } finally {
+
+                ambienceGainDb=savedOffset;
+              }
+            }
+
+          """
+
+          src=src[:pos]+extension+src[pos:]
+
+          dynamics=re.compile(
+              r'\bdynamics\.process\(\s*'
+              r'output\s*,\s*0\s*,\s*B\s*,'
+          )
+
+          matches=list(dynamics.finditer(src))
+
+          if len(matches)!=1:
+
+              print("Dynamics call locations:")
+
+              for line in src.splitlines():
+
+                  if "dynamics.process" in line:
+                      print(line)
+
+              raise SystemExit(
+                  "Expected one enhanced dynamics call"
+              )
+
+          src=dynamics.sub(
+              "dynamics.process("
+              "ultra060.finish(output),0,B,",
+              src,
+              count=1
+          )
+
+          tail=src[pos:]
+
+          reset=re.search(
+              r'\bvoid\s+reset\s*\(\s*\)\s*\{',
+              tail
+          )
+
+          if not reset:
+              raise SystemExit(
+                  "Cannot locate Processor.reset()"
+              )
+
+          resetPos=pos+reset.end()
+
+          src=(
+              src[:resetPos]
+              +"\n    ultra060.reset();\n"
+              +src[resetPos:]
+          )
+
+          write("BinauralEnhanced.java",src)
+
+          print("Enhanced DSP connected.")
+
+          # ----------------------------------------
+          # Local playback
+          # ----------------------------------------
+
+          src=read("AudioEngine.java")
+
+          calls=len(re.findall(
+              r'\bdsp\.process\s*\(',src
+          ))
+
+          if calls<1:
+              raise SystemExit(
+                  "No local DSP calls found."
+              )
+
+          src=re.sub(
+              r'\bdsp\.process\s*\(',
+              "dsp.ultraRender(",
+              src
+          )
+
+          write("AudioEngine.java",src)
+
+          print("Local render calls:",calls)
+
+          # ----------------------------------------
+          # System-wide playback
+          # ----------------------------------------
+
+          src=read("ShellStream.java")
+
+          src=replace(
+              src,
+              "dsp.process(in,out);",
+              "dsp.ultraRender(in,out);",
+              "System-wide Ultra render"
+          )
+
+          src=replace(
+              src,
+              "String ambience=data.readString();",
+              "String ambience=data.readString();"
+              "String ultraConfig=data.dataAvail()>0"
+              "?data.readString():null;",
+              "Read initial Ultra settings"
+          )
+
+          src=replace(
+              src,
+              "try{start(target,uid,config,owner,fd,"
+              "dynamics,dialogue,ambience);}",
+
+              "try{UltraDSP.configure(ultraConfig);"
+              "start(target,uid,config,owner,fd,"
+              "dynamics,dialogue,ambience);}",
+
+              "Apply initial Ultra settings"
+          )
+
+          src=replace(
+              src,
+
+              "else if(code==StreamProtocol.STOP)",
+
+              """
+              else if(code==StreamProtocol.ULTRA060){
+
+                String encoded=data.readString();
+
+                if(encoded!=null && encoded.length()<=512)
+                    UltraDSP.configure(encoded);
+              }
+
+              else if(code==StreamProtocol.STOP)""",
+
+              "Ultra live settings transaction"
+          )
+
+          src=replace(
+              src,
+
+              'b.putBoolean("ultraSpatialSync",true);',
+
+              'b.putBoolean("ultraSpatialSync",true);'
+              'b.putBoolean("ultra060",true);',
+
+              "Ultra diagnostics flag"
+          )
+
+          write("ShellStream.java",src)
+
+          # ----------------------------------------
+          # IPC protocol
+          # ----------------------------------------
+
+          src=read("StreamProtocol.java")
+
+          src=replace(
+              src,
+
+              "public final class StreamProtocol {",
+
+              """public final class StreamProtocol {
+
+           public static final int ULTRA060=11;
+
+           public static volatile String ultraInitial=
+               UltraDSP.Options.defaults().encode();
+          """,
+
+              "Ultra protocol transaction"
+          )
+
+          src=replace(
+              src,
+
+              "p.writeString(ambience);}",
+
+              "p.writeString(ambience);"
+              "p.writeString(ultraInitial);}",
+
+              "Initial Ultra IPC payload"
+          )
+
+          src=replace(
+              src,
+
+              "code==AMBIENCE||code==HEAD)",
+
+              "code==AMBIENCE||code==HEAD"
+              "||code==ULTRA060)",
+
+              "Live Ultra IPC payload"
+          )
+
+          write("StreamProtocol.java",src)
+
+          # ----------------------------------------
+          # Foreground service
+          # ----------------------------------------
+
+          src=read("StreamService.java")
+
+          src=replace(
+              src,
+
+              "private boolean closed=false,",
+
+              "private boolean ultraQueued=false;"
+              "private boolean closed=false,",
+
+              "Ultra settings debounce"
+          )
+
+          src=replace(
+              src,
+
+              "Bundle result;try(ParcelFileDescriptor pfd=",
+
+              """
+              StreamProtocol.ultraInitial=prefs.getString(
+                  "ultra060",
+                  UltraDSP.Options.defaults().encode());
+
+              Bundle result;try(ParcelFileDescriptor pfd=""",
+
+              "Load Ultra settings before capture"
+          )
+
+          src=replace(
+              src,
+
+              'if("dialogue".equals(key)&&!closed)',
+
+              """
+              if("ultra060".equals(key)&&!closed){
+
+                if(ultraQueued)return;
+
+                ultraQueued=true;
+
+                main.postDelayed(()->{
+
+                  ultraQueued=false;
+
+                  if(remote==null||closed)return;
+
+                  String encoded=prefs.getString(
+                      "ultra060",
+                      UltraDSP.Options.defaults().encode());
+
+                  IBinder binder=remote;
+
+                  io.execute(()->{
+
+                    try{
+
+                      StreamProtocol.call(
+                          binder,
+                          StreamProtocol.ULTRA060,
+                          null,
+                          0,
+                          encoded,
+                          null,
+                          null);
+
+                    }catch(Throwable e){
+
+                      main.post(()->fail(describe(e)));
+                    }
+                  });
+
+                },50);
+
+                return;
+              }
+
+              if("dialogue".equals(key)&&!closed)""",
+
+              "Live Ultra preference synchronization"
+          )
+
+          src=replace(
+              src,
+
+              '.processNameSuffix("stream_audio").version(15)',
+
+              '.processNameSuffix("stream_audio").version(16)',
+
+              "Refresh Shizuku helper version"
+          )
+
+          write("StreamService.java",src)
+
+          # ----------------------------------------
+          # Main Activity UI
+          # ----------------------------------------
+
+          src=read("MainActivity.java")
+
+          activity=re.compile(
+              r'super\s*\.\s*onCreate'
+              r'\s*\(\s*\w+\s*\)\s*;'
+          )
+
+          found=list(activity.finditer(src))
+
+          if len(found)!=1:
+
+              print("MainActivity onCreate references:")
+
+              for line in src.splitlines():
+
+                  if "onCreate" in line:
+                      print(line[:400])
+
+              raise SystemExit(
+                  "Expected one MainActivity super.onCreate"
+              )
+
+          location=found[0].end()
+
+          src=(
+              src[:location]
+              +"\n  UltraPanel.install(this);\n"
+              +src[location:]
+          )
+
+          write("MainActivity.java",src)
+
+          # ----------------------------------------
+          # Experimental version name
+          # ----------------------------------------
+
+          gradle=pathlib.Path(
+              "source/app/build.gradle"
+          )
+
+          g=gradle.read_text()
+
+          g+="\n\n"
+          g+="// RoomStage Ultra experimental candidate\n"
+          g+='android.defaultConfig.versionName = "0.6.0-rc1"\n'
+
+          gradle.write_text(g)
+
+          print("Ultra 0.6.0 integration complete.")
+          PY
+
+      - name: 07 Automatic source formatting repair
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git add -N "$J/UltraDSP.java"
+          git add -N "$J/UltraPanel.java"
+
+          python3 <<'PY'
+          import re
+          import pathlib
+          import subprocess
+
+          files=subprocess.check_output(
+              ["git","diff","--name-only"],
+              text=True
+          ).splitlines()
+
+          total=0
+
+          for filename in files:
+
+              if not filename.endswith(
+                  (".java",".gradle")
+              ):
+                  raise SystemExit(
+                      "Unexpected changed file: "+filename
+                  )
+
+              path=pathlib.Path(filename)
+
+              diff=subprocess.check_output(
+                  [
+                      "git","diff",
+                      "--unified=0","--",filename
+                  ],
+                  text=True
+              )
+
+              lines=path.read_bytes().splitlines(
+                  keepends=True
+              )
+
+              for hunk in re.finditer(
+                  r"^@@ -\d+(?:,\d+)? "
+                  r"\+(\d+)(?:,(\d+))? @@",
+                  diff,
+                  re.MULTILINE
+              ):
+
+                  start=int(hunk.group(1))-1
+                  count=int(hunk.group(2) or 1)
+
+                  for i in range(start,start+count):
+
+                      old=lines[i]
+
+                      new=re.sub(
+                          rb"[ \t]+(?=\r?\n$|\Z)",
+                          b"",
+                          old
+                      )
+
+                      if old!=new:
+
+                          lines[i]=new
+                          total+=1
+
+              path.write_bytes(b"".join(lines))
+
+          print("Whitespace repairs:",total)
+          PY
+
+          git diff --check
+
+          echo "- Formatting verification: PASS" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 08 Verify integration and protected routing
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import pathlib
+          import subprocess
+
+          j=pathlib.Path(os.environ["J"])
+
+          def read(name):
+
+              return (j/name).read_text()
+
+          report=[
+              "",
+              "## Ultra 0.6.0 integration",
+              "",
+              "| Check | Result |",
+              "|---|---|"
+          ]
+
+          def check(name,value):
+
+              if not value:
+                  raise SystemExit("FAILED: "+name)
+
+              print("PASS:",name)
+
+              report.append(
+                  f"| {name} | PASS |"
+              )
+
+          check(
+              "P2 lookahead limiter",
+              "ULTRA_LOOKAHEAD_P2"
+              in read("MasterDynamics.java")
+          )
+
+          check(
+              "P3 spatial synchronization",
+              "ULTRA_SPATIAL_SYNC_P3"
+              in read("ShellStream.java")
+          )
+
+          check(
+              "P4 frequency analysis",
+              "private float diffuse("
+              in read("UltraDSP.java")
+          )
+
+          check(
+              "P5 dialogue dynamics",
+              "desiredDialogue"
+              in read("UltraDSP.java")
+          )
+
+          check(
+              "P6 HRTF diagnostic",
+              "runAudit()"
+              in read("UltraPanel.java")
+          )
+
+          check(
+              "P7 parametric EQ",
+              "class Biquad"
+              in read("UltraDSP.java")
+          )
+
+          check(
+              "P8 early reflections",
+              "SIDE_DELAY"
+              in read("UltraDSP.java")
+          )
+
+          check(
+              "P9 interactive room",
+              "class RoomPreview"
+              in read("UltraPanel.java")
+          )
+
+          check(
+              "Local playback integration",
+              "dsp.ultraRender("
+              in read("AudioEngine.java")
+          )
+
+          check(
+              "System-wide playback integration",
+              "dsp.ultraRender(in,out)"
+              in read("ShellStream.java")
+          )
+
+          check(
+              "Master limiter remains after Ultra DSP",
+              "dynamics.process(ultra060.finish(output)"
+              in read("BinauralEnhanced.java")
+          )
+
+          check(
+              "Ultra UI installed",
+              "UltraPanel.install(this)"
+              in read("MainActivity.java")
+          )
+
+          check(
+              "Live Ultra settings integration",
+              "StreamProtocol.ULTRA060"
+              in read("StreamService.java")
+          )
+
+          shell=read("ShellStream.java")
+
+          original=subprocess.check_output(
+              [
+                  "git","show",
+                  "HEAD:"+str(j/"ShellStream.java")
+              ],
+              text=True
+          )
+
+          def section(text,a,b):
+
+              start=text.index(a)
+
+              end=text.index(b,start)
+
+              return text[start:end]
+
+          protected=[
+              (
+                  "Audio routing construction unchanged",
+                  "AudioTrack.Builder tb=",
+                  "private void pump(Session s)"
+              ),
+              (
+                  "Stop and cleanup unchanged",
+                  "private void pauseTarget(Session s)",
+                  "private String device("
+              ),
+              (
+                  "Silence test preserved",
+                  "boolean test=SystemClock.elapsedRealtime()",
+                  "private static float db("
+              )
+          ]
+
+          for label,a,b in protected:
+
+              check(
+                  label,
+                  section(original,a,b)
+                  ==section(shell,a,b)
+              )
+
+          changed=set(
+              subprocess.check_output(
+                  ["git","diff","--name-only"],
+                  text=True
+              ).splitlines()
+          )
+
+          allowed={
+              str(j/name)
+              for name in [
+                  "MasterDynamics.java",
+                  "ShellStream.java",
+                  "BinauralEnhanced.java",
+                  "AudioEngine.java",
+                  "StreamProtocol.java",
+                  "StreamService.java",
+                  "MainActivity.java",
+                  "UltraDSP.java",
+                  "UltraPanel.java"
+              ]
+          }
+
+          allowed.add("source/app/build.gradle")
+
+          check(
+              "Only intended source files changed",
+              changed==allowed
+          )
+
+          text="\n".join(report)+"\n"
+
+          pathlib.Path(
+              "out/reports/INTEGRATION.md"
+          ).write_text(text)
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],"a"
+          ) as f:
+              f.write(text)
+          PY
+
+          sha256sum -c out/reports/HRTF.sha256
+
+      - name: 09 Benchmark Ultra DSP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cat > bench/UltraBenchmark.java <<'JAVA'
+          package in.roomstage.cinema;
+
+          import java.util.Locale;
+          import java.util.Random;
+          import java.util.Arrays;
+
+          public final class UltraBenchmark {
+
+            static final int BLOCK=256;
+
+            static void require(
+                boolean ok,String message) {
+
+              if(!ok)
+                throw new AssertionError(message);
+            }
+
+            static double peak(float[] a){
+
+              double p=0;
+
+              for(float x:a){
+
+                require(
+                    Float.isFinite(x),
+                    "Nonfinite DSP output");
+
+                p=Math.max(p,Math.abs(x));
+              }
+
+              return p;
+            }
+
+            public static void main(String[] args){
+
+              Locale.setDefault(Locale.US);
+
+              Random random=new Random(6060);
+
+              float[] x=new float[512];
+
+              UltraDSP dsp=new UltraDSP();
+
+              UltraDSP.options=
+                  UltraDSP.Options.defaults();
+
+              double bypassError=0;
+
+              for(int k=0;k<100;k++){
+
+                for(int i=0;i<x.length;i++)
+
+                  x[i]=random.nextFloat()*2-1;
+
+                float[] old=x.clone();
+
+                float offset=dsp.analyze(
+                    x,true,1f);
+
+                dsp.finish(x);
+
+                require(
+                    offset==1f,
+                    "Default ambience offset changed");
+
+                for(int i=0;i<x.length;i++)
+
+                  bypassError=Math.max(
+                      bypassError,
+                      Math.abs(x[i]-old[i]));
+              }
+
+              require(
+                  bypassError==0,
+                  "Default DSP bypass is not transparent");
+
+              UltraDSP.options=new UltraDSP.Options(
+                  true,true,false,false,
+                  1f,1f,0f,new float[5]);
+
+              dsp.reset();
+
+              for(int k=0;k<600;k++){
+
+                for(int i=0;i<BLOCK;i++){
+
+                  float s=(float)(
+                      .15*Math.sin(
+                          2*Math.PI*1000*
+                          (k*BLOCK+i)/48000.0));
+
+                  x[2*i]=s;
+                  x[2*i+1]=s;
+                }
+
+                dsp.analyze(x,true,0f);
+
+                dsp.finish(x);
+              }
+
+              float center=dsp.centerConfidence();
+
+              float centeredSpatial=
+                  dsp.spatialAdjustmentDb();
+
+              require(
+                  center>.75f,
+                  "Centered signal detection failed");
+
+              require(
+                  centeredSpatial<=.001f,
+                  "Unexpected center surround boost");
+
+              dsp.reset();
+
+              for(int k=0;k<600;k++){
+
+                for(int i=0;i<x.length;i++)
+
+                  x[i]=(random.nextFloat()-.5f)*.5f;
+
+                dsp.analyze(x,true,0f);
+
+                dsp.finish(x);
+              }
+
+              float diffuse=
+                  dsp.spatialAdjustmentDb();
+
+              require(
+                  diffuse>0f&&diffuse<=.901f,
+                  "Diffuse steering out of bounds");
+
+              dsp.reset();
+
+              for(int k=0;k<300;k++){
+
+                for(int i=0;i<BLOCK;i++){
+
+                  x[2*i]=(random.nextFloat()-.5f)*.5f;
+                  x[2*i+1]=0f;
+                }
+
+                dsp.analyze(x,true,0f);
+
+                dsp.finish(x);
+              }
+
+              float hardPan=
+                  dsp.spatialAdjustmentDb();
+
+              require(
+                  Math.abs(hardPan)<.001f,
+                  "Hard-panned source boosted");
+
+              UltraDSP.options=new UltraDSP.Options(
+                  true,true,true,true,
+                  1f,1f,1f,
+                  new float[]{6f,-6f,3f,-3f,6f});
+
+              MasterDynamics.Settings settings=
+                  new MasterDynamics.Settings(
+                      true,false,1f,0f);
+
+              MasterDynamics limiter=
+                  new MasterDynamics(
+                      48000,2,settings);
+
+              require(
+                  limiter.ultraLatencyFrames()==96,
+                  "P2 latency regression");
+
+              double max=0;
+
+              long start=System.nanoTime();
+
+              for(int k=0;k<4000;k++){
+
+                for(int i=0;i<x.length;i++)
+
+                  x[i]=(
+                      random.nextFloat()*2f-1f)*4f;
+
+                float offset=dsp.analyze(
+                    x,true,1f);
+
+                require(
+                    offset>=-2f&&offset<=3f,
+                    "Steering offset exceeds bounds");
+
+                dsp.finish(x);
+
+                peak(x);
+
+                limiter.process(
+                    x,0,BLOCK,1f,settings);
+
+                max=Math.max(max,peak(x));
+              }
+
+              long elapsed=System.nanoTime()-start;
+
+              require(
+                  max<=.94401,
+                  "Limiter ceiling exceeded");
+
+              require(
+                  max>.01,
+                  "Unexpected silent processing");
+
+              dsp.reset();
+
+              limiter.reset();
+
+              Arrays.fill(x,0f);
+
+              dsp.analyze(x,true,0f);
+
+              dsp.finish(x);
+
+              limiter.process(
+                  x,0,BLOCK,1f,settings);
+
+              double reset=peak(x);
+
+              require(
+                  reset<1e-6,
+                  "Reset residual detected");
+
+              System.out.println(
+                  "\n## Ultra DSP benchmark\n");
+
+              System.out.println(
+                  "| Test | Result |");
+
+              System.out.println(
+                  "|---|---|");
+
+              System.out.printf(
+                  "| Disabled DSP error | %.9f |%n",
+                  bypassError);
+
+              System.out.printf(
+                  "| Center confidence | %.4f |%n",
+                  center);
+
+              System.out.printf(
+                  "| Centered spatial offset | %.4f dB |%n",
+                  centeredSpatial);
+
+              System.out.printf(
+                  "| Diffuse spatial offset | %.4f dB |%n",
+                  diffuse);
+
+              System.out.printf(
+                  "| Hard-pan offset | %.4f dB |%n",
+                  hardPan);
+
+              System.out.printf(
+                  "| Maximum limited sample | %.6f |%n",
+                  max);
+
+              System.out.printf(
+                  "| Reset residual | %.9f |%n",
+                  reset);
+
+              System.out.println(
+                  "| Limiter delay | 96 frames / 2 ms |");
+
+              System.out.println(
+                  "| Stress-test frames | 1024000 |");
+
+              System.out.printf(
+                  "| Host stress-test time | %.2f ms |%n",
+                  elapsed/1e6);
+
+              System.out.println(
+                  "\nHost benchmark only. "
+                  +"Not Android device performance.\n");
+            }
+          }
+          JAVA
+
+          javac -encoding UTF-8 \
+            -d bench/classes \
+            "$J/UltraDSP.java" \
+            "$J/MasterDynamics.java" \
+            bench/UltraBenchmark.java
+
+          java -cp bench/classes \
+            in.roomstage.cinema.UltraBenchmark \
+            | tee out/reports/ULTRA-BENCHMARK.md
+
+          cat out/reports/ULTRA-BENCHMARK.md \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 10 Export cumulative source code
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git diff --check
+
+          git diff --binary \
+            > out/source/RoomStage-Ultra-060.patch
+
+          test -s out/source/RoomStage-Ultra-060.patch
+
+          git diff --stat \
+            | tee out/reports/SOURCE-CHANGES.txt
+
+          mkdir -p out/source/java
+
+          for FILE in \
+            MasterDynamics \
+            ShellStream \
+            BinauralEnhanced \
+            AudioEngine \
+            StreamService \
+            StreamProtocol \
+            MainActivity \
+            UltraDSP \
+            UltraPanel
+          do
+
+            cp "$J/$FILE.java" \
+              out/source/java/
+
+          done
+
+          cp source/app/build.gradle \
+            out/source/build.gradle
+
+          cp work/p31.json \
+            out/reports/P31-DEPENDENCY.json
+
+          sha256sum out/source/java/*.java \
+            > out/reports/SOURCE-HASHES.txt
+
+      - name: 11 Install Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: 12 Compile RoomStage Cinema Ultra APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd source
+
+          gradle :app:assembleDebug \
+            --no-daemon \
+            --console=plain \
+            --stacktrace \
+            2>&1 | tee ../out/reports/BUILD-LOG.txt
+
+      - name: 13 Verify packaged HRTF and licenses
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import pathlib
+          import hashlib
+          import shutil
+          import zipfile
+
+          root=pathlib.Path(
+              "source/app/build/outputs/apk"
+          )
+
+          assets=pathlib.Path(os.environ["A"])
+
+          apks=sorted(
+              p for p in root.rglob("*.apk")
+              if "debug" in str(p).lower()
+              and "androidtest" not in str(p).lower()
+          )
+
+          if not apks:
+              raise SystemExit("No APK generated.")
+
+          required=[
+              "sadie-d1-grid.bin",
+              "HRTF-PROVENANCE.json",
+              "NOTICE.txt",
+              "LICENSE-APACHE-2.0.txt",
+              "SHIZUKU-LICENSE.txt",
+              "room.glb"
+          ]
+
+          report=[
+              "",
+              "## Ultra APK verification",
+              "",
+              "| Check | Result |",
+              "|---|---|"
+          ]
+
+          for i,apk in enumerate(apks,1):
+
+              with zipfile.ZipFile(apk) as z:
+
+                  names=set(z.namelist())
+
+                  for name in required:
+
+                      source=assets/name
+
+                      embedded="assets/"+name
+
+                      if embedded not in names:
+                          raise SystemExit(
+                              "Missing asset: "+embedded
+                          )
+
+                      if z.read(embedded)!=source.read_bytes():
+                          raise SystemExit(
+                              "Modified asset: "+name
+                          )
+
+                  if "AndroidManifest.xml" not in names:
+                      raise SystemExit(
+                          "Manifest missing"
+                      )
+
+                  dex=[
+                      name for name in names
+                      if name.startswith("classes")
+                      and name.endswith(".dex")
+                  ]
+
+                  if not dex:
+                      raise SystemExit("DEX missing")
+
+                  descriptors=[
+                      b"Lin/roomstage/cinema/UltraDSP;",
+                      b"Lin/roomstage/cinema/UltraPanel;"
+                  ]
+
+                  for descriptor in descriptors:
+
+                      if not any(
+                          descriptor in z.read(d)
+                          for d in dex
+                      ):
+                          raise SystemExit(
+                              "Missing Ultra class: "
+                              +descriptor.decode()
+                          )
+
+              output=pathlib.Path(
+                  "out/apk/"
+                  f"RoomStage-Cinema-Ultra-0.6.0-RC1-{i}.apk"
+              )
+
+              shutil.copy2(apk,output)
+
+              sha=hashlib.sha256(
+                  output.read_bytes()
+              ).hexdigest()
+
+              size=output.stat().st_size/(1024*1024)
+
+              pathlib.Path(
+                  str(output)+".sha256"
+              ).write_text(
+                  sha+"  "+output.name+"\n"
+              )
+
+              report.append(
+                  f"| APK | {output.name} |"
+              )
+
+              report.append(
+                  f"| Size | {size:.2f} MiB |"
+              )
+
+              report.append(
+                  "| Original HRTF measurements | PASS |"
+              )
+
+              report.append(
+                  "| Original room GLB | PASS |"
+              )
+
+              report.append(
+                  "| Licenses and provenance | PASS |"
+              )
+
+              report.append(
+                  "| Ultra DSP packaged | PASS |"
+              )
+
+              report.append(
+                  "| Ultra panel packaged | PASS |"
+              )
+
+          text="\n".join(report)+"\n"
+
+          print(text)
+
+          pathlib.Path(
+              "out/reports/APK-VERIFICATION.md"
+          ).write_text(text)
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],"a"
+          ) as f:
+
+              f.write(text)
+          PY
+
+          sha256sum -c out/reports/HRTF.sha256
+
+      - name: 14 Verify APK signing and version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SIGNER=$(find "$ANDROID_HOME/build-tools" \
+            -type f -name apksigner \
+            | sort -V | tail -n 1)
+
+          AAPT=$(find "$ANDROID_HOME/build-tools" \
+            -type f -name aapt \
+            | sort -V | tail -n 1)
+
+          test -n "$SIGNER"
+          test -n "$AAPT"
+
+          for APK in out/apk/*.apk; do
+
+            "$SIGNER" verify \
+              --verbose \
+              --print-certs \
+              "$APK" \
+              | tee -a out/reports/APK-SIGNATURE.txt
+
+            "$AAPT" dump badging "$APK" \
+              > out/reports/APK-BADGING.txt
+
+            head -n 5 out/reports/APK-BADGING.txt
+
+            grep -q "versionName='0.6.0-rc1" \
+              out/reports/APK-BADGING.txt
+
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- Debug APK signature: VERIFIED" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- Version: 0.6.0-rc1" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 15 Upload Ultra 0.6.0 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Cinema-Ultra-060-APK
+          path: out/apk/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: 16 Upload cumulative source and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Cinema-Ultra-060-Source-Reports
+          path: |
+            out/source/
+            out/reports/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 17 Final success summary
+        if: success()
+        shell: bash
+        run: |
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "## RoomStage Cinema Ultra 0.6.0 RC" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "**APK BUILD SUCCESSFUL**" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Component | Status |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "|---|---|" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P2 lookahead | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P3 spatial synchronization | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P4 frequency-aware steering | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P5 dialogue dynamics | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P6 HRTF diagnostic | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P7 five-band EQ | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P8 geometric reflections | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P9 interactive preview | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Physical Android testing | Pending |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Listening validation | Pending |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Download RoomStage-Cinema-Ultra-060-APK" \
+            >> "$GITHUB_STEP_SUMMARY"
