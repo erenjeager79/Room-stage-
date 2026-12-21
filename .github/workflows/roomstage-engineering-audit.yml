@@ -1,0 +1,585 @@
+name: RoomStage Complete Engineering Audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/roomstage-engineering-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Original renderer and Ultra integration audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout original repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - name: Analyze source and generate small reports
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p audit
+
+          python3 <<'PY'
+          import pathlib
+          import os
+          import re
+          import hashlib
+          import subprocess
+
+          root=pathlib.Path(
+              "source/app/src/main/java/in/roomstage/cinema"
+          )
+
+          out=pathlib.Path("audit")
+
+          if not root.is_dir():
+              raise SystemExit("Java directory missing")
+
+          summary=[]
+
+          summary.append(
+              "# RoomStage Cinema engineering audit"
+          )
+
+          summary.append(
+              "\nRead-only source inspection. "
+              "No audio or app changes applied.\n"
+          )
+
+          def source(name):
+
+              p=root/name
+
+              if not p.exists():
+
+                  print("Missing:",name)
+
+                  return ""
+
+              return p.read_text(
+                  encoding="utf-8",
+                  errors="replace"
+              )
+
+          def digest(p):
+
+              return hashlib.sha256(
+                  p.read_bytes()
+              ).hexdigest()
+
+          names=[
+              "RoomView.java",
+              "Scene.java",
+              "StickyRoomHost.java",
+              "MainActivity.java",
+              "Binaural.java",
+              "BinauralEnhanced.java",
+              "MasterDynamics.java",
+              "AudioEngine.java",
+              "ShellStream.java",
+              "StreamService.java",
+              "StreamProtocol.java",
+              "AmbienceSteerer.java",
+              "DialogueClarity.java",
+              "HeadTracker.java"
+          ]
+
+          inventory=[
+              "## Source inventory",
+              "",
+              "| File | Lines | Bytes |",
+              "|---|---:|---:|"
+          ]
+
+          hashes=[]
+
+          for name in names:
+
+              p=root/name
+
+              if not p.exists():
+
+                  inventory.append(
+                      f"| {name} | Missing | - |"
+                  )
+
+                  continue
+
+              text=source(name)
+
+              inventory.append(
+                  f"| {name} | "
+                  f"{len(text.splitlines())} | "
+                  f"{p.stat().st_size} |"
+              )
+
+              hashes.append(
+                  digest(p)+"  "+str(p)
+              )
+
+          summary.extend(inventory)
+
+          (out/"SOURCE-HASHES.txt").write_text(
+              "\n".join(hashes)
+          )
+
+          def extract(name,patterns,context=0):
+
+              text=source(name)
+
+              lines=text.splitlines()
+
+              selected=set()
+
+              for i,line in enumerate(lines):
+
+                  if any(
+                      re.search(p,line,re.I)
+                      for p in patterns
+                  ):
+
+                      for k in range(
+                          max(0,i-context),
+                          min(len(lines),i+context+1)
+                      ):
+
+                          selected.add(k)
+
+              result=[]
+
+              for i in sorted(selected):
+
+                  result.append(
+                      f"{i+1}: {lines[i]}"
+                  )
+
+              return "\n".join(result)
+
+          def report(number,title,text,limit=3500):
+
+              filename=(
+                  f"{number:02d}-"
+                  +re.sub(
+                      r"[^A-Za-z0-9]+",
+                      "-",
+                      title
+                  )
+                  +".txt"
+              )
+
+              (out/filename).write_text(text)
+
+              summary.append(
+                  f"\n## REPORT {number}: {title}\n"
+              )
+
+              if not text.strip():
+
+                  summary.append(
+                      "No matching source lines found."
+                  )
+
+                  return
+
+              short=text[:limit]
+
+              summary.append("```java")
+              summary.append(short)
+              summary.append("```")
+
+              if len(text)>limit:
+
+                  summary.append(
+                      f"Showing {limit} of "
+                      f"{len(text)} characters. "
+                      "Full extracted report saved."
+                  )
+
+          report(
+              1,
+              "Main room animation scheduler",
+              extract(
+                  "RoomView.java",
+                  [
+                      r"onDraw",
+                      r"dispatchDraw",
+                      r"postInvalidate",
+                      r"invalidate\(",
+                      r"Choreographer",
+                      r"postFrameCallback",
+                      r"postDelayed",
+                      r"ValueAnimator",
+                      r"Animator",
+                      r"frameTime",
+                      r"elapsedRealtime",
+                      r"nanoTime",
+                      r"renderLoop",
+                      r"requestRender"
+                  ]
+              ),
+              3500
+          )
+
+          report(
+              2,
+              "Particles sound waves and active visuals",
+              extract(
+                  "RoomView.java",
+                  [
+                      r"particle",
+                      r"wave",
+                      r"pulse",
+                      r"hologram",
+                      r"glow",
+                      r"ripple",
+                      r"energy",
+                      r"amplitude",
+                      r"meter",
+                      r"visual",
+                      r"playing",
+                      r"playingNow",
+                      r"signal",
+                      r"spectrum",
+                      r"animation",
+                      r"animated",
+                      r"animate",
+                      r"phase"
+                  ]
+              ),
+              4000
+          )
+
+          report(
+              3,
+              "Room lifecycle and visibility",
+              extract(
+                  "RoomView.java",
+                  [
+                      r"onAttached",
+                      r"onDetached",
+                      r"onVisibility",
+                      r"onWindow",
+                      r"onResume",
+                      r"onPause",
+                      r"surfaceCreated",
+                      r"surfaceDestroyed",
+                      r"setVisibility",
+                      r"getVisibility",
+                      r"isShown",
+                      r"isAttached",
+                      r"setLayerType",
+                      r"hardwareAccelerated",
+                      r"setWillNotDraw"
+                  ]
+              ),
+              3000
+          )
+
+          report(
+              4,
+              "Speaker dragging and coordinate conversion",
+              extract(
+                  "RoomView.java",
+                  [
+                      r"onTouchEvent",
+                      r"MotionEvent",
+                      r"drag",
+                      r"project",
+                      r"unproject",
+                      r"camera",
+                      r"setPosition",
+                      r"hitTest",
+                      r"yaw",
+                      r"pitch",
+                      r"selected",
+                      r"listener",
+                      r"callback",
+                      r"changed"
+                  ]
+              ),
+              4000
+          )
+
+          report(
+              5,
+              "Sticky room host",
+              source("StickyRoomHost.java"),
+              4500
+          )
+
+          report(
+              6,
+              "Authoritative speaker scene",
+              extract(
+                  "Scene.java",
+                  [
+                      r"class Scene",
+                      r"static final",
+                      r"float\[\]",
+                      r"boolean\[\]",
+                      r"gain\(",
+                      r"position",
+                      r"height",
+                      r"volume",
+                      r"speaker",
+                      r"mute",
+                      r"solo",
+                      r"copy\(",
+                      r"encode\(",
+                      r"decode\(",
+                      r"reset\(",
+                      r"facing",
+                      r"mode"
+                  ]
+              ),
+              4500
+          )
+
+          report(
+              7,
+              "Main activity room integration",
+              extract(
+                  "MainActivity.java",
+                  [
+                      r"RoomView",
+                      r"StickyRoomHost",
+                      r"room\.",
+                      r"roomView\.",
+                      r"setContentView",
+                      r"onResume",
+                      r"onPause",
+                      r"onDestroy",
+                      r"onCreate",
+                      r"setPlaying",
+                      r"setActive",
+                      r"setMeter",
+                      r"setLevel",
+                      r"setEnergy",
+                      r"setSignal",
+                      r"setAmplitude",
+                      r"animate",
+                      r"visual"
+                  ]
+              ),
+              4500
+          )
+
+          report(
+              8,
+              "Main activity scene synchronization",
+              extract(
+                  "MainActivity.java",
+                  [
+                      r"saveScene",
+                      r"updateScene",
+                      r"applyScene",
+                      r"sceneChanged",
+                      r"save\(",
+                      r"refreshRoom",
+                      r"putString\(\"scene",
+                      r"engine\.pending",
+                      r"prepareBank",
+                      r"Bank\.prepare",
+                      r"setScene"
+                  ]
+              ),
+              3500
+          )
+
+          report(
+              9,
+              "Original HRTF interpolation",
+              extract(
+                  "Binaural.java",
+                  [
+                      r"interpolate\(",
+                      r"azimuth",
+                      r"elevation",
+                      r"class Dataset",
+                      r"nearest",
+                      r"bilinear",
+                      r"weight",
+                      r"wrap180"
+                  ],
+                  1
+              ),
+              4000
+          )
+
+          report(
+              10,
+              "Original renderer gain and bypass",
+              extract(
+                  "BinauralEnhanced.java",
+                  [
+                      r"dynamics\.process",
+                      r"ambienceGainDb",
+                      r"steerGain",
+                      r"peakWithDialogue",
+                      r"ambienceEnabled",
+                      r"dryL",
+                      r"dryR",
+                      r"wet\+=",
+                      r"trim\+=",
+                      r"void reset",
+                      r"void process"
+                  ]
+              ),
+              4000
+          )
+
+          report(
+              11,
+              "AudioEngine tail and output",
+              extract(
+                  "AudioEngine.java",
+                  [
+                      r"dsp\.process",
+                      r"dsp\.reset",
+                      r"Arrays\.fill",
+                      r"Thread\.sleep",
+                      r"flush\(",
+                      r"track\.write",
+                      r"write\(",
+                      r"endOfStream"
+                  ]
+              ),
+              3000
+          )
+
+          inventory=[
+              "",
+              "## Workflow inventory",
+              "",
+              "| Workflow | Bytes |",
+              "|---|---:|"
+          ]
+
+          workflows=pathlib.Path(
+              ".github/workflows"
+          )
+
+          for p in sorted(workflows.glob("*.y*ml")):
+
+              inventory.append(
+                  f"| {p.name} | "
+                  f"{p.stat().st_size} |"
+              )
+
+          summary.extend(inventory)
+
+          important=[
+              "ultra/UltraDSP.java",
+              "ultra/UltraPanel.java"
+          ]
+
+          summary.append(
+              "\n## Committed Ultra sources\n"
+          )
+
+          for item in important:
+
+              p=pathlib.Path(item)
+
+              summary.append(
+                  "- "+item+": "+
+                  (
+                      f"Present, {p.stat().st_size} bytes"
+                      if p.exists()
+                      else "Not found"
+                  )
+              )
+
+          manifest=pathlib.Path(
+              "source/app/src/main/AndroidManifest.xml"
+          )
+
+          if manifest.exists():
+
+              lines=manifest.read_text().splitlines()
+
+              relevant=[
+                  x.strip() for x in lines
+                  if (
+                      "uses-permission" in x
+                      or "hardwareAccelerated" in x
+                  )
+              ]
+
+              summary.append(
+                  "\n## Existing permission and rendering declarations\n"
+              )
+
+              summary.append("```xml")
+
+              summary.extend(relevant)
+
+              summary.append("```")
+
+          for name in [
+              "RoomView.java",
+              "Scene.java",
+              "StickyRoomHost.java",
+              "MainActivity.java"
+          ]:
+
+              text=source(name)
+
+              if not text:
+                  continue
+
+              # Small numbered source sections.
+              chunks=[
+                  text[i:i+3000]
+                  for i in range(0,len(text),3000)
+              ]
+
+              folder=out/name.replace(".java","")
+
+              folder.mkdir(exist_ok=True)
+
+              for index,chunk in enumerate(chunks,1):
+
+                  (folder/f"PART-{index:03d}.txt").write_text(
+                      chunk
+                  )
+
+          result="\n".join(summary)+"\n"
+
+          (out/"AUDIT-SUMMARY.md").write_text(result)
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a"
+          ) as f:
+
+              f.write(result)
+
+          print("Engineering inspection complete.")
+
+          print(
+              "No application source modifications made."
+          )
+          PY
+
+          git diff --exit-code
+
+      - name: Upload engineering reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Engineering-Audit
+          path: audit/
+          retention-days: 30
+          if-no-files-found: error
