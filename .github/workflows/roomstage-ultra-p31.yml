@@ -1,0 +1,1568 @@
+name: RoomStage Cinema Ultra - P3.1 Auto Fix
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/roomstage-ultra-p31.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: roomstage-ultra-p31-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: RoomStage Ultra P3.1 Complete Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      J: source/app/src/main/java/in/roomstage/cinema
+      ASSETS: source/app/src/main/assets
+
+    steps:
+
+      - name: 01 Checkout RoomStage source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+
+      - name: 02 Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 03 Initialize Ultra P3.1
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p out/apk
+          mkdir -p out/reports
+          mkdir -p out/patch
+          mkdir -p p2-import
+          mkdir -p bench/classes
+
+          test -f "$J/MasterDynamics.java"
+          test -f "$J/ShellStream.java"
+          test -f "$J/BinauralEnhanced.java"
+          test -f "$J/StreamService.java"
+          test -f "$J/StreamProtocol.java"
+          test -f "$ASSETS/sadie-d1-grid.bin"
+
+          sha256sum "$ASSETS/sadie-d1-grid.bin" \
+            > out/reports/HRTF-ORIGINAL.sha256
+
+          git rev-parse HEAD \
+            > out/reports/SOURCE-COMMIT.txt
+
+          echo "# RoomStage Cinema Ultra P3.1" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Cumulative P2 + P3 spatial synchronization build" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Source: $(git rev-parse --short HEAD)" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Repository initialization complete."
+
+      - name: 04 Find successful P2 limiter artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import json
+          import pathlib
+          import subprocess
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = os.environ["GITHUB_REF_NAME"]
+
+          def api(path):
+              result = subprocess.check_output(
+                  ["gh", "api", path],
+                  text=True
+              )
+              return json.loads(result)
+
+          query = (
+              f"repos/{repo}/actions/workflows/"
+              "roomstage-ultra-p2.yml/runs"
+              "?status=success&per_page=50"
+          )
+
+          runs = api(query)["workflow_runs"]
+
+          selected = None
+
+          for run in runs:
+
+              if run.get("head_branch") != branch:
+                  continue
+
+              if run.get("event") not in (
+                  "push",
+                  "workflow_dispatch"
+              ):
+                  continue
+
+              if run.get("path") != (
+                  ".github/workflows/"
+                  "roomstage-ultra-p2.yml"
+              ):
+                  continue
+
+              head_repo = run.get("head_repository") or {}
+
+              if head_repo.get("full_name") != repo:
+                  continue
+
+              sha = run["head_sha"]
+
+              ancestor = subprocess.run(
+                  [
+                      "git",
+                      "merge-base",
+                      "--is-ancestor",
+                      sha,
+                      "HEAD"
+                  ]
+              )
+
+              if ancestor.returncode != 0:
+                  continue
+
+              artifacts = api(
+                  f"repos/{repo}/actions/runs/"
+                  f"{run['id']}/artifacts?per_page=100"
+              )["artifacts"]
+
+              for artifact in artifacts:
+
+                  if (
+                      artifact["name"]
+                      == "RoomStage-Ultra-P2-Patch-and-Reports"
+                      and not artifact["expired"]
+                  ):
+
+                      selected = {
+                          "artifact_id": artifact["id"],
+                          "run_id": run["id"],
+                          "sha": sha,
+                          "url": run["html_url"]
+                      }
+
+                      break
+
+              if selected:
+                  break
+
+          if not selected:
+              raise SystemExit(
+                  "No successful P2 artifact found. "
+                  "Run the P2 workflow again, "
+                  "then rerun P3.1."
+              )
+
+          pathlib.Path(
+              "p2-import/selected.json"
+          ).write_text(
+              json.dumps(selected, indent=2)
+          )
+
+          print("Successful P2 artifact located.")
+          print(json.dumps(selected, indent=2))
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"], "a"
+          ) as f:
+              f.write("\n## P2 dependency\n\n")
+              f.write(
+                  f"Using P2 run "
+                  f"[{selected['run_id']}]"
+                  f"({selected['url']})\n\n"
+              )
+          PY
+
+          ARTIFACT_ID=$(python3 -c \
+            'import json; print(json.load(open("p2-import/selected.json"))["artifact_id"])')
+
+          gh api \
+            "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            > p2-import/p2.zip
+
+          test -s p2-import/p2.zip
+
+          echo "P2 artifact downloaded."
+
+      - name: 05 Restore benchmarked P2 limiter
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import json
+          import zipfile
+          import pathlib
+          import subprocess
+
+          j = pathlib.Path(os.environ["J"])
+
+          target = j / "MasterDynamics.java"
+
+          info = json.loads(
+              pathlib.Path(
+                  "p2-import/selected.json"
+              ).read_text()
+          )
+
+          sha = info["sha"]
+
+          original = subprocess.check_output(
+              [
+                  "git",
+                  "show",
+                  f"{sha}:{target.as_posix()}"
+              ]
+          )
+
+          if target.read_bytes() != original:
+              raise SystemExit(
+                  "MasterDynamics.java changed since P2. "
+                  "Please rerun P2 first."
+              )
+
+          candidates = []
+
+          with zipfile.ZipFile(
+              "p2-import/p2.zip"
+          ) as archive:
+
+              for item in archive.infolist():
+
+                  if item.is_dir():
+                      continue
+
+                  if not item.filename.lower().endswith(
+                      ".java"
+                  ):
+                      continue
+
+                  if item.file_size > 300000:
+                      continue
+
+                  content = archive.read(
+                      item
+                  ).decode("utf-8")
+
+                  if (
+                      "ULTRA_LOOKAHEAD_P2" in content
+                      and "class MasterDynamics" in content
+                      and "package in.roomstage.cinema;"
+                      in content
+                  ):
+                      candidates.append(content)
+
+              if len(candidates) != 1:
+                  print("Available artifact files:")
+
+                  for name in archive.namelist():
+                      print(name)
+
+                  raise SystemExit(
+                      "Could not identify exactly one "
+                      "P2 MasterDynamics source."
+                  )
+
+          patched = candidates[0]
+
+          required = [
+              "ULTRA_LOOKAHEAD_P2",
+              "ultraLatencyFrames",
+              "ultraProcess(",
+              "ultraReset(",
+              "ULTRA_LOOKAHEAD_SECONDS"
+          ]
+
+          for marker in required:
+
+              if marker not in patched:
+                  raise SystemExit(
+                      "Missing limiter marker: "
+                      + marker
+                  )
+
+          target.write_text(patched)
+
+          print("P2 limiter restored.")
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"], "a"
+          ) as f:
+
+              f.write(
+                  "- P2 limiter restoration: PASS\n"
+              )
+
+              f.write(
+                  "- Original source compatibility: PASS\n"
+              )
+          PY
+
+      - name: 06 Apply P3 spatial synchronization engine
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import pathlib
+          import textwrap
+
+          path = (
+              pathlib.Path(os.environ["J"])
+              / "ShellStream.java"
+          )
+
+          src = path.read_text()
+
+          if "ULTRA_SPATIAL_SYNC_P3" in src:
+              raise SystemExit(
+                  "P3 already exists in repository source."
+              )
+
+          def once(old, new, label):
+
+              global src
+
+              count = src.count(old)
+
+              if count != 1:
+                  raise SystemExit(
+                      f"{label}: expected one anchor, "
+                      f"found {count}."
+                  )
+
+              src = src.replace(old, new, 1)
+
+              print("PASS:", label)
+
+          def between(start, end, replacement, label):
+
+              global src
+
+              if src.count(start) != 1:
+                  raise SystemExit(
+                      label + ": start anchor mismatch"
+                  )
+
+              if src.count(end) != 1:
+                  raise SystemExit(
+                      label + ": end anchor mismatch"
+                  )
+
+              a = src.index(start)
+              b = src.index(end, a)
+
+              src = (
+                  src[:a]
+                  + replacement.strip()
+                  + "\n   "
+                  + src[b:]
+              )
+
+              print("PASS:", label)
+
+          old_bank = (
+              'private static final class VersionedBank{'
+              'final BinauralEnhanced.Bank bank;'
+              'final long revision,ambienceRevision;'
+              'final int mode;'
+              'VersionedBank(BinauralEnhanced.Bank b,'
+              'long r,long ar,int m){'
+              'bank=b;revision=r;ambienceRevision=ar;mode=m;}}'
+          )
+
+          new_bank = """
+           // ULTRA_SPATIAL_SYNC_P3
+           // Matching bank and ambience configuration.
+           private static final class VersionedBank {
+
+            final BinauralEnhanced.Bank bank;
+            final long revision,ambienceRevision;
+            final int mode;
+            final AmbienceUpdate ambience;
+
+            VersionedBank(
+                BinauralEnhanced.Bank b,
+                long r,
+                AmbienceUpdate a,
+                int m) {
+
+             bank=b;
+             revision=r;
+             ambience=a;
+             ambienceRevision=a.revision;
+             mode=m;
+            }
+           }
+
+           private void prepareUltraBank(
+               final Session s,
+               final String reason) {
+
+            final String scene;
+            final long rev,hrev;
+            final AmbienceUpdate amb;
+            final boolean head;
+            final float yaw;
+
+            synchronized(s) {
+
+             if(current!=s || !s.alive ||
+                s.sceneValue==null ||
+                s.data==null) return;
+
+             scene=s.sceneValue;
+             rev=s.revision;
+             hrev=s.headRevision;
+             amb=s.ambience;
+             head=s.queuedHead;
+             yaw=s.queuedYaw;
+            }
+
+            preparations.execute(()->{
+
+             try {
+
+              synchronized(s) {
+
+               if(current!=s || !s.alive ||
+                  rev!=s.revision ||
+                  amb.revision!=s.ambience.revision ||
+                  hrev!=s.headRevision) return;
+              }
+
+              Scene base=Scene.decode(scene);
+
+              if(base==null)
+               throw new IllegalArgumentException(
+                   "Missing scene configuration");
+
+              Scene config=base.copy();
+
+              if(head) {
+
+               config.facing=HeadTracker.wrap180(
+                   config.facing+yaw);
+              }
+
+              BinauralEnhanced.Bank bank=
+                  BinauralEnhanced.Bank.prepare(
+                      s.data,
+                      config,
+                      amb.settings.enabled);
+
+              synchronized(s) {
+
+               if(current!=s || !s.alive ||
+                  rev!=s.revision ||
+                  amb.revision!=s.ambience.revision ||
+                  hrev!=s.headRevision) return;
+
+               s.preparedYaw=yaw;
+               s.preparedHead=head;
+
+               s.prepared=new VersionedBank(
+                   bank,rev,amb,config.mode);
+              }
+
+             } catch(Throwable e) {
+
+              synchronized(s) {
+
+               if(current==s && s.alive &&
+                  rev==s.revision &&
+                  amb.revision==s.ambience.revision &&
+                  hrev==s.headRevision)
+
+                error=reason+": "+describe(e);
+              }
+             }
+            });
+           }
+          """.strip()
+
+          once(
+              old_bank,
+              new_bank,
+              "Versioned spatial snapshot"
+          )
+
+          between(
+              'else if(code==StreamProtocol.UPDATE)',
+              'else if(code==StreamProtocol.DIALOGUE)',
+              """
+             else if(code==StreamProtocol.UPDATE) {
+
+              String value=data.readString();
+              Session s=current;
+
+              if(s!=null) {
+
+               synchronized(s) {
+                s.sceneValue=value;
+                s.revision++;
+               }
+
+               prepareUltraBank(s,"Scene");
+              }
+             }
+              """,
+              "Scene preparation preserves head orientation"
+          )
+
+          between(
+              'else if(code==StreamProtocol.AMBIENCE)',
+              'else if(code==StreamProtocol.HEAD)',
+              """
+             else if(code==StreamProtocol.AMBIENCE) {
+
+              AmbienceSteerer.Settings settings=
+                  AmbienceSteerer.Settings.decode(
+                      data.readString());
+
+              Session s=current;
+
+              if(s!=null) {
+
+               synchronized(s) {
+
+                s.ambience=new AmbienceUpdate(
+                    settings,
+                    s.ambience.revision+1);
+               }
+
+               prepareUltraBank(s,"Ambience");
+              }
+             }
+              """,
+              "Ambience preparation preserves head orientation"
+          )
+
+          between(
+              'else if(code==StreamProtocol.HEAD)',
+              'else if(code==StreamProtocol.STOP)',
+              """
+             else if(code==StreamProtocol.HEAD) {
+
+              String value=data.readString();
+              Session s=current;
+
+              if(s!=null) {
+
+               float[] hd=StreamProtocol.headDecode(value);
+
+               final boolean en=hd[0]!=0;
+               final float yaw=hd[1];
+
+               boolean need;
+
+               synchronized(s) {
+
+                need=HeadTracker.needPrepare(
+                    en,s.queuedHead,yaw,s.queuedYaw);
+
+                if(need) {
+
+                 s.queuedHead=en;
+                 s.queuedYaw=yaw;
+                 s.headRevision++;
+                }
+
+                s.headEnabled=en;
+                s.headYaw=yaw;
+                s.headUpdates++;
+               }
+
+               if(need)
+                prepareUltraBank(s,"Head");
+              }
+             }
+              """,
+              "Unified head tracking preparation"
+          )
+
+          once(
+              's.prepared=new VersionedBank('
+              'BinauralEnhanced.Bank.prepare('
+              's.data,config,s.ambience.settings.enabled),'
+              '1,1,config.mode);',
+
+              's.prepared=new VersionedBank('
+              'BinauralEnhanced.Bank.prepare('
+              's.data,config,s.ambience.settings.enabled),'
+              '1,s.ambience,config.mode);',
+
+              "Initial matching ambience bank"
+          )
+
+          once(
+              'BinauralEnhanced.Processor dsp='
+              'new BinauralEnhanced.Processor('
+              's.prepared.bank,s.dynamics.settings,'
+              's.dialogue.settings,null);',
+
+              'VersionedBank initial=s.prepared;'
+              'BinauralEnhanced.Processor dsp='
+              'new BinauralEnhanced.Processor('
+              'initial.bank,s.dynamics.settings,'
+              's.dialogue.settings,initial.ambience.settings);',
+
+              "Explicit ambience initialization"
+          )
+
+          once(
+              'AmbienceUpdate am=s.ambience;'
+              'dsp.ambienceEnabled=am.settings.enabled;'
+              'dsp.ambienceGainDb=am.settings.gainDb;',
+
+              'AmbienceUpdate am=config.ambience;'
+              'dsp.ambienceEnabled=am.settings.enabled;'
+              'dsp.ambienceGainDb=am.settings.gainDb;',
+
+              "Atomic ambience configuration snapshot"
+          )
+
+          once(
+              'dsp.process(in,out);'
+              's.ambienceApplied=am.revision;',
+
+              'dsp.process(in,out);',
+
+              "Remove premature acknowledgement"
+          )
+
+          once(
+              'if(dsp.settled(config.bank)){'
+              's.dspRevision=config.revision;'
+              's.settledMode=config.mode;}',
+
+              'if(dsp.settled(config.bank)){'
+              's.dspRevision=config.revision;'
+              's.ambienceApplied=config.ambienceRevision;'
+              's.settledMode=config.mode;}',
+
+              "Acknowledge settled renderer"
+          )
+
+          once(
+              'b.putLong("ambienceRequested",'
+              's.ambience.revision);',
+
+              'b.putLong("ambienceRequested",'
+              's.ambience.revision);'
+              'b.putLong("ambiencePrepared",'
+              's.prepared==null?0:'
+              's.prepared.ambienceRevision);'
+              'b.putBoolean("ultraSpatialSync",true);',
+
+              "Spatial synchronization telemetry"
+          )
+
+          path.write_text(src)
+
+          print("P3 spatial synchronization applied.")
+          PY
+
+      - name: 07 AUTO FIX trailing whitespace
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "Running automatic source formatting repair..."
+
+          python3 <<'PY'
+          import os
+          import re
+          import pathlib
+          import subprocess
+
+          j = pathlib.Path(os.environ["J"])
+
+          total = 0
+
+          for filename in [
+              "MasterDynamics.java",
+              "ShellStream.java"
+          ]:
+
+              path = j / filename
+
+              diff = subprocess.check_output(
+                  [
+                      "git",
+                      "diff",
+                      "--unified=0",
+                      "--",
+                      str(path)
+                  ],
+                  text=True
+              )
+
+              lines = path.read_bytes().splitlines(
+                  keepends=True
+              )
+
+              cleaned = 0
+
+              for match in re.finditer(
+                  r"^@@ -\d+(?:,\d+)? "
+                  r"\+(\d+)(?:,(\d+))? @@",
+                  diff,
+                  re.MULTILINE
+              ):
+
+                  start = int(match.group(1)) - 1
+                  count = int(match.group(2) or 1)
+
+                  for i in range(start, start + count):
+
+                      old = lines[i]
+
+                      new = re.sub(
+                          rb"[ \t]+(?=\r?\n$|\Z)",
+                          b"",
+                          old
+                      )
+
+                      if old != new:
+                          lines[i] = new
+                          cleaned += 1
+
+              path.write_bytes(b"".join(lines))
+
+              total += cleaned
+
+              print(
+                  f"{filename}: "
+                  f"{cleaned} lines automatically repaired"
+              )
+
+          print(
+              f"Total whitespace repairs: {total}"
+          )
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"], "a"
+          ) as f:
+
+              f.write("\n## Automatic formatting repair\n\n")
+
+              f.write(
+                  f"- Trailing whitespace removed: "
+                  f"{total} lines\n"
+              )
+          PY
+
+          git diff --check
+
+          echo "Formatting verification passed."
+
+          echo "- Git formatting verification: PASS" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 08 Verify DSP and routing preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import pathlib
+          import subprocess
+
+          j = pathlib.Path(os.environ["J"])
+
+          file = j / "ShellStream.java"
+
+          original = subprocess.check_output(
+              [
+                  "git",
+                  "show",
+                  "HEAD:"+file.as_posix()
+              ],
+              text=True
+          )
+
+          updated = file.read_text()
+
+          checks = []
+
+          def check(name,result):
+
+              checks.append(
+                  (name,bool(result))
+              )
+
+              print(
+                  "PASS" if result else "FAIL",
+                  name
+              )
+
+              if not result:
+                  raise SystemExit(
+                      "Regression check failed: "+name
+                  )
+
+          check(
+              "P3 spatial synchronization",
+              "ULTRA_SPATIAL_SYNC_P3" in updated
+          )
+
+          check(
+              "Matching ambience snapshot",
+              "AmbienceUpdate am=config.ambience;"
+              in updated
+          )
+
+          check(
+              "Explicit ambience initialization",
+              "initial.ambience.settings" in updated
+          )
+
+          check(
+              "Unified scene preparation",
+              'prepareUltraBank(s,"Scene")' in updated
+          )
+
+          check(
+              "Unified ambience preparation",
+              'prepareUltraBank(s,"Ambience")' in updated
+          )
+
+          check(
+              "Unified head tracking",
+              'prepareUltraBank(s,"Head")' in updated
+          )
+
+          check(
+              "Head orientation retained",
+              "config.facing+yaw" in updated
+          )
+
+          check(
+              "Renderer settling acknowledgement",
+              "s.ambienceApplied=config.ambienceRevision;"
+              in updated
+          )
+
+          check(
+              "No premature acknowledgement",
+              "s.ambienceApplied=am.revision;"
+              not in updated
+          )
+
+          check(
+              "P3 synchronization telemetry",
+              '"ultraSpatialSync"' in updated
+          )
+
+          def section(text,start,end):
+
+              a = text.index(start)
+              b = text.index(end,a)
+
+              return text[a:b]
+
+          protected = [
+              (
+                  "Shell context and API preflight unchanged",
+                  "private Context shellContext()",
+                  "private synchronized void start("
+              ),
+              (
+                  "Capture and output routing unchanged",
+                  "AudioTrack.Builder tb=",
+                  "private void pump(Session s)"
+              ),
+              (
+                  "Stop and cleanup unchanged",
+                  "private void pauseTarget(Session s)",
+                  "private String device("
+              ),
+              (
+                  "Silence test and output unchanged",
+                  "boolean test=SystemClock.elapsedRealtime()",
+                  "private static float db("
+              )
+          ]
+
+          for name,start,end in protected:
+
+              check(
+                  name,
+                  section(original,start,end)
+                  ==
+                  section(updated,start,end)
+              )
+
+          changed = set(
+              subprocess.check_output(
+                  [
+                      "git",
+                      "diff",
+                      "--name-only"
+                  ],
+                  text=True
+              ).splitlines()
+          )
+
+          expected = {
+              str(j / "MasterDynamics.java"),
+              str(j / "ShellStream.java")
+          }
+
+          check(
+              "Only intended Java files modified",
+              changed == expected
+          )
+
+          check(
+              "P2 lookahead limiter included",
+              "ULTRA_LOOKAHEAD_P2"
+              in (j / "MasterDynamics.java").read_text()
+          )
+
+          report = [
+              "## P3.1 structural regression checks",
+              "",
+              "| Check | Result |",
+              "|---|---|"
+          ]
+
+          for name,result in checks:
+
+              report.append(
+                  f"| {name} | "
+                  f"{'PASS' if result else 'FAIL'} |"
+              )
+
+          report.extend([
+              "",
+              "Source-level checks only. Android routing "
+              "and listening tests require a physical device.",
+              ""
+          ])
+
+          text = "\n".join(report)
+
+          pathlib.Path(
+              "out/reports/P31-STRUCTURE.md"
+          ).write_text(text)
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"], "a"
+          ) as f:
+              f.write("\n"+text+"\n")
+
+          print("Structural checks complete.")
+          PY
+
+      - name: 09 Run audio limiter regression benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cat > bench/UltraP31Smoke.java <<'JAVA'
+          package in.roomstage.cinema;
+
+          import java.util.Arrays;
+          import java.util.Random;
+          import java.util.Locale;
+
+          public final class UltraP31Smoke {
+
+           static final int RATE=48000;
+           static final int BLOCK=256;
+
+           static void require(
+               boolean ok,
+               String message) {
+
+            if(!ok)
+             throw new AssertionError(message);
+           }
+
+           public static void main(String[] args) {
+
+            Locale.setDefault(Locale.US);
+
+            MasterDynamics.Settings settings=
+                new MasterDynamics.Settings(
+                    true,false,1f,0f);
+
+            MasterDynamics dsp=
+                new MasterDynamics(
+                    RATE,2,settings);
+
+            int latency=dsp.ultraLatencyFrames();
+
+            require(
+                latency==96,
+                "Expected 96 frames of lookahead"
+            );
+
+            float[] audio=new float[BLOCK*2];
+
+            audio[0]=0.1f;
+            audio[1]=-0.05f;
+
+            dsp.process(
+                audio,0,BLOCK,1f,settings);
+
+            int detected=-1;
+
+            for(int i=0;i<BLOCK;i++){
+
+             if(Math.abs(audio[i*2])>0.000001f){
+
+              detected=i;
+              break;
+             }
+            }
+
+            require(
+                detected==96,
+                "Incorrect impulse latency: "+detected
+            );
+
+            dsp.reset();
+
+            Random random=new Random(26032026L);
+
+            double peak=0;
+            double stereoError=0;
+            long frames=0;
+
+            long start=System.nanoTime();
+
+            for(int block=0;block<2500;block++){
+
+             for(int i=0;i<BLOCK;i++){
+
+              float x=
+                  (random.nextFloat()*2f-1f)*3f;
+
+              audio[i*2]=x;
+              audio[i*2+1]=-x;
+             }
+
+             dsp.process(
+                 audio,0,BLOCK,1f,settings);
+
+             for(int i=0;i<BLOCK;i++){
+
+              float left=audio[2*i];
+
+              float right=audio[2*i+1];
+
+              require(
+                  Float.isFinite(left)
+                  && Float.isFinite(right),
+                  "Nonfinite output"
+              );
+
+              peak=Math.max(
+                  peak,
+                  Math.max(
+                      Math.abs(left),
+                      Math.abs(right)
+                  )
+              );
+
+              stereoError=Math.max(
+                  stereoError,
+                  Math.abs(left+right)
+              );
+
+              frames++;
+             }
+            }
+
+            long elapsed=System.nanoTime()-start;
+
+            require(
+                peak<=0.94401,
+                "Ceiling exceeded: "+peak
+            );
+
+            require(
+                peak>0.1,
+                "Unexpected silent output"
+            );
+
+            require(
+                stereoError<0.00001,
+                "Stereo symmetry failure: "+stereoError
+            );
+
+            dsp.reset();
+
+            Arrays.fill(audio,0f);
+
+            dsp.process(
+                audio,0,BLOCK,1f,settings);
+
+            double resetPeak=0;
+
+            for(float x:audio)
+             resetPeak=Math.max(
+                 resetPeak,Math.abs(x));
+
+            require(
+                resetPeak<0.0000001,
+                "Delay history survived reset"
+            );
+
+            Arrays.fill(audio,0f);
+
+            audio[0]=Float.NaN;
+            audio[1]=Float.POSITIVE_INFINITY;
+            audio[2]=Float.NEGATIVE_INFINITY;
+
+            dsp.process(
+                audio,0,BLOCK,1f,settings);
+
+            for(float x:audio)
+
+             require(
+                 Float.isFinite(x),
+                 "Invalid input propagated"
+             );
+
+            System.out.println(
+                "## P3.1 audio benchmark"
+            );
+
+            System.out.println();
+
+            System.out.println(
+                "| Test | Result |"
+            );
+
+            System.out.println(
+                "|---|---|"
+            );
+
+            System.out.printf(
+                "| Lookahead frames | %d |%n",
+                latency
+            );
+
+            System.out.printf(
+                "| Added latency | %.3f ms |%n",
+                latency*1000.0/RATE
+            );
+
+            System.out.printf(
+                "| Measured impulse delay | %d frames |%n",
+                detected
+            );
+
+            System.out.printf(
+                "| Maximum sample | %.6f |%n",
+                peak
+            );
+
+            System.out.printf(
+                "| Antiphase stereo error | %.9f |%n",
+                stereoError
+            );
+
+            System.out.printf(
+                "| Reset residual | %.9f |%n",
+                resetPeak
+            );
+
+            System.out.println(
+                "| NaN / Inf handling | PASS |"
+            );
+
+            System.out.printf(
+                "| Frames tested | %d |%n",
+                frames
+            );
+
+            System.out.printf(
+                "| Host smoke-test time | %.2f ms |%n",
+                elapsed/1e6
+            );
+
+            System.out.println();
+
+            System.out.println(
+                "Host timing is not Android CPU usage."
+            );
+           }
+          }
+          JAVA
+
+          javac -encoding UTF-8 \
+            -d bench/classes \
+            "$J/MasterDynamics.java" \
+            bench/UltraP31Smoke.java
+
+          java -cp bench/classes \
+            in.roomstage.cinema.UltraP31Smoke \
+            | tee out/reports/P31-LIMITER.md
+
+          cat out/reports/P31-LIMITER.md \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 10 Export cumulative P2 and P3 source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git diff --check
+
+          git diff -- \
+            "$J/MasterDynamics.java" \
+            "$J/ShellStream.java" \
+            > out/patch/RoomStage-Ultra-P31-Cumulative.patch
+
+          test -s out/patch/RoomStage-Ultra-P31-Cumulative.patch
+
+          cp "$J/MasterDynamics.java" \
+            out/patch/MasterDynamics.java
+
+          cp "$J/ShellStream.java" \
+            out/patch/ShellStream.java
+
+          cp p2-import/selected.json \
+            out/reports/P2-DEPENDENCY.json
+
+          git diff --stat \
+            | tee out/reports/CHANGES.txt
+
+          sha256sum out/patch/*.java \
+            > out/reports/PATCHED-SOURCE.sha256
+
+          echo "Cumulative source patch exported."
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "## Source export" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- P2 + P3 cumulative patch: PASS" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- Formatting verification: PASS" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 11 Install Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: 12 Build RoomStage Cinema Ultra P3.1 APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          cd source
+
+          gradle :app:assembleDebug \
+            --no-daemon \
+            --console=plain \
+            --stacktrace \
+            2>&1 | tee ../out/reports/BUILD-LOG.txt
+
+          echo "Android APK compilation completed."
+
+      - name: 13 Verify APK and original HRTF assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import hashlib
+          import pathlib
+          import shutil
+          import zipfile
+
+          root = pathlib.Path(
+              "source/app/build/outputs/apk"
+          )
+
+          assets = pathlib.Path(
+              os.environ["ASSETS"]
+          )
+
+          apks = sorted(
+              p for p in root.rglob("*.apk")
+              if "androidtest" not in str(p).lower()
+              and "debug" in str(p).lower()
+          )
+
+          if not apks:
+              raise SystemExit(
+                  "No debug APK found."
+              )
+
+          bank = (
+              assets / "sadie-d1-grid.bin"
+          ).read_bytes()
+
+          bank_hash = hashlib.sha256(
+              bank
+          ).hexdigest()
+
+          protected_assets = [
+              "sadie-d1-grid.bin",
+              "HRTF-PROVENANCE.json",
+              "NOTICE.txt",
+              "LICENSE-APACHE-2.0.txt",
+              "SHIZUKU-LICENSE.txt"
+          ]
+
+          report = [
+              "",
+              "## P3.1 APK verification",
+              "",
+              "| Item | Result |",
+              "|---|---|"
+          ]
+
+          for index,apk in enumerate(apks,1):
+
+              with zipfile.ZipFile(apk) as archive:
+
+                  names = set(archive.namelist())
+
+                  for name in protected_assets:
+
+                      source = assets / name
+
+                      if not source.is_file():
+                          raise SystemExit(
+                              "Missing original asset: "
+                              + name
+                          )
+
+                      embedded = "assets/" + name
+
+                      if embedded not in names:
+                          raise SystemExit(
+                              "Missing APK asset: "
+                              + embedded
+                          )
+
+                      if (
+                          archive.read(embedded)
+                          != source.read_bytes()
+                      ):
+                          raise SystemExit(
+                              "Asset mismatch: " + name
+                          )
+
+                  if "AndroidManifest.xml" not in names:
+                      raise SystemExit(
+                          "APK manifest missing"
+                      )
+
+                  if not any(
+                      n.startswith("classes")
+                      and n.endswith(".dex")
+                      for n in names
+                  ):
+                      raise SystemExit(
+                          "APK DEX missing"
+                      )
+
+              output = pathlib.Path(
+                  "out/apk/"
+                  f"RoomStage-Cinema-Ultra-P3.1-{index}.apk"
+              )
+
+              shutil.copy2(apk,output)
+
+              digest = hashlib.sha256(
+                  output.read_bytes()
+              ).hexdigest()
+
+              size = (
+                  output.stat().st_size
+                  / (1024*1024)
+              )
+
+              report.append(
+                  f"| APK {index} | {output.name} |"
+              )
+
+              report.append(
+                  f"| APK size | {size:.2f} MiB |"
+              )
+
+              report.append(
+                  "| Original SADIE HRTF bank | PASS |"
+              )
+
+              report.append(
+                  "| License preservation | PASS |"
+              )
+
+              report.append(
+                  "| HRTF provenance | PASS |"
+              )
+
+              report.append(
+                  "| Manifest and DEX | PASS |"
+              )
+
+              pathlib.Path(
+                  str(output)+".sha256"
+              ).write_text(
+                  digest+"  "+output.name+"\n"
+              )
+
+          report.extend([
+              "",
+              "### Original HRTF SHA-256",
+              "",
+              "`"+bank_hash+"`",
+              "",
+              "**Cumulative P2 + P3.1 APK built successfully.**",
+              "",
+              "This is a debug build. Physical device testing "
+              "and listening verification remain necessary.",
+              ""
+          ])
+
+          text = "\n".join(report)
+
+          print(text)
+
+          pathlib.Path(
+              "out/reports/P31-APK.md"
+          ).write_text(text)
+
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"], "a"
+          ) as f:
+              f.write("\n"+text+"\n")
+          PY
+
+          sha256sum -c out/reports/HRTF-ORIGINAL.sha256
+
+      - name: 14 Verify APK debug signature
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" \
+            -type f -name apksigner \
+            | sort -V \
+            | tail -n 1)
+
+          if [ -z "$APKSIGNER" ]; then
+            echo "Android apksigner not found."
+            exit 1
+          fi
+
+          for APK in out/apk/*.apk; do
+
+            echo "Verifying $APK"
+
+            "$APKSIGNER" verify \
+              --verbose \
+              --print-certs \
+              "$APK" \
+              | tee -a out/reports/APK-SIGNATURE.txt
+
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "- APK signature verification: PASS" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 15 Upload installable Ultra P3.1 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-P31-APK
+          path: out/apk/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: 16 Upload patches and diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoomStage-Ultra-P31-Patch-and-Reports
+          path: |
+            out/patch/
+            out/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: 17 Final build summary
+        if: success()
+        shell: bash
+        run: |
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "## BUILD SUCCESSFUL" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Feature | Build status |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "|---|---|" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P2 lookahead limiter | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| P3 spatial synchronization | Included |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Automatic whitespace repair | Passed |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Original HRTF bank | Verified |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| APK signature | Verified |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "| Device listening test | Pending |" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Download: RoomStage-Ultra-P31-APK" \
+            >> "$GITHUB_STEP_SUMMARY"
