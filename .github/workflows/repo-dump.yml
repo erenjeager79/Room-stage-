@@ -1,0 +1,41 @@
+name: Repo Dump (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build single text dump (secrets redacted)
+        run: |
+          mkdir -p dump
+          OUT=dump/repo-dump.txt
+          : > "$OUT"
+          git ls-files \
+            | grep -E '\.(java|kt|cpp|cc|c|h|hpp|cmake|txt|gradle|kts|toml|properties|xml|md)$' \
+            | grep -v -i -E '\.(jks|keystore|p12|pfx)$' \
+            | while read -r f; do
+                if [ "$(wc -c < "$f")" -gt 300000 ]; then
+                  echo "SKIPPED (over 300 KB): $f" >> "$OUT"
+                  continue
+                fi
+                printf '\n===== FILE: %s =====\n' "$f" >> "$OUT"
+                sed -E '/([Pp]assword|[Ss]ecret|[Tt]oken|[Kk]eyAlias)/ s/(=|:).*/\1 <REDACTED>/' "$f" >> "$OUT"
+              done
+          git ls-files | grep -E '\.bin$' | xargs -r sha256sum > dump/binary-checksums.txt || true
+          git ls-files | xargs -r wc -l > dump/file-line-counts.txt || true
+          ls -lh dump/
+
+      - name: Upload dump
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-dump
+          path: dump/
+          retention-days: 7
