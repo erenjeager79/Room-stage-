@@ -1,0 +1,52 @@
+PASS  distance matches an independent computation in 540 cases (worst |diff| = 0.0)
+PASS  azimuth matches it too, including Scene.facing (worst |diff| = 2.8421709430404007E-14)
+PASS  elevation matches it too (worst |diff| = 0.0)
+PASS  Front Left in 5.1 is a sensible distance away (1.20 m)
+PASS  positive azimuth is the LEFT and negative is the RIGHT, as measured on the renderer: 30.0 / -30.0
+PASS  and the words follow the same measured convention: Front Left reads front left
+PASS  and Front Right reads front right
+PASS  Center mid reads straight ahead (0.00°)
+PASS  the listener gets no distance-from-itself line
+PASS  the panel line states distance and side, and says LEFT for Front Left: 1.20 m away · 30° left (front left) · ear level
+PASS  turning the listener's facing changes the reported angle, as it changes what is heard
+PASS  but it does not change the distance, which is a physical fact
+PASS  an out-of-range index returns NaN instead of a made-up number
+PASS  there are three named seats
+PASS  a fresh Scene() is already in seat 0 (Centre of the sofa), so the default IS a named seat
+PASS  moving to the left seat is detected by seatIndex
+PASS  and it really moves the listener, so every distance changes
+PASS  returning to the centre seat restores the scene EXACTLY (encode round-trip)
+PASS  an invalid seat index is refused, not applied
+PASS  seat 0 (Centre of the sofa) survives Scene.encode()/decode()
+PASS  seat 0 states its position in words: "0.0 m middle, 1.3 m up"
+PASS  seat 1 (Left seat) survives Scene.encode()/decode()
+PASS  seat 1 states its position in words: "0.6 m left, 1.3 m up"
+PASS  seat 2 (Right seat) survives Scene.encode()/decode()
+PASS  seat 2 states its position in words: "0.6 m right, 1.3 m up"
+PASS  there are five layout presets
+PASS  an invalid layout index returns null, not a wrong room
+PASS  layout 0 (5.1-style Movie) builds
+PASS  layout 0 round-trips through Scene.encode()/decode()
+PASS  layout 0 keeps the owner's own seat instead of resetting it
+PASS  layout 0 says what it is: "five speakers placed around you, derived from stereo"
+PASS  layout 1 (7.1-style Movie) builds
+PASS  layout 1 round-trips through Scene.encode()/decode()
+PASS  layout 1 keeps the owner's own seat instead of resetting it
+PASS  layout 1 says what it is: "seven speakers placed around you, derived from stereo"
+PASS  layout 2 (7.1-style Movie + virtual Top Center) builds
+PASS  layout 2 round-trips through Scene.encode()/decode()
+PASS  layout 2 keeps the owner's own seat instead of resetting it
+PASS  layout 2 says what it is: "as 7.1-style, plus the optional high-band top - still stereo-derived, NOT Atmos and not a decoded height channel"
+PASS  layout 3 (Wide stereo) builds
+PASS  layout 3 round-trips through Scene.encode()/decode()
+PASS  layout 3 keeps the owner's own seat instead of resetting it
+PASS  layout 3 says what it is: "front left and right only, placed wider apart than the default"
+PASS  layout 4 (Four corners) builds
+PASS  layout 4 round-trips through Scene.encode()/decode()
+PASS  layout 4 keeps the owner's own seat instead of resetting it
+PASS  layout 4 says what it is: "front left/right and rear left/right around you"
+PASS  '7.1-style Movie + virtual Top Center' really switches the virtual top on
+PASS  and its own label says it is NOT Atmos and not a decoded height channel
+PASS  'Wide stereo' is fronts only, placed wider than the default
+PASS  the DEFAULT room is untouched: Front Left is still exactly -1.2 m
+SUMMARY SceneNumbersTest: 51/51 passed, 0 failed

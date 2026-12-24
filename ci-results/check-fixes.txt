@@ -70,6 +70,25 @@ PASS  2.7 the tone is placed by POSITION, not by unmuting a speaker  --  measure
 PASS  2.7 it is silent unless the owner asks for it  --  stopped on pause, on destroy and on every settings change
 PASS  2.7 the button is not offered for the listener or a silent speaker  --  no button that silently does nothing
 PASS  2.7 the tone is never started automatically  --  exactly one call site, and it is inside the button handler
+PASS  2.8 the numbers are a new standalone file that writes nothing to a Scene  --  so the shipped sound cannot be affected by it
+PASS  2.8 it uses the same formula as the renderer, azimuth includes facing  --  an angle shown without facing would disagree with what is heard
+PASS  2.8 the panel actually shows the numbers  --  a feature that is computed but never displayed is not a feature
+PASS  2.8 positive azimuth is labelled LEFT, which is what was measured on the renderer  --  measured: Front Left az +30.0 renders louder in the LEFT ear (0.09990 vs 0.02651)
+PASS  2.8 the host test recomputes the numbers independently instead of trusting them  --  the acceptance test the plan required
+PASS  2.9 there are three named seats and the centre one IS the default position  --  so choosing the centre seat restores the app default rather than inventing one
+PASS  2.9 the seats are offered on the listener panel only  --  a seat is where YOU are, so it belongs on the object called You
+PASS  2.9 the current seat is marked and a custom position is admitted  --  the panel must not claim you are in a seat when you have been dragged elsewhere
+PASS  2.10 the rear-share label says what it does and its real range  --  it used to say only "Direct stereo rear share" with no range and no meaning
+PASS  2.10 it explains the two ends of the range  --  the real range is unchanged; only the words changed
+PASS  2.10 "Width" is renamed per layout, because it does two different jobs  --  the renderer uses it as a level scale in cinema layouts and as a spread in degrees elsewhere
+PASS  2.10 the rename changed no preference key and no range semantics  --  write() is untouched, so stored values and sound are identical
+PASS  2.11 five layout presets exist and each is a plain Scene  --  no new DSP and no new mode, which is what keeps this build from changing the sound
+PASS  2.11 a preset asks before replacing the saved room  --  the same care the app already takes when leaving a cinema layout
+PASS  2.11 the virtual-top preset says it is NOT Atmos  --  the app must never imply discrete height decoding
+PASS  2.11 the preset keeps the owner's own seat  --  changing the layout must not silently move the listener
+PASS  2.12 the status panel reads only state that already exists  --  no new flag was invented for it
+PASS  2.12 it says what is captured, from which app, and what is acting on the sound  --  that is exactly what F9 asked for
+PASS  2.12 it allocates no new view per update and only rewrites changed text  --  driven from the existing heartbeat, not a new polling loop
 PASS  leak guard MainActivity stops every callback and executor  --  the tick, the posted filter rebuilds and the worker thread all die with the Activity
 PASS  leak guard MainActivity unregisters the headphone receiver  --  a registered BroadcastReceiver outliving its Activity is a classic leak
 PASS  leak guard MainActivity closes the head tracker  --  the sensor listener must be removed when the Activity goes
@@ -100,4 +119,4 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 101/101 guards hold
+check_fixes.py: 120/120 guards hold
