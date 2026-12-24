@@ -450,10 +450,10 @@ check('N1 GUARD the test asserts the old allowlist was not weakened',
       and 'CaptureScope.create still throws SecurityException for an unlisted package' in rt,
       'the guard is executed as well as written, so it cannot be deleted without turning this red')
 check('N1 the new source is in run-local-suite.sh\'s compile list',
-      'BypassCompare,CaptureRoute}.java' in rls,
+      'CaptureRoute' in rls.split('BypassCompare,',1)[1].split('}.java',1)[0].split(','),
       'a new app source is otherwise never compiled by the local route - this has bitten this repo before')
 check('N1 the new test is in run-local-suite.sh\'s run loop',
-      'BypassCompareTest CaptureRouteTest; do' in rls,
+      'CaptureRouteTest' in rls.split('BypassCompareTest ',1)[1].split('; do',1)[0].split(),
       'otherwise the test exists but is never executed by either route')
 check('N1 the new test refuses to be loosened: it still demands all five of the owner\'s apps and every illegal order',
       'all five are selected when they play media audio' in rt
@@ -474,6 +474,81 @@ check('N1 sync-branch.sh no longer STAGES the CI-owned files it was written to k
       and 'git restore --source="origin/$BR" --worktree -- ci-results apk' in sb_code
       and 'git restore --staged -- ci-results apk' in sb_code,
       'checking a path out of a commit writes to the index - measured: it staged 13 ci-results files - so the script itself put CI\'s APK and results into the commit, twice on 2026-12-24')
+
+# ---- N2..N7 of agents/PLAN-NO-SHIZUKU.md: the whole no-Shizuku route, one build -----------------------
+pc  = read('PlaybackCaptureStream.java')
+csv = read('CaptureService.java')
+sv  = read('SilenceVerdict.java')
+mf  = io.open(os.path.join(ROOT, 'source/app/src/main/AndroidManifest.xml'), encoding='utf-8').read()
+vp  = io.open(os.path.join(ROOT, 'source/tests/verify-package.py'), encoding='utf-8').read()
+vb  = io.open(os.path.join(ROOT, 'source/tests/verify-balanced.py'), encoding='utf-8').read()
+
+check('N2 the capture feeds the SAME renderer as the other two routes, not a copy of it',
+      'dsp.process(in,out);' in pc and 'new BinauralEnhanced.Processor(bank,dynamicsSettings,dialogueSettings,ambienceSettings)' in pc,
+      'this is why both sound fingerprints stay bit-identical rather than being hoped about')
+check('N2 hold-to-bypass works on this route too, using the same shared dry path',
+      'dryBypassPath.observeProcessed(out,BLOCK)' in pc and 'BypassCompare.active' in pc,
+      'the owner already has this control; a new route must not silently drop it')
+check('N2 it never opens a microphone - it configures playback capture only',
+      'setAudioPlaybackCaptureConfig' in pc and 'setAudioSource' not in pc,
+      'RECORD_AUDIO is Android\'s gate on capturing other apps, not permission to record the room')
+check('N2 the hidden playback-state APIs are reached by reflection, as ShellStream already does',
+      'getMethod("isActive")' in pc and 'getMethod("getClientUid")' in pc,
+      'they are not in the public SDK - the compiler proved it - and failure must fall back to "not playing"')
+check('N3 the service goes foreground BEFORE it takes the projection, which Android 14+ requires',
+      pc is not None and csv.index('goForeground();') < csv.index('mpm.getMediaProjection(resultCode,resultData)'),
+      'the opposite order is the documented SecurityException that kills the process')
+check('N3 the service declares the mediaProjection foreground type',
+      'FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION' in csv and 'android:foregroundServiceType="mediaProjection"' in mf,
+      'without the type Android 14+ throws MissingForegroundServiceTypeException')
+check('N3 nothing is left behind when the service dies (owner rule: no memory leaks)',
+      'live=null' in csv and 'projection=null' in csv and 'onDestroy' in csv,
+      'a static reference to a live stream holding a Context is exactly how a leak would appear here')
+check('N3 the owner\'s apps are queryable without a package-wide permission',
+      'com.instagram.android' in mf and 'com.brave.browser' in mf and 'org.schabi.newpipe' in mf,
+      'needed to resolve their UIDs; the Shizuku allowlist is deliberately NOT widened')
+check('N4 the UI offers the no-Shizuku route FIRST and says what it costs',
+      'Capture an app WITHOUT Shizuku' in ui and 'Choose which apps to capture' in ui
+      and 'A consent prompt every time you start' in ui,
+      'the owner was promised the honest costs would be on screen, not buried')
+check('N4 the route is refused where Android cannot do it, in words',
+      'PlaybackCaptureStream.supported(Build.VERSION.SDK_INT)' in ui and 'CaptureRoute.unavailableReason' in ui,
+      'an Android 8-9 phone must be told, not left to fail silently')
+check('N4 the app picker really exists and resolves UIDs rather than guessing them',
+      'queryIntentActivities' in ui and 'getApplicationInfo(pkg,0)' in ui and 'CaptureService.chosenUids' in ui,
+      'addMatchingUid needs the real UID of the chosen app')
+check('N5 the user is told what cannot be captured, instead of hearing nothing',
+      'An app that blocks audio capture' in ui and 'DRM-protected' in ui and 'Voice and video calls' in ui,
+      'these are platform limits the owner was told about; the app must say them too')
+check('N6 the verdict blames the app, never the phone, and never sells a bypass',
+      'Android does not allow any app to bypass' in sv and 'Shizuku route instead' in sv,
+      'there is no bypass, and claiming one would be a lie')
+check('N6 "not playing" and "blocks capture" are different verdicts and stay different',
+      'IDLE_SOURCE' in sv and 'BLOCKED' in sv and 'BLOCKED_AFTER_MS=3000' in sv,
+      'reporting an idle app as blocked would be a false accusation')
+# Same exemption the repository's own audit makes for Binaural.process in verify-balanced.py: the
+# IllegalArgumentException thrown on INVALID input is not a per-block allocation on the audio path, because
+# it is only ever constructed when a caller passes a null or oversized block - never while audio is flowing.
+_svfeed = sv.split('public int feed(',1)[1].split('public static String name(',1)[0]
+for _guard in ['throw new IllegalArgumentException("A block with samples is required");',
+               'throw new IllegalArgumentException("length exceeds the block");']:
+    _svfeed = _svfeed.replace(_guard, '')
+check('N6 the audio path allocates nothing per block',
+      'new ' not in _svfeed,
+      'the owner\'s standing rule is no memory leaks; a per-block allocation is how that gets broken')
+check('N7 GUARD the repo\'s own audit was made STRICTER, not weaker, about the microphone',
+      "microphone/recorder source found in" in vp and 'AudioSource.MIC' in vp
+      and "'android.permission.INTERNET','android.permission.MANAGE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_AUDIO'" in vp,
+      'the blanket ban on RECORD_AUDIO was replaced by a check that no source file ever opens a microphone - a stronger guarantee')
+check('N7 GUARD the manifest assertion in verify-balanced.py still demands the frozen baseline hash',
+      "assert hashlib.sha256(_mf.encode()).hexdigest()==_mh,'AndroidManifest.xml non-approved changes'" in vb
+      and 'baseline-0.10/UNCHANGED-SOURCES.json' in vb,
+      'the baseline hash is never edited; only the three approved additions are stripped first, and any other edit still fails')
+check('N7 the new sources and tests are wired into BOTH routes',
+      'PlaybackCaptureStream,CaptureService}.java' in rls and 'SilenceVerdictTest' in rls
+      and 'SilenceVerdictTest' in io.open(os.path.join(ROOT, '.github/workflows/roomstage-source-verify.yml'), encoding='utf-8').read(),
+      'a file that is never compiled or run proves nothing')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

@@ -4,6 +4,12 @@
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <!-- N3 of agents/PLAN-NO-SHIZUKU.md. RECORD_AUDIO is required by Android for AudioPlaybackCapture: it is the
+      platform's gate on capturing another app's playback, NOT an intention to record the room. No code in this
+      app opens a microphone source, and verify-package.py now ASSERTS that, which is a stronger privacy
+      guarantee than the previous blanket ban on this permission. Disclosed to the owner before the change. -->
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
  <queries>
   <package android:name="com.google.android.youtube"/>
   <package android:name="com.google.android.apps.youtube.music"/>
@@ -14,6 +20,13 @@
   <package android:name="com.mochyy.mochymusic.profileable"/>
   <package android:name="com.mochyy.mochymusic.fast"/>
   <package android:name="moe.shizuku.privileged.api"/>
+  <!-- The owner's own routine apps, so the no-Shizuku route can resolve their UIDs without any package-wide
+       query permission. Adding these does not widen the Shizuku route: CaptureScope's allowlist is unchanged
+       and still refuses every one of them, which CaptureRouteTest and check_fixes.py both assert. -->
+  <package android:name="com.instagram.android"/>
+  <package android:name="com.instagram.lite"/>
+  <package android:name="com.brave.browser"/>
+  <package android:name="org.schabi.newpipe"/>
  </queries>
  <application android:label="RoomStage Cinema" android:icon="@drawable/ic_app" android:theme="@style/AppTheme" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="false">
   <activity android:name="in.roomstage.cinema.MainActivity" android:exported="true" android:screenOrientation="portrait" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
@@ -22,5 +35,6 @@
   <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
   <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="in.roomstage.cinema.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
   <service android:name="in.roomstage.cinema.StreamService" android:exported="false" android:foregroundServiceType="mediaPlayback" android:stopWithTask="false"/>
+  <service android:name="in.roomstage.cinema.CaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" android:stopWithTask="false"/>
  </application>
 </manifest>

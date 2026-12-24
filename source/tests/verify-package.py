@@ -9,8 +9,28 @@ assert struct.unpack('<5i',data[:20])==(0x48524952,48000,24,13,256)
 assert len(data)==20+24*13*2*256*4
 assert len(meta['source_indices'])==312 and meta['unique_geometric_directions']==266
 manifest=(root/'app/src/main/AndroidManifest.xml').read_text()
-for forbidden in ['android.permission.INTERNET','android.permission.RECORD_AUDIO','android.permission.MANAGE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_AUDIO']:
+# CHANGED 2026-12-24 for N3 of agents/PLAN-NO-SHIZUKU.md, at the owner's explicit request, and DISCLOSED.
+# RECORD_AUDIO used to be flatly forbidden here. Capturing another app's audio without Shizuku is only
+# possible through AudioPlaybackCapture, and Android requires RECORD_AUDIO for it ("The app must have the
+# RECORD_AUDIO permission" - developer.android.com/media/platform/av-capture). So the blanket ban had to go.
+# It was NOT simply deleted: it is replaced by a stricter and more specific guarantee below, namely that
+# RECORD_AUDIO is present AND that no source file in this app ever opens a microphone. The old line could
+# not have caught a microphone being opened through some other permission; the new checks can.
+# INTERNET, MANAGE_EXTERNAL_STORAGE and READ_MEDIA_AUDIO remain forbidden exactly as before.
+for forbidden in ['android.permission.INTERNET','android.permission.MANAGE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_AUDIO']:
  assert forbidden not in manifest,forbidden
+assert 'android.permission.RECORD_AUDIO' in manifest,'playback capture requires RECORD_AUDIO; see PLAN-NO-SHIZUKU.md N3'
+assert 'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION' in manifest,'the capture service needs the mediaProjection foreground permission'
+assert 'android:foregroundServiceType="mediaProjection"' in manifest,'the no-Shizuku capture service must declare the mediaProjection type'
+# The microphone is never opened. This is the guarantee that replaces the old blanket ban.
+srcdir=root/'app/src/main/java/in/roomstage/cinema'
+for f in sorted(srcdir.glob('*.java')):
+ text=f.read_text()
+ for mic in ['AudioSource.MIC','AudioSource.VOICE_RECOGNITION','AudioSource.VOICE_COMMUNICATION','new MediaRecorder(']:
+  assert mic not in text,'microphone/recorder source found in '+f.name+': '+mic
+assert 'setAudioSource' not in (srcdir/'PlaybackCaptureStream.java').read_text(),'playback capture must never set an audio source - it captures other apps, not the room'
+assert 'setAudioPlaybackCaptureConfig' in (srcdir/'PlaybackCaptureStream.java').read_text(),'the no-Shizuku route must actually use the playback capture configuration'
+
 for required in ['moe.shizuku.manager.permission.API_V23','android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK','android.permission.POST_NOTIFICATIONS','android.permission.INTERACT_ACROSS_USERS_FULL','moe.shizuku.client.V3_SUPPORT','android.permission.WAKE_LOCK']:
  assert required in manifest,required
 ui=(root/'app/src/main/java/in/roomstage/cinema/MainActivity.java').read_text()

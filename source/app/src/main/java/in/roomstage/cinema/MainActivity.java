@@ -14,6 +14,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
  /** v0.5.5 build 2, item 2.4: when the background effect start was requested, as elapsedRealtime(); 0 = none pending. */
  private long effectStartPending=0;
  private TextView streamInfo;private static final int NOTIFICATION_PERMISSION=212;
+ private static final int CAPTURE_CONSENT=213;private static final int MIC_PERMISSION=214;
  private final Shizuku.OnRequestPermissionResultListener shizukuPermission=(code,result)->{if(code==211){if(result==PackageManager.PERMISSION_GRANTED)ui.post(this::startStreamingPending);else toast("Shizuku access denied. Allow RoomStage in Shizuku before retrying.");}};
  private volatile Binaural.Dataset dataset;private volatile BinauralEnhanced.Bank bank;private AudioEngine engine;private AudioManager audio;private AudioFocusRequest focus;private final ArrayList<Slider> sliders=new ArrayList<>();private long revision=0;private boolean filterScheduled=false;
  private final Runnable rebuildFilter=()->{filterScheduled=false;if(dataset==null||destroyed)return;final Scene copy=scene.copy();copy.facing=HeadTracker.wrap180(copy.facing+headYawDeg);final long rev=++revision;filters.execute(()->{try{BinauralEnhanced.Bank b=BinauralEnhanced.Bank.prepare(dataset,copy,ambienceOn());ui.post(()->{if(!destroyed&&rev==revision){bank=b;engine.bank=b;}});}catch(Exception e){failed("Filter: "+e.getMessage());}});};
@@ -403,7 +404,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   * sound changes: the same code runs after "Leave and rebuild" as ran before, and "Cancel" changes nothing. */
  private void confirmLeaveMovie(int w){new AlertDialog.Builder(this).setTitle("Leave the cinema layout?").setMessage("Changing to this routing rebuilds the room: every speaker position, level, mute/solo, the surround controls, facing and the Virtual Top Center switch go back to their defaults. Output trim and enabled/bypass are kept. If you want to keep this room, cancel and save it first from Scene presets.").setPositiveButton("Leave and rebuild",(dd,ww)->{float trim=scene.trim;boolean enabled=scene.enabled;scene=new Scene();scene.trim=trim;scene.enabled=enabled;room.scene=scene;scene.mode=w;Arrays.fill(scene.solo,false);changed();renderCard();if(w>0&&w<7)toast("Whole input is assigned to the object. This does not isolate vocals or instruments.");}).setNegativeButton("Cancel",null).show();}
  private void pick(){if(bank==null){toast("HRTFs are still loading");return;}Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);try{startActivityForResult(i,10);}catch(Exception e){failed("Android file picker unavailable");}}
- @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==10&&result==RESULT_OK&&data!=null&&data.getData()!=null){Uri uri=data.getData();try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}prefs.edit().putString("lastUri",uri.toString()).apply();open(uri);}}
+ @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==CAPTURE_CONSENT){captureConsentResult(result,data);return;}if(req==10&&result==RESULT_OK&&data!=null&&data.getData()!=null){Uri uri=data.getData();try{getContentResolver().takePersistableUriPermission(uri,data.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}prefs.edit().putString("lastUri",uri.toString()).apply();open(uri);}}
  private void open(Uri uri){if(bank==null)return;if(StreamService.requested){stopService(new Intent(this,StreamService.class));toast("Background media effect turned off, because you opened local audio. Tap Effect to turn it back on.");}engine.play(false);audio.abandonAudioFocusRequest(focus);if(uri==null)fileName="Stereo demo";else{fileName="Local audio";try(Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){if(c!=null&&c.moveToFirst())fileName=c.getString(0);}catch(Exception ignored){}}if(playerTitle!=null)playerTitle.setText(fileName);message="Opening…";engine.open(uri,bank);}
  private void togglePlay(){if(StreamService.requested){stopService(new Intent(this,StreamService.class));toast("Background media effect stopped. Tap Effect to turn it back on.");return;}if(!engine.loaded){toast("Wait for audio to be ready, or choose another file");return;}if(engine.playing){engine.play(false);resumeFocus=false;message="Paused";audio.abandonAudioFocusRequest(focus);}else{if(audio.requestAudioFocus(focus)!=AudioManager.AUDIOFOCUS_REQUEST_GRANTED){toast("Audio focus denied");return;}if(engine.duration>0&&engine.position>=engine.duration-.05)engine.seek(0);engine.play(true);message="Playing · "+engine.format;}}
  @Override public void state(String s){ui.post(()->{if(!destroyed){message=s;if(!foreground)engine.play(false);}});}
@@ -444,6 +445,12 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   // v0.5.4: the background-effect switch/status now lives on the main Spatial scene card header;
   // this dialog keeps the enable/stop/reconnect/test/diagnostics controls (no duplicate switch).
   content.addView(text("Android 14 or 16 + Shizuku (wireless debugging/ADB). System-wide media is the default: enable once, then use your music apps normally. You can press Home, turn off the screen where your source allows it, or close this interface; the foreground service keeps processing. No reboot auto-start.\n\nRun the notification's silence test after starting and when testing a new app/output. Stop if the original music remains audible. Turn off competing spatializers. Vendor compatibility and background survival are NOT device-verified. Portrait is locked; Android may override orientation in multi-window mode.",13,GRAY));
+  content.addView(text("WITHOUT SHIZUKU · recommended\nCaptures the apps you choose, needs no Developer Options, no wireless debugging and no Shizuku, so payment and banking apps keep working. Needs Android 10 or newer and asks for consent each time you start.\n\nChosen: "+chosenAppLabels()+"\nStatus: "+CaptureService.phase+(CaptureService.verdictText.length()==0?"":"\n"+CaptureService.verdictText),13,WHITE));
+  content.addView(button("Capture an app WITHOUT Shizuku",this::startNoShizuku));
+  content.addView(button("Choose which apps to capture",this::chooseCaptureApps));
+  content.addView(button("Stop the no-Shizuku capture",()->stopService(new Intent(this,CaptureService.class))));
+  content.addView(button("What this route can and cannot do",this::noShizukuHelp));
+  content.addView(text("WITH SHIZUKU · only for apps that block capture\nKeep this for apps that send silence to a normal capture. It needs Developer Options and wireless debugging, which is what breaks payment apps on many phones.",13,GRAY));
   content.addView(button("Enable system-wide media effect",this::requestSystemEffect));
   content.addView(button("Stop effect / restore normal playback",()->stopService(new Intent(this,StreamService.class))));
   content.addView(button("Reconnect route · low volume",()->{if(StreamService.requested)startService(new Intent(this,StreamService.class).setAction(StreamService.RECONNECT));else toast("Enable the effect first");}));
@@ -474,6 +481,97 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   try{startForegroundService(new Intent(this,StreamService.class).setAction(StreamService.START).putExtra("target",target));}catch(Throwable t){effectStartPending=0;toast("Could not start background effect: "+t.getMessage());}
  }
  @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){super.onRequestPermissionsResult(request,permissions,results);if(request==NOTIFICATION_PERMISSION){if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)startStreamingPending();else toast("Allow notifications so the persistent background-effect Stop control is available, then retry.");}}
+ // ---------------- N4/N5 of agents/PLAN-NO-SHIZUKU.md: the route that needs no Shizuku ----------------
+ private String chosenAppLabels(){
+  java.util.List<String> names=chosenPackages();
+  if(names.isEmpty())return "every app the system offers for media playback";
+  StringBuilder b=new StringBuilder();
+  for(int i=0;i<names.size();i++){if(i>0)b.append(", ");b.append(names.get(i));}
+  return b.toString();
+ }
+ private java.util.List<String> chosenPackages(){
+  java.util.List<String> out=new java.util.ArrayList<String>();
+  String raw=prefs.getString("captureApps","");
+  if(raw==null||raw.length()==0)return out;
+  for(String pkg:raw.split(","))if(pkg.trim().length()>0)out.add(pkg.trim());
+  return out;
+ }
+ private void noShizukuHelp(){
+  showText("Capturing without Shizuku",
+   "This route uses Android's own capture: the same one your phone's screen recorder uses. It needs no Shizuku, no wireless debugging and no Developer Options, so banking and payment apps are not disturbed.\n\n"
+   + "WHAT IT NEEDS\nAndroid 10 or newer. A consent prompt every time you start. A permanent notification while it runs. The Microphone permission, which Android requires for capturing other apps' audio - RoomStage never opens the microphone.\n\n"
+   + "WHAT IT CAN CAPTURE\nApps that allow it. You tested your own apps with the built-in screen recorder and heard sound from all of them.\n\n"
+   + "WHAT IT CANNOT\nAn app that blocks audio capture. DRM-protected films and series. Voice and video calls - Android never allows those. Android ends the session when you lock the screen on Android 15 and newer; just start it again.\n\n"
+   + "If an app gives you pure silence, RoomStage will say so instead of pretending. Use the Shizuku route for that one app.");
+ }
+ private void chooseCaptureApps(){
+  final java.util.List<String> pkgs=new java.util.ArrayList<String>();
+  final java.util.List<String> labels=new java.util.ArrayList<String>();
+  try{
+   Intent home=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+   java.util.List<android.content.pm.ResolveInfo> apps=getPackageManager().queryIntentActivities(home,0);
+  for(android.content.pm.ResolveInfo ri:apps){
+    String pkg=ri.activityInfo==null?null:ri.activityInfo.packageName;
+    if(pkg==null||pkg.equals(getPackageName()))continue;
+    pkgs.add(pkg);labels.add(String.valueOf(ri.loadLabel(getPackageManager())));
+   }
+  }catch(Throwable t){toast("Could not list apps: "+t);return;}
+  if(pkgs.isEmpty()){toast("No apps found to choose from");return;}
+  final java.util.List<String> chosen=chosenPackages();
+  boolean[] checked=new boolean[pkgs.size()];
+  for(int i=0;i<pkgs.size();i++)checked[i]=chosen.contains(pkgs.get(i));
+  new AlertDialog.Builder(this).setTitle("Which apps should be captured?")
+   .setMultiChoiceItems(labels.toArray(new String[0]),checked,(d,which,on)->{if(on){if(!chosen.contains(pkgs.get(which)))chosen.add(pkgs.get(which));}else chosen.remove(pkgs.get(which));})
+   .setPositiveButton("Save",(d,w)->{StringBuilder b=new StringBuilder();for(int i=0;i<chosen.size();i++){if(i>0)b.append(",");b.append(chosen.get(i));}prefs.edit().putString("captureApps",b.toString()).apply();toast(chosen.isEmpty()?"Capturing every media app":"Capturing "+chosenAppLabels());})
+   .setNegativeButton("Cancel",null)
+   .setNeutralButton("Clear choice",(d,w)->{prefs.edit().putString("captureApps","").apply();toast("Capturing every media app");})
+   .show();
+ }
+ private void startNoShizuku(){
+  if(!PlaybackCaptureStream.supported(Build.VERSION.SDK_INT)){toast(CaptureRoute.unavailableReason(Build.VERSION.SDK_INT));return;}
+  if(StreamService.requested){toast("Stop the Shizuku effect first - only one capture can run at a time");return;}
+  if(CaptureService.requested){toast("Already capturing. Stop it first.");return;}
+  if(bank==null){toast("HRTFs are still loading");return;}
+  if(Build.VERSION.SDK_INT>=23&&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
+   toast("Android needs the Microphone permission to capture other apps' audio. RoomStage never records the room.");
+   requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},MIC_PERMISSION);return;
+  }
+  askCaptureConsent();
+ }
+ private void askCaptureConsent(){
+  try{
+   android.media.projection.MediaProjectionManager mpm=(android.media.projection.MediaProjectionManager)getSystemService(MEDIA_PROJECTION_SERVICE);
+   if(mpm==null){toast("This device has no screen-capture service");return;}
+   startActivityForResult(mpm.createScreenCaptureIntent(),CAPTURE_CONSENT);
+  }catch(Throwable t){toast("Could not ask for capture consent: "+t);}
+ }
+ private void captureConsentResult(int result,Intent data){
+  if(result!=RESULT_OK||data==null){toast("Capture not started - the consent prompt was declined");return;}
+  java.util.List<String> pkgs=chosenPackages();
+  java.util.List<String> realPkgs=new java.util.ArrayList<String>();
+  java.util.List<Integer> uids=new java.util.ArrayList<Integer>();
+  for(String pkg:pkgs){
+   try{android.content.pm.ApplicationInfo ai=getPackageManager().getApplicationInfo(pkg,0);
+    if(ai.uid==android.os.Process.myUid())continue;
+    realPkgs.add(pkg);uids.add(Integer.valueOf(ai.uid));
+   }catch(Throwable ignored){}
+  }
+  if(pkgs.isEmpty()){CaptureService.chosenPackages=null;CaptureService.chosenUids=null;}
+  else if(realPkgs.isEmpty()){toast("None of the chosen apps is installed. Choose the apps again.");return;}
+  else{
+   CaptureService.chosenPackages=realPkgs.toArray(new String[0]);
+   int[] u=new int[uids.size()];for(int i=0;i<u.length;i++)u[i]=uids.get(i).intValue();
+   CaptureService.chosenUids=u;
+  }
+  Intent svc=new Intent(this,CaptureService.class);
+  svc.setAction(CaptureService.ACTION_START);
+  svc.putExtra(CaptureService.EXTRA_RESULT_CODE,result);
+  svc.putExtra(CaptureService.EXTRA_RESULT_DATA,data);
+  try{
+   if(Build.VERSION.SDK_INT>=26)startForegroundService(svc);else startService(svc);
+   toast("Capture starting. Allow the notification, then play something in the chosen app.");
+  }catch(Throwable t){toast("Could not start the capture: "+t);}
+ }
  private String streamDiagnostics(){
   Bundle b=StreamService.latest;String sh;try{sh=Shizuku.pingBinder()?(Shizuku.checkSelfPermission()==PackageManager.PERMISSION_GRANTED?"connected / authorized":"connected / permission needed"):"not connected";}catch(Throwable t){sh="unavailable: "+t.getClass().getSimpleName();}
   String err=b.getString("error","");if(err.isEmpty())err=prefs.getString("streamLastError","");

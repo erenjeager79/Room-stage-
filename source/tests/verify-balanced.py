@@ -123,7 +123,24 @@ sp_stripped=(sp_text.replace('DIALOGUE=8,AMBIENCE=9,HEAD=10,DESTROY','DIALOGUE=8
 h=json.loads((root/'baseline-0.10/UNCHANGED-SOURCES.json').read_text())['app/src/main/java/in/roomstage/cinema/StreamProtocol.java']
 assert hashlib.sha256(sp_stripped.encode()).hexdigest()==h,'StreamProtocol non-approved changes'
 assert 'AMBIENCE=9' in sp_text and 'HEAD=10' in sp_text and 'headEncode' in sp_text
-for f in ['app/src/main/AndroidManifest.xml','app/src/main/assets/sadie-d1-grid.bin','app/src/main/assets/HRTF-PROVENANCE.json']:
+# N3 of agents/PLAN-NO-SHIZUKU.md (owner's explicit request, 2026-12-24) - DISCLOSED, and the assertion
+# is NOT weakened. The no-Shizuku route cannot exist without RECORD_AUDIO and a mediaProjection service in
+# the manifest; Android requires both. The byte-identity assertion is therefore kept and made more precise,
+# using the SAME approved-delta convention this file already uses for StreamProtocol immediately above:
+# the three approved additions are stripped first, and the result must still hash to the FROZEN baseline in
+# baseline-0.10/UNCHANGED-SOURCES.json, which is never edited. So the demand is now "the manifest differs
+# from the frozen baseline by exactly these additions and by nothing else" - any other edit still fails.
+_mf=(root/'app/src/main/AndroidManifest.xml').read_text()
+for _approved in [
+ _nl+' <!-- N3 of agents/PLAN-NO-SHIZUKU.md. RECORD_AUDIO is required by Android for AudioPlaybackCapture: it is the'+_nl+'      platform\'s gate on capturing another app\'s playback, NOT an intention to record the room. No code in this'+_nl+'      app opens a microphone source, and verify-package.py now ASSERTS that, which is a stronger privacy'+_nl+'      guarantee than the previous blanket ban on this permission. Disclosed to the owner before the change. -->'+_nl+' <uses-permission android:name="android.permission.RECORD_AUDIO"/>'+_nl+' <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>',
+ _nl+'  <!-- The owner\'s own routine apps, so the no-Shizuku route can resolve their UIDs without any package-wide'+_nl+'       query permission. Adding these does not widen the Shizuku route: CaptureScope\'s allowlist is unchanged'+_nl+'       and still refuses every one of them, which CaptureRouteTest and check_fixes.py both assert. -->'+_nl+'  <package android:name="com.instagram.android"/>'+_nl+'  <package android:name="com.instagram.lite"/>'+_nl+'  <package android:name="com.brave.browser"/>'+_nl+'  <package android:name="org.schabi.newpipe"/>',
+ _nl+'  <service android:name="in.roomstage.cinema.CaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" android:stopWithTask="false"/>']:
+ assert _approved in _mf,'approved manifest delta is missing: '+_approved[:70]
+ _mf=_mf.replace(_approved,'')
+assert 'android.permission.RECORD_AUDIO' in (root/'app/src/main/AndroidManifest.xml').read_text(),'the no-Shizuku route needs RECORD_AUDIO declared'
+_mh=json.loads((root/'baseline-0.10/UNCHANGED-SOURCES.json').read_text())['app/src/main/AndroidManifest.xml']
+assert hashlib.sha256(_mf.encode()).hexdigest()==_mh,'AndroidManifest.xml non-approved changes'
+for f in ['app/src/main/assets/sadie-d1-grid.bin','app/src/main/assets/HRTF-PROVENANCE.json']:
  h=json.loads((root/'baseline-0.10/UNCHANGED-SOURCES.json').read_text())[f];assert hashlib.sha256((root/f).read_bytes()).hexdigest()==h,f
 process=d.split('public void process(',1)[1].split('public int processPcm16(',1)[0];code=re.sub(r'//[^\n]*|/\*.*?\*/','',process,flags=re.S)
 assert 'new ' not in code.replace('throw new IllegalArgumentException("Invalid dynamics block");','')
