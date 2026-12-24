@@ -109,8 +109,24 @@ is **3.2 → 3.11, one build, one APK.**
   **disclosed approved delta** in `verify-balanced.py`, frozen baseline untouched, **rejection proved by mutation both ways**
   (see `agents/SANCTIONED-CHANGES.md`). `EffectToggleTest 17/17` still covers the shared state rule.
 
+**NOW ALSO DONE (EXECUTED):**
+- **The controls ARE reachable from the app.** `MainActivity` gained a "Sound controls (new)" menu entry with sliders and
+  toggles for every item, saved and loaded like every other setting so they survive a restart, and ONE button that returns
+  everything to neutral. **`SpatialControls.apply(scene.copy(),userControls)` now runs in `rebuildFilter` before
+  `BinauralEnhanced.Bank.prepare`** — that is the real render path — so **3.3 centre voice, 3.5 bass bus level and 3.6 room
+  size genuinely act on the sound the owner hears.** At neutral `apply()` returns the very scene it was given, so the
+  prepared bank cannot differ. Verified: all three fingerprints unchanged, and every measured number reproduced
+  identically on CI's real JDK 17 (`BassSplitTest 15/15`, `LoudnessTargetTest 18/18`, `SpatialControlsTest 19/19`,
+  `DialogueObjectClarityTest 17/17`, `AppChoiceTest 29/29` all present in `ci-results/`).
+- The dialogue status text was corrected — it would otherwise have started lying once 3.4 existed.
+
 **STILL NOT DONE — do not claim these:**
-- **The controls are not yet REACHABLE FROM THE APP.** `UserControls`, `ControlStage`, `BassSplit`, `LoudnessTarget`,
+- **3.2 click-free fades, 3.8 stop fade, 3.9 safe start and volume cap are NOT yet in the live sample path.** They are built,
+  tested and measured (`ControlStageTest 29/29`) but `AudioEngine.java` and `ShellStream.java` are **byte-frozen** by this
+  project's own `verify-balanced.py` audit, and **no existing fingerprint covers `AudioEngine`**, so editing it would be an
+  uncovered change to the shipped audio path. The in-app dialog says exactly this to the owner rather than letting them
+  believe those three are live. This is the outstanding work.
+- **Nothing has been listened to or run on a device.** Every number is a host measurement. `UserControls`, `ControlStage`, `BassSplit`, `LoudnessTarget`,
   `SpatialControls`, `DialogueObjectClarity` and `AppChoice` are built, tested and measured, but they are **not yet wired
   into `MainActivity`'s UI and not yet applied in `AudioEngine` / `ShellStream`**, so the owner cannot turn them on from the
   app screen yet. This is the outstanding work, and it needs CI to compile `MainActivity`.
@@ -139,7 +155,7 @@ if measurements come out clean and off-by-default); anything about other apps' p
   To rebase past them: `git checkout -- ci-results apk`, then rebase.
 - **Piping a check to `tail` destroys its exit code** — use `${PIPESTATUS[0]}`.
 - Full local suite: `WORK=/tmp/x bash agents/harness/run-local-suite.sh`, must exit 0.
-- Guards: `python3 agents/harness/check_fixes.py` — currently **186/186, REAL exit 0**.
+- Guards: `python3 agents/harness/check_fixes.py` — currently **212/212, REAL exit 0**.
 - CI is the only place `MainActivity.java` / `RoomView.java` genuinely compile, and the only source of
   real JDK 17 + Android SDK 35.
 

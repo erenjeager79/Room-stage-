@@ -754,6 +754,15 @@ check('B3UI the dialogue status text no longer says it cannot work outside the c
       'NO EFFECT in this layout - turn on' in ma and 'all layouts ON' in ma,
       'the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing')
 
+
+# ---- a regression guard for a real compile error CI caught in my own Build 3 work ------------------
+_fwd = read('MainActivity.java')
+check('B3UI the Build 3 control fields are declared BEFORE rebuildFilter, which reads them',
+      _fwd.index('private UserControls userControls=UserControls.neutral()')
+        < _fwd.index('SpatialControls.apply(scene.copy(),userControls)'),
+      'CI failed this once with "illegal forward reference": Java forbids a field initialiser reading a field '
+      'declared later. The declaration must stay above the use, and this guard is here so it cannot drift back.')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))
