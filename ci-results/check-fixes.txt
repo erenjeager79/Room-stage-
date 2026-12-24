@@ -163,5 +163,14 @@ PASS  N6 the audio path allocates nothing per block  --  the owner's standing ru
 PASS  N7 GUARD the repo's own audit was made STRICTER, not weaker, about the microphone  --  the blanket ban on RECORD_AUDIO was replaced by a check that no source file ever opens a microphone - a stronger guarantee
 PASS  N7 GUARD the manifest assertion in verify-balanced.py still demands the frozen baseline hash  --  the baseline hash is never edited; only the three approved additions are stripped first, and any other edit still fails
 PASS  N7 the new sources and tests are wired into BOTH routes  --  a file that is never compiled or run proves nothing
+PASS  D1 the misleading cinema-layout label is GONE from the shipped source  --  the owner's screenshot showed "Surround difference level 80%" in 5.1 mode: build 2 item 2.10 renamed it in the FOUR_CORNERS/ALL_OBJECTS branch but MISSED the movie-mode branch, so the misleading label - the one in the app's headline layouts - was still on screen. Renamed, and this guard stops it coming back
+PASS  D1b the honest label is used in the movie branch too, via the one shared helper  --  using the shared helper means the two branches can never drift apart again
+PASS  D2 the no-Shizuku route asks for the NOTIFICATIONS permission it needs  --  it starts a foreground service, so on Android 13+ the capture notification cannot be shown without it - the owner reported being asked for notifications after they had already granted them
+PASS  D3 the app explains that Notification access and the Notifications permission are different things  --  the owner granted "Notification access" and was still asked; those are two different Android settings and the old code just asked again with no way out
+PASS  D5 the capture asks for the WHOLE display on Android 14+, not "Share one app"  --  the owner's screenshot offered "Share one app"; choosing it limits the projection to one app, so the other apps whose audio we came for could not be captured at all
+PASS  D5b and it is reached by reflection, so it compiles on the local stub jar as well as the real SDK  --  the local android.jar does not declare it; a direct call could not have been compiled here
+PASS  D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture  --  a second consent makes Android stop the previous projection; the old callback then tore down the NEW session, which is exactly the "Android ended the capture session" the owner saw. An independent app hit the identical bug: github.com/tessie1993/geode-app pull 1385
+PASS  D4b a second consent releases the old capture cleanly instead of fighting it  --  otherwise two captures compete for the same device
+PASS  D6 the route the owner is actually testing has its own diagnostics  --  the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing
 
-check_fixes.py: 165/165 guards hold
+check_fixes.py: 174/174 guards hold
