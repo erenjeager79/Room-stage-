@@ -32,16 +32,16 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      - name: Checkout
+      - name: "Checkout"
         uses: actions/checkout@v4
 
-      - name: JDK 17 (Temurin)
+      - name: "JDK 17 (Temurin)"
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Android platform 35 and build-tools 35.0.0
+      - name: "Android platform 35 and build-tools 35.0.0"
         run: |
           set -uo pipefail
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -58,7 +58,7 @@ jobs:
           ls -l "$SDK/platforms/android-35/android.jar"
           ls -d "$SDK/build-tools/35.0.0"
 
-      - name: Record environment facts
+      - name: "Record environment facts"
         run: |
           mkdir -p ci-results
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -75,7 +75,7 @@ jobs:
             echo "host test programs: $(ls source/tests/*.java | wc -l)"
           } | tee ci-results/env.txt
 
-      - name: 1 — Compile ALL app sources with a real JDK 17 and build the real APK (the repo's own build-with-sdk.sh, unchanged)
+      - name: "1 — Compile ALL app sources with a real JDK 17 and build the real APK (the repo's own build-with-sdk.sh, unchanged)"
         id: build
         run: |
           set -uo pipefail
@@ -94,7 +94,7 @@ jobs:
           echo "APK_SHA=$(sha256sum source/build/RoomStage-Cinema-0.5.4.apk 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: 2 — The repository's OWN test suite, unchanged (source/run-tests.sh)
+      - name: "2 — The repository's OWN test suite, unchanged (source/run-tests.sh)"
         id: tests
         run: |
           set -uo pipefail
@@ -109,7 +109,7 @@ jobs:
           echo "RC=$rc" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: 3 — Compile and run EVERY host program in source/tests (run-tests.sh builds 20 of the 21)
+      - name: "3 — Compile and run EVERY host program in source/tests (run-tests.sh builds 20 of the 21)"
         run: |
           set -uo pipefail
           export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
@@ -135,7 +135,7 @@ jobs:
               source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/ship1-fingerprint-jdk17.txt
           } 2>&1 | tee ci-results/extra-runs.txt
 
-      - name: 4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run
+      - name: "4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run"
         id: crosscheck
         run: |
           set -uo pipefail
@@ -165,7 +165,7 @@ jobs:
           cat ci-results/crosscheck.txt
           echo "IDENTICAL=$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
-      - name: 5 — Headline numbers as annotations (readable through the API without any log download)
+      - name: "5 — Headline numbers as annotations (readable through the API without any log download)"
         run: |
           set -uo pipefail
           n() { grep -h "$1" $2 2>/dev/null | head -1; }
@@ -193,7 +193,7 @@ jobs:
             echo "| HeadTrackingTest | $(grep -h 'SUMMARY HeadTrackingTest' ci-results/run-tests.txt | head -1) |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 6 — Write the results back to this branch (readable from the API; no log download needed)
+      - name: "6 — Write the results back to this branch (readable from the API; no log download needed)"
         run: |
           set -uo pipefail
           {
