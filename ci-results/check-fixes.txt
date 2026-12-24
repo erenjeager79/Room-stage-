@@ -129,5 +129,19 @@ PASS  baseline reference not moved: ShellStream.java  --  frozen reference copy 
 PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
+PASS  N1 the no-Shizuku route exists as its own file, touching nothing that already existed  --  a separate class is why AudioEngine.java and ShellStream.java can stay byte-frozen
+PASS  N1 it is pure logic with no Android import, so its rules can be executed on a host JVM  --  this is why CaptureRouteTest can count 56 real checks instead of hoping for a device
+PASS  N1 the API floor is exactly 29, where Android added AudioPlaybackCapture  --  API 26-28 must never be promised a route the platform does not have
+PASS  N1 only UNKNOWN/MEDIA/GAME are capturable, so a voice call is never claimed  --  the owner was told calls cannot be captured; the code must agree with what they were told
+PASS  N1 the Android 14+ ordering is encoded, not remembered  --  consent, then the foreground service, then getMediaProjection - breaking this is the documented crash
+PASS  N1 the consent token is single-use and a projection cannot be reused  --  Android 14+ throws SecurityException when a token is spent twice
+PASS  N1 addMatchingUsage and excludeUsage can never be combined  --  Android throws IllegalStateException when both are used on one configuration
+PASS  N1 the route refuses the shell UID, the system UIDs and itself, exactly like the old route  --  a new route is not an excuse to drop the safety rules that were already correct
+PASS  N1 GUARD the Shizuku allowlist is UNCHANGED - the eight approved packages are still exactly those eight  --  Instagram, Instagram Lite, Brave and NewPipe were NOT added here - the new route is a different mechanism, not a relaxation
+PASS  N1 GUARD the Shizuku route still throws for an unlisted package  --  the original safety sentence is still in the file, word for word
+PASS  N1 GUARD the test asserts the old allowlist was not weakened  --  the guard is executed as well as written, so it cannot be deleted without turning this red
+PASS  N1 the new source is in run-local-suite.sh's compile list  --  a new app source is otherwise never compiled by the local route - this has bitten this repo before
+PASS  N1 the new test is in run-local-suite.sh's run loop  --  otherwise the test exists but is never executed by either route
+PASS  N1 the new test refuses to be loosened: it still demands all five of the owner's apps and every illegal order  --  deleting one of these lines turns this guard red instead of quietly reducing coverage
 
-check_fixes.py: 131/131 guards hold
+check_fixes.py: 145/145 guards hold
