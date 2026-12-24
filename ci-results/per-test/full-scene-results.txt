@@ -1,0 +1,66 @@
+PASS full-scene: fresh scene defaults to simultaneous routing
+PASS full-scene: Vocal assigned and enabled together
+PASS full-scene: Center assigned and enabled together
+PASS full-scene: Front Left assigned and enabled together
+PASS full-scene: Front Right assigned and enabled together
+PASS full-scene: Ambience assigned and enabled together
+PASS full-scene: Sub assigned and enabled together
+PASS full-scene: Rear Left assigned and enabled together
+PASS full-scene: Rear Right assigned and enabled together
+PASS full-scene: Top above listener, Sub low, Ambience behind
+PASS full-scene: ROOM2 preserves full scene plus all controls
+PASS full-scene: old ROOM2 four-corner presets keep their routing
+PASS full-scene: old stereo presets keep their routing
+PASS full-scene: mixed-band overlap-save matches direct full+LP convolution; max error=2.988016944982519E-9
+PASS full-scene: equal high/low routes reconstruct the unfiltered signal (complementary split)
+PASS full-scene: full and low correction FIRs coexist; whole scene is not low-passed
+PASS full-scene: solo Vocal has actual audio, not just a drawn node
+PASS full-scene: mute Vocal removes its actual contribution
+PASS full-scene: position Vocal changes measured FIRs
+PASS full-scene: level Vocal changes FIR gain
+PASS full-scene: solo Center has actual audio, not just a drawn node
+PASS full-scene: mute Center removes its actual contribution
+PASS full-scene: position Center changes measured FIRs
+PASS full-scene: level Center changes FIR gain
+PASS full-scene: solo Front Left has actual audio, not just a drawn node
+PASS full-scene: mute Front Left removes its actual contribution
+PASS full-scene: position Front Left changes measured FIRs
+PASS full-scene: level Front Left changes FIR gain
+PASS full-scene: solo Front Right has actual audio, not just a drawn node
+PASS full-scene: mute Front Right removes its actual contribution
+PASS full-scene: position Front Right changes measured FIRs
+PASS full-scene: level Front Right changes FIR gain
+PASS full-scene: solo Ambience has actual audio, not just a drawn node
+PASS full-scene: mute Ambience removes its actual contribution
+PASS full-scene: position Ambience changes measured FIRs
+PASS full-scene: level Ambience changes FIR gain
+PASS full-scene: solo Sub has actual audio, not just a drawn node
+PASS full-scene: mute Sub removes its actual contribution
+PASS full-scene: position Sub changes measured FIRs
+PASS full-scene: level Sub changes FIR gain
+PASS full-scene: solo Rear Left has actual audio, not just a drawn node
+PASS full-scene: mute Rear Left removes its actual contribution
+PASS full-scene: position Rear Left changes measured FIRs
+PASS full-scene: level Rear Left changes FIR gain
+PASS full-scene: solo Rear Right has actual audio, not just a drawn node
+PASS full-scene: mute Rear Right removes its actual contribution
+PASS full-scene: position Rear Right changes measured FIRs
+PASS full-scene: level Rear Right changes FIR gain
+PASS full-scene: all eight feeds sum linearly; solo/mute do not boost remaining feeds
+PASS full-scene: Sub solo contains only separate low-pass contribution
+PASS full-scene: Sub rejects high frequencies; 3kHz/50Hz=0.04352819122861893
+PASS full-scene: mono material cancels in side-derived Ambience
+PASS full-scene: stereo-side material reaches Ambience
+PASS full-scene: zero Ambience width cancels coincident opposite side sends
+PASS full-scene: anti-phase input cancels in mono-mid Vocal
+PASS full-scene: centered content reaches Vocal
+PASS full-scene: all mute silences wet and compensated bypass
+PASS full-scene: listener facing changes the full scene
+PASS full-scene: rear-share slider changes full-scene filters
+PASS full-scene: co-located full scene has .92 high + .08 LP correction, not multiplied loudness
+PASS full-scene: mixed-band bypass compensation is finite, bounded and accounts for LP correction
+PASS full-scene: full scene transitions to retained Sub-only route
+PASS full-scene: Sub-only transitions back to full mixed-band scene
+PASS full-scene: live spatial bypass retains finite protected output
+PASS full-scene: mixed path preserves sanitation and linked sample ceiling
+PASS: 65 full-scene DSP/scene checks. NOT device layout, capture, listening or Android performance verification.

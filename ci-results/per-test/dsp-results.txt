@@ -1,0 +1,35 @@
+PASS FFT overlap-save matches direct 4-path FIR; max error=2.3283064365386963E-9
+PASS left impulse routes to designated ear only
+PASS bypass has gain compensation and fixed 128-sample alignment
+PASS nonfinite/huge input sanitation and linked −1 dBFS sample ceiling
+PASS filter replacement crossfades without abrupt reset; max step=2.4419278E-6
+PASS zero filter / mute becomes silent
+PASS in-place tail block and reset are safe
+PASS measured grid node interpolation is exact
+PASS azimuth wrap is continuous
+PASS elevation/azimuth boundaries remain finite
+PASS single-object input uses half-gain L+R, not fabricated isolated vocals
+PASS listener right turn maps front source to measured left-ear direction
+PASS source mute removes only corresponding stereo channel path
+PASS solo selection removes non-solo source path
+PASS ambience width changes actual binaural filters
+PASS Sub assignment enables warmed input low-pass path
+PASS resampler 32000 → 48000 frame count
+PASS resampler 32000 preserves 1 kHz amplitude: 0.14141047729489123
+PASS resampler 44100 → 48000 frame count
+PASS resampler 44100 preserves 1 kHz amplitude: 0.1414104966942111
+PASS resampler 48000 → 48000 frame count
+PASS resampler 48000 preserves 1 kHz amplitude: 0.141410475265591
+PASS resampler 96000 → 48000 frame count
+PASS resampler 96000 preserves 1 kHz amplitude: 0.14141029721624457
+PASS resampler 192000 → 48000 frame count
+PASS resampler 192000 preserves 1 kHz amplitude: 0.14141021385326652
+PASS resampler 384000 → 48000 frame count
+PASS resampler 384000 preserves 1 kHz amplitude: 0.14141269374863194
+PASS downsampling suppresses 30 kHz alias energy
+PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
+PASS scene/preset serialization round trip
+PASS malformed scene falls back to safe defaults
+PASS scene snapshots are independent
+HOST benchmark: 74.247189 ms / 1000 blocks (NOT Android/device performance)
+PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.

@@ -1,0 +1,12 @@
+PASS platform profile: Android 14 tablet accepted
+PASS platform profile: Android 16 phone accepted
+PASS platform profile: un-audited Android 15 not silently enabled by a range check
+PASS platform profile: older background profile refused
+PASS platform profile: future profile not silently enabled
+PASS platform profile: negative profile refused
+PASS platform profile: unknown profile refused
+PASS platform profile: tablet profile points to audited Android 14 tag
+PASS platform profile: phone profile points to audited Android 16 tag
+PASS platform profile: unknown profile not described as audited
+PASS platform profile: requirement explains both enabled versions
+PASS: 11 platform-profile specification checks. NOT device compatibility/capture validation.

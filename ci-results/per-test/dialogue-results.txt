@@ -1,0 +1,88 @@
+PASS dialogue: new control defaults OFF / saved strength 50%, preserving Ship1 sound
+PASS dialogue: settings roundtrip
+PASS dialogue: settings bounded: null
+PASS dialogue: settings bounded: 
+PASS dialogue: settings bounded: DIA1,wrong,.4
+PASS dialogue: settings bounded: DIA1,1,NaN
+PASS dialogue: settings bounded: DIA1,0,-8
+PASS dialogue: settings bounded: DIA1,1,7
+PASS dialogue: full-strength de-mud near 300 Hz is about -4 dB
+PASS dialogue: full-strength presence near 3.2 kHz is about +4 dB
+PASS dialogue: presence bell covers the 2–5 kHz region
+PASS dialogue: filter returns to unity at DC/Nyquist boundaries
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 0.5, -0.09934535580675875 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 1.0, -0.1833345699498493 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 0.5, -0.3841422215147886 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 1.0, -0.728794245510158 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 0.5, -1.7533207105913649 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 1.0, -3.944899290077676 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 0.5, -0.09962157566788296 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 1.0, 0.03520695583258182 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 0.5, 1.1221022766776934 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 1.0, 2.2960820675326445 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 0.5, 2.1913898577269624 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 1.0, 3.9445987994090776 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 0.5, 1.282245768419434 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 1.0, 2.4653631084431997 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 0.5, 0.23351186062186935 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 1.0, 0.5004097866278505 dB
+PASS dialogue: enable begins 100 ms linear wet ramp
+PASS dialogue: enable reaches exact full wet in 100ms
+PASS dialogue: disable reaches exact dry in 100ms
+PASS dialogue: settled OFF returns exact zero correction
+PASS dialogue: reset clears EQ and automation state
+PASS dialogue: production filter/ramp agrees with independent difference equation, max error=1.8423567255121398E-9
+PASS dialogue: bypassed filters remain warm before enable
+PASS dialogue: pathological input/rapid strength changes cannot poison EQ state
+PASS dialogue: mode 9 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 9 center clarity changes actual rendered audio
+MEASURE mode 9 complete-mix RMS ratio EQ/Off: 300Hz=0.9524641323322585, 3200Hz=0.910356630843978
+PASS dialogue: mode 9 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 9 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 9 source 2 solo is untouched by center EQ
+PASS dialogue: mode 9 source 3 solo is untouched by center EQ
+PASS dialogue: mode 9 source 5 solo is untouched by center EQ
+PASS dialogue: mode 9 source 6 solo is untouched by center EQ
+PASS dialogue: mode 9 source 7 solo is untouched by center EQ
+PASS dialogue: mode 9 center mute removes all clarity contribution
+PASS dialogue: mode 9 spatial bypass excludes center correction
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 9 center position changes corrected center sound
+PASS dialogue: mode 9 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 9 pre-render center correction matches independent HRIR convolution, max error=6.268933528535969E-9
+PASS dialogue: mode 9 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 9 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 9 rapid live clarity toggles remain finite/bounded
+PASS dialogue: mode 10 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 10 center clarity changes actual rendered audio
+MEASURE mode 10 complete-mix RMS ratio EQ/Off: 300Hz=0.9501756321688634, 3200Hz=0.9020838069115686
+PASS dialogue: mode 10 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 10 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 10 source 1 solo is untouched by center EQ
+PASS dialogue: mode 10 source 2 solo is untouched by center EQ
+PASS dialogue: mode 10 source 3 solo is untouched by center EQ
+PASS dialogue: mode 10 source 4 solo is untouched by center EQ
+PASS dialogue: mode 10 source 5 solo is untouched by center EQ
+PASS dialogue: mode 10 source 6 solo is untouched by center EQ
+PASS dialogue: mode 10 source 7 solo is untouched by center EQ
+PASS dialogue: mode 10 center mute removes all clarity contribution
+PASS dialogue: mode 10 spatial bypass excludes center correction
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 10 center position changes corrected center sound
+PASS dialogue: mode 10 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 10 pre-render center correction matches independent HRIR convolution, max error=6.312668904967511E-9
+PASS dialogue: mode 10 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 10 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 10 rapid live clarity toggles remain finite/bounded
+PASS dialogue: legacy mode 0 remains unchanged by clarity control
+PASS dialogue: legacy mode 1 remains unchanged by clarity control
+PASS dialogue: legacy mode 2 remains unchanged by clarity control
+PASS dialogue: legacy mode 3 remains unchanged by clarity control
+PASS dialogue: legacy mode 4 remains unchanged by clarity control
+PASS dialogue: legacy mode 5 remains unchanged by clarity control
+PASS dialogue: legacy mode 6 remains unchanged by clarity control
+PASS dialogue: legacy mode 7 remains unchanged by clarity control
+PASS dialogue: legacy mode 8 remains unchanged by clarity control
+PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.

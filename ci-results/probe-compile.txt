@@ -1,0 +1,2 @@
+probe compile exit=0
+probe run exit=0

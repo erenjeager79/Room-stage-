@@ -1,0 +1,1613 @@
+RoomStage source verify — results written by the GitHub runner
+commit under test: 54178e1679b1abd6d0b1b6e2fbbd34a897951c05
+run id: 51604563119   attempt: 1
+UTC: Thu Dec 24 14:28:45 UTC 2026
+
+================ env
+=== runner facts (github-hosted ubuntu-latest)
+Thu Dec 24 14:27:19 UTC 2026
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+Python 3.14.4
+git HEAD 54178e1679b1abd6d0b1b6e2fbbd34a897951c05
+app source files: 17
+host test programs: 21
+
+================ build summary
+=== step 1: build-with-sdk.sh (unchanged) exit=0
+classes compiled: 75
+-rw------- 1 runner runner 16037610 Dec 24 14:27 source/build/RoomStage-Cinema-0.5.4.apk
+ca80161901e2beaffd66533101d72d506d2e34c8bf27083d5c238790f05d48a7  source/build/RoomStage-Cinema-0.5.4.apk
+
+================ build-with-sdk.sh output
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+...........+.+......+..+...+....+.....+...+.............+++++++++++++++++++++++++++++++++++++++*...+..+....+...+..+.+++++++++++++++++++++++++++++++++++++++*...............+...+......+.+...+...+...+.....+.+........+.......+.....+.+........+....+..................+.....+...+.......+.....+.......+.....+.......+......+..+......+......+....+.....+.........+.+..............+..........+........+...+......+.+.........+........+.+.....+.+........+......+......+.........+................+........+...+....+...........+.........+...............+...+.+.....+.......+...+.........+..................+...+......+...+........+.............+.........+...+..+..........+.....+......+.+......+.....+...+.........+.......+.....+......+....+......+..+...+.........+....+.....+....+..+....+..+....+.........+..............+...+.......+......+.....+.+........+............+......+...+.+......+............+..+......+...................+......+........+...............+.+.....+...+......................+...+..+.+..................+..+....+...........+...+.......+..+...+.......+.....+............+...+.+..+...+....+..+..........+...+........+...+.......+..+.......+...+.....+.......+......+...+......+......+..+.+......+.....+.........+......+.+.....+...+...............+....+........+.........+.........+.+...+.................+.+..+.+....................+.........+...+...+.+.....+.+.....+.......+...+..+.......+.....+.....................+....+...+..+................+..+.......+...+..+.+............+..+...............+.+...+...........+....+............+...+.....+......+...+...............+...+..................+.+...+...+...+..+...+.......+..+...+.............+..+.......+...+..+.+......+.........+......++++++
+.+.....+.........+...+.......+..+................+..+.+......+...+..+.+..+.......+.....................+..+.+++++++++++++++++++++++++++++++++++++++*..........+...+...+...........+......+++++++++++++++++++++++++++++++++++++++*....+..+...+...+....+..................+......+...............+..+....+........+...+..........+..............+..........+.....+..........+......+..+.+.....+.........+......+..........+...........+...+.............+........+...........................+...+.+...+......+...........+.+..+.+.....+.+.....+...+...............+...+.......++++++
+-----
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
+build-with-sdk.sh exit=0
+
+================ run-tests.sh output (the repository's own script, unchanged)
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+PASS FFT overlap-save matches direct 4-path FIR; max error=2.3283064365386963E-9
+PASS left impulse routes to designated ear only
+PASS bypass has gain compensation and fixed 128-sample alignment
+PASS nonfinite/huge input sanitation and linked −1 dBFS sample ceiling
+PASS filter replacement crossfades without abrupt reset; max step=2.4419278E-6
+PASS zero filter / mute becomes silent
+PASS in-place tail block and reset are safe
+PASS measured grid node interpolation is exact
+PASS azimuth wrap is continuous
+PASS elevation/azimuth boundaries remain finite
+PASS single-object input uses half-gain L+R, not fabricated isolated vocals
+PASS listener right turn maps front source to measured left-ear direction
+PASS source mute removes only corresponding stereo channel path
+PASS solo selection removes non-solo source path
+PASS ambience width changes actual binaural filters
+PASS Sub assignment enables warmed input low-pass path
+PASS resampler 32000 → 48000 frame count
+PASS resampler 32000 preserves 1 kHz amplitude: 0.14141047729489123
+PASS resampler 44100 → 48000 frame count
+PASS resampler 44100 preserves 1 kHz amplitude: 0.1414104966942111
+PASS resampler 48000 → 48000 frame count
+PASS resampler 48000 preserves 1 kHz amplitude: 0.141410475265591
+PASS resampler 96000 → 48000 frame count
+PASS resampler 96000 preserves 1 kHz amplitude: 0.14141029721624457
+PASS resampler 192000 → 48000 frame count
+PASS resampler 192000 preserves 1 kHz amplitude: 0.14141021385326652
+PASS resampler 384000 → 48000 frame count
+PASS resampler 384000 preserves 1 kHz amplitude: 0.14141269374863194
+PASS downsampling suppresses 30 kHz alias energy
+PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
+PASS scene/preset serialization round trip
+PASS malformed scene falls back to safe defaults
+PASS scene snapshots are independent
+HOST benchmark: 74.247189 ms / 1000 blocks (NOT Android/device performance)
+PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
+PASS scope specification: global mode has no selected-app UID
+PASS scope specification: global mode permits different apps' media without package selection
+PASS scope specification: client output excluded
+PASS scope specification: shell helper output excluded
+PASS scope specification: voice, alarm and notification usages not selected
+PASS scope specification: game and unknown usages not selected
+PASS scope specification: invalid negative UID not selected
+PASS scope specification: both explicit Android UID-exclusion rules required
+PASS scope specification: exclusion list cannot be mutated through returned array
+PASS scope specification: restricted mode selects only approved target UID
+PASS scope specification: restricted mode retains usage and output-UID guards
+PASS scope specification: approved package variant: com.google.android.youtube
+PASS scope specification: approved package variant: com.google.android.apps.youtube.music
+PASS scope specification: approved package variant: com.stash.app
+PASS scope specification: approved package variant: com.stash.app.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic
+PASS scope specification: approved package variant: com.mochyy.mochymusic.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic.profileable
+PASS scope specification: approved package variant: com.mochyy.mochymusic.fast
+PASS scope specification: arbitrary package scope refused
+PASS scope specification: null scope refused
+PASS scope specification: global scope cannot smuggle a target UID
+PASS scope specification: self capture target refused
+PASS scope specification: shell capture target refused
+PASS scope specification: privileged UID target refused
+PASS scope specification: privileged owner UID refused
+PASS scope specification: fixed media usage and exclusive-route constants
+PASS: 27 capture-scope specification checks. NOT Android routing/capture validation.
+PASS platform profile: Android 14 tablet accepted
+PASS platform profile: Android 16 phone accepted
+PASS platform profile: un-audited Android 15 not silently enabled by a range check
+PASS platform profile: older background profile refused
+PASS platform profile: future profile not silently enabled
+PASS platform profile: negative profile refused
+PASS platform profile: unknown profile refused
+PASS platform profile: tablet profile points to audited Android 14 tag
+PASS platform profile: phone profile points to audited Android 16 tag
+PASS platform profile: unknown profile not described as audited
+PASS platform profile: requirement explains both enabled versions
+PASS: 11 platform-profile specification checks. NOT device compatibility/capture validation.
+PASS four-corner: four-corner profile stays front-led at 15% rear, not equal-weight duplicate stereo
+PASS four-corner: four corners plus unchanged listener index and appended optional movie top slot
+PASS four-corner: only four assigned speakers active by default
+PASS four-corner: front and rear use actual different HRTF directions
+PASS four-corner: inactive vocal solo cannot silently disable the live stereo path
+PASS four-corner: ROOM2 saves rear share and all corner controls
+PASS four-corner: ROOM1 migration preserves listener at new index, not Rear Left
+PASS four-corner: legacy preset keeps settings while rear coordinates receive safe defaults
+PASS four-corner: zero rear share is exactly the front-only stereo filter
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.0
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.15
+PASS four-corner: front+rear unity weights prevent doubled same-direction amplitude at share 0.5
+PASS four-corner: rear share slider changes actual measured filters
+PASS four-corner: Rear Left mute removes only left-derived rear contribution
+PASS four-corner: rear solo auditions real assigned left input only
+PASS four-corner: Rear Right position controls affect right-input filtering, not left
+PASS four-corner: new scene is not falsely acknowledged before DSP crossfade
+PASS four-corner: DSP acknowledgement becomes current after filter crossfade completes
+PASS: 18 four-corner DSP/scene checks. Capture, layout and naturalness NOT device-verified.
+PASS full-scene: fresh scene defaults to simultaneous routing
+PASS full-scene: Vocal assigned and enabled together
+PASS full-scene: Center assigned and enabled together
+PASS full-scene: Front Left assigned and enabled together
+PASS full-scene: Front Right assigned and enabled together
+PASS full-scene: Ambience assigned and enabled together
+PASS full-scene: Sub assigned and enabled together
+PASS full-scene: Rear Left assigned and enabled together
+PASS full-scene: Rear Right assigned and enabled together
+PASS full-scene: Top above listener, Sub low, Ambience behind
+PASS full-scene: ROOM2 preserves full scene plus all controls
+PASS full-scene: old ROOM2 four-corner presets keep their routing
+PASS full-scene: old stereo presets keep their routing
+PASS full-scene: mixed-band overlap-save matches direct full+LP convolution; max error=2.988016944982519E-9
+PASS full-scene: equal high/low routes reconstruct the unfiltered signal (complementary split)
+PASS full-scene: full and low correction FIRs coexist; whole scene is not low-passed
+PASS full-scene: solo Vocal has actual audio, not just a drawn node
+PASS full-scene: mute Vocal removes its actual contribution
+PASS full-scene: position Vocal changes measured FIRs
+PASS full-scene: level Vocal changes FIR gain
+PASS full-scene: solo Center has actual audio, not just a drawn node
+PASS full-scene: mute Center removes its actual contribution
+PASS full-scene: position Center changes measured FIRs
+PASS full-scene: level Center changes FIR gain
+PASS full-scene: solo Front Left has actual audio, not just a drawn node
+PASS full-scene: mute Front Left removes its actual contribution
+PASS full-scene: position Front Left changes measured FIRs
+PASS full-scene: level Front Left changes FIR gain
+PASS full-scene: solo Front Right has actual audio, not just a drawn node
+PASS full-scene: mute Front Right removes its actual contribution
+PASS full-scene: position Front Right changes measured FIRs
+PASS full-scene: level Front Right changes FIR gain
+PASS full-scene: solo Ambience has actual audio, not just a drawn node
+PASS full-scene: mute Ambience removes its actual contribution
+PASS full-scene: position Ambience changes measured FIRs
+PASS full-scene: level Ambience changes FIR gain
+PASS full-scene: solo Sub has actual audio, not just a drawn node
+PASS full-scene: mute Sub removes its actual contribution
+PASS full-scene: position Sub changes measured FIRs
+PASS full-scene: level Sub changes FIR gain
+PASS full-scene: solo Rear Left has actual audio, not just a drawn node
+PASS full-scene: mute Rear Left removes its actual contribution
+PASS full-scene: position Rear Left changes measured FIRs
+PASS full-scene: level Rear Left changes FIR gain
+PASS full-scene: solo Rear Right has actual audio, not just a drawn node
+PASS full-scene: mute Rear Right removes its actual contribution
+PASS full-scene: position Rear Right changes measured FIRs
+PASS full-scene: level Rear Right changes FIR gain
+PASS full-scene: all eight feeds sum linearly; solo/mute do not boost remaining feeds
+PASS full-scene: Sub solo contains only separate low-pass contribution
+PASS full-scene: Sub rejects high frequencies; 3kHz/50Hz=0.04352819122861893
+PASS full-scene: mono material cancels in side-derived Ambience
+PASS full-scene: stereo-side material reaches Ambience
+PASS full-scene: zero Ambience width cancels coincident opposite side sends
+PASS full-scene: anti-phase input cancels in mono-mid Vocal
+PASS full-scene: centered content reaches Vocal
+PASS full-scene: all mute silences wet and compensated bypass
+PASS full-scene: listener facing changes the full scene
+PASS full-scene: rear-share slider changes full-scene filters
+PASS full-scene: co-located full scene has .92 high + .08 LP correction, not multiplied loudness
+PASS full-scene: mixed-band bypass compensation is finite, bounded and accounts for LP correction
+PASS full-scene: full scene transitions to retained Sub-only route
+PASS full-scene: Sub-only transitions back to full mixed-band scene
+PASS full-scene: live spatial bypass retains finite protected output
+PASS full-scene: mixed path preserves sanitation and linked sample ceiling
+PASS: 65 full-scene DSP/scene checks. NOT device layout, capture, listening or Android performance verification.
+PASS cinema: 5.1-style has exactly six/eight active virtual sources
+PASS cinema: 5.1-style starts with conservative defaults
+PASS cinema: 5.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 5.1-style label states stereo-derived
+PASS cinema: 5.1-style source 0 defaults to ear height
+PASS cinema: 5.1-style source 1 defaults to ear height
+PASS cinema: 5.1-style source 2 defaults to ear height
+PASS cinema: 5.1-style source 3 defaults to ear height
+PASS cinema: 5.1-style source 4 defaults to ear height
+PASS cinema: 5.1-style source 5 defaults to ear height
+PASS cinema: 5.1-style source 6 defaults to ear height
+PASS cinema: 5.1-style source 7 defaults to ear height
+PASS cinema: 5.1-style front/back locations correct
+PASS cinema: 5.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 5.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 5.1-style source 0 solo produces audio
+PASS cinema: 5.1-style mute 0 changes actual filters
+PASS cinema: 5.1-style position 0 changes actual filters
+PASS cinema: 5.1-style level 0 changes actual filters
+PASS cinema: 5.1-style source 2 solo produces audio
+PASS cinema: 5.1-style mute 2 changes actual filters
+PASS cinema: 5.1-style position 2 changes actual filters
+PASS cinema: 5.1-style level 2 changes actual filters
+PASS cinema: 5.1-style source 3 solo produces audio
+PASS cinema: 5.1-style mute 3 changes actual filters
+PASS cinema: 5.1-style position 3 changes actual filters
+PASS cinema: 5.1-style level 3 changes actual filters
+PASS cinema: 5.1-style source 5 solo produces audio
+PASS cinema: 5.1-style mute 5 changes actual filters
+PASS cinema: 5.1-style position 5 changes actual filters
+PASS cinema: 5.1-style level 5 changes actual filters
+PASS cinema: 5.1-style source 6 solo produces audio
+PASS cinema: 5.1-style mute 6 changes actual filters
+PASS cinema: 5.1-style position 6 changes actual filters
+PASS cinema: 5.1-style level 6 changes actual filters
+PASS cinema: 5.1-style source 7 solo produces audio
+PASS cinema: 5.1-style mute 7 changes actual filters
+PASS cinema: 5.1-style position 7 changes actual filters
+PASS cinema: 5.1-style level 7 changes actual filters
+PASS cinema: 5.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 5.1-style mono cancels from difference source 6
+PASS cinema: 5.1-style anti-phase material reaches difference source 6
+PASS cinema: 5.1-style zero difference level silences source 6
+PASS cinema: 5.1-style mono cancels from difference source 7
+PASS cinema: 5.1-style anti-phase material reaches difference source 7
+PASS cinema: 5.1-style zero difference level silences source 7
+PASS cinema: 5.1-style anti-phase cancels from center mid
+PASS cinema: 5.1-style mono reaches center mid
+PASS cinema: 5.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 5.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 5.1-style all mute silences wet and compensated bypass
+PASS cinema: 5.1-style facing changes filter geometry
+PASS cinema: 5.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 5.1-style bypass energy compensation finite and <=1
+PASS cinema: 5.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 5.1-style bypass settles with bounded output
+PASS cinema: inactive 5.1 side solo does not mute the active scene
+PASS cinema: 7.1-style has exactly six/eight active virtual sources
+PASS cinema: 7.1-style starts with conservative defaults
+PASS cinema: 7.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 7.1-style label states stereo-derived
+PASS cinema: 7.1-style source 0 defaults to ear height
+PASS cinema: 7.1-style source 1 defaults to ear height
+PASS cinema: 7.1-style source 2 defaults to ear height
+PASS cinema: 7.1-style source 3 defaults to ear height
+PASS cinema: 7.1-style source 4 defaults to ear height
+PASS cinema: 7.1-style source 5 defaults to ear height
+PASS cinema: 7.1-style source 6 defaults to ear height
+PASS cinema: 7.1-style source 7 defaults to ear height
+PASS cinema: 7.1-style front/back locations correct
+PASS cinema: 7.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 7.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 7.1-style source 0 solo produces audio
+PASS cinema: 7.1-style mute 0 changes actual filters
+PASS cinema: 7.1-style position 0 changes actual filters
+PASS cinema: 7.1-style level 0 changes actual filters
+PASS cinema: 7.1-style source 1 solo produces audio
+PASS cinema: 7.1-style mute 1 changes actual filters
+PASS cinema: 7.1-style position 1 changes actual filters
+PASS cinema: 7.1-style level 1 changes actual filters
+PASS cinema: 7.1-style source 2 solo produces audio
+PASS cinema: 7.1-style mute 2 changes actual filters
+PASS cinema: 7.1-style position 2 changes actual filters
+PASS cinema: 7.1-style level 2 changes actual filters
+PASS cinema: 7.1-style source 3 solo produces audio
+PASS cinema: 7.1-style mute 3 changes actual filters
+PASS cinema: 7.1-style position 3 changes actual filters
+PASS cinema: 7.1-style level 3 changes actual filters
+PASS cinema: 7.1-style source 4 solo produces audio
+PASS cinema: 7.1-style mute 4 changes actual filters
+PASS cinema: 7.1-style position 4 changes actual filters
+PASS cinema: 7.1-style level 4 changes actual filters
+PASS cinema: 7.1-style source 5 solo produces audio
+PASS cinema: 7.1-style mute 5 changes actual filters
+PASS cinema: 7.1-style position 5 changes actual filters
+PASS cinema: 7.1-style level 5 changes actual filters
+PASS cinema: 7.1-style source 6 solo produces audio
+PASS cinema: 7.1-style mute 6 changes actual filters
+PASS cinema: 7.1-style position 6 changes actual filters
+PASS cinema: 7.1-style level 6 changes actual filters
+PASS cinema: 7.1-style source 7 solo produces audio
+PASS cinema: 7.1-style mute 7 changes actual filters
+PASS cinema: 7.1-style position 7 changes actual filters
+PASS cinema: 7.1-style level 7 changes actual filters
+PASS cinema: 7.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 7.1-style mono cancels from difference source 1
+PASS cinema: 7.1-style anti-phase material reaches difference source 1
+PASS cinema: 7.1-style zero difference level silences source 1
+PASS cinema: 7.1-style mono cancels from difference source 4
+PASS cinema: 7.1-style anti-phase material reaches difference source 4
+PASS cinema: 7.1-style zero difference level silences source 4
+PASS cinema: 7.1-style mono cancels from difference source 6
+PASS cinema: 7.1-style anti-phase material reaches difference source 6
+PASS cinema: 7.1-style zero difference level silences source 6
+PASS cinema: 7.1-style mono cancels from difference source 7
+PASS cinema: 7.1-style anti-phase material reaches difference source 7
+PASS cinema: 7.1-style zero difference level silences source 7
+PASS cinema: 7.1-style anti-phase cancels from center mid
+PASS cinema: 7.1-style mono reaches center mid
+PASS cinema: 7.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 7.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 7.1-style all mute silences wet and compensated bypass
+PASS cinema: 7.1-style facing changes filter geometry
+PASS cinema: 7.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 7.1-style bypass energy compensation finite and <=1
+PASS cinema: 7.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 7.1-style bypass settles with bounded output
+PASS cinema: 7.1 zero back share silences backs
+PASS cinema: 7.1 back share changes actual filters
+PASS cinema: 5.1/7.1 produce distinct processing, not just different labels
+PASS cinema: movie switch not falsely acknowledged before eight blocks
+PASS cinema: movie switch acknowledged at completed eight-block crossfade
+PASS cinema: rapid mode changes settle on newest bank
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.5
+PASS: 149 Cinema matrix/DSP/scene checks. NOT on-device capture, UI, listening, latency or compatibility verification.
+PASS dynamics: pair ON / strength 100% defaults
+PASS dynamics: settings roundtrip
+PASS dynamics: invalid settings bounded: null
+PASS dynamics: invalid settings bounded: 
+PASS dynamics: invalid settings bounded: x
+PASS dynamics: invalid settings bounded: DYN1,1,1,NaN
+PASS dynamics: invalid settings bounded: DYN1,no,1,.4
+PASS dynamics: invalid settings bounded: DYN1,0,1,2
+PASS dynamics: 8000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 8000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 8000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 8000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 8000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 8000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 8000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 8000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 8000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 8000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 44100Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 44100Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 44100Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 44100Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 44100Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 44100Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 44100Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 44100Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 44100Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 48000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 48000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 48000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 48000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 48000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 48000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 48000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 48000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 48000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/1ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/1ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/1ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/1ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/1ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/1ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/1ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/1ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/1ch OFF settled float signal is bit-identical
+PASS dynamics: 96000Hz/2ch quiet content reaches +6dB cap
+PASS dynamics: 96000Hz/2ch quiet signal is raised, not merely a UI badge
+PASS dynamics: 96000Hz/2ch reachable steady material is within 1.2dB of target (asymmetric detector)
+PASS dynamics: 96000Hz/2ch loud material attenuates within 1.2dB of target
+PASS dynamics: 96000Hz/2ch attenuation never exceeds -15dB cap
+PASS dynamics: 96000Hz/2ch sustained silence clears stale detector and retained boost
+PASS dynamics: 96000Hz/2ch subfloor noise does not raise gain
+PASS dynamics: 96000Hz/2ch OFF returns to exact unity in <=0.6s
+PASS dynamics: 96000Hz/2ch OFF settled float signal is bit-identical
+PASS dynamics: RMS EMA has measured 2s time constant
+PASS dynamics: linked leveler preserves L/R ratio
+PASS dynamics: strength interpolates correction around unity
+PASS dynamics: auto-preamp uses chain gain estimate
+PASS dynamics: predictable gain overload handled by preamp without sample limiter duty
+PASS dynamics: hot/nonfinite input is finite and bounded by .944 ceiling
+PASS dynamics: soft knee and peak gain are stereo-linked
+PASS dynamics: limiter gain releases with 80ms time constant
+PASS dynamics: 32-frame gain updates interpolate per sample without zipper steps
+PASS dynamics: leveler OFF starts a glide, not a gain jump
+PASS dynamics: PCM16 1ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: PCM16 2ch OFF passthrough is exact
+PASS dynamics: unsupported encoding returns NOT_SET, does not reinterpret data
+PASS dynamics: multichannel format is NOT_SET
+PASS dynamics: unsupported channel count passes original PCM words through
+PASS dynamics: oversized frame count is rejected without integer overflow
+PASS dynamics: mode 9 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 9 actually executes master dynamics
+PASS dynamics: mode 9 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 9 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 9 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 9 rapid live toggles remain finite and sample-bounded
+PASS dynamics: mode 10 app constructor matches independent post-render master chain, error=0.0
+PASS dynamics: mode 10 actually executes master dynamics
+PASS dynamics: mode 10 both OFF preserves spatial output below ceiling
+PASS dynamics: mode 10 aggressive scene/source levels use auto-preamp and bounded output
+PASS dynamics: mode 10 live OFF reaches exact unity without renderer restart
+PASS dynamics: mode 10 rapid live toggles remain finite and sample-bounded
+PASS dynamics: prepared filter response estimates known unity/fourfold chain gain
+PASS dynamics: master dynamics never resurrects all-muted audio
+PASS: 111 Ship 1 current-dynamics/format/integration checks. No Android/device/listening/latency/battery validation.
+MEASURE quality 8000Hz 20Hz-tone output -18.001dBFS THD2-7 0.0030%
+PASS quality: 8000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 20Hz tone target within .5dB
+MEASURE quality 8000Hz 40Hz-tone output -18.021dBFS THD2-7 0.0007%
+PASS quality: 8000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 40Hz tone target within .5dB
+MEASURE quality 8000Hz 80Hz-tone output -17.955dBFS THD2-7 0.0001%
+PASS quality: 8000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 80Hz tone target within .5dB
+MEASURE quality 8000Hz 200Hz-tone output -18.057dBFS THD2-7 0.0000%
+PASS quality: 8000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 200Hz tone target within .5dB
+MEASURE quality 8000Hz 997Hz-tone output -18.071dBFS THD2-7 0.0004%
+PASS quality: 8000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 8000Hz 997Hz tone target within .5dB
+MEASURE quality 48000Hz 20Hz-tone output -17.989dBFS THD2-7 0.0031%
+PASS quality: 48000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 20Hz tone target within .5dB
+MEASURE quality 48000Hz 40Hz-tone output -17.991dBFS THD2-7 0.0008%
+PASS quality: 48000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 40Hz tone target within .5dB
+MEASURE quality 48000Hz 80Hz-tone output -17.995dBFS THD2-7 0.0002%
+PASS quality: 48000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 80Hz tone target within .5dB
+MEASURE quality 48000Hz 200Hz-tone output -18.014dBFS THD2-7 0.0000%
+PASS quality: 48000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 200Hz tone target within .5dB
+MEASURE quality 48000Hz 997Hz-tone output -18.055dBFS THD2-7 0.0000%
+PASS quality: 48000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 48000Hz 997Hz tone target within .5dB
+MEASURE quality 96000Hz 20Hz-tone output -17.988dBFS THD2-7 0.0031%
+PASS quality: 96000Hz 20Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 20Hz tone target within .5dB
+MEASURE quality 96000Hz 40Hz-tone output -17.989dBFS THD2-7 0.0008%
+PASS quality: 96000Hz 40Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 40Hz tone target within .5dB
+MEASURE quality 96000Hz 80Hz-tone output -17.991dBFS THD2-7 0.0002%
+PASS quality: 96000Hz 80Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 80Hz tone target within .5dB
+MEASURE quality 96000Hz 200Hz-tone output -17.998dBFS THD2-7 0.0000%
+PASS quality: 96000Hz 200Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 200Hz tone target within .5dB
+MEASURE quality 96000Hz 997Hz-tone output -17.970dBFS THD2-7 0.0000%
+PASS quality: 96000Hz 997Hz steady tone harmonic distortion <1% in measured host output
+PASS quality: 96000Hz 997Hz tone target within .5dB
+PASS: 30 steady-tone output/distortion checks; not acoustic/perceptual acceptance.
+PASS dialogue: new control defaults OFF / saved strength 50%, preserving Ship1 sound
+PASS dialogue: settings roundtrip
+PASS dialogue: settings bounded: null
+PASS dialogue: settings bounded: 
+PASS dialogue: settings bounded: DIA1,wrong,.4
+PASS dialogue: settings bounded: DIA1,1,NaN
+PASS dialogue: settings bounded: DIA1,0,-8
+PASS dialogue: settings bounded: DIA1,1,7
+PASS dialogue: full-strength de-mud near 300 Hz is about -4 dB
+PASS dialogue: full-strength presence near 3.2 kHz is about +4 dB
+PASS dialogue: presence bell covers the 2–5 kHz region
+PASS dialogue: filter returns to unity at DC/Nyquist boundaries
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 0.5, -0.09934535580675875 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 50Hz @ 1.0, -0.1833345699498493 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 0.5, -0.3841422215147886 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 100Hz @ 1.0, -0.728794245510158 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 0.5, -1.7533207105913649 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 300Hz @ 1.0, -3.944899290077676 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 0.5, -0.09962157566788296 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 1000Hz @ 1.0, 0.03520695583258182 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 0.5, 1.1221022766776934 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 2000Hz @ 1.0, 2.2960820675326445 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 0.5, 2.1913898577269624 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 3200Hz @ 1.0, 3.9445987994090776 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 0.5, 1.282245768419434 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 5000Hz @ 1.0, 2.4653631084431997 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 0.5, 0.23351186062186935 dB
+PASS dialogue: measured mono stem EQ agrees with analytic response: 10000Hz @ 1.0, 0.5004097866278505 dB
+PASS dialogue: enable begins 100 ms linear wet ramp
+PASS dialogue: enable reaches exact full wet in 100ms
+PASS dialogue: disable reaches exact dry in 100ms
+PASS dialogue: settled OFF returns exact zero correction
+PASS dialogue: reset clears EQ and automation state
+PASS dialogue: production filter/ramp agrees with independent difference equation, max error=1.8423567255121398E-9
+PASS dialogue: bypassed filters remain warm before enable
+PASS dialogue: pathological input/rapid strength changes cannot poison EQ state
+PASS dialogue: mode 9 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 9 center clarity changes actual rendered audio
+MEASURE mode 9 complete-mix RMS ratio EQ/Off: 300Hz=0.9524641323322585, 3200Hz=0.910356630843978
+PASS dialogue: mode 9 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 9 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 9 source 2 solo is untouched by center EQ
+PASS dialogue: mode 9 source 3 solo is untouched by center EQ
+PASS dialogue: mode 9 source 5 solo is untouched by center EQ
+PASS dialogue: mode 9 source 6 solo is untouched by center EQ
+PASS dialogue: mode 9 source 7 solo is untouched by center EQ
+PASS dialogue: mode 9 center mute removes all clarity contribution
+PASS dialogue: mode 9 spatial bypass excludes center correction
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 9 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 9 center position changes corrected center sound
+PASS dialogue: mode 9 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 9 pre-render center correction matches independent HRIR convolution, max error=6.268933528535969E-9
+PASS dialogue: mode 9 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 9 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 9 rapid live clarity toggles remain finite/bounded
+PASS dialogue: mode 10 has an actual mono-to-two-ear center correction HRIR
+PASS dialogue: mode 10 center clarity changes actual rendered audio
+MEASURE mode 10 complete-mix RMS ratio EQ/Off: 300Hz=0.9501756321688634, 3200Hz=0.9020838069115686
+PASS dialogue: mode 10 complete rendered mix responds to center-only EQ (phase-dependent)
+PASS dialogue: mode 10 pure side/anti-phase input has no center correction with dynamics OFF
+PASS dialogue: mode 10 source 1 solo is untouched by center EQ
+PASS dialogue: mode 10 source 2 solo is untouched by center EQ
+PASS dialogue: mode 10 source 3 solo is untouched by center EQ
+PASS dialogue: mode 10 source 4 solo is untouched by center EQ
+PASS dialogue: mode 10 source 5 solo is untouched by center EQ
+PASS dialogue: mode 10 source 6 solo is untouched by center EQ
+PASS dialogue: mode 10 source 7 solo is untouched by center EQ
+PASS dialogue: mode 10 center mute removes all clarity contribution
+PASS dialogue: mode 10 spatial bypass excludes center correction
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 300Hz
+PASS dialogue: mode 10 isolated center retains pre-render EQ response at 3200Hz
+PASS dialogue: mode 10 center position changes corrected center sound
+PASS dialogue: mode 10 extra EQ headroom metadata is neutral when OFF
+PASS dialogue: mode 10 pre-render center correction matches independent HRIR convolution, max error=6.312668904967511E-9
+PASS dialogue: mode 10 settled OFF plus tail returns exactly to Ship1 signal
+PASS dialogue: mode 10 EQ + frozen Ship1 dynamics remain sample-bounded under aggressive settings
+PASS dialogue: mode 10 rapid live clarity toggles remain finite/bounded
+PASS dialogue: legacy mode 0 remains unchanged by clarity control
+PASS dialogue: legacy mode 1 remains unchanged by clarity control
+PASS dialogue: legacy mode 2 remains unchanged by clarity control
+PASS dialogue: legacy mode 3 remains unchanged by clarity control
+PASS dialogue: legacy mode 4 remains unchanged by clarity control
+PASS dialogue: legacy mode 5 remains unchanged by clarity control
+PASS dialogue: legacy mode 6 remains unchanged by clarity control
+PASS dialogue: legacy mode 7 remains unchanged by clarity control
+PASS dialogue: legacy mode 8 remains unchanged by clarity control
+PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 471.22 ms, Ship1 569.08 ms. Not Android timing or battery data.
+Allocation-counter empty-probe overhead: 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
+HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
+PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
+0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
+HOST 10000 blocks / 53.33s audio: clarity OFF 537.58ms; ON 614.57ms. Host timing only, not Android cost/latency/battery.
+HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
+HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
+HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
+PASS: active Ship2 host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.
+4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF
+PASS: pinned Android 16 source SHA-256 for 9 files and 35 source signature/constant/attribution checks. SOURCE AUDIT ONLY; reflection/access, OEM behavior and audio routing NOT executed.
+PASS: streaming static safeguards, shared API34/API36 profile gate plus shell-only/API-shape preflight, global-media or restricted-UID exclusive route, explicit app+shell output exclusions, death/watchdog/stop cleanup paths, foreground/noisy controls, permission gates, scope consent, portrait lock, background task lifecycle, wake lock, optional four-source package queries, vendored dependency hashes. STATIC CHECKS ONLY; no Binder/audio execution.
+PASS: bank hash/header/dimensions, measured-data attribution, bounded PCM pool, static control bindings, no DSP-loop allocations/I/O, no network/storage permissions, APK contents/integrity, no signing keys in APK.
+These checks do not prove installation, touch/UI behavior, Android decoding, or actual headphone output.
+PASS balanced: new final volume defaults unity, not -6dB attenuation or automatic positive boost
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,1,1,1.0
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,0,1,0.5
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,1,0,0.8
+PASS balanced: DYN2 roundtrip -18.0
+PASS balanced: DYN2 roundtrip -6.0
+PASS balanced: DYN2 roundtrip 0.0
+PASS balanced: DYN2 roundtrip 3.0
+PASS balanced: DYN2 roundtrip 6.0
+PASS balanced: nonfinite/overrange volume safe and bounded
+PASS balanced: 8000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 8000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 8000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 8000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 8000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 8000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 8000Hz/1ch -6dB final cut remains independent
+PASS balanced: 8000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 8000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 8000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 8000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 8000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 8000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 8000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 8000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 8000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 8000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 8000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 8000Hz/2ch -6dB final cut remains independent
+PASS balanced: 8000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 8000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 8000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 8000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 8000Hz/2ch leveler OFF returns exact unity
+PASS balanced: 44100Hz/1ch long-term measured reference within .35dB
+PASS balanced: 44100Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 44100Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 44100Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 44100Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 44100Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 44100Hz/1ch -6dB final cut remains independent
+PASS balanced: 44100Hz/1ch live volume returns smoothly to unity
+PASS balanced: 44100Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 44100Hz/1ch short silence holds gain without target chasing
+PASS balanced: 44100Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 44100Hz/1ch leveler OFF returns exact unity
+PASS balanced: 44100Hz/2ch long-term measured reference within .35dB
+PASS balanced: 44100Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 44100Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 44100Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 44100Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 44100Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 44100Hz/2ch -6dB final cut remains independent
+PASS balanced: 44100Hz/2ch live volume returns smoothly to unity
+PASS balanced: 44100Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 44100Hz/2ch short silence holds gain without target chasing
+PASS balanced: 44100Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 44100Hz/2ch leveler OFF returns exact unity
+PASS balanced: 48000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 48000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 48000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 48000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 48000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 48000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 48000Hz/1ch -6dB final cut remains independent
+PASS balanced: 48000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 48000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 48000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 48000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 48000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 48000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 48000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 48000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 48000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 48000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 48000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 48000Hz/2ch -6dB final cut remains independent
+PASS balanced: 48000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 48000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 48000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 48000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 48000Hz/2ch leveler OFF returns exact unity
+PASS balanced: 96000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 96000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 96000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 96000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 96000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 96000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 96000Hz/1ch -6dB final cut remains independent
+PASS balanced: 96000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 96000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 96000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 96000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 96000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 96000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 96000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 96000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 96000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 96000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 96000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 96000Hz/2ch -6dB final cut remains independent
+PASS balanced: 96000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 96000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 96000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 96000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 96000Hz/2ch leveler OFF returns exact unity
+PASS balanced: both master switches OFF still honor independent final volume
+PASS balanced: large final overload exposes final PEAK LIMITED state
+PASS balanced: overload preserves finite bounded reference calibration
+PASS balanced: mode 9 top defaults OFF; existing bass bus stays active
+PASS balanced: mode 9 ROOM2 migration preserves legacy layout/listener/trim, top OFF
+PASS balanced: mode 9 additional top source is active and elevated
+PASS balanced: mode 9 top switch changes actual high-band FIRs
+PASS balanced: mode 9 top rebudget leaves original low-band bass/front allocation unchanged
+PASS balanced: mode 9 clarity center transfer tracks reduced center budget
+PASS balanced: mode 9 top solo outputs real rendered mono content
+PASS balanced: mode 9 anti-phase input cancels from mid-derived top
+PASS balanced: mode 9 dialogue EQ does not leak into solo top
+PASS balanced: mode 9 top position controls actual HRTF
+PASS balanced: mode 9 top level changes actual filter
+PASS balanced: mode 9 top mute with top solo silences it
+PASS balanced: mode 9 ROOM3 retains all top controls and old controls
+PASS balanced: mode 9 exact existing solo bass filters unchanged, no new sub
+PASS balanced: mode 9 modern path has no hidden -6dB legacy pre-trim
+PASS balanced: mode 9 top/dialogue/final-volume/live toggles stay finite/sample-bounded
+PASS balanced: mode 10 top defaults OFF; existing bass bus stays active
+PASS balanced: mode 10 ROOM2 migration preserves legacy layout/listener/trim, top OFF
+PASS balanced: mode 10 additional top source is active and elevated
+PASS balanced: mode 10 top switch changes actual high-band FIRs
+PASS balanced: mode 10 top rebudget leaves original low-band bass/front allocation unchanged
+PASS balanced: mode 10 clarity center transfer tracks reduced center budget
+PASS balanced: mode 10 top solo outputs real rendered mono content
+PASS balanced: mode 10 anti-phase input cancels from mid-derived top
+PASS balanced: mode 10 dialogue EQ does not leak into solo top
+PASS balanced: mode 10 top position controls actual HRTF
+PASS balanced: mode 10 top level changes actual filter
+PASS balanced: mode 10 top mute with top solo silences it
+PASS balanced: mode 10 ROOM3 retains all top controls and old controls
+PASS balanced: mode 10 exact existing solo bass filters unchanged, no new sub
+PASS balanced: mode 10 modern path has no hidden -6dB legacy pre-trim
+PASS balanced: mode 10 top/dialogue/final-volume/live toggles stay finite/sample-bounded
+PASS balanced: legacy mode 0 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 1 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 2 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 3 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 4 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 5 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 6 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 7 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 8 ignores movie-only top including its solo flag
+PASS: 150 balanced reference/final volume/top/routing/migration checks. No Android/device/listening validation.
+MEASURE bass-vocal production rate8000 ch1 bass40Hz: voice-range 0.2149dB min -20.306 max -20.091
+PASS bass-vocal: rate 8000 ch 1 bass 40 voice modulation 0.21494019626080174 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass60Hz: voice-range 0.2116dB min -20.229 max -20.017
+PASS bass-vocal: rate 8000 ch 1 bass 60 voice modulation 0.21155688613850643 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass100Hz: voice-range 0.2104dB min -20.182 max -19.972
+PASS bass-vocal: rate 8000 ch 1 bass 100 voice modulation 0.21044720234799996 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass40Hz: voice-range 0.2149dB min -20.306 max -20.091
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass40Hz: voice-range 0.3433dB min -19.391 max -19.048
+PASS bass-vocal: rate 8000 ch 2 bass 40 voice modulation 0.21494019626080174 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass60Hz: voice-range 0.2116dB min -20.229 max -20.017
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass60Hz: voice-range 0.3380dB min -19.333 max -18.995
+PASS bass-vocal: rate 8000 ch 2 bass 60 voice modulation 0.21155688613850643 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass100Hz: voice-range 0.2104dB min -20.182 max -19.972
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass100Hz: voice-range 0.3377dB min -19.331 max -18.993
+PASS bass-vocal: rate 8000 ch 2 bass 100 voice modulation 0.21044720234799996 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass40Hz: voice-range 0.2990dB min -20.364 max -20.065
+PASS bass-vocal: rate 48000 ch 1 bass 40 voice modulation 0.2990406261794263 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass60Hz: voice-range 0.2951dB min -20.286 max -19.991
+PASS bass-vocal: rate 48000 ch 1 bass 60 voice modulation 0.29509929082152553 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass100Hz: voice-range 0.2920dB min -20.239 max -19.947
+PASS bass-vocal: rate 48000 ch 1 bass 100 voice modulation 0.29197157346158775 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass40Hz: voice-range 0.2990dB min -20.364 max -20.065
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass40Hz: voice-range 0.4691dB min -18.038 max -17.569
+PASS bass-vocal: rate 48000 ch 2 bass 40 voice modulation 0.2990406261794263 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass60Hz: voice-range 0.2951dB min -20.286 max -19.991
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass60Hz: voice-range 0.4630dB min -17.982 max -17.519
+PASS bass-vocal: rate 48000 ch 2 bass 60 voice modulation 0.29509929082152553 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass100Hz: voice-range 0.2920dB min -20.239 max -19.947
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass100Hz: voice-range 0.4595dB min -17.949 max -17.490
+PASS bass-vocal: rate 48000 ch 2 bass 100 voice modulation 0.29197157346158775 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass40Hz: voice-range 0.3069dB min -20.370 max -20.063
+PASS bass-vocal: rate 96000 ch 1 bass 40 voice modulation 0.3069331283935597 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass60Hz: voice-range 0.3032dB min -20.292 max -19.989
+PASS bass-vocal: rate 96000 ch 1 bass 60 voice modulation 0.30316705603490135 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass100Hz: voice-range 0.2998dB min -20.245 max -19.945
+PASS bass-vocal: rate 96000 ch 1 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass40Hz: voice-range 0.3069dB min -20.370 max -20.063
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass40Hz: voice-range 0.4800dB min -17.896 max -17.416
+PASS bass-vocal: rate 96000 ch 2 bass 40 voice modulation 0.3069331283935597 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass60Hz: voice-range 0.3032dB min -20.292 max -19.989
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass60Hz: voice-range 0.4743dB min -17.844 max -17.369
+PASS bass-vocal: rate 96000 ch 2 bass 60 voice modulation 0.30316705603490135 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min -20.245 max -19.945
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
+PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
+PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 537.17ms; ON 605.80ms. Host timing only, not Android cost/latency/battery.
+HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
+HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
+HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
+PASS: active top+clarity balanced host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.
+== A1 OFF == baseline (bit-for-bit; 0.2.0 recalibration tested and reverted) ==
+PASS  A1 mode9 topfalse clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+== A2 law-neutral <1e-5; default offset <=0.02 (0.2.0 #2 disclosed) ==
+PASS  A2a mode9 top=false dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 sine-eq default-offset divergence 1.8341e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 anti default-offset divergence 9.6547e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 hardL default-offset divergence 4.8183e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 stereo-noise default-offset divergence 5.2417e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 mono-noise default-offset divergence 1.3217e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.215e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 sine+noise default-offset divergence 2.7947e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 anti default-offset divergence 1.6855e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 hardL default-offset divergence 8.9727e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode9 top=false dyn1 stereo-noise default-offset divergence 7.1379e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.706e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 sine+noise default-offset divergence 3.6991e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 sine-eq default-offset divergence 1.9262e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=3.353e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 anti default-offset divergence 9.8104e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.304e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 hardL default-offset divergence 4.9152e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 stereo-noise default-offset divergence 5.4339e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 mono-noise default-offset divergence 1.4307e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 sine+noise default-offset divergence 2.8818e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=4.470e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 anti default-offset divergence 1.6855e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 hardL default-offset divergence 8.9727e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode9 top=true dyn1 stereo-noise default-offset divergence 7.1379e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.333e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 sine+noise default-offset divergence 3.6991e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.608e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 sine-eq default-offset divergence 9.3084e-05 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.608e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 anti default-offset divergence 1.4263e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 hardL default-offset divergence 6.6173e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 stereo-noise default-offset divergence 6.4622e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 mono-noise default-offset divergence 6.6048e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.215e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 sine+noise default-offset divergence 3.4411e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 anti default-offset divergence 1.9184e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 hardL default-offset divergence 1.0316e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode10 top=false dyn1 stereo-noise default-offset divergence 8.3190e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.706e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 sine+noise default-offset divergence 4.4026e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 anti default-offset divergence 1.5516e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 hardL default-offset divergence 6.9389e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=9.499e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 stereo-noise default-offset divergence 6.7428e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 sine+noise default-offset divergence 3.5843e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 anti default-offset divergence 1.9184e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 hardL default-offset divergence 1.0316e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode10 top=true dyn1 stereo-noise default-offset divergence 8.3189e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 sine+noise default-offset divergence 4.4026e-03 <= 0.02 (approved #2)
+PASS  A2b mode9 peak grid >= exact (conservative) and within 2% (worst +0.000%)
+PASS  A2b mode10 peak grid >= exact (conservative) and within 2% (worst +0.000%)
+== A3 mono (L==R) surround stem exactly zero ==
+PASS  A3 mode9 mono: MIN_G vs MAX_G outputs identical, protection OFF (stem=0)
+PASS  A3 mode9 mono enhanced vs baseline (protection OFF) maxDiff=1.192e-07
+NOTE  A3 mode9 protection ON: g-dependent headroom estimate changes mono output by 6.40e-03 (disclosed conservative-estimate effect)
+PASS  A3 mode10 mono: MIN_G vs MAX_G outputs identical, protection OFF (stem=0)
+PASS  A3 mode10 mono enhanced vs baseline (protection OFF) maxDiff=1.192e-07
+NOTE  A3 mode10 protection ON: g-dependent headroom estimate changes mono output by 3.19e-03 (disclosed conservative-estimate effect)
+== A4 isolation: center/top/bass solo and LP-band leakage ==
+PASS  A4 mode9 center-solo identical for all g
+PASS  A4 mode9 bass-solo ON == OFF for all g
+PASS  A4 mode9 top-solo identical for all g
+PASS  A4 mode9 LP-band (centered-bass content) g-swing difference -77.6 dB rel < -40 dB
+NOTE  A4 mode9 documented limitation (bound scoped to centered-bass; decision 2026-12-01): side-only 60Hz LP-band g-swing difference -24.0 dB rel (reported, not asserted)
+PASS  A4 mode10 center-solo identical for all g
+PASS  A4 mode10 bass-solo ON == OFF for all g
+PASS  A4 mode10 top-solo identical for all g
+PASS  A4 mode10 LP-band (centered-bass content) g-swing difference -76.2 dB rel < -40 dB
+NOTE  A4 mode10 documented limitation (bound scoped to centered-bass; decision 2026-12-01): side-only 60Hz LP-band g-swing difference -22.5 dB rel (reported, not asserted)
+== A5 anti-phase / hard-pan safety ==
+PASS  A5 mode9 dyn0 anti-phase finite, |out|<= 0.944001 (max 0.6107)
+PASS  A5 mode9 dyn0 hard-L finite, bounded
+PASS  A5 mode9 dyn1 anti-phase finite, |out|<= 0.944001 (max 0.8369)
+PASS  A5 mode9 dyn1 hard-L finite, bounded
+PASS  A5 mode10 dyn0 anti-phase finite, |out|<= 0.944001 (max 0.6434)
+PASS  A5 mode10 dyn0 hard-L finite, bounded
+PASS  A5 mode10 dyn1 anti-phase finite, |out|<= 0.944001 (max 0.7979)
+PASS  A5 mode10 dyn1 hard-L finite, bounded
+== A6 legacy modes bit-identical with flag set ==
+PASS  A6 legacy mode0 bit-identical with ambience flag set
+PASS  A6 legacy mode7 bit-identical with ambience flag set
+PASS  A6 legacy mode8 bit-identical with ambience flag set
+== A7 silence, reset, reseed ==
+PASS  A7 mode9 diffuse 3.7s drives g up (1.49 dB raw; white-noise ceiling ~1.5)
+NOTE  A7 mode9 applied segment-end g (incl. approved +1.0 default): 2.49 dB
+PASS  A7 mode9 600ms rearm + 1.0s: g within 0.2 dB of 1 (0.053 dB raw)
+PASS  A7 mode9 reset() pins g to 1
+PASS  A7 mode9 restart reseeds near g=1 (first block -0.000 dB raw)
+PASS  A7 mode10 diffuse 3.7s drives g up (1.49 dB raw; white-noise ceiling ~1.5)
+NOTE  A7 mode10 applied segment-end g (incl. approved +1.0 default): 2.49 dB
+PASS  A7 mode10 600ms rearm + 1.0s: g within 0.2 dB of 1 (0.053 dB raw)
+PASS  A7 mode10 reset() pins g to 1
+PASS  A7 mode10 restart reseeds near g=1 (first block -0.000 dB raw)
+== B1 bounds and slew (torture) ==
+PASS  B1 g always within [-2.000,3.000 dB] (observed 1.00..3.00)
+PASS  B1 worst per-block step 0.0167 dB <= slew cap 0.0320 dB
+== B2 bass pulses: g ripple <= 0.5 dB p-p ==
+PASS  B2 f=40 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.2 diffuse pp=0.095 dB
+PASS  B2 f=40 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.5 diffuse pp=0.151 dB
+PASS  B2 f=40 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.8 diffuse pp=0.126 dB
+PASS  B2 f=40 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.2 diffuse pp=0.092 dB
+PASS  B2 f=40 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.5 diffuse pp=0.140 dB
+PASS  B2 f=40 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.8 diffuse pp=0.040 dB
+PASS  B2 f=40 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.2 diffuse pp=0.091 dB
+PASS  B2 f=40 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.5 diffuse pp=0.119 dB
+PASS  B2 f=40 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=60 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.2 diffuse pp=0.092 dB
+PASS  B2 f=60 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.5 diffuse pp=0.145 dB
+PASS  B2 f=60 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.8 diffuse pp=0.061 dB
+PASS  B2 f=60 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.2 diffuse pp=0.091 dB
+PASS  B2 f=60 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.5 diffuse pp=0.079 dB
+PASS  B2 f=60 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=60 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.2 diffuse pp=0.089 dB
+PASS  B2 f=60 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.5 diffuse pp=0.001 dB
+PASS  B2 f=60 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.2 diffuse pp=0.074 dB
+PASS  B2 f=100 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.5 diffuse pp=0.078 dB
+PASS  B2 f=100 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.8 diffuse pp=0.010 dB
+PASS  B2 f=100 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.2 diffuse pp=0.063 dB
+PASS  B2 f=100 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.5 diffuse pp=0.005 dB
+PASS  B2 f=100 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.2 diffuse pp=0.054 dB
+PASS  B2 f=100 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.8 diffuse pp=0.021 dB
+PASS  B2 f=180 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.2 diffuse pp=0.101 dB
+PASS  B2 f=180 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.5 diffuse pp=0.036 dB
+PASS  B2 f=180 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.8 diffuse pp=0.007 dB
+PASS  B2 f=180 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.2 diffuse pp=0.079 dB
+PASS  B2 f=180 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=180 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.8 diffuse pp=0.024 dB
+PASS  B2 f=180 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.2 diffuse pp=0.053 dB
+PASS  B2 f=180 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=180 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.8 diffuse pp=0.030 dB
+NOTE  B2 worst: f=40 bpm=90 amp=0.5 diffuse pp=0.151 dB
+== B3 centered voice vs diffuse background ==
+PASS  B3 mode9 surrounds muted: ON == OFF bit-for-bit (front path untouched)
+PASS  B3 mode9 surround-stem voice lock-in normalized -0.00 dB <= +1 dB
+PASS  B3 mode9 surround-stem total RMS change 1.00 dB within [-2.00,3.00] (static lift + ambience band)
+NOTE  B3 mode9 absolute lock-in delta 1.00 dB (informational; static lift 0.000 dB); stem RMS base=0.01787 enh=0.02004
+PASS  B3 mode9 full-mix voice modulation 26.84 dB <= baseline 26.86 +0.5
+NOTE  B3 mode9 g p-p with bass pulses: 0.202 dB
+PASS  B3 mode10 surrounds muted: ON == OFF bit-for-bit (front path untouched)
+PASS  B3 mode10 surround-stem voice lock-in normalized -0.00 dB <= +1 dB
+PASS  B3 mode10 surround-stem total RMS change 1.00 dB within [-2.00,3.00] (static lift + ambience band)
+NOTE  B3 mode10 absolute lock-in delta 1.00 dB (informational; static lift 0.000 dB); stem RMS base=0.01881 enh=0.02110
+PASS  B3 mode10 full-mix voice modulation 25.09 dB <= baseline 25.17 +0.5
+NOTE  B3 mode10 g p-p with bass pulses: 0.202 dB
+== B4 sweeps and returns ==
+PASS  B4 mode9 after hard-L: |g| 0.055 dB <=0.5 from t=1.2s onward
+PASS  B4 mode9 after anti-phase: |g| 0.383 dB <=0.5 from t=1.2s onward
+PASS  B4 mode9 after diffuse: |g| 0.188 dB <=0.5 from t=1.2s onward
+NOTE  B4 mode9 dg/dt sign flips in last return window: 1
+NOTE  B4 mode9 stricter-window [0.83-2.0s] max |g|: hardL=0.148 anti=0.800 diffuse=0.538 dB (informational)
+NOTE  B4 mode9 segment-end APPLIED |g| (incl. approved +1.0 default): afterHardL=0.998 afterAnti=1.043 afterDiffuse=1.011 dB
+PASS  B4 mode10 after hard-L: |g| 0.055 dB <=0.5 from t=1.2s onward
+PASS  B4 mode10 after anti-phase: |g| 0.383 dB <=0.5 from t=1.2s onward
+PASS  B4 mode10 after diffuse: |g| 0.188 dB <=0.5 from t=1.2s onward
+NOTE  B4 mode10 dg/dt sign flips in last return window: 1
+NOTE  B4 mode10 stricter-window [0.83-2.0s] max |g|: hardL=0.148 anti=0.800 diffuse=0.538 dB (informational)
+NOTE  B4 mode10 segment-end APPLIED |g| (incl. approved +1.0 default): afterHardL=0.998 afterAnti=1.043 afterDiffuse=1.011 dB
+== B6 steering lag (report) ==
+PASS  B6 mode9 90% rise 1.14 s within [0.4,2.5] (final 2.50 dB)
+PASS  B6 mode10 90% rise 1.14 s within [0.4,2.5] (final 2.50 dB)
+== B7 block-rate step sidebands (forced 6 dB/s sweep) ==
+PASS  B7 mode9 worst block-rate sideband -99.0 dBc <= -50 dBc
+PASS  B7 mode10 worst block-rate sideband -99.0 dBc <= -50 dBc
+
+SUMMARY AmbienceSteeringTest: 317/317 passed, 0 failed
+== C: renderer-focused matched-level comparison (procedural excerpts) ==
+PASS  C 01-voice-diffuse no clamp/guard events (base=false enh=false)
+PASS  C 01-voice-diffuse raw base-enh -0.003 dB (target <=0.2), match x0.9996, residual after match 0.000000 dB
+NOTE  C 01-voice-diffuse raw linkedRMS base=0.15787 enh=0.15793 ; common x1.0000 match x0.9996 ; max|out| base=0.6068 enh=0.6071
+NOTE  C5 01-voice-diffuse production master: final-1s linkedRMS base=0.12654 (-17.96 dB) enh=0.12631 (-17.97 dB) delta=+0.015 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 02-centered-dialogue no clamp/guard events (base=false enh=false)
+PASS  C 02-centered-dialogue raw base-enh -0.000 dB (target <=0.2), match x1.0000, residual after match -0.000000 dB
+NOTE  C 02-centered-dialogue raw linkedRMS base=0.10041 enh=0.10041 ; common x1.0000 match x1.0000 ; max|out| base=0.3204 enh=0.3204
+NOTE  C5 02-centered-dialogue production master: final-1s linkedRMS base=0.07349 (-22.67 dB) enh=0.07363 (-22.66 dB) delta=-0.016 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 03-wide-music no clamp/guard events (base=false enh=false)
+PASS  C 03-wide-music raw base-enh 0.007 dB (target <=0.2), match x1.0008, residual after match 0.000000 dB
+NOTE  C 03-wide-music raw linkedRMS base=0.18128 enh=0.18113 ; common x1.0000 match x1.0008 ; max|out| base=0.5500 enh=0.5553
+NOTE  C5 03-wide-music production master: final-1s linkedRMS base=0.13595 (-17.33 dB) enh=0.13579 (-17.34 dB) delta=+0.010 dB ; leveler base=1.928 enh=1.929 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 04-bass-movie no clamp/guard events (base=false enh=false)
+PASS  C 04-bass-movie raw base-enh -0.001 dB (target <=0.2), match x0.9999, residual after match -0.000000 dB
+NOTE  C 04-bass-movie raw linkedRMS base=0.23671 enh=0.23673 ; common x1.0000 match x0.9999 ; max|out| base=0.6587 enh=0.6590
+NOTE  C5 04-bass-movie production master: final-1s linkedRMS base=0.15061 (-16.44 dB) enh=0.15060 (-16.44 dB) delta=+0.000 dB ; leveler base=1.595 enh=1.598 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 05-diffuse-tails no clamp/guard events (base=false enh=false)
+PASS  C 05-diffuse-tails raw base-enh -0.084 dB (target <=0.2), match x0.9904, residual after match 0.000000 dB
+NOTE  C 05-diffuse-tails raw linkedRMS base=0.10806 enh=0.10911 ; common x1.0000 match x0.9904 ; max|out| base=0.4982 enh=0.4962
+NOTE  C5 05-diffuse-tails production master: final-1s linkedRMS base=0.08590 (-21.32 dB) enh=0.08630 (-21.28 dB) delta=-0.041 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 06-hard-transitions no clamp/guard events (base=false enh=false)
+PASS  C 06-hard-transitions raw base-enh -0.075 dB (target <=0.2), match x0.9914, residual after match 0.000000 dB
+NOTE  C 06-hard-transitions raw linkedRMS base=0.12534 enh=0.12642 ; common x1.0000 match x0.9914 ; max|out| base=0.5086 enh=0.5099
+NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 (-22.10 dB) enh=0.07888 (-22.06 dB) delta=-0.041 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
+
+SUMMARY AmbienceCompare: 13/13 passed, 0 failed
+PERF baseline       0.0752 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0775 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0707 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +3.01% ; enhanced-ON vs baseline: -5.94% (host)
+PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
+NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
+PASS  wrap 0
+PASS  wrap 190 -> -170
+PASS  wrap -181 -> 179
+PASS  wrap 180 stays 180
+PASS  wrap -180 normalizes to 180
+PASS  wrap 405 -> 45
+PASS  wrap -405 -> -45
+PASS  disabled steady: no prepare
+PASS  enable transition: prepare
+PASS  disable transition: prepare (revert)
+PASS  2 deg: no prepare
+PASS  +3 deg: prepare
+PASS  -3 deg: prepare
+PASS  across-boundary 2 deg: no prepare
+PASS  across-boundary 7 deg: prepare
+PASS  HEAD codec roundtrip
+PASS  codec rejects junk
+PASS  codec rejects non-finite
+PASS  codec rejects out-of-range
+PASS  codec encode form
+PASS  west source sits at +90 (left) at yaw 0
+PASS  head-right +90 moves left source behind (sign)
+PASS  yaw0 bit-identical mode=9 ambience=false
+PASS  facing+yaw == rotated positions mode=9 yaw=30.0 ambience=false maxDiff=4.76837158203125E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=-45.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=90.0 ambience=false maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=9 yaw=179.0 ambience=false maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=9 ambience=true
+PASS  facing+yaw == rotated positions mode=9 yaw=30.0 ambience=true maxDiff=3.8743019104003906E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=-45.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=90.0 ambience=true maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=9 yaw=179.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=10 ambience=false
+PASS  facing+yaw == rotated positions mode=10 yaw=30.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=-45.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=90.0 ambience=false maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=10 yaw=179.0 ambience=false maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=10 ambience=true
+PASS  facing+yaw == rotated positions mode=10 yaw=30.0 ambience=true maxDiff=4.172325134277344E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=-45.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=90.0 ambience=true maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=10 yaw=179.0 ambience=true maxDiff=2.384185791015625E-7
+SUMMARY HeadTrackingTest: 42/42 passed, 0 failed
+warning: [options] bootstrap class path not set in conjunction with -source 8
+1 warning
+MEASURE bass-vocal production rate8000 ch1 bass40Hz: voice-range 12.2133dB min -26.799 max -14.586
+BASELINE: rate 8000 ch 1 bass 40 voice modulation 12.213254491559033 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass60Hz: voice-range 11.8763dB min -26.464 max -14.588
+BASELINE: rate 8000 ch 1 bass 60 voice modulation 11.876297800721842 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass100Hz: voice-range 11.8387dB min -26.401 max -14.562
+BASELINE: rate 8000 ch 1 bass 100 voice modulation 11.838748150130158 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass40Hz: voice-range 12.2133dB min -26.799 max -14.586
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass40Hz: voice-range 0.3433dB min -19.391 max -19.048
+BASELINE: rate 8000 ch 2 bass 40 voice modulation 12.213254491559033 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass60Hz: voice-range 11.8763dB min -26.464 max -14.588
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass60Hz: voice-range 0.3380dB min -19.333 max -18.995
+BASELINE: rate 8000 ch 2 bass 60 voice modulation 11.876297800721842 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass100Hz: voice-range 11.8387dB min -26.401 max -14.562
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass100Hz: voice-range 0.3377dB min -19.331 max -18.993
+BASELINE: rate 8000 ch 2 bass 100 voice modulation 11.838748150130158 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass40Hz: voice-range 12.1766dB min -26.780 max -14.603
+BASELINE: rate 48000 ch 1 bass 40 voice modulation 12.176597810914213 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass60Hz: voice-range 12.0457dB min -26.615 max -14.570
+BASELINE: rate 48000 ch 1 bass 60 voice modulation 12.04568087725685 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass100Hz: voice-range 12.1084dB min -26.634 max -14.526
+BASELINE: rate 48000 ch 1 bass 100 voice modulation 12.108431645737939 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass40Hz: voice-range 12.1766dB min -26.780 max -14.603
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass40Hz: voice-range 0.4691dB min -18.038 max -17.569
+BASELINE: rate 48000 ch 2 bass 40 voice modulation 12.176597810914213 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass60Hz: voice-range 12.0457dB min -26.615 max -14.570
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass60Hz: voice-range 0.4630dB min -17.982 max -17.519
+BASELINE: rate 48000 ch 2 bass 60 voice modulation 12.04568087725685 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass100Hz: voice-range 12.1084dB min -26.634 max -14.526
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass100Hz: voice-range 0.4595dB min -17.949 max -17.490
+BASELINE: rate 48000 ch 2 bass 100 voice modulation 12.108431645737939 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass40Hz: voice-range 12.1937dB min -26.798 max -14.605
+BASELINE: rate 96000 ch 1 bass 40 voice modulation 12.193749016588312 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass60Hz: voice-range 12.0303dB min -26.604 max -14.574
+BASELINE: rate 96000 ch 1 bass 60 voice modulation 12.030324596825672 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass100Hz: voice-range 12.1292dB min -26.653 max -14.523
+BASELINE: rate 96000 ch 1 bass 100 voice modulation 12.12916265580745 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass40Hz: voice-range 12.1937dB min -26.798 max -14.605
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass40Hz: voice-range 0.4800dB min -17.896 max -17.416
+BASELINE: rate 96000 ch 2 bass 40 voice modulation 12.193749016588312 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass60Hz: voice-range 12.0303dB min -26.604 max -14.574
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass60Hz: voice-range 0.4743dB min -17.844 max -17.369
+BASELINE: rate 96000 ch 2 bass 60 voice modulation 12.030324596825672 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 12.1292dB min -26.653 max -14.523
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
+BASELINE: rate 96000 ch 2 bass 100 voice modulation 12.12916265580745 dB (current acceptance <1dB)
+BASELINE: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
+PASS: slow reference calibration independent of final volume; exact retained preamp/peak stages; bounded volume before limiter; live local/helper/UI telemetry; volume setting persistence; ROOM3/DYN2 migration hooks; optional derived top controls; entire renderer equals old plus ONLY approved top/trim changes; top-OFF132-bank fingerprint identical; no new sub/bass boost; frozen dialogue/capture/manifest/assets; no normal-loop allocations; APK CRC/markers/key exclusion. STATIC ONLY.
+run-tests.sh exit=0
+
+================ extra programs + fingerprints
+=== programs the repository's run-tests.sh does NOT build or run
+protection-off quiet10s->loud RMS 0-20ms = 0.709792 (+15.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.707841 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.707841 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.707830 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.687455 (+14.74 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.802782 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.802664 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.802664 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.802594 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.731720 (+15.29 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 1.000088 detector=-120.00 dBFS
+after silence loud 50-100ms RMS = 0.258981 (+6.27 dB relative target)
+
+=== RendererFingerprint on the JDK 17 classes
+0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
+
+=== Ship1OutputFingerprint on the JDK 17 classes
+4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF
+
+================ cross-compiler probe check
+PROBE_IDENTICAL=no
+--- first 60 differing lines ---
+4c4
+<   Default scene (what a fresh install starts with): mode=8 (ALL objects ? stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
+---
+>   Default scene (what a fresh install starts with): mode=8 (ALL objects · stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
+16c16
+<   Layout: Stereo -> Front L/R   [routingLabel: "Stereo ? Front L/R"]
+---
+>   Layout: Stereo -> Front L/R   [routingLabel: "Stereo → Front L/R"]
+28,29c28,29
+<   FINDING layout Stereo ? Front L/R: object 1 and object 9 are BOTH named "Top Center"
+<   Layout: Whole input -> Front Left   [routingLabel: "Whole input ? Center"]
+---
+>   FINDING layout Stereo → Front L/R: object 1 and object 9 are BOTH named "Top Center"
+>   Layout: Whole input -> Front Left   [routingLabel: "Whole input → Center"]
+41,42c41,42
+<   FINDING layout Whole input ? Center: object 1 and object 9 are BOTH named "Top Center"
+<   Layout: four corners   [routingLabel: "Stereo ? front/rear (derived)"]
+---
+>   FINDING layout Whole input → Center: object 1 and object 9 are BOTH named "Top Center"
+>   Layout: four corners   [routingLabel: "Stereo → front/rear (derived)"]
+54,55c54,55
+<   FINDING layout Stereo ? front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
+<   Layout: ALL objects (default)   [routingLabel: "ALL objects ? stereo-derived"]
+---
+>   FINDING layout Stereo → front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
+>   Layout: ALL objects (default)   [routingLabel: "ALL objects · stereo-derived"]
+67,68c67,68
+<   FINDING layout ALL objects ? stereo-derived: object 1 and object 9 are BOTH named "Top Center"
+<   Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie ? stereo-derived"]
+---
+>   FINDING layout ALL objects · stereo-derived: object 1 and object 9 are BOTH named "Top Center"
+>   Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie · stereo-derived"]
+80,81c80,81
+<   FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+<   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie ? stereo-derived"]
+---
+>   FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+>   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie · stereo-derived"]
+93c93
+<   FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+---
+>   FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+110c110
+<   5.1-style Movie ? stereo-derived
+---
+>   5.1-style Movie · stereo-derived
+121c121
+<   7.1-style Movie ? stereo-derived
+---
+>   7.1-style Movie · stereo-derived
+132,137c132,137
+<   ok    5.1-style Movie ? stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
+<   ok    5.1-style Movie ? stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
+<   ok    5.1-style Movie ? stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
+<   ok    7.1-style Movie ? stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
+<   ok    7.1-style Movie ? stereo-derived: the surround/back pair is exactly symmetric (150.0000 / -150.0000 deg)
+<   ok    7.1-style Movie ? stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
+---
+>   ok    5.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
+>   ok    5.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
+
+================ RoomStageProbe output from the JDK 17 classes
+RoomStageProbe — real code, real JVM, no device, no listening.
+HRTF grid: source/app/src/main/assets/sadie-d1-grid.bin
+Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
+
+================ A. Speaker layout as the app itself defines it (Scene.java, executed)
+  Default scene (what a fresh install starts with): mode=8 (ALL objects · stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
+    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000 gain=1.0000
+    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000 gain=1.0000
+    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
+    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
+    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=true  db=0.0000 gain=1.0000
+    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=true  db=0.0000 gain=1.0000
+    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
+    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000 gain=1.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000 gain=1.0000
+  FINDING default scene: object 1 and object 9 are BOTH named "Top Center" but sit at different places (0.0000,3.2000,0.4000) vs (0.0000,3.0000,0.5000)
+  Layout: Stereo -> Front L/R   [routingLabel: "Stereo → Front L/R"]
+    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
+    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
+    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 2
+  FINDING layout Stereo → Front L/R: object 1 and object 9 are BOTH named "Top Center"
+  Layout: Whole input -> Front Left   [routingLabel: "Whole input → Center"]
+    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
+    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=false db=0.0000
+    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=false db=0.0000
+    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
+    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 1
+  FINDING layout Whole input → Center: object 1 and object 9 are BOTH named "Top Center"
+  Layout: four corners   [routingLabel: "Stereo → front/rear (derived)"]
+    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
+    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000
+    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 4
+  FINDING layout Stereo → front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
+  Layout: ALL objects (default)   [routingLabel: "ALL objects · stereo-derived"]
+    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000
+    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
+    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
+    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=true  db=0.0000
+    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=true  db=0.0000
+    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000
+    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 8
+  FINDING layout ALL objects · stereo-derived: object 1 and object 9 are BOTH named "Top Center"
+  Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie · stereo-derived"]
+    [0] name="Center mid"   pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
+    [1] name="Unused L"     pos=(-1.2000,1.3000, 0.0000) active=false db=0.0000
+    [2] name="Front Left"   pos=(-0.6000,1.3000, 1.0392) active=true  db=0.0000
+    [3] name="Front Right"  pos=( 0.6000,1.3000, 1.0392) active=true  db=0.0000
+    [4] name="Unused R"     pos=( 1.2000,1.3000, 0.0000) active=false db=0.0000
+    [5] name="Bass bus"     pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
+    [6] name="Surround Left" pos=(-1.1276,1.3000,-0.4104) active=true  db=0.0000
+    [7] name="Surround Right" pos=( 1.1276,1.3000,-0.4104) active=true  db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 6
+  FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+  Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie · stereo-derived"]
+    [0] name="Center mid"   pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
+    [1] name="Side Left"    pos=(-1.2000,1.3000, 0.0000) active=true  db=0.0000
+    [2] name="Front Left"   pos=(-0.6000,1.3000, 1.0392) active=true  db=0.0000
+    [3] name="Front Right"  pos=( 0.6000,1.3000, 1.0392) active=true  db=0.0000
+    [4] name="Side Right"   pos=( 1.2000,1.3000, 0.0000) active=true  db=0.0000
+    [5] name="Bass bus"     pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
+    [6] name="Back Left"    pos=(-0.6000,1.3000,-1.0392) active=true  db=0.0000
+    [7] name="Back Right"   pos=( 0.6000,1.3000,-1.0392) active=true  db=0.0000
+    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+    active objects (excluding Top Center): 8
+  FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+  ok    A: layouts enumerated from the app's own code
+
+================ B. Saving and restoring a room (Scene.encode / Scene.decode, executed)
+  FINDING ROOM3 round trip LOSES data for mode 0: differences in mute/solo[8]
+  FINDING ROOM3 round trip LOSES data for mode 2: differences in mute/solo[8]
+  FINDING ROOM3 round trip LOSES data for mode 7: differences in mute/solo[8]
+  FINDING ROOM3 round trip LOSES data for mode 8: differences in mute/solo[8]
+  FINDING ROOM3 round trip LOSES data for mode 9: differences in mute/solo[8]
+  FINDING ROOM3 round trip LOSES data for mode 10: differences in mute/solo[8]
+  FACT  out-of-range values are clamped on load: x[2] 99 -> 3.0000, y[2] 99 -> 3.5000, z[2] -99 -> -3.0000, db[2] 99 -> 6.0000, facing 999 -> 180.0000, width 9 -> 1.0000, trim -99 -> -18.0000, rear 9 -> 0.5000
+  ok    a malformed saved room falls back to safe defaults
+  ok    a null saved room falls back to safe defaults
+
+================ C. Placement geometry of the 5.1-style and 7.1-style layouts (executed)
+  Convention in the app's own notes: +90 degrees = the listener's LEFT,
+  azimuth measured from straight ahead, elevation from the listener's ear level.
+  5.1-style Movie · stereo-derived
+    [0] "Center mid"   position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
+    [1] "Unused L"     not used in this layout
+    [2] "Front Left"   position=(-0.6000,1.3000,1.0392) -> azimuth   30.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
+    [3] "Front Right"  position=(0.6000,1.3000,1.0392) -> azimuth  -30.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
+    [4] "Unused R"     not used in this layout
+    [5] "Bass bus"     position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
+    [6] "Surround Left" position=(-1.1276,1.3000,-0.4104) -> azimuth  110.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
+    [7] "Surround Right" position=(1.1276,1.3000,-0.4104) -> azimuth -110.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
+    [8] "You"          not used in this layout
+    [9] "Top Center"   not used in this layout
+  7.1-style Movie · stereo-derived
+    [0] "Center mid"   position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
+    [1] "Side Left"    position=(-1.2000,1.3000,0.0000) -> azimuth   90.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
+    [2] "Front Left"   position=(-0.6000,1.3000,1.0392) -> azimuth   30.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
+    [3] "Front Right"  position=(0.6000,1.3000,1.0392) -> azimuth  -30.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
+    [4] "Side Right"   position=(1.2000,1.3000,0.0000) -> azimuth  -90.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
+    [5] "Bass bus"     position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
+    [6] "Back Left"    position=(-0.6000,1.3000,-1.0392) -> azimuth  150.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
+    [7] "Back Right"   position=(0.6000,1.3000,-1.0392) -> azimuth -150.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
+    [8] "You"          not used in this layout
+    [9] "Top Center"   not used in this layout
+  ok    5.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
+  ok    5.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
+  ok    5.1-style Movie · stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
+  ok    7.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
+  ok    7.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (150.0000 / -150.0000 deg)
+  ok    7.1-style Movie · stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
+  Difference between 5.1-style and 7.1-style as the app builds it:
+    [1] 5.1: Unused L (-1.2000,0.0000) active=false   |   7.1: Side Left (-1.2000,0.0000) active=true
+    [4] 5.1: Unused R (1.2000,0.0000) active=false   |   7.1: Side Right (1.2000,0.0000) active=true
+    [6] 5.1: Surround Left (-1.1276,-0.4104) active=true   |   7.1: Back Left (-0.6000,-1.0392) active=true
+    [7] 5.1: Surround Right (1.1276,-0.4104) active=true   |   7.1: Back Right (0.6000,-1.0392) active=true
+
+================ D. MEASURED: where the app actually renders a single virtual speaker
+  Method: build a scene where only one object is active, run an impulse through
+  the real BinauralEnhanced processor at 48 kHz, then measure left/right energy
+  and arrival-time difference of the real output samples.
+  Positive result = the LEFT ear leads / is louder, i.e. the sound is on your LEFT.
+    object 2 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
+    object 2 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
+    object 2 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 2 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
+    object 2 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
+  FINDING object 2 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
+    object 3 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
+    object 3 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
+    object 3 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 3 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
+    object 3 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
+  FINDING object 3 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
+    object 6 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +0.7547 dB -> LEFT   AGREES
+    object 6 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -0.4979 dB -> RIGHT   AGREES
+    object 6 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.3103 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 6 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.310 dB)
+    object 6 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance -0.0375 dB -> centred   AGREES
+    object 7 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +0.7635 dB -> LEFT   AGREES
+    object 7 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -0.1135 dB -> centred   AGREES
+    object 7 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.2024 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 7 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.202 dB)
+    object 7 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.1034 dB -> centred   AGREES
+    object 1 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
+    object 1 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
+    object 1 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 1 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
+    object 1 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
+  FINDING object 1 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
+    object 4 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +11.0887 dB -> LEFT   AGREES
+    object 4 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -12.8456 dB -> RIGHT   AGREES
+    object 4 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.8862 dB -> RIGHT   *** DISAGREES ***
+  FINDING object 4 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.886 dB)
+    object 4 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.9672 dB -> LEFT   *** DISAGREES ***
+  FINDING object 4 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.967 dB)
+
+================ E. The special effects, measured on the real output
+  E1. Dialogue clarity — measured difference in output, per layout:
+    "Stereo → Front L/R"               clarity OFF 0.307052  ON 0.307052  -> change  +0.000 dB
+  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Stereo → Front L/R
+    "Whole input → Center"             clarity OFF 0.179926  ON 0.179926  -> change  +0.000 dB
+  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Whole input → Center
+    "Stereo → front/rear (derived)"    clarity OFF 0.299692  ON 0.299692  -> change  +0.000 dB
+  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Stereo → front/rear (derived)
+    "ALL objects · stereo-derived"     clarity OFF 0.270220  ON 0.270220  -> change  +0.000 dB
+  FINDING Dialogue clarity is offered in this layout but changes NOTHING in ALL objects · stereo-derived
+    "5.1-style Movie · stereo-derived" clarity OFF 0.424303  ON 0.423174  -> change  -0.023 dB
+    "7.1-style Movie · stereo-derived" clarity OFF 0.423140  ON 0.422121  -> change  -0.021 dB
+  E2. Ambience steering defaults as the app ships them: ON_DEFAULT_GAIN_DB=1.0 enabled=false gainDb=0.0 DEFAULT=in.roomstage.cinema.AmbienceSteerer$Settings@6576fe71
+      processor created with ambienceEnabled=false  steerGain=1.0000  (true/1.0 = steering is ACTIVE by default)
+  ok    Ambience steering is off by default
+  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) — measured:
+    5.1-style Movie · stereo-derived  width: 0.0000dB=-16.306  0.4000dB=-16.138  0.8000dB=-15.953  1.0000dB=-15.855  
+    5.1-style Movie · stereo-derived  rear : 0.0000dB=-15.953  0.2500dB=-15.953  0.4167dB=-15.953  0.5000dB=-15.953  
+    7.1-style Movie · stereo-derived  width: 0.0000dB=-16.826  0.4000dB=-16.593  0.8000dB=-16.338  1.0000dB=-16.203  
+    7.1-style Movie · stereo-derived  rear : 0.0000dB=-16.344  0.2500dB=-16.345  0.4167dB=-16.338  0.5000dB=-16.331  
+  ok    E: effects measured on real output samples
+
+================ F. Starting values as the app ships them (executed)
+  FACT  default scene: width=0.8000 rear=0.1500 trim=-6.0000 facing=0.0000 enabled=true topEnabled=false
+  FACT  5.1-style: width=0.8000 rear=0.4167 (41.6667 % of the surround budget) trim=-6.0000
+  FACT  7.1-style: width=0.8000 rear=0.4167 (41.6667 % of the surround budget) trim=-6.0000
+  FACT  MasterDynamics defaults: protection=true leveler=true strength=1.0 outputDb=0.0 DEFAULT=in.roomstage.cinema.MasterDynamics$Settings@21b8d17c
+  FACT  DialogueClarity defaults: enabled=false strength=0.5 DEFAULT=in.roomstage.cinema.DialogueClarity$Settings@6433a2
+
+================ SUMMARY
+checks printed: 44 ; lines marked FINDING: 27
+Every line above was produced by executing the app's own code.
+Nothing here was listened to, and nothing was measured on a device.

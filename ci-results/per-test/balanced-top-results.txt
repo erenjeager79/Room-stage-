@@ -1,0 +1,151 @@
+PASS balanced: new final volume defaults unity, not -6dB attenuation or automatic positive boost
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,1,1,1.0
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,0,1,0.5
+PASS balanced: DYN1 migration retains flags/strength with independent volume0: DYN1,1,0,0.8
+PASS balanced: DYN2 roundtrip -18.0
+PASS balanced: DYN2 roundtrip -6.0
+PASS balanced: DYN2 roundtrip 0.0
+PASS balanced: DYN2 roundtrip 3.0
+PASS balanced: DYN2 roundtrip 6.0
+PASS balanced: nonfinite/overrange volume safe and bounded
+PASS balanced: 8000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 8000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 8000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 8000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 8000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 8000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 8000Hz/1ch -6dB final cut remains independent
+PASS balanced: 8000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 8000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 8000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 8000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 8000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 8000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 8000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 8000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 8000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 8000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 8000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 8000Hz/2ch -6dB final cut remains independent
+PASS balanced: 8000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 8000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 8000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 8000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 8000Hz/2ch leveler OFF returns exact unity
+PASS balanced: 44100Hz/1ch long-term measured reference within .35dB
+PASS balanced: 44100Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 44100Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 44100Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 44100Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 44100Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 44100Hz/1ch -6dB final cut remains independent
+PASS balanced: 44100Hz/1ch live volume returns smoothly to unity
+PASS balanced: 44100Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 44100Hz/1ch short silence holds gain without target chasing
+PASS balanced: 44100Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 44100Hz/1ch leveler OFF returns exact unity
+PASS balanced: 44100Hz/2ch long-term measured reference within .35dB
+PASS balanced: 44100Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 44100Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 44100Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 44100Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 44100Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 44100Hz/2ch -6dB final cut remains independent
+PASS balanced: 44100Hz/2ch live volume returns smoothly to unity
+PASS balanced: 44100Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 44100Hz/2ch short silence holds gain without target chasing
+PASS balanced: 44100Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 44100Hz/2ch leveler OFF returns exact unity
+PASS balanced: 48000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 48000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 48000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 48000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 48000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 48000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 48000Hz/1ch -6dB final cut remains independent
+PASS balanced: 48000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 48000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 48000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 48000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 48000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 48000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 48000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 48000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 48000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 48000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 48000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 48000Hz/2ch -6dB final cut remains independent
+PASS balanced: 48000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 48000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 48000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 48000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 48000Hz/2ch leveler OFF returns exact unity
+PASS balanced: 96000Hz/1ch long-term measured reference within .35dB
+PASS balanced: 96000Hz/1ch independent final audio at unity volume within .4dB
+PASS balanced: 96000Hz/1ch final meter matches independent actual post-clamp EMA
+PASS balanced: 96000Hz/1ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 96000Hz/1ch final boost does not move/corrupt reference meter
+PASS balanced: 96000Hz/1ch displayed final/reference separation reflects knob
+PASS balanced: 96000Hz/1ch -6dB final cut remains independent
+PASS balanced: 96000Hz/1ch live volume returns smoothly to unity
+PASS balanced: 96000Hz/1ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 96000Hz/1ch short silence holds gain without target chasing
+PASS balanced: 96000Hz/1ch sustained silence removes positive boost and resets calibration
+PASS balanced: 96000Hz/1ch leveler OFF returns exact unity
+PASS balanced: 96000Hz/2ch long-term measured reference within .35dB
+PASS balanced: 96000Hz/2ch independent final audio at unity volume within .4dB
+PASS balanced: 96000Hz/2ch final meter matches independent actual post-clamp EMA
+PASS balanced: 96000Hz/2ch +6dB final volume remains +6, not canceled by leveler
+PASS balanced: 96000Hz/2ch final boost does not move/corrupt reference meter
+PASS balanced: 96000Hz/2ch displayed final/reference separation reflects knob
+PASS balanced: 96000Hz/2ch -6dB final cut remains independent
+PASS balanced: 96000Hz/2ch live volume returns smoothly to unity
+PASS balanced: 96000Hz/2ch truly quiet reference hits visible +6dB leveler bound
+PASS balanced: 96000Hz/2ch short silence holds gain without target chasing
+PASS balanced: 96000Hz/2ch sustained silence removes positive boost and resets calibration
+PASS balanced: 96000Hz/2ch leveler OFF returns exact unity
+PASS balanced: both master switches OFF still honor independent final volume
+PASS balanced: large final overload exposes final PEAK LIMITED state
+PASS balanced: overload preserves finite bounded reference calibration
+PASS balanced: mode 9 top defaults OFF; existing bass bus stays active
+PASS balanced: mode 9 ROOM2 migration preserves legacy layout/listener/trim, top OFF
+PASS balanced: mode 9 additional top source is active and elevated
+PASS balanced: mode 9 top switch changes actual high-band FIRs
+PASS balanced: mode 9 top rebudget leaves original low-band bass/front allocation unchanged
+PASS balanced: mode 9 clarity center transfer tracks reduced center budget
+PASS balanced: mode 9 top solo outputs real rendered mono content
+PASS balanced: mode 9 anti-phase input cancels from mid-derived top
+PASS balanced: mode 9 dialogue EQ does not leak into solo top
+PASS balanced: mode 9 top position controls actual HRTF
+PASS balanced: mode 9 top level changes actual filter
+PASS balanced: mode 9 top mute with top solo silences it
+PASS balanced: mode 9 ROOM3 retains all top controls and old controls
+PASS balanced: mode 9 exact existing solo bass filters unchanged, no new sub
+PASS balanced: mode 9 modern path has no hidden -6dB legacy pre-trim
+PASS balanced: mode 9 top/dialogue/final-volume/live toggles stay finite/sample-bounded
+PASS balanced: mode 10 top defaults OFF; existing bass bus stays active
+PASS balanced: mode 10 ROOM2 migration preserves legacy layout/listener/trim, top OFF
+PASS balanced: mode 10 additional top source is active and elevated
+PASS balanced: mode 10 top switch changes actual high-band FIRs
+PASS balanced: mode 10 top rebudget leaves original low-band bass/front allocation unchanged
+PASS balanced: mode 10 clarity center transfer tracks reduced center budget
+PASS balanced: mode 10 top solo outputs real rendered mono content
+PASS balanced: mode 10 anti-phase input cancels from mid-derived top
+PASS balanced: mode 10 dialogue EQ does not leak into solo top
+PASS balanced: mode 10 top position controls actual HRTF
+PASS balanced: mode 10 top level changes actual filter
+PASS balanced: mode 10 top mute with top solo silences it
+PASS balanced: mode 10 ROOM3 retains all top controls and old controls
+PASS balanced: mode 10 exact existing solo bass filters unchanged, no new sub
+PASS balanced: mode 10 modern path has no hidden -6dB legacy pre-trim
+PASS balanced: mode 10 top/dialogue/final-volume/live toggles stay finite/sample-bounded
+PASS balanced: legacy mode 0 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 1 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 2 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 3 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 4 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 5 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 6 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 7 ignores movie-only top including its solo flag
+PASS balanced: legacy mode 8 ignores movie-only top including its solo flag
+PASS: 150 balanced reference/final volume/top/routing/migration checks. No Android/device/listening validation.

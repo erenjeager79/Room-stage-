@@ -1,0 +1,20 @@
+=== programs the repository's run-tests.sh does NOT build or run
+protection-off quiet10s->loud RMS 0-20ms = 0.709792 (+15.02 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 20-50ms = 0.707841 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 50-100ms = 0.707841 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 100-200ms = 0.707830 (+15.00 dB relative to -18dBFS target)
+protection-off quiet10s->loud RMS 200-500ms = 0.687455 (+14.74 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 0-20ms = 0.802782 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 20-50ms = 0.802664 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 50-100ms = 0.802664 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 100-200ms = 0.802594 (+16.09 dB relative to -18dBFS target)
+protection-on quiet10s->loud RMS 200-500ms = 0.731720 (+15.29 dB relative to -18dBFS target)
+gain after quiet = 2.000000
+gain after 2s silence = 1.000088 detector=-120.00 dBFS
+after silence loud 50-100ms RMS = 0.258981 (+6.27 dB relative target)
+
+=== RendererFingerprint on the JDK 17 classes
+0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
+
+=== Ship1OutputFingerprint on the JDK 17 classes
+4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF

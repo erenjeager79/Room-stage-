@@ -1,0 +1,349 @@
+== A1 OFF == baseline (bit-for-bit; 0.2.0 recalibration tested and reverted) ==
+PASS  A1 mode9 topfalse clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 topfalse clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode9 toptrue clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 topfalse clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity0 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn0 sine+noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 sine-eq bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 anti bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 hardL bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 stereo-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 mono-noise bit-identical (divergence 0.00e+00)
+PASS  A1 mode10 toptrue clarity1 dyn1 sine+noise bit-identical (divergence 0.00e+00)
+== A2 law-neutral <1e-5; default offset <=0.02 (0.2.0 #2 disclosed) ==
+PASS  A2a mode9 top=false dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 sine-eq default-offset divergence 1.8341e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 anti default-offset divergence 9.6547e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 hardL default-offset divergence 4.8183e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 stereo-noise default-offset divergence 5.2417e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 mono-noise default-offset divergence 1.3217e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.215e-08 <1e-5
+PASS  A2b mode9 top=false dyn0 sine+noise default-offset divergence 2.7947e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 anti default-offset divergence 1.6855e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 hardL default-offset divergence 8.9727e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode9 top=false dyn1 stereo-noise default-offset divergence 7.1379e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=false dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.706e-08 <1e-5
+PASS  A2b mode9 top=false dyn1 sine+noise default-offset divergence 3.6991e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 sine-eq default-offset divergence 1.9262e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=3.353e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 anti default-offset divergence 9.8104e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.304e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 hardL default-offset divergence 4.9152e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 stereo-noise default-offset divergence 5.4339e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 mono-noise default-offset divergence 1.4307e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode9 top=true dyn0 sine+noise default-offset divergence 2.8818e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=4.470e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 anti default-offset divergence 1.6855e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 hardL default-offset divergence 8.9727e-04 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode9 top=true dyn1 stereo-noise default-offset divergence 7.1379e-03 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode9 top=true dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.333e-08 <1e-5
+PASS  A2b mode9 top=true dyn1 sine+noise default-offset divergence 3.6991e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.608e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 sine-eq default-offset divergence 9.3084e-05 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.608e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 anti default-offset divergence 1.4263e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 hardL default-offset divergence 6.6173e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 stereo-noise default-offset divergence 6.4622e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 mono-noise default-offset divergence 6.6048e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.215e-08 <1e-5
+PASS  A2b mode10 top=false dyn0 sine+noise default-offset divergence 3.4411e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.980e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 anti default-offset divergence 1.9184e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.490e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 hardL default-offset divergence 1.0316e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode10 top=false dyn1 stereo-noise default-offset divergence 8.3190e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=false dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=6.706e-08 <1e-5
+PASS  A2b mode10 top=false dyn1 sine+noise default-offset divergence 4.4026e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 anti law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 anti default-offset divergence 1.5516e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=1.863e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 hardL default-offset divergence 6.9389e-04 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=9.499e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 stereo-noise default-offset divergence 6.7428e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=7.451e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn0 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode10 top=true dyn0 sine+noise default-offset divergence 3.5843e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 sine-eq law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 sine-eq default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 anti law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 anti default-offset divergence 1.9184e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 hardL law-neutral OFF vs ON(g0,forced1) maxDiff=2.235e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 hardL default-offset divergence 1.0316e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 stereo-noise law-neutral OFF vs ON(g0,forced1) maxDiff=1.192e-07 <1e-5
+PASS  A2b mode10 top=true dyn1 stereo-noise default-offset divergence 8.3189e-03 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 mono-noise law-neutral OFF vs ON(g0,forced1) maxDiff=8.941e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 mono-noise default-offset divergence 0.0000e+00 <= 0.02 (approved #2)
+PASS  A2a mode10 top=true dyn1 sine+noise law-neutral OFF vs ON(g0,forced1) maxDiff=5.960e-08 <1e-5
+PASS  A2b mode10 top=true dyn1 sine+noise default-offset divergence 4.4026e-03 <= 0.02 (approved #2)
+PASS  A2b mode9 peak grid >= exact (conservative) and within 2% (worst +0.000%)
+PASS  A2b mode10 peak grid >= exact (conservative) and within 2% (worst +0.000%)
+== A3 mono (L==R) surround stem exactly zero ==
+PASS  A3 mode9 mono: MIN_G vs MAX_G outputs identical, protection OFF (stem=0)
+PASS  A3 mode9 mono enhanced vs baseline (protection OFF) maxDiff=1.192e-07
+NOTE  A3 mode9 protection ON: g-dependent headroom estimate changes mono output by 6.40e-03 (disclosed conservative-estimate effect)
+PASS  A3 mode10 mono: MIN_G vs MAX_G outputs identical, protection OFF (stem=0)
+PASS  A3 mode10 mono enhanced vs baseline (protection OFF) maxDiff=1.192e-07
+NOTE  A3 mode10 protection ON: g-dependent headroom estimate changes mono output by 3.19e-03 (disclosed conservative-estimate effect)
+== A4 isolation: center/top/bass solo and LP-band leakage ==
+PASS  A4 mode9 center-solo identical for all g
+PASS  A4 mode9 bass-solo ON == OFF for all g
+PASS  A4 mode9 top-solo identical for all g
+PASS  A4 mode9 LP-band (centered-bass content) g-swing difference -77.6 dB rel < -40 dB
+NOTE  A4 mode9 documented limitation (bound scoped to centered-bass; decision 2026-12-01): side-only 60Hz LP-band g-swing difference -24.0 dB rel (reported, not asserted)
+PASS  A4 mode10 center-solo identical for all g
+PASS  A4 mode10 bass-solo ON == OFF for all g
+PASS  A4 mode10 top-solo identical for all g
+PASS  A4 mode10 LP-band (centered-bass content) g-swing difference -76.2 dB rel < -40 dB
+NOTE  A4 mode10 documented limitation (bound scoped to centered-bass; decision 2026-12-01): side-only 60Hz LP-band g-swing difference -22.5 dB rel (reported, not asserted)
+== A5 anti-phase / hard-pan safety ==
+PASS  A5 mode9 dyn0 anti-phase finite, |out|<= 0.944001 (max 0.6107)
+PASS  A5 mode9 dyn0 hard-L finite, bounded
+PASS  A5 mode9 dyn1 anti-phase finite, |out|<= 0.944001 (max 0.8369)
+PASS  A5 mode9 dyn1 hard-L finite, bounded
+PASS  A5 mode10 dyn0 anti-phase finite, |out|<= 0.944001 (max 0.6434)
+PASS  A5 mode10 dyn0 hard-L finite, bounded
+PASS  A5 mode10 dyn1 anti-phase finite, |out|<= 0.944001 (max 0.7979)
+PASS  A5 mode10 dyn1 hard-L finite, bounded
+== A6 legacy modes bit-identical with flag set ==
+PASS  A6 legacy mode0 bit-identical with ambience flag set
+PASS  A6 legacy mode7 bit-identical with ambience flag set
+PASS  A6 legacy mode8 bit-identical with ambience flag set
+== A7 silence, reset, reseed ==
+PASS  A7 mode9 diffuse 3.7s drives g up (1.49 dB raw; white-noise ceiling ~1.5)
+NOTE  A7 mode9 applied segment-end g (incl. approved +1.0 default): 2.49 dB
+PASS  A7 mode9 600ms rearm + 1.0s: g within 0.2 dB of 1 (0.053 dB raw)
+PASS  A7 mode9 reset() pins g to 1
+PASS  A7 mode9 restart reseeds near g=1 (first block -0.000 dB raw)
+PASS  A7 mode10 diffuse 3.7s drives g up (1.49 dB raw; white-noise ceiling ~1.5)
+NOTE  A7 mode10 applied segment-end g (incl. approved +1.0 default): 2.49 dB
+PASS  A7 mode10 600ms rearm + 1.0s: g within 0.2 dB of 1 (0.053 dB raw)
+PASS  A7 mode10 reset() pins g to 1
+PASS  A7 mode10 restart reseeds near g=1 (first block -0.000 dB raw)
+== B1 bounds and slew (torture) ==
+PASS  B1 g always within [-2.000,3.000 dB] (observed 1.00..3.00)
+PASS  B1 worst per-block step 0.0167 dB <= slew cap 0.0320 dB
+== B2 bass pulses: g ripple <= 0.5 dB p-p ==
+PASS  B2 f=40 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.2 diffuse pp=0.095 dB
+PASS  B2 f=40 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.5 diffuse pp=0.151 dB
+PASS  B2 f=40 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=90 amp=0.8 diffuse pp=0.126 dB
+PASS  B2 f=40 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.2 diffuse pp=0.092 dB
+PASS  B2 f=40 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.5 diffuse pp=0.140 dB
+PASS  B2 f=40 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=120 amp=0.8 diffuse pp=0.040 dB
+PASS  B2 f=40 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.2 diffuse pp=0.091 dB
+PASS  B2 f=40 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.5 diffuse pp=0.119 dB
+PASS  B2 f=40 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=40 bpm=170 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=60 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.2 diffuse pp=0.092 dB
+PASS  B2 f=60 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.5 diffuse pp=0.145 dB
+PASS  B2 f=60 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=90 amp=0.8 diffuse pp=0.061 dB
+PASS  B2 f=60 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.2 diffuse pp=0.091 dB
+PASS  B2 f=60 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.5 diffuse pp=0.079 dB
+PASS  B2 f=60 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=120 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=60 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.2 diffuse pp=0.089 dB
+PASS  B2 f=60 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.5 diffuse pp=0.001 dB
+PASS  B2 f=60 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=60 bpm=170 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.2 diffuse pp=0.074 dB
+PASS  B2 f=100 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.5 diffuse pp=0.078 dB
+PASS  B2 f=100 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=90 amp=0.8 diffuse pp=0.010 dB
+PASS  B2 f=100 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.2 diffuse pp=0.063 dB
+PASS  B2 f=100 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.5 diffuse pp=0.005 dB
+PASS  B2 f=100 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=120 amp=0.8 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.2 diffuse pp=0.054 dB
+PASS  B2 f=100 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=100 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=100 bpm=170 amp=0.8 diffuse pp=0.021 dB
+PASS  B2 f=180 bpm=90 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.2 diffuse pp=0.101 dB
+PASS  B2 f=180 bpm=90 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.5 diffuse pp=0.036 dB
+PASS  B2 f=180 bpm=90 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=90 amp=0.8 diffuse pp=0.007 dB
+PASS  B2 f=180 bpm=120 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.2 diffuse pp=0.079 dB
+PASS  B2 f=180 bpm=120 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=180 bpm=120 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=120 amp=0.8 diffuse pp=0.024 dB
+PASS  B2 f=180 bpm=170 amp=0.2 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.2 diffuse pp=0.053 dB
+PASS  B2 f=180 bpm=170 amp=0.5 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.5 diffuse pp=0.000 dB
+PASS  B2 f=180 bpm=170 amp=0.8 centered pp=0.033 dB
+PASS  B2 f=180 bpm=170 amp=0.8 diffuse pp=0.030 dB
+NOTE  B2 worst: f=40 bpm=90 amp=0.5 diffuse pp=0.151 dB
+== B3 centered voice vs diffuse background ==
+PASS  B3 mode9 surrounds muted: ON == OFF bit-for-bit (front path untouched)
+PASS  B3 mode9 surround-stem voice lock-in normalized -0.00 dB <= +1 dB
+PASS  B3 mode9 surround-stem total RMS change 1.00 dB within [-2.00,3.00] (static lift + ambience band)
+NOTE  B3 mode9 absolute lock-in delta 1.00 dB (informational; static lift 0.000 dB); stem RMS base=0.01787 enh=0.02004
+PASS  B3 mode9 full-mix voice modulation 26.84 dB <= baseline 26.86 +0.5
+NOTE  B3 mode9 g p-p with bass pulses: 0.202 dB
+PASS  B3 mode10 surrounds muted: ON == OFF bit-for-bit (front path untouched)
+PASS  B3 mode10 surround-stem voice lock-in normalized -0.00 dB <= +1 dB
+PASS  B3 mode10 surround-stem total RMS change 1.00 dB within [-2.00,3.00] (static lift + ambience band)
+NOTE  B3 mode10 absolute lock-in delta 1.00 dB (informational; static lift 0.000 dB); stem RMS base=0.01881 enh=0.02110
+PASS  B3 mode10 full-mix voice modulation 25.09 dB <= baseline 25.17 +0.5
+NOTE  B3 mode10 g p-p with bass pulses: 0.202 dB
+== B4 sweeps and returns ==
+PASS  B4 mode9 after hard-L: |g| 0.055 dB <=0.5 from t=1.2s onward
+PASS  B4 mode9 after anti-phase: |g| 0.383 dB <=0.5 from t=1.2s onward
+PASS  B4 mode9 after diffuse: |g| 0.188 dB <=0.5 from t=1.2s onward
+NOTE  B4 mode9 dg/dt sign flips in last return window: 1
+NOTE  B4 mode9 stricter-window [0.83-2.0s] max |g|: hardL=0.148 anti=0.800 diffuse=0.538 dB (informational)
+NOTE  B4 mode9 segment-end APPLIED |g| (incl. approved +1.0 default): afterHardL=0.998 afterAnti=1.043 afterDiffuse=1.011 dB
+PASS  B4 mode10 after hard-L: |g| 0.055 dB <=0.5 from t=1.2s onward
+PASS  B4 mode10 after anti-phase: |g| 0.383 dB <=0.5 from t=1.2s onward
+PASS  B4 mode10 after diffuse: |g| 0.188 dB <=0.5 from t=1.2s onward
+NOTE  B4 mode10 dg/dt sign flips in last return window: 1
+NOTE  B4 mode10 stricter-window [0.83-2.0s] max |g|: hardL=0.148 anti=0.800 diffuse=0.538 dB (informational)
+NOTE  B4 mode10 segment-end APPLIED |g| (incl. approved +1.0 default): afterHardL=0.998 afterAnti=1.043 afterDiffuse=1.011 dB
+== B6 steering lag (report) ==
+PASS  B6 mode9 90% rise 1.14 s within [0.4,2.5] (final 2.50 dB)
+PASS  B6 mode10 90% rise 1.14 s within [0.4,2.5] (final 2.50 dB)
+== B7 block-rate step sidebands (forced 6 dB/s sweep) ==
+PASS  B7 mode9 worst block-rate sideband -99.0 dBc <= -50 dBc
+PASS  B7 mode10 worst block-rate sideband -99.0 dBc <= -50 dBc
+
+SUMMARY AmbienceSteeringTest: 317/317 passed, 0 failed

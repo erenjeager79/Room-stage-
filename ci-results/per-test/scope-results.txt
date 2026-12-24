@@ -1,0 +1,28 @@
+PASS scope specification: global mode has no selected-app UID
+PASS scope specification: global mode permits different apps' media without package selection
+PASS scope specification: client output excluded
+PASS scope specification: shell helper output excluded
+PASS scope specification: voice, alarm and notification usages not selected
+PASS scope specification: game and unknown usages not selected
+PASS scope specification: invalid negative UID not selected
+PASS scope specification: both explicit Android UID-exclusion rules required
+PASS scope specification: exclusion list cannot be mutated through returned array
+PASS scope specification: restricted mode selects only approved target UID
+PASS scope specification: restricted mode retains usage and output-UID guards
+PASS scope specification: approved package variant: com.google.android.youtube
+PASS scope specification: approved package variant: com.google.android.apps.youtube.music
+PASS scope specification: approved package variant: com.stash.app
+PASS scope specification: approved package variant: com.stash.app.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic
+PASS scope specification: approved package variant: com.mochyy.mochymusic.debug
+PASS scope specification: approved package variant: com.mochyy.mochymusic.profileable
+PASS scope specification: approved package variant: com.mochyy.mochymusic.fast
+PASS scope specification: arbitrary package scope refused
+PASS scope specification: null scope refused
+PASS scope specification: global scope cannot smuggle a target UID
+PASS scope specification: self capture target refused
+PASS scope specification: shell capture target refused
+PASS scope specification: privileged UID target refused
+PASS scope specification: privileged owner UID refused
+PASS scope specification: fixed media usage and exclusive-route constants
+PASS: 27 capture-scope specification checks. NOT Android routing/capture validation.

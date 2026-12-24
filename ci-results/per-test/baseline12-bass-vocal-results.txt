@@ -1,0 +1,46 @@
+MEASURE bass-vocal production rate8000 ch1 bass40Hz: voice-range 12.2133dB min -26.799 max -14.586
+BASELINE: rate 8000 ch 1 bass 40 voice modulation 12.213254491559033 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass60Hz: voice-range 11.8763dB min -26.464 max -14.588
+BASELINE: rate 8000 ch 1 bass 60 voice modulation 11.876297800721842 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch1 bass100Hz: voice-range 11.8387dB min -26.401 max -14.562
+BASELINE: rate 8000 ch 1 bass 100 voice modulation 11.838748150130158 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass40Hz: voice-range 12.2133dB min -26.799 max -14.586
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass40Hz: voice-range 0.3433dB min -19.391 max -19.048
+BASELINE: rate 8000 ch 2 bass 40 voice modulation 12.213254491559033 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass60Hz: voice-range 11.8763dB min -26.464 max -14.588
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass60Hz: voice-range 0.3380dB min -19.333 max -18.995
+BASELINE: rate 8000 ch 2 bass 60 voice modulation 11.876297800721842 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate8000 ch2 bass100Hz: voice-range 11.8387dB min -26.401 max -14.562
+MEASURE bass-vocal Opura-math-model rate8000 ch2 bass100Hz: voice-range 0.3377dB min -19.331 max -18.993
+BASELINE: rate 8000 ch 2 bass 100 voice modulation 11.838748150130158 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass40Hz: voice-range 12.1766dB min -26.780 max -14.603
+BASELINE: rate 48000 ch 1 bass 40 voice modulation 12.176597810914213 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass60Hz: voice-range 12.0457dB min -26.615 max -14.570
+BASELINE: rate 48000 ch 1 bass 60 voice modulation 12.04568087725685 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch1 bass100Hz: voice-range 12.1084dB min -26.634 max -14.526
+BASELINE: rate 48000 ch 1 bass 100 voice modulation 12.108431645737939 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass40Hz: voice-range 12.1766dB min -26.780 max -14.603
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass40Hz: voice-range 0.4691dB min -18.038 max -17.569
+BASELINE: rate 48000 ch 2 bass 40 voice modulation 12.176597810914213 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass60Hz: voice-range 12.0457dB min -26.615 max -14.570
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass60Hz: voice-range 0.4630dB min -17.982 max -17.519
+BASELINE: rate 48000 ch 2 bass 60 voice modulation 12.04568087725685 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate48000 ch2 bass100Hz: voice-range 12.1084dB min -26.634 max -14.526
+MEASURE bass-vocal Opura-math-model rate48000 ch2 bass100Hz: voice-range 0.4595dB min -17.949 max -17.490
+BASELINE: rate 48000 ch 2 bass 100 voice modulation 12.108431645737939 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass40Hz: voice-range 12.1937dB min -26.798 max -14.605
+BASELINE: rate 96000 ch 1 bass 40 voice modulation 12.193749016588312 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass60Hz: voice-range 12.0303dB min -26.604 max -14.574
+BASELINE: rate 96000 ch 1 bass 60 voice modulation 12.030324596825672 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch1 bass100Hz: voice-range 12.1292dB min -26.653 max -14.523
+BASELINE: rate 96000 ch 1 bass 100 voice modulation 12.12916265580745 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass40Hz: voice-range 12.1937dB min -26.798 max -14.605
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass40Hz: voice-range 0.4800dB min -17.896 max -17.416
+BASELINE: rate 96000 ch 2 bass 40 voice modulation 12.193749016588312 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass60Hz: voice-range 12.0303dB min -26.604 max -14.574
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass60Hz: voice-range 0.4743dB min -17.844 max -17.369
+BASELINE: rate 96000 ch 2 bass 60 voice modulation 12.030324596825672 dB (current acceptance <1dB)
+MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 12.1292dB min -26.653 max -14.523
+MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
+BASELINE: rate 96000 ch 2 bass 100 voice modulation 12.12916265580745 dB (current acceptance <1dB)
+BASELINE: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
