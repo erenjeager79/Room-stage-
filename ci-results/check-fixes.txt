@@ -182,5 +182,7 @@ PASS  B3 balance attenuates rather than boosts, so it can never push the output 
 PASS  B3 no combination of the new controls can make the output louder than its input  --  measured across five combinations, worst excess 0.0
 PASS  B3 the output stage allocates nothing per block (owner rule: no memory leaks)  --  it runs on the audio thread; a per-block allocation is how the no-leak rule gets broken
 PASS  B3 every control is clamped and nonsense input becomes neutral  --  NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary
+PASS  3.10 the tile and the in-app switch read and write the SAME state, not two copies of it  --  the acceptance criterion is that the tile toggles the same state as the in-app switch; one key and one guarded toggle() is how that is guaranteed rather than hoped for
+PASS  3.10 a toggle is proved to be the exact inverse, including 4000 concurrent taps from 8 threads  --  the tile can be tapped while the activity is open, so a race here would leave the two displays disagreeing
 
-check_fixes.py: 184/184 guards hold
+check_fixes.py: 186/186 guards hold

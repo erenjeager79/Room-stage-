@@ -1,0 +1,20 @@
+PASS  it starts off
+PASS  setting it to what it already is changes nothing
+PASS  one tap turns it on
+PASS  and both readers see it on - there is only one flag
+PASS  a second tap turns it off again
+PASS  and it is off
+PASS  100 taps alternate perfectly - a toggle is always the exact inverse of the current state
+PASS  and the same holds when it starts on
+PASS  setting the same value does not fire the listener, so the tile is not redrawn for nothing
+PASS  a real change fires it once, carrying the NEW value (true)
+PASS  and setting it again does not fire a second time
+PASS  a tap fires it once with the new value (false)
+PASS  the tile label is taken from the shared code, not written twice
+PASS  and the off label too
+PASS  on and off are distinguishable to the system as well as to the eye
+PASS  the stored state has ONE key, so the tile and the in-app switch cannot read different values
+PASS  4000 toggles from 8 threads at once land back on the starting state - the state is guarded, so the tile and the switch cannot disagree under load
+
+ALL PASS
+SUMMARY EffectToggleTest: 17/17 passed, 0 failed

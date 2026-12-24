@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 448718151972ca5295cac44fbb4bb989a4f72bc5
-run id: 51679224118   attempt: 1
-UTC: Thu Dec 24 22:36:09 UTC 2026
+commit under test: b63d274fd4c36256459e082a2f446e7bf0279503
+run id: 51679546437   attempt: 1
+UTC: Thu Dec 24 22:39:10 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 22:34:35 UTC 2026
+Thu Dec 24 22:37:02 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 448718151972ca5295cac44fbb4bb989a4f72bc5
-app source files: 27
-host test programs: 29
+git HEAD b63d274fd4c36256459e082a2f446e7bf0279503
+app source files: 28
+host test programs: 30
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 94
--rw------- 1 runner runner 16062186 Dec 24 22:34 source/build/RoomStage-Cinema-0.5.4.apk
-e494f069e5f0cef474b1c4b8e9bec1c548e25ad1e07ddffc7c0b3d951f2896f8  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 96
+-rw------- 1 runner runner 16062186 Dec 24 22:37 source/build/RoomStage-Cinema-0.5.4.apk
+c13ffc8005bccef38d30773d34ffaf89df3e748d24aad2a8c1ea8514a8ad961f  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-.....+......+...+....+..+++++++++++++++++++++++++++++++++++++++*...+...+..............+.+............+...+......+.....+...+............+...+...+...+.+...+...+..+............+......+...+.......+..+...+....+.........+..+..........+...+......+...+...+...+.....+................+...+.....+......+......+++++++++++++++++++++++++++++++++++++++*..+.......+...+..+.+...........+...............+.+...+......+.....+...+.......+...+..+......+...+.........+...+....+........+.+..............+...+............+...............+.+......+...+..+.........+....+..+.+........+.....................+...+.+...............+..+.......+...+...+.....+.+.....+....+.....+.+.....++++++
-..+++++++++++++++++++++++++++++++++++++++*...+......+.....+......+.............+..+.........+.+......+++++++++++++++++++++++++++++++++++++++*..+..+....+........+..........+...+..+.............+.....+.........+.+........+....+..+.............+...+..............+...+..........+........+....+.........+............+.....+............++++++
+....+.....+......+.......+.....+...+....+...+++++++++++++++++++++++++++++++++++++++*.......+++++++++++++++++++++++++++++++++++++++*.+.........+...+............+..+...+...............+............+...+...............+......+.+......+..+............+................+.........+.....+...+...+....+...+......+..+...+.+......+..............+..................+...+....+.........+..+.........+....+......+........+.+....................+....+.....+.............+...+..+...+.........+...+....+...+.................+.+.................+................+..+....+.....+....+............+...+..+....+.....+...............+.+........+.......+..+...............+.......+...+...+..+.++++++
+.+...+...............+.....+....+...+.....+...+.+.....+++++++++++++++++++++++++++++++++++++++*.+..+.+..+.......+......+...............+++++++++++++++++++++++++++++++++++++++*.........+.........+.+...+...+............+...+..+...+....+........+......+.+.........+..+.........+.+..+.+.....+......+....+..............+.............+.....+..........+.........+.....+....+.....++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 168.861956 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 76.218229 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 471.59 ms, Ship1 565.08 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 742.06 ms, Ship1 912.08 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 539.34ms; ON 598.31ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 937.17ms; ON 1038.48ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 547.03ms; ON 614.34ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 935.51ms; ON 1042.62ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0774 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0868 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0695 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: +12.17% ; enhanced-ON vs baseline: -10.17% (host)
+PERF baseline       0.1222 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.1275 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.1270 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +4.35% ; enhanced-ON vs baseline: +3.91% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1676,6 +1676,26 @@ PASS  setting null controls falls back to neutral rather than crashing
 
 ALL PASS
 SUMMARY ControlStageTest: 29/29 passed, 0 failed
+PASS  it starts off
+PASS  setting it to what it already is changes nothing
+PASS  one tap turns it on
+PASS  and both readers see it on - there is only one flag
+PASS  a second tap turns it off again
+PASS  and it is off
+PASS  100 taps alternate perfectly - a toggle is always the exact inverse of the current state
+PASS  and the same holds when it starts on
+PASS  setting the same value does not fire the listener, so the tile is not redrawn for nothing
+PASS  a real change fires it once, carrying the NEW value (true)
+PASS  and setting it again does not fire a second time
+PASS  a tap fires it once with the new value (false)
+PASS  the tile label is taken from the shared code, not written twice
+PASS  and the off label too
+PASS  on and off are distinguishable to the system as well as to the eye
+PASS  the stored state has ONE key, so the tile and the in-app switch cannot read different values
+PASS  4000 toggles from 8 threads at once land back on the starting state - the state is guarded, so the tile and the switch cannot disagree under load
+
+ALL PASS
+SUMMARY EffectToggleTest: 17/17 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
@@ -1868,8 +1888,10 @@ PASS  B3 balance attenuates rather than boosts, so it can never push the output 
 PASS  B3 no combination of the new controls can make the output louder than its input  --  measured across five combinations, worst excess 0.0
 PASS  B3 the output stage allocates nothing per block (owner rule: no memory leaks)  --  it runs on the audio thread; a per-block allocation is how the no-leak rule gets broken
 PASS  B3 every control is clamped and nonsense input becomes neutral  --  NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary
+PASS  3.10 the tile and the in-app switch read and write the SAME state, not two copies of it  --  the acceptance criterion is that the tile toggles the same state as the in-app switch; one key and one guarded toggle() is how that is guaranteed rather than hoped for
+PASS  3.10 a toggle is proved to be the exact inverse, including 4000 concurrent taps from 8 threads  --  the tile can be tapped while the activity is open, so a race here would leave the two displays disagreeing
 
-check_fixes.py: 184/184 guards hold
+check_fixes.py: 186/186 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes
