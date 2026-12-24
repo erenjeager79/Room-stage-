@@ -149,6 +149,22 @@ jobs:
           fi
           exit 0
 
+      - name: "3c — Memory-growth probe: no unbounded growth in the app's own code (headless)"
+        if: always()
+        run: |
+          set +e
+          AJ="$ANDROID_SDK_ROOT/platforms/android-35/android.jar"
+          if [ ! -f "$AJ" ]; then AJ=$(ls -d $ANDROID_SDK_ROOT/platforms/*/android.jar 2>/dev/null | tail -1); fi
+          javac -encoding UTF-8 -nowarn -cp "source/build/classes:$AJ" -d /tmp/memprobe agents/harness/MemoryGrowthProbe.java 2>&1 | tail -3
+          java -Dfile.encoding=UTF-8 -cp "/tmp/memprobe:source/build/classes" in.roomstage.cinema.MemoryGrowthProbe \
+            source/app/src/main/assets/sadie-d1-grid.bin > ci-results/MemoryGrowthProbe-jdk17.txt 2>&1
+          echo "memory probe exit=$?"
+          cat ci-results/MemoryGrowthProbe-jdk17.txt
+          echo "MEMGROWTH_TAIL=$(grep -h 'MEMORY-GROWTH' ci-results/MemoryGrowthProbe-jdk17.txt | head -1)" >> "$GITHUB_ENV"
+          grep -q "MEMORY-GROWTH FAILED" ci-results/MemoryGrowthProbe-jdk17.txt && \
+            echo "::error title=Memory growth detected::$(grep 'LEAK' ci-results/MemoryGrowthProbe-jdk17.txt | head -3 | tr '\n' ' ')"
+          exit 0
+      
       - name: "4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run"
         if: always()
         run: |
@@ -214,6 +230,7 @@ jobs:
           echo "::notice title=RoomStage build-with-sdk exit::$(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1)  apk sha256=$(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1)"
           echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
           echo "::notice title=Fix regression guards (every fix of this run still in place)::${FIXGUARDS_TAIL:-not run}"
+          echo "::notice title=Memory growth (no leaks in the parts that can run headless)::${MEMGROWTH_TAIL:-not run}"
           echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=cross-compiler probe check::$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt)"

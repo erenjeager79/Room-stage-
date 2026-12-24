@@ -102,6 +102,54 @@ for pin in ['AudioManager.ACTION_AUDIO_BECOMING_NOISY', 'engine.play(false)', 'f
 for absent in ['FLAG_KEEP_SCREEN_ON', 'getRequestPermission']:
     check('repo audit requires ABSENT: ' + absent, absent not in ui, 'verify-package.py asserts it is not in MainActivity')
 
+# ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------
+# These do not claim the app is leak-free. They pin every teardown that exists today, so that removing
+# one by accident turns this red on the next run of either route. The executed measurement of actual
+# heap growth is agents/harness/MemoryGrowthProbe.java, also run by both routes.
+ss  = read('StreamService.java')
+ht  = read('HeadTracker.java')
+ae  = read('AudioEngine.java')
+def has(name, src, needle, why):
+    check('leak guard ' + name, needle in src, why)
+has('MainActivity stops every callback and executor', ui,
+    'ui.removeCallbacksAndMessages(null);filters.shutdownNow()',
+    'the tick, the posted filter rebuilds and the worker thread all die with the Activity')
+has('MainActivity unregisters the headphone receiver', ui, 'unregisterReceiver(noisy)',
+    'a registered BroadcastReceiver outliving its Activity is a classic leak')
+has('MainActivity closes the head tracker', ui, 'if(headTracker!=null)headTracker.close()',
+    'the sensor listener must be removed when the Activity goes')
+has('StreamService releases the wake lock', ss, 'if(wake!=null&&wake.isHeld())wake.release()',
+    'a held wake lock is both a leak and a battery drain')
+has('StreamService unregisters its preference listener', ss, 'prefs.unregisterOnSharedPreferenceChangeListener(this)',
+    'registered in onCreate, so it must be unregistered in onDestroy')
+has('StreamService clears its posted runnables', ss, 'main.removeCallbacksAndMessages(null)',
+    'the poll runnable holds the Service')
+has('StreamService shuts its worker down and drops the static instance', ss, 'io.shutdown()',
+    'the static StreamService.instance must not outlive the service')
+has('HeadTracker unregisters the sensor listener', ht, 'manager.unregisterListener(this)',
+    'SensorManager holds a strong reference to the listener until it is removed')
+has('HeadTracker.close() really disables it', ht, 'public void close(){setEnabled(false);}',
+    'close() must go through the path that unregisters')
+has('RoomView drops its callbacks and the Filament engine', rv,
+    'removeCallbacks(step);removeCallbacks(frameRunnable)',
+    'both posted runnables hold the view')
+has('RoomView shuts Filament down on detach', rv, 'filament.shutdown();canvas.clearCaches()',
+    'Filament holds native memory that the GC cannot reclaim')
+has('the gradient cache stays bounded', rv, 'if(grads.size()>400)grads.clear();',
+    'an unbounded Shader cache would grow for ever while the camera orbits')
+import re
+badstatic = []
+for f in sorted(os.listdir(SRC)):
+    if not f.endswith('.java'): continue
+    t = read(f)
+    for m in re.finditer(r'static\s+(?!final)[A-Za-z_][A-Za-z0-9_<>\[\], ]*\s+[a-zA-Z_][A-Za-z0-9_]*\s*[=;]', t):
+        frag = m.group(0)
+        if any(k in frag for k in ('Map', 'List', 'Set', 'Collection', 'Queue', 'Deque', 'SparseArray')): badstatic.append(f + ': ' + frag.strip())
+check('no non-final static collection anywhere in the app', not badstatic,
+      'a mutable static collection is the classic unbounded-growth leak; found: ' + (', '.join(badstatic) if badstatic else 'none'))
+check('only one RoomView is ever constructed', ui.count('new RoomView(') == 1,
+      'a second one on rotation would leak a whole Filament engine into native memory')
+
 # ---- the untouched parts of the app must stay untouched ---------------------------------------
 FROZEN = {  # sha256 prefixes measured from the pristine checkout, before any fix in this run
  'Scene.java':'7fdb5292093e8e45','AmbienceSteerer.java':'6e675ce018721ecf','AudioEngine.java':'4546d429e4fb4e36',

@@ -89,6 +89,16 @@ if command -v python3 >/dev/null 2>&1; then
   FIXRC=$?
   summary check_fixes "$(tail -1 "$WORK/results/check-fixes.txt") exit=$FIXRC"
   if [ $FIXRC -ne 0 ]; then grep '^FAIL' "$WORK/results/check-fixes.txt"; exit 1; fi
+
+# 8. memory-growth probe: the executable answer to "no memory leaks" (owner instruction 2026-12-24).
+#    It runs the app's own engine and scene code in loops and fails on unbounded retained heap.
+$JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
+  -classpath "$WORK/classes:$ANDROID" -d "$WORK/probe-classes" "$ROOT/agents/harness/MemoryGrowthProbe.java" || exit 1
+"$JAVA" -Dfile.encoding=UTF-8 -cp "$WORK/probe-classes:$WORK/classes" in.roomstage.cinema.MemoryGrowthProbe "$GRID" \
+  > "$WORK/results/MemoryGrowthProbe.txt" 2>&1
+MGRC=$?
+summary MemoryGrowthProbe "$(grep -E 'MEMORY-GROWTH' "$WORK/results/MemoryGrowthProbe.txt") exit=$MGRC"
+if [ $MGRC -ne 0 ]; then cat "$WORK/results/MemoryGrowthProbe.txt"; exit 1; fi
 else
   echo "check_fixes.py SKIPPED (no python3)"
 fi

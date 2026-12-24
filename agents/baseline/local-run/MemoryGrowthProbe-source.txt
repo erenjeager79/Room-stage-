@@ -1,0 +1,17 @@
+MemoryGrowthProbe - RoomStage's own code, headless, no device, nothing listened to
+A leak = retained heap that keeps growing across rounds. Limit 512 KB per workload.
+
+Scene.encode() + Scene.decode() x40000         retained   1699.7 KB ->   1719.1 KB   growth     19.4 KB   bounded
+Scene.copy() x40000                            retained   2029.9 KB ->   2034.2 KB   growth      4.3 KB   bounded
+BinauralEnhanced.Bank.prepare(), all 11 modes  retained   2043.9 KB ->   2044.9 KB   growth      1.0 KB   bounded
+BinauralEnhanced.Processor.process() x24000 blocks retained   2050.0 KB ->   2050.0 KB   growth      0.0 KB   bounded
+Binaural (legacy) Bank.prepare + process       retained   2053.7 KB ->   2053.7 KB   growth      0.0 KB   bounded
+MasterDynamics.process() x40000                retained   2054.2 KB ->   2054.2 KB   growth      0.0 KB   bounded
+DialogueClarity.process() x40000               retained   2054.6 KB ->   2054.6 KB   growth      0.0 KB   bounded
+AmbienceSteerer x40000                         retained   2055.4 KB ->   2055.4 KB   growth      0.0 KB   bounded
+settings encode/decode x20000                  retained   2055.2 KB ->   2055.0 KB   growth     -0.2 KB   bounded
+malformed input x20000 (must not cache garbage) retained   2052.5 KB ->   2056.0 KB   growth      3.4 KB   bounded
+
+MEMORY-GROWTH OK: no unbounded growth in any of the 10 workloads that can run headless.
+NOT PROVED HERE: RoomView/CanvasScene drawing, Filament native engine, AudioTrack/MediaCodec
+native buffers, Shizuku binders. Those need a device and are listed as open in the findings doc.
