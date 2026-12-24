@@ -171,6 +171,25 @@ PASS  and its own label says it is NOT Atmos and not a decoded height channel
 PASS  'Wide stereo' is fronts only, placed wider than the default
 PASS  the DEFAULT room is untouched: Front Left is still exactly -1.2 m
 SUMMARY SceneNumbersTest: 51/51 passed, 0 failed
+PASS  bypass is NOT active by default, so nothing about the shipped path changes
+PASS  its two limits are stated constants: match limit +/-12 dB, dry ceiling about -6 dBFS
+PASS  the dry copy is BIT-exact over 512 samples, compared as raw bit patterns, including -0.0, a denormal and infinity
+PASS  and a too-small output array is filled only as far as it goes, never overrun
+PASS  after 400 blocks the dry output is within 0.014 dB of the processed loudness (measured, target < 1 dB)
+PASS  and it really was raised to get there (0.00435 -> 0.01400)
+PASS  a mismatch larger than the stated limit is CAPPED, not chased: gain stopped at +11.99 dB
+PASS  so beyond +/-12 dB the two sides deliberately do NOT match (still -2.91 dB apart) - stated here instead of being hidden
+      out-of-range case: asked for +13.98 dB, capped at +12.00 dB, residual -2.91 dB
+      measured: processed RMS 0.014028, dry before 0.004349, dry after matching 0.014005, error -0.014 dB
+PASS  an absurd 120 dB mismatch is capped at +12.00 dB, not applied in full
+PASS  and the cut is capped at -12.00 dB
+PASS  silence on either side changes the gain not at all, so a gap cannot make the next sound jump
+PASS  a 2.5-amplitude input through the dry path stays finite - no NaN, no infinity
+PASS  and it is held at or below the stated ceiling: measured peak 0.50000 <= 0.5
+PASS  while still producing sound, so it is a limiter and not a mute
+PASS  two identical dry paths produce bit-identical output (max |diff| = 0.0)
+PASS  reset() returns the match to exactly 1.0
+SUMMARY BypassCompareTest: 16/16 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)

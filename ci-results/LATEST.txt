@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 0adf850372f8e0ff87ff722fe4bcf6c85e53cb67
-run id: 51656089140   attempt: 1
-UTC: Thu Dec 24 19:51:23 UTC 2026
+commit under test: 374a9d13d7cc71456ddce770f28e8d2a58e12d8b
+run id: 51658231911   attempt: 1
+UTC: Thu Dec 24 20:07:03 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 19:50:13 UTC 2026
+Thu Dec 24 20:05:07 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 0adf850372f8e0ff87ff722fe4bcf6c85e53cb67
+git HEAD 374a9d13d7cc71456ddce770f28e8d2a58e12d8b
 app source files: 21
 host test programs: 24
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 82
--rw------- 1 runner runner 16045802 Dec 24 19:50 source/build/RoomStage-Cinema-0.5.4.apk
-0195aaebdb1c7adf63812b784b3d2b34089dc186bfe2ea7bf1e50bf35c926f4d  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16045802 Dec 24 20:05 source/build/RoomStage-Cinema-0.5.4.apk
+0b4c680c2c3ba4c25635915e90c0677b6b80374fd271add14abb11583e9e6a08  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-...+.+..+....+...+++++++++++++++++++++++++++++++++++++++*.....+...+............+..+....+......+........+...+++++++++++++++++++++++++++++++++++++++*.+........+......+....+...+..............+...+.+..+....+...+..+.+........+.+.....+.++++++
-.+...+..................+++++++++++++++++++++++++++++++++++++++*.+.+..+.+...........+..........+..............+......+...+.+..+.......+............+........+......+.+...+..+....+............+++++++++++++++++++++++++++++++++++++++*...+...+........+......+...+.......+.........+.....+.+........+...+.............+.....+.+........+.......+...+..+......+.......+..+................+..+.......+.....+...+.......+........+.+..+....+...+......+......+........+..........+..+.+.........+..............+.......+...+...............+..+...+....+...........+....+.....+.+............+..+.......+.....+.........+............+..........+..................+..+.......+.....+...+....++++++
+..+..+++++++++++++++++++++++++++++++++++++++*..........+.....+....+........+++++++++++++++++++++++++++++++++++++++*....+...............+.....+.+.....+....+...........+...+....+....................+.+..+.......+.....+...+...+....+...+...+...............+.....+.+...+..+.........+.+.....+......+...+......+...................+...............+..+.........+..........+...........++++++
+....+...+....+........+...+......+.........+++++++++++++++++++++++++++++++++++++++*......+.....+....+...........+.+..............+....+.....+.+......+.........+......+..+................+..+...+.+......+..+......+++++++++++++++++++++++++++++++++++++++*....+...+.+......+...+.....+......+....+..+.+...................................+...+.+...+.....+...+....+...+......+.....+.......+.....+...+...................+..+.+...+...........+.+...+..+....+...+..+......+....+...............+.....+...++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 123.869845 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 93.009382 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 328.28 ms, Ship1 402.26 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 592.61 ms, Ship1 681.33 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 404.87ms; ON 439.49ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 680.98ms; ON 760.40ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 396.61ms; ON 461.67ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 661.57ms; ON 762.72ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0569 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0575 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0629 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: +1.02% ; enhanced-ON vs baseline: +10.65% (host)
+PERF baseline       0.0917 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0881 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0865 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -3.90% ; enhanced-ON vs baseline: -5.67% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1303,17 +1303,8 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 12.1292dB min
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 BASELINE: rate 96000 ch 2 bass 100 voice modulation 12.12916265580745 dB (current acceptance <1dB)
 BASELINE: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-- public volatile MasterDynamics.Settings dynamicsSettings=MasterDynamics.Settings.defaults();public volatile float levelerGain=1,autoPreampDb=0,detectorDb=-120;
-+ public volatile MasterDynamics.Settings dynamicsSettings=MasterDynamics.Settings.defaults();
-+ /** S2 (build 3, item 3.1): the dry path used only while the owner is holding "Hold to bypass". It is
-+  *  created here but never touched unless BypassCompare.active is true, so the normal path is unchanged. */
-+ private final BypassCompare.DryPath dry=new BypassCompare.DryPath(48000);public volatile float levelerGain=1,autoPreampDb=0,detectorDb=-120;
--   dsp.pending=bank;dsp.dynamicsSettings=dynamicsSettings;dsp.dialogueSettings=dialogueSettings;dsp.process(b.data,out);dialogueMix=dsp.dialogue.currentMix;reduction=dsp.reductionDb;levelerGain=dsp.dynamics.levelerGain;autoPreampDb=dsp.dynamics.autoPreampDb;detectorDb=dsp.dynamics.detectorDb;target
-Traceback (most recent call last):
-  File "/home/runner/work/Room-stage-/Room-stage-/source/tests/verify-balanced.py", line 85, in <module>
-    assert False,file+' non-approved changes'
-           ^^^^^
-AssertionError: AudioEngine.java non-approved changes
+PASS: slow reference calibration independent of final volume; exact retained preamp/peak stages; bounded volume before limiter; live local/helper/UI telemetry; volume setting persistence; ROOM3/DYN2 migration hooks; optional derived top controls; entire renderer equals old plus ONLY approved top/trim changes; top-OFF132-bank fingerprint identical; no new sub/bass boost; frozen dialogue/capture/manifest/assets; no normal-loop allocations; APK CRC/markers/key exclusion. STATIC ONLY.
+run-tests.sh exit=0
 
 ================ extra programs + fingerprints
 === programs the repository's run-tests.sh does NOT build or run
@@ -1489,6 +1480,25 @@ PASS  and its own label says it is NOT Atmos and not a decoded height channel
 PASS  'Wide stereo' is fronts only, placed wider than the default
 PASS  the DEFAULT room is untouched: Front Left is still exactly -1.2 m
 SUMMARY SceneNumbersTest: 51/51 passed, 0 failed
+PASS  bypass is NOT active by default, so nothing about the shipped path changes
+PASS  its two limits are stated constants: match limit +/-12 dB, dry ceiling about -6 dBFS
+PASS  the dry copy is BIT-exact over 512 samples, compared as raw bit patterns, including -0.0, a denormal and infinity
+PASS  and a too-small output array is filled only as far as it goes, never overrun
+PASS  after 400 blocks the dry output is within 0.014 dB of the processed loudness (measured, target < 1 dB)
+PASS  and it really was raised to get there (0.00435 -> 0.01400)
+PASS  a mismatch larger than the stated limit is CAPPED, not chased: gain stopped at +11.99 dB
+PASS  so beyond +/-12 dB the two sides deliberately do NOT match (still -2.91 dB apart) - stated here instead of being hidden
+      out-of-range case: asked for +13.98 dB, capped at +12.00 dB, residual -2.91 dB
+      measured: processed RMS 0.014028, dry before 0.004349, dry after matching 0.014005, error -0.014 dB
+PASS  an absurd 120 dB mismatch is capped at +12.00 dB, not applied in full
+PASS  and the cut is capped at -12.00 dB
+PASS  silence on either side changes the gain not at all, so a gap cannot make the next sound jump
+PASS  a 2.5-amplitude input through the dry path stays finite - no NaN, no infinity
+PASS  and it is held at or below the stated ceiling: measured peak 0.50000 <= 0.5
+PASS  while still producing sound, so it is a limiter and not a mute
+PASS  two identical dry paths produce bit-identical output (max |diff| = 0.0)
+PASS  reset() returns the match to exactly 1.0
+SUMMARY BypassCompareTest: 16/16 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
@@ -1612,7 +1622,7 @@ PASS  leak guard the gradient cache stays bounded  --  an unbounded Shader cache
 PASS  no non-final static collection anywhere in the app  --  a mutable static collection is the classic unbounded-growth leak; found: none
 PASS  only one RoomView is ever constructed  --  a second one on rotation would leak a whole Filament engine into native memory
 PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
-PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 a3883a8796f9d694 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 f235fa33fffadb5f != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
 PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
@@ -1623,7 +1633,7 @@ PASS  unchanged: HeadTracker.java  --  sha256 a6bd2719d0c5108c == baseline
 PASS  unchanged: MasterDynamics.java  --  sha256 3f67a5c27d31b909 == baseline
 PASS  unchanged: PlatformSupport.java  --  sha256 9e8cafd3deb98b62 == baseline
 PASS  unchanged: Scene.java  --  sha256 7fdb5292093e8e45 == baseline
-PASS  changed-but-sanctioned: ShellStream.java  --  sha256 7a7040d247029d5f != baseline e3373299e4a38e7a; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  changed-but-sanctioned: ShellStream.java  --  sha256 40f6be97243ecefa != baseline e3373299e4a38e7a; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: ShellStream.java  --  frozen reference copy still hashes e3373299e4a38e7a; the baseline is never edited to meet the code
 PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline

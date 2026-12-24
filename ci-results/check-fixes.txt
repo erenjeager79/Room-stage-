@@ -113,7 +113,7 @@ PASS  leak guard the gradient cache stays bounded  --  an unbounded Shader cache
 PASS  no non-final static collection anywhere in the app  --  a mutable static collection is the classic unbounded-growth leak; found: none
 PASS  only one RoomView is ever constructed  --  a second one on rotation would leak a whole Filament engine into native memory
 PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
-PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 a3883a8796f9d694 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 f235fa33fffadb5f != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
 PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
@@ -124,7 +124,7 @@ PASS  unchanged: HeadTracker.java  --  sha256 a6bd2719d0c5108c == baseline
 PASS  unchanged: MasterDynamics.java  --  sha256 3f67a5c27d31b909 == baseline
 PASS  unchanged: PlatformSupport.java  --  sha256 9e8cafd3deb98b62 == baseline
 PASS  unchanged: Scene.java  --  sha256 7fdb5292093e8e45 == baseline
-PASS  changed-but-sanctioned: ShellStream.java  --  sha256 7a7040d247029d5f != baseline e3373299e4a38e7a; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  changed-but-sanctioned: ShellStream.java  --  sha256 40f6be97243ecefa != baseline e3373299e4a38e7a; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: ShellStream.java  --  frozen reference copy still hashes e3373299e4a38e7a; the baseline is never edited to meet the code
 PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
