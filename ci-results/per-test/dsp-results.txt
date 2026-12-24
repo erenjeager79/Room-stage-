@@ -31,5 +31,5 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 208.961349 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 134.285674 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.

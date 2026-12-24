@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: a600e00f6770efa6b2c95bf5064bc531a0cbbead
-run id: 51613604648   attempt: 1
-UTC: Thu Dec 24 15:22:52 UTC 2026
+commit under test: 0c1f7037cba114579e8837b96f94da9f8c8060fa
+run id: 51620255384   attempt: 1
+UTC: Thu Dec 24 16:02:33 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 15:21:07 UTC 2026
+Thu Dec 24 16:00:54 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD a600e00f6770efa6b2c95bf5064bc531a0cbbead
+git HEAD 0c1f7037cba114579e8837b96f94da9f8c8060fa
 app source files: 17
 host test programs: 21
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 75
--rw------- 1 runner runner 16037610 Dec 24 15:21 source/build/RoomStage-Cinema-0.5.4.apk
-e030dab8ed34cfa7f9bbdea54692c33673849d79baccf5579652aaa4d4f76c11  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16041706 Dec 24 16:01 source/build/RoomStage-Cinema-0.5.4.apk
+1de951c5dee5c5cf310d7a94b30ea8368642cd14a0b024cabfe8ca9673240a90  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-........+.+..+....+........................+.....+....+.....+++++++++++++++++++++++++++++++++++++++*..+..+...+.+.....+............+.......+..+++++++++++++++++++++++++++++++++++++++*..+....................+.............+..+......+....+..+.........+...................+..+...+...............+...+....+......+..+..........+.....+.............+...+.....+....+...+.....+...+....+......+.........++++++
-...+...+.....+.......+++++++++++++++++++++++++++++++++++++++*.+...+..........+...+.........+...+.........+........+...............+......+.........+.+..............+...+..................+....+........+...+....+..+...+...+...................+......+..+.+..+...+++++++++++++++++++++++++++++++++++++++*....+.......+.........+...+.....+...+............+...+...+..........+..............+...+..........+........+.......+...+.....+.......+...+......+..................+...+........+.+...+...+..+.+............+.....+....+.....+.+..+..................+...+....+.....+..........+.....+...+...+.........+.+.....+.+...+...+.........+.........+..+....+......+...............+............+..+....+..+....+........+.+..............+.+..+............+.......+.....+.+..+.+.........+..+......+..........+........+.......+...+......+.....+.........+....+........+.......+...+..+......+.++++++
+.................+......+..............+.+..+.........+...+...+...+......................+...+......+...+......+.....+.+...+...+...+..+............+.+......+......+..+.+++++++++++++++++++++++++++++++++++++++*.+........+....+++++++++++++++++++++++++++++++++++++++*......+.+..+............+.........+.+......+..+.+......+........++++++
+.+.....+...+....+...+..................+.....+.+...+..+.+..+...+.........+....+.................+....+.........+.....+.+++++++++++++++++++++++++++++++++++++++*....+......+....+...+...............+...+.....+.+.....+...+++++++++++++++++++++++++++++++++++++++*.+..+............+.+.....+....+......+.....+...+......+.+........+......+......+.......+.....+.+.....+....+..........................+......+.+...+......+........................+.........+...+.....+....+.....+...+...+...+.+...............+...+...+.........+......+.....+.........+......+.........+.............+.....+.+..+.........+....+..+..........+..+.+..+.......+...........+.+......+..+...+............+.......+...+......+............+...+.........+..+..........+...+........+.............+......+.....+.+...+.....+.+........+...+.......+.....................+..+.........+......+..........+...............+..+...............+......+............++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 208.961349 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 134.285674 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 578.51 ms, Ship1 672.68 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 577.55 ms, Ship1 665.85 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 676.90ms; ON 750.75ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 668.73ms; ON 755.90ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 665.44ms; ON 760.81ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 664.27ms; ON 759.97ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0834 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0842 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0871 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: +0.98% ; enhanced-ON vs baseline: +4.53% (host)
+PERF baseline       0.0912 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0824 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0849 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -9.65% ; enhanced-ON vs baseline: -6.92% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1340,6 +1340,19 @@ PASS  fix2 leaving a cinema layout asks first  --  a confirmation dialog exists,
 PASS  fix2 the routing handler no longer rebuilds the room inline  --  the destructive "scene=new Scene()" is no longer executed directly from the routing list click
 PASS  fix2 the destructive path is reachable only from the confirm button  --  3 occurrences remain: reset(), presets() and the new confirmLeaveMovie() positive button
 PASS  fix2 cancel changes nothing  --  the negative button has no handler, so cancelling leaves the scene untouched
+PASS  fix3 the animation loop can be re-armed by a heartbeat  --  the 350 ms UI tick restarts the loop, so it always comes back by itself
+PASS  fix3 battery saver no longer kills the animation  --  it halves the frame rate instead of stopping the view
+PASS  fix3 the system animation setting is no longer cached in a final field  --  it is re-read on every check, so changing it takes effect
+PASS  fix3 the loop cannot be double-posted  --  a guard flag, because two posting sites could previously run two loops at once
+PASS  fix3 the reason is written on the view, not hidden  --  the view now says why the animation is off or slow
+PASS  fix3 there is a labelled control for it  --  Automatic / Always on / Off, with the current reason in the dialog
+PASS  fix3 the animation never touches the sound  --  no audio file reads the animation state
+PASS  fix4 coincident markers are separated on screen only  --  two objects on the same point are nudged apart in projected space
+PASS  fix4 the separated position is what is drawn and hit-tested  --  the drawing and the hit test both use the separated position
+PASS  fix4 the scene model was NOT changed for this  --  the Bass bus position is untouched, so the audio and the renderer fingerprint are unchanged
+PASS  fix5 dialogue clarity says where it works, on the button  --  it is inert outside 5.1-style / 7.1-style, measured at 0.000 dB, and now says so
+PASS  fix6 stopping the background effect is announced  --  opening a local file and pressing Play used to switch it off in silence
+PASS  fix7 a room can be exported and imported as text  --  needed so a room survives the uninstall that a differently-signed APK requires; a damaged line is rejected instead of wiping the room
 PASS  repo audit pin intact: AudioManager.ACTION_AUDIO_BECOMING_NOISY  --  asserted by source/tests/verify-package.py or verify-balanced.py
 PASS  repo audit pin intact: engine.play(false)  --  asserted by source/tests/verify-package.py or verify-balanced.py
 PASS  repo audit pin intact: filterScheduled  --  asserted by source/tests/verify-package.py or verify-balanced.py
@@ -1379,7 +1392,7 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 49/49 guards hold
+check_fixes.py: 62/62 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes

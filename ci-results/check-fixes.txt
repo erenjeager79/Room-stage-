@@ -9,6 +9,19 @@ PASS  fix2 leaving a cinema layout asks first  --  a confirmation dialog exists,
 PASS  fix2 the routing handler no longer rebuilds the room inline  --  the destructive "scene=new Scene()" is no longer executed directly from the routing list click
 PASS  fix2 the destructive path is reachable only from the confirm button  --  3 occurrences remain: reset(), presets() and the new confirmLeaveMovie() positive button
 PASS  fix2 cancel changes nothing  --  the negative button has no handler, so cancelling leaves the scene untouched
+PASS  fix3 the animation loop can be re-armed by a heartbeat  --  the 350 ms UI tick restarts the loop, so it always comes back by itself
+PASS  fix3 battery saver no longer kills the animation  --  it halves the frame rate instead of stopping the view
+PASS  fix3 the system animation setting is no longer cached in a final field  --  it is re-read on every check, so changing it takes effect
+PASS  fix3 the loop cannot be double-posted  --  a guard flag, because two posting sites could previously run two loops at once
+PASS  fix3 the reason is written on the view, not hidden  --  the view now says why the animation is off or slow
+PASS  fix3 there is a labelled control for it  --  Automatic / Always on / Off, with the current reason in the dialog
+PASS  fix3 the animation never touches the sound  --  no audio file reads the animation state
+PASS  fix4 coincident markers are separated on screen only  --  two objects on the same point are nudged apart in projected space
+PASS  fix4 the separated position is what is drawn and hit-tested  --  the drawing and the hit test both use the separated position
+PASS  fix4 the scene model was NOT changed for this  --  the Bass bus position is untouched, so the audio and the renderer fingerprint are unchanged
+PASS  fix5 dialogue clarity says where it works, on the button  --  it is inert outside 5.1-style / 7.1-style, measured at 0.000 dB, and now says so
+PASS  fix6 stopping the background effect is announced  --  opening a local file and pressing Play used to switch it off in silence
+PASS  fix7 a room can be exported and imported as text  --  needed so a room survives the uninstall that a differently-signed APK requires; a damaged line is rejected instead of wiping the room
 PASS  repo audit pin intact: AudioManager.ACTION_AUDIO_BECOMING_NOISY  --  asserted by source/tests/verify-package.py or verify-balanced.py
 PASS  repo audit pin intact: engine.play(false)  --  asserted by source/tests/verify-package.py or verify-balanced.py
 PASS  repo audit pin intact: filterScheduled  --  asserted by source/tests/verify-package.py or verify-balanced.py
@@ -48,4 +61,4 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 49/49 guards hold
+check_fixes.py: 62/62 guards hold
