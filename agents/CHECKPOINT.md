@@ -39,9 +39,15 @@ Note: `com.instagram.android` was **absent** from that list although the owner w
 
 ## 3. What is shipped right now
 
-`apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk`, 16,062,186 bytes,
-sha256 `5b65a508be40a8dd9531d27c89c7d4601788e39ed364c7caec18838fd6eb59d4`,
-`CN = RoomStage Cinema Preview`, from CI run `51676684608` on `a573a07`.
+`apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk`, 16,074,474 bytes,
+sha256 `62a93c73c8e7a4ef0959d01f20bb23e5bbc52c16e3e64a1921aab3f53681c7e7`, signed `DEVELOPM.RSA`
+(the local development key), from CI run `51683367147` on `9b4d867`, `classes compiled: 115`.
+CI on that commit: `check_fixes.py: 213/213 guards hold`, `run-tests.sh exit=0` with
+`verify-balanced.py` and `verify-package.py` both PASSING including the approved manifest delta,
+`build-with-sdk exit=0`, all three fingerprints bit-identical, and all eight Build 3 host test
+suites green on real JDK 17.
+
+Supersedes the earlier `5b65a508…` / 16,062,186-byte build from run `51676684608`.
 
 **It is signed with a local development signature and is NOT update-compatible with the installed
 certificate.** The owner must uninstall and reinstall, losing settings, until a real signing key is added
