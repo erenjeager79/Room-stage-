@@ -60,6 +60,16 @@ PASS  2.5 the view is told the yaw live, from onHead  --  setting it only at bui
 PASS  2.6 About no longer says 0.2.0  --  the app is 0.5.4 and its own About text said 0.2.0
 PASS  2.6 CINEMA-NOTES.txt states the real version  --  it said 0.10 while the app is 0.5.4
 PASS  2.6 NOTICE.txt states the real version  --  it said 0.10 while the app is 0.5.4
+PASS  2.7 the test tone exists and is its own file  --  a new standalone class, so no existing code path can be changed by it
+PASS  2.7 it uses the SHIPPED renderer, not the archived one  --  the prompt warns about fixing/using the archived Binaural.java by mistake
+PASS  2.7 peak protection stays ON and the leveler is OFF for the tone  --  a corrective leveler would have pulled a deliberately quiet tone up to the -18 dBFS target
+PASS  2.7 the level is bounded twice and the numbers are stated  --  about -26 dBFS source, hard clamp at about -6 dBFS, independent of user settings
+PASS  2.7 it fades in and out so it cannot click  --  10 ms at 48 kHz, ending on exact digital silence
+PASS  2.7 it stops itself even if nobody calls stop  --  a 20 s safety net, so a tone can never be left sounding forever
+PASS  2.7 the tone is placed by POSITION, not by unmuting a speaker  --  measured: surrounds are antisymmetric in the movie matrix, so a mono tone cancelled to exactly 0 there
+PASS  2.7 it is silent unless the owner asks for it  --  stopped on pause, on destroy and on every settings change
+PASS  2.7 the button is not offered for the listener or a silent speaker  --  no button that silently does nothing
+PASS  2.7 the tone is never started automatically  --  exactly one call site, and it is inside the button handler
 PASS  leak guard MainActivity stops every callback and executor  --  the tick, the posted filter rebuilds and the worker thread all die with the Activity
 PASS  leak guard MainActivity unregisters the headphone receiver  --  a registered BroadcastReceiver outliving its Activity is a classic leak
 PASS  leak guard MainActivity closes the head tracker  --  the sensor listener must be removed when the Activity goes
@@ -90,4 +100,4 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 91/91 guards hold
+check_fixes.py: 101/101 guards hold

@@ -1,0 +1,107 @@
+PASS  a new test tone is not playing (nothing sounds until the owner taps)
+PASS  and it reports no speaker as sounding
+PASS  stopping an idle tone is harmless
+PASS  'You' cannot be tested: it is the listening position, not a speaker
+PASS  and asking for it returns null rather than playing silence
+PASS  Front Left can be tested in 5.1
+PASS  Top Center can be tested in 5.1 (topEnabled is switched on for the test)
+PASS  Top Center is NOT offered outside a cinema layout (it is silent there)
+PASS  testing Front Left: exactly one source is audible, found 1
+PASS  testing Front Left: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Front Left: the tone is placed at that speaker's OWN position (-0.6,1.3,1.0392305)
+PASS  testing Front Right: exactly one source is audible, found 1
+PASS  testing Front Right: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Front Right: the tone is placed at that speaker's OWN position (0.6,1.3,1.0392305)
+PASS  testing Center mid: exactly one source is audible, found 1
+PASS  testing Center mid: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Center mid: the tone is placed at that speaker's OWN position (-0.0,1.3,1.2)
+PASS  testing Surround Left: exactly one source is audible, found 1
+PASS  testing Surround Left: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Surround Left: the tone is placed at that speaker's OWN position (-1.1276312,1.3,-0.41042417)
+PASS  testing Surround Right: exactly one source is audible, found 1
+PASS  testing Surround Right: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Surround Right: the tone is placed at that speaker's OWN position (1.1276312,1.3,-0.41042417)
+PASS  mode 0 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 0 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 0 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 0 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 5 speaker 4: peak 0.01961 is within the stated ceiling 0.5
+PASS  mode 5 speaker 4: and it really does make a sound (peak 0.01961)
+PASS  mode 7 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 7 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 7 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 7 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 7 speaker 6: peak 0.03659 is within the stated ceiling 0.5
+PASS  mode 7 speaker 6: and it really does make a sound (peak 0.03659)
+PASS  mode 7 speaker 7: peak 0.03588 is within the stated ceiling 0.5
+PASS  mode 7 speaker 7: and it really does make a sound (peak 0.03588)
+PASS  mode 8 speaker 0: peak 0.04520 is within the stated ceiling 0.5
+PASS  mode 8 speaker 0: and it really does make a sound (peak 0.04520)
+PASS  mode 8 speaker 1: peak 0.03782 is within the stated ceiling 0.5
+PASS  mode 8 speaker 1: and it really does make a sound (peak 0.03782)
+PASS  mode 8 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 8 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 8 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 8 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 8 speaker 4: peak 0.01961 is within the stated ceiling 0.5
+PASS  mode 8 speaker 4: and it really does make a sound (peak 0.01961)
+PASS  mode 8 speaker 5: peak 0.04577 is within the stated ceiling 0.5
+PASS  mode 8 speaker 5: and it really does make a sound (peak 0.04577)
+PASS  mode 8 speaker 6: peak 0.03659 is within the stated ceiling 0.5
+PASS  mode 8 speaker 6: and it really does make a sound (peak 0.03659)
+PASS  mode 8 speaker 7: peak 0.03588 is within the stated ceiling 0.5
+PASS  mode 8 speaker 7: and it really does make a sound (peak 0.03588)
+PASS  mode 9 speaker 0: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 9 speaker 0: and it really does make a sound (peak 0.04819)
+PASS  mode 9 speaker 1: peak 0.04609 is within the stated ceiling 0.5
+PASS  mode 9 speaker 1: and it really does make a sound (peak 0.04609)
+PASS  mode 9 speaker 2: peak 0.05811 is within the stated ceiling 0.5
+PASS  mode 9 speaker 2: and it really does make a sound (peak 0.05811)
+PASS  mode 9 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 9 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 9 speaker 4: peak 0.04918 is within the stated ceiling 0.5
+PASS  mode 9 speaker 4: and it really does make a sound (peak 0.04918)
+PASS  mode 9 speaker 5: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 9 speaker 5: and it really does make a sound (peak 0.04819)
+PASS  mode 9 speaker 6: peak 0.04516 is within the stated ceiling 0.5
+PASS  mode 9 speaker 6: and it really does make a sound (peak 0.04516)
+PASS  mode 9 speaker 7: peak 0.05020 is within the stated ceiling 0.5
+PASS  mode 9 speaker 7: and it really does make a sound (peak 0.05020)
+PASS  mode 9 speaker 9: peak 0.04194 is within the stated ceiling 0.5
+PASS  mode 9 speaker 9: and it really does make a sound (peak 0.04194)
+PASS  mode 10 speaker 0: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 10 speaker 0: and it really does make a sound (peak 0.04819)
+PASS  mode 10 speaker 1: peak 0.04609 is within the stated ceiling 0.5
+PASS  mode 10 speaker 1: and it really does make a sound (peak 0.04609)
+PASS  mode 10 speaker 2: peak 0.05811 is within the stated ceiling 0.5
+PASS  mode 10 speaker 2: and it really does make a sound (peak 0.05811)
+PASS  mode 10 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 10 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 10 speaker 4: peak 0.04918 is within the stated ceiling 0.5
+PASS  mode 10 speaker 4: and it really does make a sound (peak 0.04918)
+PASS  mode 10 speaker 5: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 10 speaker 5: and it really does make a sound (peak 0.04819)
+PASS  mode 10 speaker 6: peak 0.03962 is within the stated ceiling 0.5
+PASS  mode 10 speaker 6: and it really does make a sound (peak 0.03962)
+PASS  mode 10 speaker 7: peak 0.04384 is within the stated ceiling 0.5
+PASS  mode 10 speaker 7: and it really does make a sound (peak 0.04384)
+PASS  mode 10 speaker 9: peak 0.04194 is within the stated ceiling 0.5
+PASS  mode 10 speaker 9: and it really does make a sound (peak 0.04194)
+PASS  mode 9: every one of these speakers produces a real signal, so the comparisons below mean something
+PASS  mode 9: Front Left is louder in the LEFT ear (0.09990 vs 0.02651)
+PASS  mode 9: Front Right is louder in the RIGHT ear (0.02333 vs 0.09278)
+PASS  mode 9: Center is balanced between the ears (L/R ratio 0.9137)
+PASS  mode 9: Rear Left is still to the left (0.07031 vs 0.01205)
+PASS  mode 9: Rear Right is still to the right (0.01303 vs 0.07265)
+PASS  mode 10: every one of these speakers produces a real signal, so the comparisons below mean something
+PASS  mode 10: Front Left is louder in the LEFT ear (0.09990 vs 0.02651)
+PASS  mode 10: Front Right is louder in the RIGHT ear (0.02333 vs 0.09278)
+PASS  mode 10: Center is balanced between the ears (L/R ratio 0.9137)
+PASS  mode 10: Rear Left is still to the left (0.06321 vs 0.02320)
+PASS  mode 10: Rear Right is still to the right (0.02743 vs 0.06586)
+PASS  the very first frame starts from silence (fade-in, no click)
+PASS  the tone reports itself finished after the fade-out
+PASS  and after it has finished it writes exact digital silence
+PASS  the tone is bit-identical between two runs (max |diff| = 0.0)
+PASS  the tone stops itself after 20.0 s even if nobody calls stop()
+SUMMARY SpeakerToneTest: 106/106 passed, 0 failed

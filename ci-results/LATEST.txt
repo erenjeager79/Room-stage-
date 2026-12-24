@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: d4f4613c8af4e8a03ff371b2200e6947c2653d75
-run id: 51649400688   attempt: 1
-UTC: Thu Dec 24 19:06:56 UTC 2026
+commit under test: 2e636e11b1e9b913f23c4ef7dfe58d8fd99340ad
+run id: 51650875422   attempt: 1
+UTC: Thu Dec 24 19:16:29 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 19:04:51 UTC 2026
+Thu Dec 24 19:14:37 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD d4f4613c8af4e8a03ff371b2200e6947c2653d75
-app source files: 17
-host test programs: 21
+git HEAD 2e636e11b1e9b913f23c4ef7dfe58d8fd99340ad
+app source files: 18
+host test programs: 22
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 75
--rw------- 1 runner runner 16041706 Dec 24 19:05 source/build/RoomStage-Cinema-0.5.4.apk
-1f1331935f59881102143e0783ec98c97b23cf576d2c0578bb487f05f211c1b0  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 77
+-rw------- 1 runner runner 16041706 Dec 24 19:14 source/build/RoomStage-Cinema-0.5.4.apk
+49450dd5545ed65874c6dc8fae51dbb7e76d97e9d679815fb3c78849e8913121  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-....+.+.....+.+.....+...+....+.....+................+...........+...+.......+.....+....+..+++++++++++++++++++++++++++++++++++++++*.+..........+..+++++++++++++++++++++++++++++++++++++++*.....+.....+............+....+...+......+.........+.....+.+.....+.........+...............+.+......+...+..+.........+....+......+.....+.......+.....+.......+..+......+....++++++
-..+++++++++++++++++++++++++++++++++++++++*......+...+.....+......+......+.+..+.+..+++++++++++++++++++++++++++++++++++++++*.....+..+............+...+....+...++++++
+.+...+.....+......+.+.....+.......+.....+.......+...+..+.............+....................+..........+......+......+...+..+.+..+............+.+..+.....................+.+.....+......+...+....+++++++++++++++++++++++++++++++++++++++*.+....+++++++++++++++++++++++++++++++++++++++*.+.+..+......................+..+...................+.........+..+..........++++++
+........+..+.+...+++++++++++++++++++++++++++++++++++++++*....+...+....+......+..+.+......+......+..+.......+.....+...+.+......+++++++++++++++++++++++++++++++++++++++*.......+..+....+....................+......+...+.........................+..+.+.....+.........+..........+........+.+.....+....+..+.+..+.............+..+.+......+...+...+..++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 142.168329 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 191.466344 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 742.92 ms, Ship1 914.86 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 604.38 ms, Ship1 839.58 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 932.15ms; ON 1032.61ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 677.06ms; ON 751.66ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 938.67ms; ON 1038.30ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 674.23ms; ON 763.71ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.1214 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.1276 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.1351 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: +5.10% ; enhanced-ON vs baseline: +11.27% (host)
+PERF baseline       0.0876 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0802 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0865 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -8.51% ; enhanced-ON vs baseline: -1.30% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1321,6 +1321,113 @@ protection-on quiet10s->loud RMS 200-500ms = 0.731720 (+15.29 dB relative to -18
 gain after quiet = 2.000000
 gain after 2s silence = 1.000088 detector=-120.00 dBFS
 after silence loud 50-100ms RMS = 0.258981 (+6.27 dB relative target)
+PASS  a new test tone is not playing (nothing sounds until the owner taps)
+PASS  and it reports no speaker as sounding
+PASS  stopping an idle tone is harmless
+PASS  'You' cannot be tested: it is the listening position, not a speaker
+PASS  and asking for it returns null rather than playing silence
+PASS  Front Left can be tested in 5.1
+PASS  Top Center can be tested in 5.1 (topEnabled is switched on for the test)
+PASS  Top Center is NOT offered outside a cinema layout (it is silent there)
+PASS  testing Front Left: exactly one source is audible, found 1
+PASS  testing Front Left: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Front Left: the tone is placed at that speaker's OWN position (-0.6,1.3,1.0392305)
+PASS  testing Front Right: exactly one source is audible, found 1
+PASS  testing Front Right: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Front Right: the tone is placed at that speaker's OWN position (0.6,1.3,1.0392305)
+PASS  testing Center mid: exactly one source is audible, found 1
+PASS  testing Center mid: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Center mid: the tone is placed at that speaker's OWN position (-0.0,1.3,1.2)
+PASS  testing Surround Left: exactly one source is audible, found 1
+PASS  testing Surround Left: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Surround Left: the tone is placed at that speaker's OWN position (-1.1276312,1.3,-0.41042417)
+PASS  testing Surround Right: exactly one source is audible, found 1
+PASS  testing Surround Right: its level is pinned to 0 dB so speakers can be compared
+PASS  testing Surround Right: the tone is placed at that speaker's OWN position (1.1276312,1.3,-0.41042417)
+PASS  mode 0 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 0 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 0 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 0 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 5 speaker 4: peak 0.01961 is within the stated ceiling 0.5
+PASS  mode 5 speaker 4: and it really does make a sound (peak 0.01961)
+PASS  mode 7 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 7 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 7 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 7 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 7 speaker 6: peak 0.03659 is within the stated ceiling 0.5
+PASS  mode 7 speaker 6: and it really does make a sound (peak 0.03659)
+PASS  mode 7 speaker 7: peak 0.03588 is within the stated ceiling 0.5
+PASS  mode 7 speaker 7: and it really does make a sound (peak 0.03588)
+PASS  mode 8 speaker 0: peak 0.04520 is within the stated ceiling 0.5
+PASS  mode 8 speaker 0: and it really does make a sound (peak 0.04520)
+PASS  mode 8 speaker 1: peak 0.03782 is within the stated ceiling 0.5
+PASS  mode 8 speaker 1: and it really does make a sound (peak 0.03782)
+PASS  mode 8 speaker 2: peak 0.05727 is within the stated ceiling 0.5
+PASS  mode 8 speaker 2: and it really does make a sound (peak 0.05727)
+PASS  mode 8 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 8 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 8 speaker 4: peak 0.01961 is within the stated ceiling 0.5
+PASS  mode 8 speaker 4: and it really does make a sound (peak 0.01961)
+PASS  mode 8 speaker 5: peak 0.04577 is within the stated ceiling 0.5
+PASS  mode 8 speaker 5: and it really does make a sound (peak 0.04577)
+PASS  mode 8 speaker 6: peak 0.03659 is within the stated ceiling 0.5
+PASS  mode 8 speaker 6: and it really does make a sound (peak 0.03659)
+PASS  mode 8 speaker 7: peak 0.03588 is within the stated ceiling 0.5
+PASS  mode 8 speaker 7: and it really does make a sound (peak 0.03588)
+PASS  mode 9 speaker 0: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 9 speaker 0: and it really does make a sound (peak 0.04819)
+PASS  mode 9 speaker 1: peak 0.04609 is within the stated ceiling 0.5
+PASS  mode 9 speaker 1: and it really does make a sound (peak 0.04609)
+PASS  mode 9 speaker 2: peak 0.05811 is within the stated ceiling 0.5
+PASS  mode 9 speaker 2: and it really does make a sound (peak 0.05811)
+PASS  mode 9 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 9 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 9 speaker 4: peak 0.04918 is within the stated ceiling 0.5
+PASS  mode 9 speaker 4: and it really does make a sound (peak 0.04918)
+PASS  mode 9 speaker 5: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 9 speaker 5: and it really does make a sound (peak 0.04819)
+PASS  mode 9 speaker 6: peak 0.04516 is within the stated ceiling 0.5
+PASS  mode 9 speaker 6: and it really does make a sound (peak 0.04516)
+PASS  mode 9 speaker 7: peak 0.05020 is within the stated ceiling 0.5
+PASS  mode 9 speaker 7: and it really does make a sound (peak 0.05020)
+PASS  mode 9 speaker 9: peak 0.04194 is within the stated ceiling 0.5
+PASS  mode 9 speaker 9: and it really does make a sound (peak 0.04194)
+PASS  mode 10 speaker 0: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 10 speaker 0: and it really does make a sound (peak 0.04819)
+PASS  mode 10 speaker 1: peak 0.04609 is within the stated ceiling 0.5
+PASS  mode 10 speaker 1: and it really does make a sound (peak 0.04609)
+PASS  mode 10 speaker 2: peak 0.05811 is within the stated ceiling 0.5
+PASS  mode 10 speaker 2: and it really does make a sound (peak 0.05811)
+PASS  mode 10 speaker 3: peak 0.05357 is within the stated ceiling 0.5
+PASS  mode 10 speaker 3: and it really does make a sound (peak 0.05357)
+PASS  mode 10 speaker 4: peak 0.04918 is within the stated ceiling 0.5
+PASS  mode 10 speaker 4: and it really does make a sound (peak 0.04918)
+PASS  mode 10 speaker 5: peak 0.04819 is within the stated ceiling 0.5
+PASS  mode 10 speaker 5: and it really does make a sound (peak 0.04819)
+PASS  mode 10 speaker 6: peak 0.03962 is within the stated ceiling 0.5
+PASS  mode 10 speaker 6: and it really does make a sound (peak 0.03962)
+PASS  mode 10 speaker 7: peak 0.04384 is within the stated ceiling 0.5
+PASS  mode 10 speaker 7: and it really does make a sound (peak 0.04384)
+PASS  mode 10 speaker 9: peak 0.04194 is within the stated ceiling 0.5
+PASS  mode 10 speaker 9: and it really does make a sound (peak 0.04194)
+PASS  mode 9: every one of these speakers produces a real signal, so the comparisons below mean something
+PASS  mode 9: Front Left is louder in the LEFT ear (0.09990 vs 0.02651)
+PASS  mode 9: Front Right is louder in the RIGHT ear (0.02333 vs 0.09278)
+PASS  mode 9: Center is balanced between the ears (L/R ratio 0.9137)
+PASS  mode 9: Rear Left is still to the left (0.07031 vs 0.01205)
+PASS  mode 9: Rear Right is still to the right (0.01303 vs 0.07265)
+PASS  mode 10: every one of these speakers produces a real signal, so the comparisons below mean something
+PASS  mode 10: Front Left is louder in the LEFT ear (0.09990 vs 0.02651)
+PASS  mode 10: Front Right is louder in the RIGHT ear (0.02333 vs 0.09278)
+PASS  mode 10: Center is balanced between the ears (L/R ratio 0.9137)
+PASS  mode 10: Rear Left is still to the left (0.06321 vs 0.02320)
+PASS  mode 10: Rear Right is still to the right (0.02743 vs 0.06586)
+PASS  the very first frame starts from silence (fade-in, no click)
+PASS  the tone reports itself finished after the fade-out
+PASS  and after it has finished it writes exact digital silence
+PASS  the tone is bit-identical between two runs (max |diff| = 0.0)
+PASS  the tone stops itself after 20.0 s even if nobody calls stop()
+SUMMARY SpeakerToneTest: 106/106 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
@@ -1391,6 +1498,16 @@ PASS  2.5 the view is told the yaw live, from onHead  --  setting it only at bui
 PASS  2.6 About no longer says 0.2.0  --  the app is 0.5.4 and its own About text said 0.2.0
 PASS  2.6 CINEMA-NOTES.txt states the real version  --  it said 0.10 while the app is 0.5.4
 PASS  2.6 NOTICE.txt states the real version  --  it said 0.10 while the app is 0.5.4
+PASS  2.7 the test tone exists and is its own file  --  a new standalone class, so no existing code path can be changed by it
+PASS  2.7 it uses the SHIPPED renderer, not the archived one  --  the prompt warns about fixing/using the archived Binaural.java by mistake
+PASS  2.7 peak protection stays ON and the leveler is OFF for the tone  --  a corrective leveler would have pulled a deliberately quiet tone up to the -18 dBFS target
+PASS  2.7 the level is bounded twice and the numbers are stated  --  about -26 dBFS source, hard clamp at about -6 dBFS, independent of user settings
+PASS  2.7 it fades in and out so it cannot click  --  10 ms at 48 kHz, ending on exact digital silence
+PASS  2.7 it stops itself even if nobody calls stop  --  a 20 s safety net, so a tone can never be left sounding forever
+PASS  2.7 the tone is placed by POSITION, not by unmuting a speaker  --  measured: surrounds are antisymmetric in the movie matrix, so a mono tone cancelled to exactly 0 there
+PASS  2.7 it is silent unless the owner asks for it  --  stopped on pause, on destroy and on every settings change
+PASS  2.7 the button is not offered for the listener or a silent speaker  --  no button that silently does nothing
+PASS  2.7 the tone is never started automatically  --  exactly one call site, and it is inside the button handler
 PASS  leak guard MainActivity stops every callback and executor  --  the tick, the posted filter rebuilds and the worker thread all die with the Activity
 PASS  leak guard MainActivity unregisters the headphone receiver  --  a registered BroadcastReceiver outliving its Activity is a classic leak
 PASS  leak guard MainActivity closes the head tracker  --  the sensor listener must be removed when the Activity goes
@@ -1421,7 +1538,7 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 91/91 guards hold
+check_fixes.py: 101/101 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes
