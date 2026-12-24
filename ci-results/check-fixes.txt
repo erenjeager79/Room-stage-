@@ -89,6 +89,15 @@ PASS  2.11 the preset keeps the owner's own seat  --  changing the layout must n
 PASS  2.12 the status panel reads only state that already exists  --  no new flag was invented for it
 PASS  2.12 it says what is captured, from which app, and what is acting on the sound  --  that is exactly what F9 asked for
 PASS  2.12 it allocates no new view per update and only rewrites changed text  --  driven from the existing heartbeat, not a new polling loop
+PASS  3.1 bypass is OFF by default  --  the Build 3 property: at the default, nothing about the shipped path changes
+PASS  3.1 peak protection is NOT bypassed, which the owner's rule 1 requires  --  a naive dry copy would have switched off the limiter together with the HRTF
+PASS  3.1 the dry copy is bit-exact  --  asserted sample by sample as raw bit patterns in BypassCompareTest
+PASS  3.1 the loudness matcher is multiplicative, so its fixed point IS equal loudness  --  the first version assigned the ratio and settled at a square-root fixed point, 5.5 dB out
+PASS  3.1 the match limit and the dry ceiling are stated constants  --  and the test proves the limit binds rather than hiding it
+PASS  3.1 bypass can only be turned on by a physical press  --  one place sets it true and it is inside ACTION_DOWN
+PASS  3.1 bypass can never get stuck on  --  released on ACTION_UP/CANCEL and cleared in onPause, onDestroy and changed()
+PASS  3.1 both audio routes are wired, and both keep the processed path running  --  so releasing the control returns to the processed sound instantly and the A/B is truly level-matched
+PASS  3.1 the system-wide dry path is actually constructed, not left null  --  declared but never assigned would have made the feature dead on the system-wide route
 PASS  leak guard MainActivity stops every callback and executor  --  the tick, the posted filter rebuilds and the worker thread all die with the Activity
 PASS  leak guard MainActivity unregisters the headphone receiver  --  a registered BroadcastReceiver outliving its Activity is a classic leak
 PASS  leak guard MainActivity closes the head tracker  --  the sensor listener must be removed when the Activity goes
@@ -104,7 +113,8 @@ PASS  leak guard the gradient cache stays bounded  --  an unbounded Shader cache
 PASS  no non-final static collection anywhere in the app  --  a mutable static collection is the classic unbounded-growth leak; found: none
 PASS  only one RoomView is ever constructed  --  a second one on rotation would leak a whole Filament engine into native memory
 PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
-PASS  unchanged: AudioEngine.java  --  sha256 4546d429e4fb4e36 == baseline
+PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 a3883a8796f9d694 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
 PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
 PASS  unchanged: CaptureScope.java  --  sha256 f9bd7f1758900e17 == baseline
@@ -114,9 +124,10 @@ PASS  unchanged: HeadTracker.java  --  sha256 a6bd2719d0c5108c == baseline
 PASS  unchanged: MasterDynamics.java  --  sha256 3f67a5c27d31b909 == baseline
 PASS  unchanged: PlatformSupport.java  --  sha256 9e8cafd3deb98b62 == baseline
 PASS  unchanged: Scene.java  --  sha256 7fdb5292093e8e45 == baseline
-PASS  unchanged: ShellStream.java  --  sha256 e3373299e4a38e7a == baseline
+PASS  changed-but-sanctioned: ShellStream.java  --  sha256 7a7040d247029d5f != baseline e3373299e4a38e7a; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  baseline reference not moved: ShellStream.java  --  frozen reference copy still hashes e3373299e4a38e7a; the baseline is never edited to meet the code
 PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 120/120 guards hold
+check_fixes.py: 131/131 guards hold
