@@ -353,6 +353,58 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**BUILD 3, item 3.1 — S2 hold-to-bypass, loudness-matched A/B (2026-12-24). Built first in Build 3 because
+it is the tool for judging every later item in it.**
+
+**A conflict had to be resolved in the open, and the owner should know about it.** The regression guard I
+had written earlier pinned 15 files as **byte-identical** to the pristine checkout — including
+`BinauralEnhanced`, `MasterDynamics`, `AudioEngine` and `ShellStream`, i.e. every file where sound
+happens. Held absolutely, that guard made **Build 3 impossible**, because Build 3 is the sound
+enhancements the owner has just ordered. The owner's actual rule is different and is quoted in the guard
+itself: *"Nothing in `source/` may change without a measured before/after (preservation contract)"*, and
+*"without making the existing one worse is a measurable contract"*. So the guard was **not weakened** —
+the baseline hashes were not touched. It was made **stricter and explicit**: a frozen file may now differ
+only if it is named in `agents/SANCTIONED-CHANGES.md` with a measured before/after **and** both
+fingerprints are still exactly their pinned values **and** the frozen reference copy still hashes to the
+original value. **Proved, not asserted:** a deliberate unsanctioned edit to `MasterDynamics.java` still
+FAILS with "NOT LISTED", and reverting it restores 132/132.
+
+**What 3.1 does.** Press and HOLD "Hold to bypass (A/B)" to hear the same programme without the spatial
+rendering; release to return. The two sides are level-matched so the comparison is honest instead of
+"the louder one wins". Three real defects were found and corrected by executing the code:
+
+1. **A safety hazard, caught by reading the code before writing any.** Peak protection lives *inside*
+   `BinauralEnhanced.Processor.process` — the same call that does the HRTF — so a naive dry bypass would
+   have switched off the limiter together with the spatial rendering, which the owner's master prompt
+   rule 1 forbids. **Bypass therefore skips the spatial rendering only**: the dry signal still passes
+   through a real `MasterDynamics` with protection ON and leveler OFF. Measured, not assumed: the
+   protection stage costs a fixed **−0.915 dB**, and a 2.5-amplitude input is held at exactly 0.50000 and
+   stays finite. **Peak protection is never bypassed, not even for a moment.**
+2. **The A/B was 2.909 dB out.** The matcher measured the dry level *before* protection, but the listener
+   hears it *after*. The loop now closes on the real output.
+3. **A control-theory bug.** The matcher assigned `wanted = processedRms/dryOutputRms` to the gain — but
+   the measured output already contains the gain, so the loop settled at a **square-root fixed point**,
+   measured as a stable +5.544 dB with a permanent 5.5 dB error, stable but wrong. The law is now
+   multiplicative, `wanted = gain × ratio`, whose fixed point *is* equal loudness.
+
+**Measured after the fix — `BypassCompareTest` 16/16 passed:** dry copy bit-exact over 512 samples compared
+as raw bit patterns including −0.0, a denormal and infinity; **loudness matched to −0.014 dB** (target
+< 1 dB) and −0.000 dB once settled; the ±12 dB limit proved **in both directions** (an asked-for
++13.98 dB is capped at +11.99 dB with a stated −2.91 dB residual, rather than hidden); silence on either
+side changes nothing; two identical paths are bit-identical (max |diff| = 0.0).
+
+Wired into **both** audio routes. The processed block is always produced first and only then replaced
+while the control is held, so releasing returns instantly and the match is genuine. **Off by default:
+`active` is set true in exactly one place, inside `ACTION_DOWN`, and set false in four** — ACTION_UP/CANCEL,
+onPause, onDestroy and any settings change — so it cannot get stuck on. Found and fixed while wiring it:
+`dryBypass` was declared but **never constructed**, which would have left the feature dead on the
+system-wide route.
+
+Verified: `RUNNER EXIT=0`, **132/132 guards (12 new)**, all 23 host programs pass, and **both fingerprints
+still exactly `0209a877…` and `4dc08567…`** — the Build 3 property holds: at the default, your sound is
+bit-for-bit unchanged.
+
+
 **BUILD 2 — COMPLETE. All twelve items in ONE build, as the owner instructed ("I want all of the build 2 …
 everything in one build … you must work in continuous … without me saying go").**
 

@@ -14,7 +14,10 @@ public final class AudioEngine {
  private final Context context;private final Listener listener;
  public volatile float targetOutputDb=-120,referenceOutputDb=-120,volumeGainDb=0,targetErrorDb=0,feedbackDb=0;public volatile int targetState=MasterDynamics.SILENT;
  public volatile DialogueClarity.Settings dialogueSettings=DialogueClarity.Settings.defaults();public volatile float dialogueMix=0;
- public volatile MasterDynamics.Settings dynamicsSettings=MasterDynamics.Settings.defaults();public volatile float levelerGain=1,autoPreampDb=0,detectorDb=-120;
+ public volatile MasterDynamics.Settings dynamicsSettings=MasterDynamics.Settings.defaults();
+ /** S2 (build 3, item 3.1): the dry path used only while the owner is holding "Hold to bypass". It is
+  *  created here but never touched unless BypassCompare.active is true, so the normal path is unchanged. */
+ private final BypassCompare.DryPath dry=new BypassCompare.DryPath(48000);public volatile float levelerGain=1,autoPreampDb=0,detectorDb=-120;
  public volatile AmbienceSteerer.Settings ambienceSettings=AmbienceSteerer.Settings.defaults();
  public volatile BinauralEnhanced.Bank bank;public volatile boolean playing=false,running=false,loaded=false;public volatile double duration=30,position=0;public volatile float reduction=0;public volatile String format="Demo · stereo 48 kHz";
  private Thread producer,consumer;private volatile AudioTrack track;private int serial=0;private volatile Seek request=new Seek(0,0);
@@ -87,7 +90,15 @@ public final class AudioEngine {
   while(running){if(!playing){if(started){local.pause();started=false;}synchronized(playLock){while(running&&!playing)playLock.wait();}if(!running)break;}
    Block b=full.take();if(b.gen!=request.gen){empty.put(b);continue;}if(b.gen!=generation){local.pause();local.flush();dsp.reset();generation=b.gen;started=false;}
    if(b.end){int endGen=b.gen;empty.put(b);java.util.Arrays.fill(out,0);dsp.process(out,out);local.write(out,0,512,AudioTrack.WRITE_BLOCKING);Thread.sleep(180);if(endGen==request.gen){playing=false;listener.state("Finished · Play restarts");position=duration;}continue;}
-   dsp.pending=bank;dsp.dynamicsSettings=dynamicsSettings;dsp.dialogueSettings=dialogueSettings;dsp.ambienceEnabled=ambienceSettings.enabled;dsp.ambienceGainDb=ambienceSettings.gainDb;dsp.process(b.data,out);dialogueMix=dsp.dialogue.currentMix;reduction=dsp.reductionDb;levelerGain=dsp.dynamics.levelerGain;autoPreampDb=dsp.dynamics.autoPreampDb;detectorDb=dsp.dynamics.detectorDb;targetOutputDb=dsp.dynamics.outputRmsDb;referenceOutputDb=dsp.dynamics.referenceRmsDb;volumeGainDb=dsp.dynamics.volumeGainDb;targetErrorDb=dsp.dynamics.targetErrorDb;feedbackDb=dsp.dynamics.feedbackTrimDb;targetState=dsp.dynamics.targetState;if(!started){local.play();started=true;}
+   dsp.pending=bank;dsp.dynamicsSettings=dynamicsSettings;dsp.dialogueSettings=dialogueSettings;dsp.ambienceEnabled=ambienceSettings.enabled;dsp.ambienceGainDb=ambienceSettings.gainDb;dsp.process(b.data,out);
+   // S2 (build 3, item 3.1). The processed block is always produced first, and only then, if the owner is
+   // holding "Hold to bypass", is the output replaced by the loudness-matched dry signal. Doing it in this
+   // order matters twice over: observeProcessed() sees the real processed level so the A/B is genuinely
+   // level-matched, and releasing the control returns to the processed sound instantly, because that path
+   // never stopped running. When nothing is being held this costs one RMS over 512 floats per block and
+   // cannot change a single output sample - observeProcessed() only updates an internal number.
+   dry.observeProcessed(out,512);
+   if(BypassCompare.active)dry.render(b.data,out,512);dialogueMix=dsp.dialogue.currentMix;reduction=dsp.reductionDb;levelerGain=dsp.dynamics.levelerGain;autoPreampDb=dsp.dynamics.autoPreampDb;detectorDb=dsp.dynamics.detectorDb;targetOutputDb=dsp.dynamics.outputRmsDb;referenceOutputDb=dsp.dynamics.referenceRmsDb;volumeGainDb=dsp.dynamics.volumeGainDb;targetErrorDb=dsp.dynamics.targetErrorDb;feedbackDb=dsp.dynamics.feedbackTrimDb;targetState=dsp.dynamics.targetState;if(!started){local.play();started=true;}
    int offset=0,length=512;while(offset<length&&running){int n=local.write(out,offset,length-offset,AudioTrack.WRITE_BLOCKING);if(n<0)throw new Exception("AudioTrack write failed "+n);offset+=n;}
    position=Math.min(duration>0?duration:Double.MAX_VALUE,b.start+b.frames/48000.0);empty.put(b);
   }

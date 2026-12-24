@@ -48,7 +48,7 @@ RJ
 $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
   -classpath "$LIBS" -d "$WORK/classes" \
   "$WORK/gen/in/roomstage/cinema/R.java" \
-  $SRC/app/src/main/java/in/roomstage/cinema/{Scene,Binaural,BinauralEnhanced,MasterDynamics,DialogueClarity,AmbienceSteerer,CaptureScope,PlatformSupport,StreamProtocol,HeadTracker,AudioEngine,Fx,SpeakerTestTone,SceneNumbers,ScenePresets}.java || exit 1
+  $SRC/app/src/main/java/in/roomstage/cinema/{Scene,Binaural,BinauralEnhanced,MasterDynamics,DialogueClarity,AmbienceSteerer,CaptureScope,PlatformSupport,StreamProtocol,HeadTracker,AudioEngine,Fx,SpeakerTestTone,SceneNumbers,ScenePresets,BypassCompare}.java || exit 1
 
 # 4. every host test program in source/tests/
 $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
@@ -68,7 +68,7 @@ for t in DynamicsPerfSmoke Ship2PerfSmoke BalancedPerfSmoke AmbiencePerfSmoke; d
   "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
   summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
 done
-for t in AmbienceSteeringTest AmbienceCompare RendererFingerprint Ship1OutputFingerprint LevelerSequenceProbe SpeakerToneTest SceneNumbersTest; do
+for t in AmbienceSteeringTest AmbienceCompare RendererFingerprint Ship1OutputFingerprint LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest; do
   "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
   summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
 done
@@ -85,7 +85,12 @@ summary RoomStageProbe "$(grep -c 'FINDING' "$WORK/results/RoomStageProbe.txt") 
 # 7. regression guards for every fix made in this run (text/structure checks of source/; they
 #    re-prove that no fix has been silently undone and that every pinned audit string survives)
 if command -v python3 >/dev/null 2>&1; then
-  python3 "$ROOT/agents/harness/check_fixes.py" > "$WORK/results/check-fixes.txt" 2>&1
+# The preservation guard needs to SEE the two fingerprints, because the owner's contract is "both
+# fingerprints still bit-identical", not "no byte ever changes". They were computed above into
+# $WORK/results; pass them in so the guard can verify the contract itself instead of taking its word.
+FINGERPRINTS_FILE="$WORK/results/fingerprints-for-guard.txt"
+cat "$WORK/results/RendererFingerprint.txt" "$WORK/results/Ship1OutputFingerprint.txt" > "$FINGERPRINTS_FILE" 2>/dev/null || true
+FINGERPRINTS_FILE="$FINGERPRINTS_FILE" python3 "$ROOT/agents/harness/check_fixes.py" > "$WORK/results/check-fixes.txt" 2>&1
   FIXRC=$?
   summary check_fixes "$(tail -1 "$WORK/results/check-fixes.txt") exit=$FIXRC"
   if [ $FIXRC -ne 0 ]; then grep '^FAIL' "$WORK/results/check-fixes.txt"; exit 1; fi
