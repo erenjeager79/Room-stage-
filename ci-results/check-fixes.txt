@@ -143,5 +143,7 @@ PASS  N1 GUARD the test asserts the old allowlist was not weakened  --  the guar
 PASS  N1 the new source is in run-local-suite.sh's compile list  --  a new app source is otherwise never compiled by the local route - this has bitten this repo before
 PASS  N1 the new test is in run-local-suite.sh's run loop  --  otherwise the test exists but is never executed by either route
 PASS  N1 the new test refuses to be loosened: it still demands all five of the owner's apps and every illegal order  --  deleting one of these lines turns this guard red instead of quietly reducing coverage
+PASS  N1 the test ends in the repository's SUMMARY convention, which CI greps for "0 failed"  --  an earlier version ended with "ALL PASS", so CI would have reported the test FAILED while it had passed
+PASS  N1 sync-branch.sh no longer STAGES the CI-owned files it was written to keep out  --  checking a path out of a commit writes to the index - measured: it staged 13 ci-results files - so the script itself put CI's APK and results into the commit, twice on 2026-12-24
 
-check_fixes.py: 145/145 guards hold
+check_fixes.py: 147/147 guards hold

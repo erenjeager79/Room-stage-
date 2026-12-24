@@ -190,6 +190,65 @@ PASS  while still producing sound, so it is a limiter and not a mute
 PASS  two identical dry paths produce bit-identical output (max |diff| = 0.0)
 PASS  reset() returns the match to exactly 1.0
 SUMMARY BypassCompareTest: 16/16 passed, 0 failed
+PASS  available(api) is correct at every level from 21 to 40 (0 mismatches)
+PASS  capture without Shizuku becomes available at exactly API 29, the level Android added it (first yes = 29)
+PASS  available on every level from 29 to 40 and on none below (yes count 12 of 20)
+PASS  API 26/27/28 answer NO, so an Android 8-9 phone is never promised a route it cannot run
+PASS  on API 28 the reason is stated in words, not left to fail silently
+PASS  on API 29 there is no unavailable reason, because it is available
+PASS  exactly three usages are capturable, matching Android's own rule: {UNKNOWN, MEDIA, GAME} -> got {0 1 14}
+PASS  UNKNOWN(0), MEDIA(1) and GAME(14) are capturable
+PASS  voice communication (usage 2) is NOT capturable - a WhatsApp or phone call can never be captured, and the owner was told so
+PASS  alarms and notifications are not capturable either
+PASS  the owner's five real apps fit in one scope: Instagram, Instagram Lite, Brave, NewPipe, Stash
+PASS  their five UIDs are kept in the order chosen, for addMatchingUid
+PASS  all five are selected when they play media audio - this is what the owner's own recorder test showed is possible
+PASS  an app the user did NOT choose is not captured
+PASS  a chosen app is still not captured if it plays voice-call audio
+PASS  RoomStage cannot be made to capture itself
+PASS  the ADB shell UID 2000 is refused, exactly as the Shizuku route refuses it
+PASS  a system UID below 10000 is refused
+PASS  packages and UIDs of different lengths are refused
+PASS  an empty list is refused rather than silently capturing nothing
+PASS  the same app chosen twice is refused
+PASS  an empty package name is refused
+PASS  Scope.all still demands an ordinary owner UID
+PASS  Scope.all selects any ordinary app playing media
+PASS  Scope.all still never selects itself, the shell, or the system
+PASS  a matching usage filter records MATCH [1]
+PASS  asking for excludeUsage after addMatchingUsage is refused, as Android itself throws
+PASS  asking for addMatchingUsage after excludeUsage is refused too - both directions
+PASS  a usage that can never be captured cannot even be requested
+PASS  a new session starts IDLE [IDLE]
+PASS  asking for consent moves to CONSENT_PENDING [CONSENT_PENDING]
+PASS  the user pressing Start grants consent [CONSENT_GRANTED]
+PASS  the service is started only AFTER consent and is now in the foreground [SERVICE_FOREGROUND]
+PASS  getMediaProjection() is called only once the service is in the foreground [PROJECTION_OPEN]
+PASS  audio is now really being read
+PASS  after the token is spent, a fresh consent prompt is required next time - Android 14+ rule
+PASS  starting the mediaProjection service with NO consent is refused - this is the documented Android 14/15 SecurityException crash
+PASS  getMediaProjection() with no consent at all is refused
+PASS  getMediaProjection() BEFORE the foreground service is up is refused - the exact order that crashes apps
+PASS  starting to read audio before a projection exists is refused
+PASS  getMediaProjection() while the service is only STARTING, not yet foreground, is refused
+PASS  the consent token cannot be spent twice - it is single-use on Android 14+
+PASS  one projection cannot be used for two captures
+PASS  stopping a session that never started is refused rather than silently ignored
+PASS  asking for this route on API 28 is refused before anything is started
+PASS  declining the prompt returns cleanly to IDLE with nothing started [IDLE]
+PASS  and the reason is kept for the UI: "the user declined the capture prompt"
+PASS  when Android ends the session it becomes STOPPED, not a crash [STOPPED]
+PASS  and the UI can say why: "Android ended the capture session"
+PASS  after a stop the user can start again, with a fresh prompt [CONSENT_PENDING]
+PASS  a failure is a state, not an exception [FAILED]
+PASS  the failure reason survives to the UI
+PASS  a failure with no reason is refused
+PASS  the Shizuku route's own allowlist STILL refuses Instagram, Brave and NewPipe - this work adds a new route, it does not loosen the old one
+PASS  and it still accepts exactly what it always accepted (Stash and YouTube)
+PASS  CaptureScope.create still throws SecurityException for an unlisted package, unchanged
+
+ALL PASS
+SUMMARY CaptureRouteTest: 56/56 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
