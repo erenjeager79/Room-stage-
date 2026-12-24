@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: a04860fdfc1fff2057b9c022d2df6ef090bc3916
-run id: 51610625744   attempt: 1
-UTC: Thu Dec 24 15:05:24 UTC 2026
+commit under test: 61b122adc5f6fad90f48b103b06cac7bdc8a0e7f
+run id: 51611078486   attempt: 1
+UTC: Thu Dec 24 15:08:08 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 15:03:40 UTC 2026
+Thu Dec 24 15:06:15 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD a04860fdfc1fff2057b9c022d2df6ef090bc3916
+git HEAD 61b122adc5f6fad90f48b103b06cac7bdc8a0e7f
 app source files: 17
 host test programs: 21
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 75
--rw------- 1 runner runner 16037610 Dec 24 15:03 source/build/RoomStage-Cinema-0.5.4.apk
-4c13ef4d1c0742d517cd976088314f68c7c8f5d96040b27061046ddf9dfdea4f  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16037610 Dec 24 15:06 source/build/RoomStage-Cinema-0.5.4.apk
+e0ac1e1990f319a77eb7059eede2a85a17d273f8edb004623f60eff70b7f90b5  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-.+.........+....+............+........+.+...+............+...+........+...+......+.+...+......+++++++++++++++++++++++++++++++++++++++*..+...+......+.+...+++++++++++++++++++++++++++++++++++++++*...+...+...............+..+....++++++
-.........+.......+..+.+......+..............+.......+++++++++++++++++++++++++++++++++++++++*.............+++++++++++++++++++++++++++++++++++++++*...+.......+..+..........+...............+...+...+...............+..+..................+.+...+.....+.+.....+.+........+.+......+...+.....+..........+..+......+...+....+...++++++
+..+++++++++++++++++++++++++++++++++++++++*.+.+++++++++++++++++++++++++++++++++++++++*.+.........+.....+..........+......+......+.........+.....+.+...+...+........+.+...+..+......+.........+..........+.....+...+...+.............+..+....+......+..+.+.....+.+...........+.......+..+..........+...........+...+..........+.........+...............+...+...+.........+...+..................+.....+......+......+.........+...............+.+...+.........+..+...+......+.......+..+.+..............+.......+......+...+..+...+....+.....+...+.........+.+...+..+...+....+......+..............+......+.++++++
+.........+...............+.+++++++++++++++++++++++++++++++++++++++*.+...+.............+......+...+..+.+...+............+..+..........+.....+.......+.........+.....+..........+......+.....+......+............+......+.+.....+++++++++++++++++++++++++++++++++++++++*.+........+......+......+.+..............+.+.........+.....+.........+..........+..+.......+....................+.+......+...+..+.+..+............+.+...+.....+......+.+..+...+...+.......+..............+...+.......+..................+...........+......+...+.+......+......+...+..............+...+...+...............+.......+...+..+.............+..+...+.......+..+...+.........+.+....................+...+............+....+...+........+.......+......+.................+..........+........+.........+.......+.....+......+...+......+..........+...+........+.........+.+.........+...........+..........+.........+.....+...+.+...........+......+....+........+...+....+..................+...+............+...............+................................+....+.....+.......+.....+...+.......+.....+.......+.....+.+..+....+.....+....+..+...+.........+......+.+...+...........+.+........+......+....+.....+......+......+.+...+..+.......++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 180.74743 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 205.385752 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 596.65 ms, Ship1 683.44 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 579.13 ms, Ship1 664.55 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 701.50ms; ON 781.41ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 668.48ms; ON 740.26ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 693.17ms; ON 779.99ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 661.90ms; ON 763.41ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0916 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0879 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0920 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -4.06% ; enhanced-ON vs baseline: +0.44% (host)
+PERF baseline       0.0904 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0923 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0959 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +2.00% ; enhanced-ON vs baseline: +6.02% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1329,68 +1329,8 @@ after silence loud 50-100ms RMS = 0.258981 (+6.27 dB relative target)
 4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797  500 actual master-enabled blocks with scenes/dynamics changes; default clarity OFF
 
 ================ cross-compiler probe check
-PROBE_IDENTICAL=no
---- first 60 differing lines ---
-4c4
-<   Default scene (what a fresh install starts with): mode=8 (ALL objects ? stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
----
->   Default scene (what a fresh install starts with): mode=8 (ALL objects · stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
-16c16
-<   Layout: Stereo -> Front L/R   [routingLabel: "Stereo ? Front L/R"]
----
->   Layout: Stereo -> Front L/R   [routingLabel: "Stereo → Front L/R"]
-28,29c28,29
-<   FINDING layout Stereo ? Front L/R: object 1 and object 9 are BOTH named "Top Center"
-<   Layout: Whole input -> Front Left   [routingLabel: "Whole input ? Center"]
----
->   FINDING layout Stereo → Front L/R: object 1 and object 9 are BOTH named "Top Center"
->   Layout: Whole input -> Front Left   [routingLabel: "Whole input → Center"]
-41,42c41,42
-<   FINDING layout Whole input ? Center: object 1 and object 9 are BOTH named "Top Center"
-<   Layout: four corners   [routingLabel: "Stereo ? front/rear (derived)"]
----
->   FINDING layout Whole input → Center: object 1 and object 9 are BOTH named "Top Center"
->   Layout: four corners   [routingLabel: "Stereo → front/rear (derived)"]
-54,55c54,55
-<   FINDING layout Stereo ? front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
-<   Layout: ALL objects (default)   [routingLabel: "ALL objects ? stereo-derived"]
----
->   FINDING layout Stereo → front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
->   Layout: ALL objects (default)   [routingLabel: "ALL objects · stereo-derived"]
-67,68c67,68
-<   FINDING layout ALL objects ? stereo-derived: object 1 and object 9 are BOTH named "Top Center"
-<   Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie ? stereo-derived"]
----
->   FINDING layout ALL objects · stereo-derived: object 1 and object 9 are BOTH named "Top Center"
->   Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie · stereo-derived"]
-80,81c80,81
-<   FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
-<   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie ? stereo-derived"]
----
->   FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
->   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie · stereo-derived"]
-93c93
-<   FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
----
->   FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
-110c110
-<   5.1-style Movie ? stereo-derived
----
->   5.1-style Movie · stereo-derived
-121c121
-<   7.1-style Movie ? stereo-derived
----
->   7.1-style Movie · stereo-derived
-132,137c132,137
-<   ok    5.1-style Movie ? stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
-<   ok    5.1-style Movie ? stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
-<   ok    5.1-style Movie ? stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
-<   ok    7.1-style Movie ? stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
-<   ok    7.1-style Movie ? stereo-derived: the surround/back pair is exactly symmetric (150.0000 / -150.0000 deg)
-<   ok    7.1-style Movie ? stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
----
->   ok    5.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
->   ok    5.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
+PROBE_IDENTICAL=yes
+The javac-8 local route and the javac-17 runner produce IDENTICAL probe output.
 
 ================ RoomStageProbe output from the JDK 17 classes
 RoomStageProbe - real code, real JVM, no device, no listening.
