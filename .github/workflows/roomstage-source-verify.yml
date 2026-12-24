@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest; do
+            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -246,6 +246,15 @@ jobs:
           CRT=$(tail -1 ci-results/extra-CaptureRouteTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=No-Shizuku capture route N1 (measured)::${CRT:-not run}"
           case "$CRT" in *"0 failed"*) :;; *) echo "::error title=CaptureRouteTest FAILED::$CRT";; esac
+          UCT=$(tail -1 ci-results/extra-UserControlsTest.txt 2>/dev/null || echo "not run")
+          echo "::notice title=Build 3 controls neutral-by-default (measured)::${UCT:-not run}"
+          case "$UCT" in *"0 failed"*) :;; *) echo "::error title=UserControlsTest FAILED::$UCT";; esac
+          CST=$(tail -1 ci-results/extra-ControlStageTest.txt 2>/dev/null || echo "not run")
+          echo "::notice title=Build 3 output stage, bit-exact at neutral (measured)::${CST:-not run}"
+          case "$CST" in *"0 failed"*) :;; *) echo "::error title=ControlStageTest FAILED::$CST";; esac
+          SHIPFP=$(head -1 ci-results/extra-ShippedSoundFingerprint.txt 2>/dev/null || echo "not run")
+          echo "::notice title=Shipped-sound fingerprint (the sound the owner hears)::${SHIPFP:-not run}"
+          case "$SHIPFP" in 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663*) :;; *) echo "::error title=ShippedSoundFingerprint CHANGED - the owner's sound moved::$SHIPFP";; esac
           SVT=$(tail -1 ci-results/extra-SilenceVerdictTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Silence verdict N6 (measured)::${SVT:-not run}"
           case "$SVT" in *"0 failed"*) :;; *) echo "::error title=SilenceVerdictTest FAILED::$SVT";; esac

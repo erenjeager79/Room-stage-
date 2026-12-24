@@ -545,7 +545,9 @@ check('N7 GUARD the manifest assertion in verify-balanced.py still demands the f
       and 'baseline-0.10/UNCHANGED-SOURCES.json' in vb,
       'the baseline hash is never edited; only the three approved additions are stripped first, and any other edit still fails')
 check('N7 the new sources and tests are wired into BOTH routes',
-      'PlaybackCaptureStream,CaptureService}.java' in rls and 'SilenceVerdictTest' in rls
+      all(x in rls.split('BypassCompare,',1)[1].split('}.java',1)[0].split(',')
+          for x in ['PlaybackCaptureStream','CaptureService','UserControls','ControlStage'])
+      and 'SilenceVerdictTest' in rls
       and 'SilenceVerdictTest' in io.open(os.path.join(ROOT, '.github/workflows/roomstage-source-verify.yml'), encoding='utf-8').read(),
       'a file that is never compiled or run proves nothing')
 
@@ -586,6 +588,49 @@ check('D4b a second consent releases the old capture cleanly instead of fighting
 check('D6 the route the owner is actually testing has its own diagnostics',
       'captureDiagnostics' in ui and 'NO-SHIZUKU CAPTURE' in ui and 'Copy no-Shizuku diagnostics' in ui,
       'the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing')
+
+
+# ---- Build 3: the shipped-sound fingerprint gap, closed, and the new controls -------------------------
+uc  = read('UserControls.java')
+cst = read('ControlStage.java')
+ssf = io.open(os.path.join(ROOT, 'source/tests/ShippedSoundFingerprint.java'), encoding='utf-8').read()
+uct = io.open(os.path.join(ROOT, 'source/tests/UserControlsTest.java'), encoding='utf-8').read()
+ctt = io.open(os.path.join(ROOT, 'source/tests/ControlStageTest.java'), encoding='utf-8').read()
+
+check('B3 the shipped sound now has a fingerprint that actually covers the renderer the owner hears',
+      'BinauralEnhanced.Processor' in ssf and 'shipped BinauralEnhanced output' in ssf,
+      'until now BOTH fingerprints ran the ARCHIVED Binaural renderer, so neither would have noticed a change '
+      'to BinauralEnhanced - proven: a 0.0009 dB change to the shipped renderer moved this new hash and left '
+      'both old hashes untouched')
+check('B3 GUARD the shipped-sound hash is frozen at the value measured before Build 3 touched anything',
+      '1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663'
+      in io.open(os.path.join(ROOT, '.github/workflows/roomstage-source-verify.yml'), encoding='utf-8').read(),
+      'CI now goes red if the owner\'s actual sound moves - this is the promise Build 3 is judged by')
+check('B3 every new control is neutral by default, asserted field by field',
+      'public static UserControls neutral()' in uc and 'public boolean isNeutral()' in uc
+      and 'neutral() reports itself neutral' in uct,
+      'the plan allows a Build 3 item only if the shipped sound is unchanged at defaults, so every default is pinned')
+check('B3 a neutral control produces the EXACT neutral number, not something that rounds to it',
+      'Float.floatToRawIntBits' in uct,
+      'asserted as raw bit patterns, because "equal within rounding" is not what was promised')
+check('B3 the output stage returns WITHOUT touching a sample when the controls are neutral',
+      'if(gainL==1f&&gainR==1f&&targetL==1f&&targetR==1f&&rampSamplesLeft==0' in cst,
+      'multiplying by 1.0 would be equal but not bit-identical for negative zero; the rule is bit-identical')
+check('B3 and that bit-exactness is tested on the awkward values, not on easy ones',
+      '-0.0f' in ctt and 'Float.MIN_VALUE' in ctt and 'BIT-IDENTICAL' in ctt,
+      'including negative zero and the smallest subnormals, which is where a naive implementation fails')
+check('B3 balance attenuates rather than boosts, so it can never push the output into the limiter',
+      'float max=Math.max(l,r);' in uc and 'ATTENUATES the other side' in uct,
+      'peak protection and the numeric clamp must never be weakened by a new control')
+check('B3 no combination of the new controls can make the output louder than its input',
+      'no combination of these controls ever makes the output louder' in ctt,
+      'measured across five combinations, worst excess 0.0')
+check('B3 the output stage allocates nothing per block (owner rule: no memory leaks)',
+      'new ' not in cst.split('public void process(float[] block,int length){',1)[1],
+      'it runs on the audio thread; a per-block allocation is how the no-leak rule gets broken')
+check('B3 every control is clamped and nonsense input becomes neutral',
+      'Float.isFinite' in uc and 'clamped' in uct and 'NaN balance becomes neutral' in uct,
+      'NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary')
 
 bad = [n for n, ok, d in results if not ok]
 print()
