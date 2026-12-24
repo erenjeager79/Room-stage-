@@ -187,6 +187,74 @@ check('2.7 the tone is never started automatically',
       ui.count('speakerTone.play(') == 1,
       'exactly one call site, and it is inside the button handler')
 
+# ---- build 2, item 2.8: F4 distance and angle as numbers ---------------------------------------
+sn = io.open(os.path.join(SRC, 'SceneNumbers.java'), encoding='utf-8').read()
+check('2.8 the numbers are a new standalone file that writes nothing to a Scene',
+      'class SceneNumbers' in sn and 's.x[i]=' not in sn and 's.x[' + '8]=' not in sn,
+      'so the shipped sound cannot be affected by it')
+check('2.8 it uses the same formula as the renderer, azimuth includes facing',
+      'Math.toDegrees(Math.atan2(-dx,dz))+s.facing' in sn,
+      'an angle shown without facing would disagree with what is heard')
+check('2.8 the panel actually shows the numbers',
+      'SceneNumbers.describe(scene,selected)' in ui and 'SceneNumbers.technical(scene,selected)' in ui,
+      'a feature that is computed but never displayed is not a feature')
+check('2.8 positive azimuth is labelled LEFT, which is what was measured on the renderer',
+      'a>=0?"left":"right"' in sn,
+      'measured: Front Left az +30.0 renders louder in the LEFT ear (0.09990 vs 0.02651)')
+check('2.8 the host test recomputes the numbers independently instead of trusting them',
+      'refDist' in io.open(os.path.join(ROOT, 'source/tests/SceneNumbersTest.java'), encoding='utf-8').read(),
+      'the acceptance test the plan required')
+
+# ---- build 2, item 2.9: F5 named seats -----------------------------------------------------------
+sp = io.open(os.path.join(SRC, 'ScenePresets.java'), encoding='utf-8').read()
+check('2.9 there are three named seats and the centre one IS the default position',
+      'SEAT_NAMES={"Centre of the sofa","Left seat","Right seat"}' in sp and '{0f,1.3f,0f}' in sp,
+      'so choosing the centre seat restores the app default rather than inventing one')
+check('2.9 the seats are offered on the listener panel only',
+      'Where you are sitting' in ui and 'if(selected==Scene.LISTENER){' in ui,
+      'a seat is where YOU are, so it belongs on the object called You')
+check('2.9 the current seat is marked and a custom position is admitted',
+      'ScenePresets.seatIndex(scene)' in ui and 'custom position' in ui,
+      'the panel must not claim you are in a seat when you have been dragged elsewhere')
+
+# ---- build 2, item 2.10: F13 honest labels -------------------------------------------------------
+check('2.10 the rear-share label says what it does and its real range',
+      'Rear share of the front/rear split (0-50)' in ui,
+      'it used to say only "Direct stereo rear share" with no range and no meaning')
+check('2.10 it explains the two ends of the range',
+      '0 = everything in front, 50 = front and rear equally' in ui,
+      'the real range is unchanged; only the words changed')
+check('2.10 "Width" is renamed per layout, because it does two different jobs',
+      'Surround and side level (0-100)' in ui and 'Ambience spread (0-60' in ui,
+      'the renderer uses it as a level scale in cinema layouts and as a spread in degrees elsewhere')
+check('2.10 the rename changed no preference key and no range semantics',
+      'case 4:scene.width=v/100' in ui and 'case 7:scene.rear=v/100' in ui,
+      'write() is untouched, so stored values and sound are identical')
+
+# ---- build 2, item 2.11: F14 layout presets ------------------------------------------------------
+check('2.11 five layout presets exist and each is a plain Scene',
+      'LAYOUT_NAMES={"5.1-style Movie","7.1-style Movie","7.1-style Movie + virtual Top Center","Wide stereo","Four corners"}' in sp,
+      'no new DSP and no new mode, which is what keeps this build from changing the sound')
+check('2.11 a preset asks before replacing the saved room',
+      'This replaces the room you have now' in ui and 'setNegativeButton("Cancel"' in ui,
+      'the same care the app already takes when leaving a cinema layout')
+check('2.11 the virtual-top preset says it is NOT Atmos',
+      'NOT Atmos and not a decoded height channel' in sp,
+      'the app must never imply discrete height decoding')
+check('2.11 the preset keeps the owner\'s own seat', 'keeps the owner' in sp.replace('owner\'s', 'owner') or 'own seat survives' in sp,
+      'changing the layout must not silently move the listener')
+
+# ---- build 2, item 2.12: F9 status panel ---------------------------------------------------------
+check('2.12 the status panel reads only state that already exists',
+      'StreamService.requested' in ui and 'StreamService.helperConnected' in ui and 'MasterDynamics.Settings.decode' in ui,
+      'no new flag was invented for it')
+check('2.12 it says what is captured, from which app, and what is acting on the sound',
+      '"Capture: "' in ui and 'StreamProtocol.label(target)' in ui and 'acting on system media' in ui,
+      'that is exactly what F9 asked for')
+check('2.12 it allocates no new view per update and only rewrites changed text',
+      'if(!st.equals(lastStatus)){lastStatus=st;statusView.setText(st);}' in ui,
+      'driven from the existing heartbeat, not a new polling loop')
+
 # ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------
 # These do not claim the app is leak-free. They pin every teardown that exists today, so that removing
 # one by accident turns this red on the next run of either route. The executed measurement of actual

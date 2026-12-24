@@ -17,7 +17,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
  private final Shizuku.OnRequestPermissionResultListener shizukuPermission=(code,result)->{if(code==211){if(result==PackageManager.PERMISSION_GRANTED)ui.post(this::startStreamingPending);else toast("Shizuku access denied. Allow RoomStage in Shizuku before retrying.");}};
  private volatile Binaural.Dataset dataset;private volatile BinauralEnhanced.Bank bank;private AudioEngine engine;private AudioManager audio;private AudioFocusRequest focus;private final ArrayList<Slider> sliders=new ArrayList<>();private long revision=0;private boolean filterScheduled=false;
  private final Runnable rebuildFilter=()->{filterScheduled=false;if(dataset==null||destroyed)return;final Scene copy=scene.copy();copy.facing=HeadTracker.wrap180(copy.facing+headYawDeg);final long rev=++revision;filters.execute(()->{try{BinauralEnhanced.Bank b=BinauralEnhanced.Bank.prepare(dataset,copy,ambienceOn());ui.post(()->{if(!destroyed&&rev==revision){bank=b;engine.bank=b;}});}catch(Exception e){failed("Filter: "+e.getMessage());}});};
- private final Runnable tick=new Runnable(){public void run(){if(destroyed)return;if(room!=null)room.ensureAnimating();if(StreamService.requested||StreamService.stopping)effectStartPending=0;if(engine!=null){boolean live=StreamService.requested;if(mini!=null)mini.setVisibility(live?View.GONE:View.VISIBLE);if(playButton!=null)playButton.setText(live?"▶":engine.playing?"Ⅱ":"▶");if(clock!=null)clock.setText(time(engine.position)+" / "+time(engine.duration));if(timeline!=null){timeline.setEnabled(!live);if(!seekDragging&&!live)timeline.setProgress(engine.duration>0?(int)(1000*engine.position/engine.duration):0);}if(playerTitle!=null)playerTitle.setText(fileName);if(playerStatus!=null)playerStatus.setText(message+"  ·  "+(scene.enabled?"3D ON":"BYPASS"));if(backgroundToggle!=null){updatingBackgroundToggle=true;backgroundToggle.setChecked(live);updatingBackgroundToggle=false;}if(backgroundStatus!=null){Bundle b=StreamService.latest;boolean signal=b.getBoolean("hasSignal");backgroundStatus.setText(live?(StreamService.helperConnected?"Shizuku connected":"Connecting helper")+" · "+(signal?"AUDIO RECEIVED":"NO AUDIO")+"\nInput "+Math.round(b.getFloat("inputDb",-120))+" / DSP out "+Math.round(b.getFloat("targetOutputDb",-120))+" dBFS · "+b.getString("outputDevice","route pending")+"\n"+(signal?scene.routingLabel()+" · Effect → Silence test":"Settings cannot be heard until audio arrives"):"Effect off · enable system-wide media");backgroundStatus.setTextColor(live&&!signal?0xffffbb77:GRAY);}if(controlDelivery!=null){Bundle b=StreamService.latest;controlDelivery.setText(live?"Scene sent / prepared / DSP: "+b.getLong("sceneRequested",0)+" / "+b.getLong("scenePrepared",0)+" / "+b.getLong("sceneDsp",0)+(b.getBoolean("hasSignal")?" · audio present":" · no captured audio; settings cannot be heard"):"Settings saved locally · use demo to audition without capture");}if(targetDialogInfo!=null)targetDialogInfo.setText(dynamicsStatus());if(dialogueInfo!=null)dialogueInfo.setText(dialogueStatus());if(dynamicsInfo!=null)dynamicsInfo.setText(dynamicsStatus());if(streamInfo!=null)streamInfo.setText(streamDiagnostics());}ui.postDelayed(this,350);}};
+ private final Runnable tick=new Runnable(){public void run(){if(destroyed)return;if(room!=null)room.ensureAnimating();if(statusView!=null){String st=statusText();if(!st.equals(lastStatus)){lastStatus=st;statusView.setText(st);}}if(StreamService.requested||StreamService.stopping)effectStartPending=0;if(engine!=null){boolean live=StreamService.requested;if(mini!=null)mini.setVisibility(live?View.GONE:View.VISIBLE);if(playButton!=null)playButton.setText(live?"▶":engine.playing?"Ⅱ":"▶");if(clock!=null)clock.setText(time(engine.position)+" / "+time(engine.duration));if(timeline!=null){timeline.setEnabled(!live);if(!seekDragging&&!live)timeline.setProgress(engine.duration>0?(int)(1000*engine.position/engine.duration):0);}if(playerTitle!=null)playerTitle.setText(fileName);if(playerStatus!=null)playerStatus.setText(message+"  ·  "+(scene.enabled?"3D ON":"BYPASS"));if(backgroundToggle!=null){updatingBackgroundToggle=true;backgroundToggle.setChecked(live);updatingBackgroundToggle=false;}if(backgroundStatus!=null){Bundle b=StreamService.latest;boolean signal=b.getBoolean("hasSignal");backgroundStatus.setText(live?(StreamService.helperConnected?"Shizuku connected":"Connecting helper")+" · "+(signal?"AUDIO RECEIVED":"NO AUDIO")+"\nInput "+Math.round(b.getFloat("inputDb",-120))+" / DSP out "+Math.round(b.getFloat("targetOutputDb",-120))+" dBFS · "+b.getString("outputDevice","route pending")+"\n"+(signal?scene.routingLabel()+" · Effect → Silence test":"Settings cannot be heard until audio arrives"):"Effect off · enable system-wide media");backgroundStatus.setTextColor(live&&!signal?0xffffbb77:GRAY);}if(controlDelivery!=null){Bundle b=StreamService.latest;controlDelivery.setText(live?"Scene sent / prepared / DSP: "+b.getLong("sceneRequested",0)+" / "+b.getLong("scenePrepared",0)+" / "+b.getLong("sceneDsp",0)+(b.getBoolean("hasSignal")?" · audio present":" · no captured audio; settings cannot be heard"):"Settings saved locally · use demo to audition without capture");}if(targetDialogInfo!=null)targetDialogInfo.setText(dynamicsStatus());if(dialogueInfo!=null)dialogueInfo.setText(dialogueStatus());if(dynamicsInfo!=null)dynamicsInfo.setText(dynamicsStatus());if(streamInfo!=null)streamInfo.setText(streamDiagnostics());}ui.postDelayed(this,350);}};
  @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE);getWindow().setBackgroundDrawable(rounded(BG,0));
   prefs=getSharedPreferences("roomstage",MODE_PRIVATE);String saved=prefs.getString("scene",null);scene=saved==null?Scene.movie(Scene.MOVIE_51):Scene.decode(saved);prefs.edit().putString("scene",scene.encode()).apply();selected=prefs.getInt("selected",2);if(selected<0||selected>=Scene.COUNT)selected=2;
   audio=(AudioManager)getSystemService(AUDIO_SERVICE);setVolumeControlStream(AudioManager.STREAM_MUSIC);focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()).setOnAudioFocusChangeListener(this::focusChanged,ui).build();
@@ -157,7 +157,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   // source/tests/verify-balanced.py pins there ('scene.topEnabled=on;changed();renderCard();') still stands.
   if(scene.movie())card.addView(pill("Top Center · "+(scene.topEnabled?"ON":"OFF"),scene.topEnabled,()->{selected=Scene.TOP;room.selected=selected;scene.topEnabled=!scene.topEnabled;changed();renderCard();prefs.edit().putInt("selected",selected).apply();toast("Virtual Top Center "+(scene.topEnabled?"ON":"OFF"));}));
   LinearLayout panel=col();panel.setPadding(dp(16),dp(14),dp(16),dp(10));panel.setBackground(innerBg());LinearLayout.LayoutParams panelLp=new LinearLayout.LayoutParams(-1,-2);panelLp.topMargin=dp(8);panel.setLayoutParams(panelLp);TextView panelTitle=text(scene.name(selected),16,WHITE);panelTitle.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));panel.addView(panelTitle);addSlider(panel,0,"Left to right",-3,3,.1f);addSlider(panel,1,"Height",0,3.5f,.1f);addSlider(panel,2,"Back to front",-3,3,.1f);
-  if(selected==Scene.LISTENER)addSlider(panel,5,"Facing",-180,180,5);else {addSlider(panel,3,"Level",-24,6,.5f);if(selected==4&&!scene.movie())addSlider(panel,4,"Width",0,100,5);LinearLayout r=row();CheckBox mute=new CheckBox(this);mute.setText("Mute");mute.setTextColor(WHITE);mute.setButtonTintList(ColorStateList.valueOf(LAV));mute.setChecked(scene.mute[selected]);mute.setOnCheckedChangeListener((v,on)->{scene.mute[selected]=on;changed();renderCard();});r.addView(mute);CheckBox solo=new CheckBox(this);solo.setText("Solo");solo.setTextColor(WHITE);solo.setButtonTintList(ColorStateList.valueOf(LAV));solo.setChecked(scene.solo[selected]);solo.setOnCheckedChangeListener((v,on)->{scene.solo[selected]=on;changed();renderCard();});r.addView(solo);r.addView(button("Clear",()->{Arrays.fill(scene.mute,false);Arrays.fill(scene.solo,false);changed();renderCard();}));panel.addView(r);}
+  if(selected==Scene.LISTENER)addSlider(panel,5,"Facing",-180,180,5);else {addSlider(panel,3,"Level",-24,6,.5f);if(selected==4&&!scene.movie())addSlider(panel,4,spreadLabel(),0,100,5);LinearLayout r=row();CheckBox mute=new CheckBox(this);mute.setText("Mute");mute.setTextColor(WHITE);mute.setButtonTintList(ColorStateList.valueOf(LAV));mute.setChecked(scene.mute[selected]);mute.setOnCheckedChangeListener((v,on)->{scene.mute[selected]=on;changed();renderCard();});r.addView(mute);CheckBox solo=new CheckBox(this);solo.setText("Solo");solo.setTextColor(WHITE);solo.setButtonTintList(ColorStateList.valueOf(LAV));solo.setChecked(scene.solo[selected]);solo.setOnCheckedChangeListener((v,on)->{scene.solo[selected]=on;changed();renderCard();});r.addView(solo);r.addView(button("Clear",()->{Arrays.fill(scene.mute,false);Arrays.fill(scene.solo,false);changed();renderCard();}));panel.addView(r);}
   // F1 (build 2, item 2.7): "Play test tone" for the selected speaker. It is offered only when that
   // speaker can actually be heard in this layout, so there is no button that silently does nothing, and
   // "You" never gets one because nothing plays at the listening position.
@@ -177,13 +177,73 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
    TextView toneNote=text(canTone?"A quiet noise from this speaker alone, placed exactly where it is drawn. Fixed low level, peak protection on.":"This speaker makes no sound in this layout.",11,GRAY);
    toneNote.setPadding(dp(2),dp(2),dp(2),0);panel.addView(toneNote);
   }
-  card.addView(panel);if(scene.mode==Scene.FOUR_CORNERS||scene.mode==Scene.ALL_OBJECTS)addSlider(card,7,"Direct stereo rear share",0,50,1);controlDelivery=text("Settings saved locally",11,GRAY);controlDelivery.setPadding(dp(4),dp(6),dp(4),0);card.addView(controlDelivery);TextView input=button("Input: "+scene.routingLabel(),this::routing);card.addView(input);
+  // F4 (build 2, item 2.8): the distance and angle of this speaker as real numbers. They are computed
+  // from the same Scene the renderer uses, by SceneNumbers, and the host test proves they match an
+  // independent recomputation - including the measured fact that POSITIVE azimuth is the LEFT here.
+  if(selected!=Scene.LISTENER&&selected>=0&&selected<Scene.COUNT){
+   TextView nums=text(SceneNumbers.describe(scene,selected),12,CYAN);
+   nums.setPadding(dp(2),dp(6),dp(2),0);panel.addView(nums);
+   TextView numsTech=text(SceneNumbers.technical(scene,selected),11,GRAY);
+   numsTech.setPadding(dp(2),dp(1),dp(2),0);panel.addView(numsTech);
+  }
+  // F5 (build 2, item 2.9): named seats, offered when "You" is the selected object. Each one is three
+  // numbers written into the listener position - no new DSP, and the centre seat IS the app's default.
+  if(selected==Scene.LISTENER){
+   TextView seatTitle=text("Where you are sitting",13,WHITE);seatTitle.setPadding(dp(2),dp(8),dp(2),dp(2));panel.addView(seatTitle);
+   int curSeat=ScenePresets.seatIndex(scene);
+   for(int si=0;si<ScenePresets.seatCount();si++){
+    final int which=si;
+    boolean here=(curSeat==si);
+    TextView sb=button((here?"\u2713 ":"")+ScenePresets.SEAT_NAMES[si],()->{
+     ScenePresets.applySeat(scene,which);changed();syncSliders();renderCard();
+     toast(ScenePresets.SEAT_NAMES[which]+" - "+SceneNumbers.technical(scene,2));
+    });
+    panel.addView(sb);
+    TextView sd=text(ScenePresets.seatDetail(si),11,GRAY);sd.setPadding(dp(2),0,dp(2),dp(4));panel.addView(sd);
+   }
+   if(curSeat<0){TextView sd=text("You have dragged yourself to a custom position.",11,GRAY);sd.setPadding(dp(2),dp(2),dp(2),0);panel.addView(sd);}
+  }
+  card.addView(panel);if(scene.mode==Scene.FOUR_CORNERS||scene.mode==Scene.ALL_OBJECTS){
+   addSlider(card,7,"Rear share of the front/rear split (0-50)",0,50,1);
+   // F13: the label now says what it does and its real range. Range and units are unchanged - only the
+   // words are - so no stored value and no sound changes.
+   TextView rn=text("0 = everything in front, 50 = front and rear equally. This control exists only in this layout.",11,GRAY);
+   rn.setPadding(dp(18),0,dp(4),dp(4));card.addView(rn);
+  }controlDelivery=text("Settings saved locally",11,GRAY);controlDelivery.setPadding(dp(4),dp(6),dp(4),0);card.addView(controlDelivery);TextView input=button("Input: "+scene.routingLabel(),this::routing);card.addView(input);
+  // F14 (build 2, item 2.11): one-tap layout presets. Each is a plain Scene the app could already be put
+  // into by hand - no new DSP, no new mode. It asks first, because it replaces the saved room.
+  card.addView(button("Layout preset…",this::layoutPreset));
+  // F9 (build 2, item 2.12): the status panel. One TextView, updated from state that already exists.
+  statusView=text(statusText(),11,GRAY);statusView.setPadding(dp(4),dp(8),dp(4),dp(4));card.addView(statusView);lastStatus=statusText();
   String note=scene.movie()?movieNote(selected):selected==Scene.LISTENER?"Listener facing changes sound. Rotating the room changes only the view.":scene.active(selected)?(scene.mode==Scene.ALL_OBJECTS?allObjectNote(selected):scene.mode==Scene.FOUR_CORNERS?"FL/FR are front; RL/RR are rear. Original L feeds FL/RL, R feeds FR/RR, with front+rear weights totaling 1 per channel (before levels). Default 15% rear; at 0%, rear is silent. This is not independent surround or stem separation; no synthetic room, delay or vocal extraction.":scene.mode==0?"Active: original "+(selected==2?"left":"right")+" channel. No vocal/stem extraction.":scene.mode==5?"Active: whole-file stereo ambience object. Width spreads its L/R directions; no reverb is added.":scene.mode==6?"Active: whole-file mono bass audition, low-pass shaped around 120 Hz. No duplicated bass feed.":"Active: whole file mixed to mono at this object. It is NOT an isolated stem unless your file is one."):"Idle in this routing mode. Choose Bring ALL objects together to feed every object simultaneously. Editing here stores its position; it is not an isolated instrument channel.";
   TextView desc=text(note,12,GRAY);desc.setPadding(dp(4),dp(10),dp(4),dp(4));desc.setLineSpacing(dp(2),1f);card.addView(desc);
   if(android.provider.Settings.Global.getFloat(getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1)!=0){int n=Math.min(card.getChildCount(),12);for(int i=0;i<n;i++){final View child=card.getChildAt(i);animateIn(child,i);}}
  }
  /** ---- Room view animation (owner report 2026-12-24) ---- VISUAL ONLY: nothing here touches audio. */
  private int motionMode(){return prefs==null?0:prefs.getInt("motionMode",0);}
+ /** F9 (build 2, item 2.12): one panel that says what is being captured and what is acting on the sound
+  *  right now. Every field is read from state that ALREADY exists - no new flag, no new polling loop,
+  *  and nothing is allocated per frame: this is called from renderCard() and from the existing 350 ms
+  *  heartbeat, and the text is only pushed to the view when it actually changed. */
+ private String statusText(){
+  StringBuilder b=new StringBuilder();
+  String target=prefs==null?"":prefs.getString("streamTarget",StreamProtocol.SYSTEM_MEDIA);
+  boolean live=StreamService.requested,cap=StreamService.helperConnected;
+  b.append("Capture: ").append(live?(cap?"RUNNING - ":"starting - "):"off").append(StreamProtocol.label(target));
+  if(StreamService.stopping)b.append(" (stopping)");
+  b.append('\n').append("Layout: ").append(scene.routingLabel());
+  int muted=0,soloed=0;
+  for(int i=0;i<Scene.SOURCES;i++){if(scene.mute[i])muted++;if(scene.solo[i])soloed++;}
+  b.append('\n').append("Speakers: ").append(muted==0?"none muted":muted+" muted").append(soloed==0?"":", "+soloed+" soloed");
+  MasterDynamics.Settings dyn=MasterDynamics.Settings.decode(prefs==null?null:prefs.getString("dynamics",null));
+  b.append('\n').append("Loudness protection: ").append(dyn.protection?"ON":"OFF").append(" · leveler: ").append(dyn.leveler?"ON":"off");
+  DialogueClarity.Settings dl=DialogueClarity.Settings.decode(prefs==null?null:prefs.getString("dialogue",null));
+  b.append(" · dialogue clarity: ").append(dl.enabled?(scene.movie()?"ON":"on, but no effect in this layout"):"off");
+  b.append('\n').append("Ambience steering: ").append(ambienceOn()?"ON":"off").append(" · head tracking: ").append(headOn?"ON, yaw "+String.format(Locale.US,"%.0f°",headYawDeg):"off");
+  b.append('\n').append("Effect: ").append(live?"acting on system media":"not running - local preview only");
+  return b.toString();
+ }
+ private TextView statusView;private String lastStatus="";
  private String motionLabel(){int m=room==null?motionMode():room.motionMode;return m==1?"always on":m==2?"off":"automatic";}
  private String motionStatus(){
   if(room==null)return "Room view animation is starting.";
@@ -291,6 +351,28 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
  }
  private void headApply(boolean on){prefs.edit().putBoolean("headtrack",on).apply();headTracker.setEnabled(on);if(!on){headOn=false;headYawDeg=0;localPreparedHead=false;localPreparedYaw=0;}renderCard();}
  private void changed(){speakerTone.stop();room.invalidate();prefs.edit().putString("scene",scene.encode()).apply();if(!filterScheduled){filterScheduled=true;ui.postDelayed(rebuildFilter,33);}}
+ /** F14: pick a layout, and be told exactly what it is before the saved room is replaced. */
+ private void layoutPreset(){
+  final String[] items=new String[ScenePresets.layoutCount()];
+  for(int i=0;i<items.length;i++)items[i]=ScenePresets.LAYOUT_NAMES[i]+" - "+ScenePresets.LAYOUT_DETAILS[i];
+  new AlertDialog.Builder(this).setTitle("Layout preset").setItems(items,(d,which)->{
+   new AlertDialog.Builder(this).setTitle("Use "+ScenePresets.LAYOUT_NAMES[which]+"?")
+    .setMessage(ScenePresets.LAYOUT_DETAILS[which]+".\n\nThis replaces the room you have now. Your seat is kept. To keep the current room instead, cancel and use Presets \u2192 Save current scene.")
+    .setNegativeButton("Cancel",null)
+    .setPositiveButton("Use it",(d2,w2)->{
+     Scene ns=ScenePresets.buildLayout(which,scene);
+     if(ns==null){toast("That layout could not be built");return;}
+     scene=ns;changed();syncSliders();renderCard();
+     toast(ScenePresets.LAYOUT_NAMES[which]+" - "+scene.routingLabel());
+    }).show();
+  }).show();
+ }
+ /** F13: "Width" was one word for two different jobs. The renderer uses it as a level scale in the cinema
+  *  layouts and as a spread in DEGREES in the others, so the label now says which one this layout uses.
+  *  Words only: the stored value, the range and the maths are untouched. */
+ private String spreadLabel(){
+  return scene.movie()?"Surround and side level (0-100)":"Ambience spread (0-60\u00b0)";
+ }
  private void routing(){String[] options={"Stereo → Front Left & Front Right only","Whole input → Vocal (mono)","Whole input → Center (mono)","Whole input → Front Left (mono)","Whole input → Front Right (mono)","Whole stereo input → Ambience (stereo spread)","Whole input → Sub (low-pass mono)","Stereo → Front Left/Right + Rear Left/Right (derived)","Legacy ALL objects · stereo-derived","5.1-style Movie · stereo-derived","7.1-style Movie · stereo-derived"};new AlertDialog.Builder(this).setTitle("Input routing · no AI stem separation").setSingleChoiceItems(options,scene.mode,(d,w)->{d.dismiss();if(w==Scene.MOVIE_51||w==Scene.MOVIE_71){activateMovie(w);return;}if(scene.movie()){confirmLeaveMovie(w);return;}scene.mode=w;Arrays.fill(scene.solo,false);changed();renderCard();if(w>0&&w<7)toast("Whole input is assigned to the object. This does not isolate vocals or instruments.");}).setNegativeButton("Cancel",null).show();}
  /** Leaving a 5.1/7.1-style layout used to rebuild the room at once, without asking: every speaker
   * position, level, mute/solo, surround control, facing and the Top Center switch were lost, while the

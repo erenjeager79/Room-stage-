@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe SpeakerToneTest; do
+            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -236,6 +236,10 @@ jobs:
           echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
           echo "::notice title=Fix regression guards (every fix of this run still in place)::${FIXGUARDS_TAIL:-not run}"
           echo "::notice title=Per-speaker test tone F1 (measured, real DSP)::${TONETEST_TAIL:-not run}"
+          NUMS=$(tail -1 ci-results/extra-SceneNumbersTest.txt 2>/dev/null || echo "not run")
+          echo "NUMBERSTEST_TAIL=$NUMS" >> "$GITHUB_ENV"
+          echo "::notice title=Speaker numbers, seats and presets F4/F5/F14 (measured)::${NUMS:-not run}"
+          case "$NUMS" in *"0 failed"*) :;; *) echo "::error title=SceneNumbersTest FAILED::$NUMS";; esac
           echo "::notice title=Memory growth (no leaks in the parts that can run headless)::${MEMGROWTH_TAIL:-not run}"
           echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"

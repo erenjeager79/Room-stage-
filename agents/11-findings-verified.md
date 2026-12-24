@@ -353,6 +353,54 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**BUILD 2 — COMPLETE. All twelve items in ONE build, as the owner instructed ("I want all of the build 2 …
+everything in one build … you must work in continuous … without me saying go").**
+
+Items 2.1 to 2.7 are documented above. Items 2.8 to 2.12 were built in the same build:
+
+*2.8 — F4, distance and angle of the selected speaker as numbers.* New file `SceneNumbers.java`. It uses the
+renderer's own three quantities from `addDirection`, including `Scene.facing`, because an angle shown
+without the listener's facing would disagree with what is heard. **A real error was caught by the test, not
+by reading:** the first version said positive azimuth meant "right". Measured on the app's own renderer —
+Front Left is az **+30.0** and renders louder in the **LEFT** ear (0.09990 vs 0.02651); Front Right is az
+**−30.0** and louder in the **RIGHT** ear (0.02333 vs 0.09278); Surround Left +110.0/left, Surround Right
+−110.0/right. **In this app positive azimuth is the LEFT.** The display was corrected to the measurement,
+and the test now asserts the measured convention. Worst disagreement with an independent recomputation
+over 540 cases: distance 0.0, azimuth 2.8e-14, elevation 0.0.
+
+*2.9 — F5, named seats for "You".* Three seats; the centre seat is exactly a fresh `Scene()`'s own listener
+position (0, 1.3, 0), so choosing it restores the app default instead of inventing one. Each seat
+round-trips through `Scene.encode()/decode()`; returning to the centre seat restores the scene byte-exactly.
+
+*2.10 — F13, honest labels and real ranges.* **Finding that corrects the master list: the labels "Surround
+difference level" and "Back share of surround budget" do not exist anywhere in `source/`.** The claims
+about them came from the other agent's screenshot. What does exist, and what was actually misleading:
+"Direct stereo rear share" (no range, no meaning stated) and "Width" — **one word for two different jobs**,
+because the renderer uses `width` as a level scale in the cinema layouts but as a spread **in degrees**
+(`width*60`) elsewhere. Renamed per layout to "Surround and side level (0-100)" / "Ambience spread
+(0-60°)", and the rear control is now "Rear share of the front/rear split (0-50)" with both ends
+explained. **Words only: `write()` is byte-identical, so no stored value and no sound changed.** Also
+checked rather than assumed: the rear slider's 0–50 maps onto `rear` 0–0.5, which is exactly the range the
+renderer clamps to — so there was no dead zone there, contrary to what a reading might suggest.
+
+*2.11 — F14, layout presets.* Five presets, each a plain `Scene` the app could already be put into by
+hand — no new DSP, no new mode. It asks first, because it replaces the saved room, and it keeps the
+owner's own seat. The virtual-top preset's own label says it is "NOT Atmos and not a decoded height
+channel". Executed: each preset round-trips through the codec, and the default room is untouched
+(Front Left still exactly −1.2 m).
+
+*2.12 — F9, status panel.* Capture state and source app, layout, muted/solo counts, protection/leveler,
+dialogue clarity (including "on, but no effect in this layout" where measured true), ambience, head
+tracking with live yaw, and whether the effect is acting on system media. Every field is read from state
+that already exists — no new flag, no new polling loop, one TextView, and the text is only rewritten when
+it actually changes.
+
+**Verification for the whole build: `RUNNER EXIT=0`; `SpeakerToneTest 106/106`; `SceneNumbersTest 51/51`;
+`HeadTrackingTest 42/42`; `AmbienceSteeringTest 317/317`; `AmbienceCompare 13/13`; 120/120 regression
+guards (19 new); memory-growth probe OK; and BOTH FINGERPRINTS STILL EXACTLY `0209a877…` and
+`4dc08567…` — Build 2 did not change the sound, as promised.**
+
+
 **BUILD 2, item 2.7 — F1, the per-speaker test tone (2026-12-24). First item of the ONE build the owner
 asked for (2.7 → 2.12 together).**
 
