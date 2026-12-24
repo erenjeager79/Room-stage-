@@ -1,0 +1,53 @@
+PASS  UserControls.neutral() reports itself neutral
+PASS  3.2 S1 click-free ramp defaults to 0 ms (off), so it cannot alter a moving control in the shipped sound
+PASS  3.3 S3 balance defaults to exactly 0 dB
+PASS  3.3 S3 centre voice level defaults to exactly 0 dB
+PASS  3.4 S4 dialogue clarity outside the cinema layouts defaults to OFF
+PASS  3.5 S5 bass bus defaults to 0 dB and the current 80 Hz split
+PASS  3.6 S6 room size defaults to exactly 1.0, the present geometry
+PASS  3.7 S10 night setting off and the loudness target at the current -18 dBFS
+PASS  3.8 S11 fade on stop defaults to 0 ms (the current hard cut)
+PASS  3.9 F8 safe start and the volume cap are both off by default
+PASS  neutral balance gives gains of exactly 1.0 and 1.0, not 0.9999999
+PASS  neutral centre voice level gives exactly 1.0
+PASS  neutral bass level gives exactly 1.0
+PASS  neutral loudness target is exactly -18 dBFS, the current reference
+PASS  neutral room size gives a distance scale of exactly 1.0
+PASS  no volume cap means a limit of exactly 1.0, i.e. no limit at all
+PASS  balance +6 dB makes the left louder than the right (left 1.0, right 0.25118864)
+PASS  and it ATTENUATES the other side rather than boosting, so balance can never push the output into the limiter
+PASS  centre voice -6 dB gives a real gain below 1 (0.5011872)
+PASS  bass -6 dB gives a real gain below 1 (0.5011872)
+PASS  and the 120 Hz split is accepted as the other choice
+PASS  but an unknown split falls back to the current 80 Hz rather than being trusted
+PASS  room size 2.0 gives a distance scale of exactly 2.0
+PASS  3.7 night mode pulls the target down to -24 dBFS (got -24.0)
+PASS  and night mode NEVER raises the target, even if a louder one was asked for
+PASS  3.9 a -6 dBFS cap gives a real linear peak limit below 1 (0.5011872)
+PASS  and the safe-start rise is stored as 800 ms
+PASS  balance is clamped to +/-12.0 dB (asked 999)
+PASS  and the same clamp holds at the other end
+PASS  centre voice level is clamped too
+PASS  bass level is clamped too
+PASS  room size is clamped to 2.0
+PASS  and to 0.5 at the other end
+PASS  the loudness target can never be pushed above -6.0 dBFS
+PASS  nor below -30.0 dBFS
+PASS  a fade longer than 2000 ms is clamped, so a stop can never appear to hang
+PASS  a negative fade is clamped to 0
+PASS  a volume cap above 0 dBFS is clamped to 0, meaning no cap - it can never be used to boost
+PASS  NaN balance becomes neutral, not NaN in the audio path
+PASS  infinite room size becomes neutral, not infinity in the audio path
+PASS  negative infinite bass becomes neutral
+PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0)
+PASS  and the individual fields really came back
+PASS  a missing setting decodes to neutral, not to a guess
+PASS  an empty setting decodes to neutral
+PASS  a damaged setting decodes to neutral rather than throwing
+PASS  a truncated setting decodes to neutral rather than half-believing it
+PASS  a setting from an unknown version decodes to neutral
+PASS  setting balance leaves every other control untouched
+PASS  and the original object is unchanged - these are immutable, so nothing can drift by accident
+
+ALL PASS
+SUMMARY UserControlsTest: 50/50 passed, 0 failed

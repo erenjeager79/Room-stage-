@@ -1,0 +1,32 @@
+PASS  with every control neutral the block is BIT-IDENTICAL, including -0.0 and Float.MIN_VALUE
+PASS  and nothing is reported as settling
+PASS  after 50 more passes it is still bit-identical
+PASS  balance +6 dB makes the left channel louder than the right (0.11915971 vs 0.030556377)
+PASS  and the left was NOT boosted above its input - balance attenuates the other side only
+PASS  the right really was attenuated (0.121647134 -> 0.030556377)
+PASS  balance at exactly 0 dB is bit-identical, not merely close
+PASS  with a 50 ms ramp the stage reports itself as settling
+PASS  the first blocks are mid-ramp, so they differ from the input
+PASS  the ramp finishes and the stage settles
+PASS  once settled the output is perfectly repeatable, block after block
+PASS  a -6 dBFS cap holds the peak at or below 0.5011872 (measured 0.5011872)
+PASS  and it really did reduce it (1.2 -> 0.5011872)
+PASS  with no cap the block is untouched and nothing is ever louder than it came in
+PASS  safe start begins a rise
+PASS  the first block is quieter than full level (0.026666645 < 0.5), so the start is genuinely quiet
+PASS  and after the rise it reaches exactly full level, not more (0.5)
+PASS  with a stop fade configured, beginStopFade() reports that a fade is running
+PASS  and it is not finished immediately - that is the point
+PASS  partway through the fade the level is between full and silent (0.49989584)
+PASS  the fade reports itself done, so the caller can stop the stream instead of cutting it
+PASS  and the output has reached exact silence (0.0)
+PASS  with the fade OFF, beginStopFade() returns false so the caller cuts exactly as it does today
+PASS  and it is instantly done
+PASS  no combination of these controls ever makes the output louder than its input (worst excess 0.0) - peak protection and the clamp are untouched
+PASS  after reset() the stage is bit-exact neutral again
+PASS  a null block is ignored rather than crashing the audio thread
+PASS  a zero-length block is ignored too
+PASS  setting null controls falls back to neutral rather than crashing
+
+ALL PASS
+SUMMARY ControlStageTest: 29/29 passed, 0 failed

@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: a573a0739d8d791d2eb176912d0aa571a7920e78
-run id: 51676684608   attempt: 1
-UTC: Thu Dec 24 22:17:05 UTC 2026
+commit under test: 448718151972ca5295cac44fbb4bb989a4f72bc5
+run id: 51679224118   attempt: 1
+UTC: Thu Dec 24 22:36:09 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 22:15:54 UTC 2026
+Thu Dec 24 22:34:35 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD a573a0739d8d791d2eb176912d0aa571a7920e78
-app source files: 25
-host test programs: 26
+git HEAD 448718151972ca5295cac44fbb4bb989a4f72bc5
+app source files: 27
+host test programs: 29
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 92
--rw------- 1 runner runner 16062186 Dec 24 22:16 source/build/RoomStage-Cinema-0.5.4.apk
-488b8b446e4e765183c4ffba2f2c69e20ef1926b2478f29a8bfc5b5b4e70d3be  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 94
+-rw------- 1 runner runner 16062186 Dec 24 22:34 source/build/RoomStage-Cinema-0.5.4.apk
+e494f069e5f0cef474b1c4b8e9bec1c548e25ad1e07ddffc7c0b3d951f2896f8  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-..+..............+.+.....+....+..+++++++++++++++++++++++++++++++++++++++*..+....+.....+++++++++++++++++++++++++++++++++++++++*..............+.............+.....+.........+....+...........+....+..+...+.......+..+...+..........+....................+....+...+...+............+...+........+......+...+.......+...+.....+......+.......+.....+....+...+..+.+.........+.....+....+.....+.+......+..+...+...+....+..+...................+...............+......+..............+......+.........+......+...............+.........+.++++++
-.....+...+......+..+............+++++++++++++++++++++++++++++++++++++++*.....+.....+...+.......+...+......+..+++++++++++++++++++++++++++++++++++++++*.......+.....+.......+.....+.............+.........+..............+......+....+..+....+...+..+...+...+.......+...+........+......+...............+....+..+....+...+...+...+.....+.+........+...............+...+....+.....+.............+...+.....+.......+........+.......+........+...+.........+..........+..+...+.+...........+...+.+......+......+............+..+....+.....+.....................+...+.+.........+...+.....+...+.......+..............+....+......+...+........+.......++++++
+.....+......+...+....+..+++++++++++++++++++++++++++++++++++++++*...+...+..............+.+............+...+......+.....+...+............+...+...+...+.+...+...+..+............+......+...+.......+..+...+....+.........+..+..........+...+......+...+...+...+.....+................+...+.....+......+......+++++++++++++++++++++++++++++++++++++++*..+.......+...+..+.+...........+...............+.+...+......+.....+...+.......+...+..+......+...+.........+...+....+........+.+..............+...+............+...............+.+......+...+..+.........+....+..+.+........+.....................+...+.+...............+..+.......+...+...+.....+.+.....+....+.....+.+.....++++++
+..+++++++++++++++++++++++++++++++++++++++*...+......+.....+......+.............+..+.........+.+......+++++++++++++++++++++++++++++++++++++++*..+..+....+........+..........+...+..+.............+.....+.........+.+........+....+..+.............+...+..............+...+..........+........+....+.........+............+.....+............++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 73.099988 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 168.861956 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 341.91 ms, Ship1 406.09 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 471.59 ms, Ship1 565.08 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 384.65ms; ON 433.02ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 539.34ms; ON 598.31ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 385.00ms; ON 432.04ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 547.03ms; ON 614.34ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0573 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0560 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0562 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -2.30% ; enhanced-ON vs baseline: -1.82% (host)
+PERF baseline       0.0774 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0868 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0695 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +12.17% ; enhanced-ON vs baseline: -10.17% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1590,6 +1590,92 @@ PASS  verdicts have names for logs
 
 ALL PASS
 SUMMARY SilenceVerdictTest: 29/29 passed, 0 failed
+1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663  shipped BinauralEnhanced output: 11 layouts x 4 trials x 24 blocks, scene changed mid-stream
+PASS  UserControls.neutral() reports itself neutral
+PASS  3.2 S1 click-free ramp defaults to 0 ms (off), so it cannot alter a moving control in the shipped sound
+PASS  3.3 S3 balance defaults to exactly 0 dB
+PASS  3.3 S3 centre voice level defaults to exactly 0 dB
+PASS  3.4 S4 dialogue clarity outside the cinema layouts defaults to OFF
+PASS  3.5 S5 bass bus defaults to 0 dB and the current 80 Hz split
+PASS  3.6 S6 room size defaults to exactly 1.0, the present geometry
+PASS  3.7 S10 night setting off and the loudness target at the current -18 dBFS
+PASS  3.8 S11 fade on stop defaults to 0 ms (the current hard cut)
+PASS  3.9 F8 safe start and the volume cap are both off by default
+PASS  neutral balance gives gains of exactly 1.0 and 1.0, not 0.9999999
+PASS  neutral centre voice level gives exactly 1.0
+PASS  neutral bass level gives exactly 1.0
+PASS  neutral loudness target is exactly -18 dBFS, the current reference
+PASS  neutral room size gives a distance scale of exactly 1.0
+PASS  no volume cap means a limit of exactly 1.0, i.e. no limit at all
+PASS  balance +6 dB makes the left louder than the right (left 1.0, right 0.25118864)
+PASS  and it ATTENUATES the other side rather than boosting, so balance can never push the output into the limiter
+PASS  centre voice -6 dB gives a real gain below 1 (0.5011872)
+PASS  bass -6 dB gives a real gain below 1 (0.5011872)
+PASS  and the 120 Hz split is accepted as the other choice
+PASS  but an unknown split falls back to the current 80 Hz rather than being trusted
+PASS  room size 2.0 gives a distance scale of exactly 2.0
+PASS  3.7 night mode pulls the target down to -24 dBFS (got -24.0)
+PASS  and night mode NEVER raises the target, even if a louder one was asked for
+PASS  3.9 a -6 dBFS cap gives a real linear peak limit below 1 (0.5011872)
+PASS  and the safe-start rise is stored as 800 ms
+PASS  balance is clamped to +/-12.0 dB (asked 999)
+PASS  and the same clamp holds at the other end
+PASS  centre voice level is clamped too
+PASS  bass level is clamped too
+PASS  room size is clamped to 2.0
+PASS  and to 0.5 at the other end
+PASS  the loudness target can never be pushed above -6.0 dBFS
+PASS  nor below -30.0 dBFS
+PASS  a fade longer than 2000 ms is clamped, so a stop can never appear to hang
+PASS  a negative fade is clamped to 0
+PASS  a volume cap above 0 dBFS is clamped to 0, meaning no cap - it can never be used to boost
+PASS  NaN balance becomes neutral, not NaN in the audio path
+PASS  infinite room size becomes neutral, not infinity in the audio path
+PASS  negative infinite bass becomes neutral
+PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0)
+PASS  and the individual fields really came back
+PASS  a missing setting decodes to neutral, not to a guess
+PASS  an empty setting decodes to neutral
+PASS  a damaged setting decodes to neutral rather than throwing
+PASS  a truncated setting decodes to neutral rather than half-believing it
+PASS  a setting from an unknown version decodes to neutral
+PASS  setting balance leaves every other control untouched
+PASS  and the original object is unchanged - these are immutable, so nothing can drift by accident
+
+ALL PASS
+SUMMARY UserControlsTest: 50/50 passed, 0 failed
+PASS  with every control neutral the block is BIT-IDENTICAL, including -0.0 and Float.MIN_VALUE
+PASS  and nothing is reported as settling
+PASS  after 50 more passes it is still bit-identical
+PASS  balance +6 dB makes the left channel louder than the right (0.11915971 vs 0.030556377)
+PASS  and the left was NOT boosted above its input - balance attenuates the other side only
+PASS  the right really was attenuated (0.121647134 -> 0.030556377)
+PASS  balance at exactly 0 dB is bit-identical, not merely close
+PASS  with a 50 ms ramp the stage reports itself as settling
+PASS  the first blocks are mid-ramp, so they differ from the input
+PASS  the ramp finishes and the stage settles
+PASS  once settled the output is perfectly repeatable, block after block
+PASS  a -6 dBFS cap holds the peak at or below 0.5011872 (measured 0.5011872)
+PASS  and it really did reduce it (1.2 -> 0.5011872)
+PASS  with no cap the block is untouched and nothing is ever louder than it came in
+PASS  safe start begins a rise
+PASS  the first block is quieter than full level (0.026666645 < 0.5), so the start is genuinely quiet
+PASS  and after the rise it reaches exactly full level, not more (0.5)
+PASS  with a stop fade configured, beginStopFade() reports that a fade is running
+PASS  and it is not finished immediately - that is the point
+PASS  partway through the fade the level is between full and silent (0.49989584)
+PASS  the fade reports itself done, so the caller can stop the stream instead of cutting it
+PASS  and the output has reached exact silence (0.0)
+PASS  with the fade OFF, beginStopFade() returns false so the caller cuts exactly as it does today
+PASS  and it is instantly done
+PASS  no combination of these controls ever makes the output louder than its input (worst excess 0.0) - peak protection and the clamp are untouched
+PASS  after reset() the stage is bit-exact neutral again
+PASS  a null block is ignored rather than crashing the audio thread
+PASS  a zero-length block is ignored too
+PASS  setting null controls falls back to neutral rather than crashing
+
+ALL PASS
+SUMMARY ControlStageTest: 29/29 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
@@ -1772,8 +1858,18 @@ PASS  D5b and it is reached by reflection, so it compiles on the local stub jar 
 PASS  D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture  --  a second consent makes Android stop the previous projection; the old callback then tore down the NEW session, which is exactly the "Android ended the capture session" the owner saw. An independent app hit the identical bug: github.com/tessie1993/geode-app pull 1385
 PASS  D4b a second consent releases the old capture cleanly instead of fighting it  --  otherwise two captures compete for the same device
 PASS  D6 the route the owner is actually testing has its own diagnostics  --  the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing
+PASS  B3 the shipped sound now has a fingerprint that actually covers the renderer the owner hears  --  until now BOTH fingerprints ran the ARCHIVED Binaural renderer, so neither would have noticed a change to BinauralEnhanced - proven: a 0.0009 dB change to the shipped renderer moved this new hash and left both old hashes untouched
+PASS  B3 GUARD the shipped-sound hash is frozen at the value measured before Build 3 touched anything  --  CI now goes red if the owner's actual sound moves - this is the promise Build 3 is judged by
+PASS  B3 every new control is neutral by default, asserted field by field  --  the plan allows a Build 3 item only if the shipped sound is unchanged at defaults, so every default is pinned
+PASS  B3 a neutral control produces the EXACT neutral number, not something that rounds to it  --  asserted as raw bit patterns, because "equal within rounding" is not what was promised
+PASS  B3 the output stage returns WITHOUT touching a sample when the controls are neutral  --  multiplying by 1.0 would be equal but not bit-identical for negative zero; the rule is bit-identical
+PASS  B3 and that bit-exactness is tested on the awkward values, not on easy ones  --  including negative zero and the smallest subnormals, which is where a naive implementation fails
+PASS  B3 balance attenuates rather than boosts, so it can never push the output into the limiter  --  peak protection and the numeric clamp must never be weakened by a new control
+PASS  B3 no combination of the new controls can make the output louder than its input  --  measured across five combinations, worst excess 0.0
+PASS  B3 the output stage allocates nothing per block (owner rule: no memory leaks)  --  it runs on the audio thread; a per-block allocation is how the no-leak rule gets broken
+PASS  B3 every control is clamped and nonsense input becomes neutral  --  NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary
 
-check_fixes.py: 174/174 guards hold
+check_fixes.py: 184/184 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes

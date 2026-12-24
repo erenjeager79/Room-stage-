@@ -172,5 +172,15 @@ PASS  D5b and it is reached by reflection, so it compiles on the local stub jar 
 PASS  D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture  --  a second consent makes Android stop the previous projection; the old callback then tore down the NEW session, which is exactly the "Android ended the capture session" the owner saw. An independent app hit the identical bug: github.com/tessie1993/geode-app pull 1385
 PASS  D4b a second consent releases the old capture cleanly instead of fighting it  --  otherwise two captures compete for the same device
 PASS  D6 the route the owner is actually testing has its own diagnostics  --  the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing
+PASS  B3 the shipped sound now has a fingerprint that actually covers the renderer the owner hears  --  until now BOTH fingerprints ran the ARCHIVED Binaural renderer, so neither would have noticed a change to BinauralEnhanced - proven: a 0.0009 dB change to the shipped renderer moved this new hash and left both old hashes untouched
+PASS  B3 GUARD the shipped-sound hash is frozen at the value measured before Build 3 touched anything  --  CI now goes red if the owner's actual sound moves - this is the promise Build 3 is judged by
+PASS  B3 every new control is neutral by default, asserted field by field  --  the plan allows a Build 3 item only if the shipped sound is unchanged at defaults, so every default is pinned
+PASS  B3 a neutral control produces the EXACT neutral number, not something that rounds to it  --  asserted as raw bit patterns, because "equal within rounding" is not what was promised
+PASS  B3 the output stage returns WITHOUT touching a sample when the controls are neutral  --  multiplying by 1.0 would be equal but not bit-identical for negative zero; the rule is bit-identical
+PASS  B3 and that bit-exactness is tested on the awkward values, not on easy ones  --  including negative zero and the smallest subnormals, which is where a naive implementation fails
+PASS  B3 balance attenuates rather than boosts, so it can never push the output into the limiter  --  peak protection and the numeric clamp must never be weakened by a new control
+PASS  B3 no combination of the new controls can make the output louder than its input  --  measured across five combinations, worst excess 0.0
+PASS  B3 the output stage allocates nothing per block (owner rule: no memory leaks)  --  it runs on the audio thread; a per-block allocation is how the no-leak rule gets broken
+PASS  B3 every control is clamped and nonsense input becomes neutral  --  NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary
 
-check_fixes.py: 174/174 guards hold
+check_fixes.py: 184/184 guards hold
