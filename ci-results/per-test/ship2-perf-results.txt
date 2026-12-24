@@ -1,4 +1,4 @@
-HOST 10000 blocks / 53.33s audio: clarity OFF 539.11ms; ON 606.53ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 701.50ms; ON 781.41ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
