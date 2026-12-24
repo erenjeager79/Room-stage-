@@ -353,6 +353,28 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**BUILD 2 (2026-12-24) — items 2.1 and 2.2 of `agents/PLAN-BUILDS.md`.**
+
+*2.1 Selecting "You" drew the 3D selection ring under Front Left.* EXACT SOURCE, `RoomView.java:641`:
+`int sel=selected<8?selected:2;` — so `selected==Scene.LISTENER (8)` and `selected==Scene.TOP (9)` both
+forced `sel=2`, which is Front Left. The line below even scaled the ring `1.6f` when the listener was
+selected, i.e. it was drawn at the right SIZE for the listener at the wrong SPEAKER. Now each case takes
+its own position: the listener uses its own `lx/lz`, Top Center keeps its own branch, everything else is
+unchanged. Presentation only.
+
+*2.2 Every 3D speaker box was hard-coded to y=0.23.* EXACT SOURCE, `RoomView.java:639`:
+`setTransform(ents[i],-sc.x[i],.23f,sc.z[i],...)` — while the beams on line 649 DID use `sc.y[i]`, so the
+box and its own beam disagreed, and the 2D canvas view (which draws each marker at its real height with a
+stem to the floor) disagreed with the 3D view. Settled which convention is right by two facts already in
+the code: the Top Center orb at line 638 already used its real scene height `sc.y[Scene.TOP]`, and in the
+cinema layouts every speaker and the listener are all at y=1.30 — so a cabinet at its real height sits
+level with the listener's own head, which is exactly what "ear height" means (and what
+`MovieTest.java:42` pins). Now `sc.y[i]`. Presentation only; the renderer was not touched.
+
+Verified for both: local suite green, **RendererFingerprint still `0209a877…` and Ship1OutputFingerprint
+still `4dc08567…`**, 81/81 regression guards (5 new ones for 2.1 and 2.2), memory-growth probe OK.
+
+
 **2026-12-24, owner's own report from two screenshots: "the animation is gone completely".**
 Measured first, in `agents/baseline/local-run/` terms: the two screenshots are 1080x2400, taken 2 s apart.
 **2,589,287 of 2,592,000 pixels are identical.** The 3D holographic view (y 200-1450) has **ZERO changed

@@ -636,10 +636,23 @@ public final class RoomView extends FrameLayout {
     double facing=Math.toRadians(sc.facing);
     setTransform(noseEnt,lx-(float)Math.sin(facing)*.5f,ly,lz+(float)Math.cos(facing)*.5f,1,1,1,0,0,0); // mirrored facing offset
     setTransform(orbEnt,-sc.x[Scene.TOP],sc.y[Scene.TOP],sc.z[Scene.TOP],1,1,1,0,0,0);
-    for(int i=0;i<8;i++)if(ents[i]>=0)setTransform(ents[i],-sc.x[i],.23f,sc.z[i],1,1,1,0,0,0);
+    // v0.5.5 build 2, item 2.2: every cabinet used to be placed at a hard-coded y=0.23, so lifting a
+    // speaker with two fingers raised it in the 2D canvas view but NOT in the 3D view - the two views
+    // disagreed, and neither agreed with the audio. The Top Center orb on the line above already used its
+    // real scene height, and the 2D view already draws each marker at its real height with a stem to the
+    // floor, so the real height is the established convention. Ear-height speakers now appear level with
+    // the listener's own head, which is what "ear height" means. Visual only.
+    for(int i=0;i<8;i++)if(ents[i]>=0)setTransform(ents[i],-sc.x[i],sc.y[i],sc.z[i],1,1,1,0,0,0);
     // selection ring under the selected item (speaker, listener or Top Center)
+    // v0.5.5 build 2, item 2.1: this used to be `int sel=selected<8?selected:2;`, so selecting "You"
+    // (Scene.LISTENER = 8) or Top Center (9) forced sel = 2 and the ring was drawn under FRONT LEFT -
+    // the ring was even scaled 1.6x for the listener while standing at the wrong speaker. Now each case
+    // uses its own position. Visual only.
     int sel=selected<8?selected:2;
-    float sx0=-(selected==Scene.TOP?sc.x[Scene.TOP]:sc.x[sel]),sz0=selected==Scene.TOP?sc.z[Scene.TOP]:sc.z[sel];
+    float sx0,sz0;
+    if(selected==Scene.LISTENER){sx0=lx;sz0=lz;}                    // the listener's own position (already in 3D space)
+    else if(selected==Scene.TOP){sx0=-sc.x[Scene.TOP];sz0=sc.z[Scene.TOP];}
+    else{sx0=-sc.x[sel];sz0=sc.z[sel];}
     float ringScale=selected==Scene.LISTENER?1.6f:1f;
     setTransform(selRing,sx0,0.012f,sz0,ringScale,1,ringScale,0,0,0);
     // beams: from speaker pos toward listener, full length; visibility from real gain

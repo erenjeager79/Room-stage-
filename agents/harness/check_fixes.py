@@ -102,6 +102,25 @@ for pin in ['AudioManager.ACTION_AUDIO_BECOMING_NOISY', 'engine.play(false)', 'f
 for absent in ['FLAG_KEEP_SCREEN_ON', 'getRequestPermission']:
     check('repo audit requires ABSENT: ' + absent, absent not in ui, 'verify-package.py asserts it is not in MainActivity')
 
+# ---- build 2, item 2.1: the selection ring is under "You" when "You" is selected --------------------
+check('2.1 the listener selection ring uses the listener position',
+      'if(selected==Scene.LISTENER){sx0=lx;sz0=lz;}' in rv,
+      'selecting "You" no longer draws the ring under Front Left (sel=selected<8?selected:2 was the bug)')
+check('2.1 the old forced sel=2 position line is gone',
+      'float sx0=-(selected==Scene.TOP?sc.x[Scene.TOP]:sc.x[sel])' not in rv,
+      'the line that sent the ring to Front Left for the listener must not come back')
+check('2.1 Top Center still has its own branch',
+      'else if(selected==Scene.TOP){sx0=-sc.x[Scene.TOP];sz0=sc.z[Scene.TOP];}' in rv,
+      'Top Center keeps its own position, which was already correct')
+
+# ---- build 2, item 2.2: the 3D cabinets use the real speaker height ------------------------------
+check('2.2 3D cabinets use the scene height, not a hard-coded 0.23',
+      'setTransform(ents[i],-sc.x[i],sc.y[i],sc.z[i],1,1,1,0,0,0);' in rv and ',-sc.x[i],.23f,' not in rv,
+      'the 2D view, the 3D view and the audio now read the same Scene.y[]')
+check('2.2 this changed no audio',
+      'sc.y[i]' not in open(os.path.join(SRC, 'BinauralEnhanced.java'), encoding='utf-8').read().split('addDirection')[0],
+      'the renderer was not touched; both fingerprints must still be at their pinned values')
+
 # ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------
 # These do not claim the app is leak-free. They pin every teardown that exists today, so that removing
 # one by accident turns this red on the next run of either route. The executed measurement of actual
