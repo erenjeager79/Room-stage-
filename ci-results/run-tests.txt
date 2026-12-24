@@ -44,7 +44,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 201.278085 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 132.158883 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -567,14 +567,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 578.88 ms, Ship1 661.37 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 573.93 ms, Ship1 736.82 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 668.47ms; ON 744.24ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 767.84ms; ON 854.52ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -781,7 +781,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 670.12ms; ON 764.68ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 735.85ms; ON 814.27ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1163,10 +1163,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0892 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0878 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0939 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -1.58% ; enhanced-ON vs baseline: +5.27% (host)
+PERF baseline       0.1006 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.1087 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.1038 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +8.04% ; enhanced-ON vs baseline: +3.19% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
