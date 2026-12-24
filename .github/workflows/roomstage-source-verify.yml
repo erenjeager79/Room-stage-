@@ -136,38 +136,51 @@ jobs:
           } 2>&1 | tee ci-results/extra-runs.txt
 
       - name: "4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run"
-        id: crosscheck
+        if: always()
         run: |
-          set -uo pipefail
+          set +e
+          set +u
           AJ="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/platforms/android-35/android.jar"
-          mkdir -p /tmp/probe
+          mkdir -p ci-results /tmp/probe
+          echo "=== which android.jar: $AJ"
           javac -encoding UTF-8 -nowarn -cp "source/build/classes:$AJ" -d /tmp/probe \
             agents/harness/RoomStageProbe.java > ci-results/probe-compile.txt 2>&1
-          echo "probe compile exit=$?" >> ci-results/probe-compile.txt
+          echo "probe compile exit=$?" | tee -a ci-results/probe-compile.txt
+          cat ci-results/probe-compile.txt
           java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/probe:$AJ" in.roomstage.cinema.RoomStageProbe \
             source/app/src/main/assets/sadie-d1-grid.bin > ci-results/RoomStageProbe-jdk17.txt 2>&1
-          echo "probe run exit=$?" >> ci-results/probe-compile.txt
-          if [ -f agents/baseline/local-run/RoomStageProbe-source.txt ]; then
-            # line 1 names the grid path, which differs by machine; compare from line 3 on
-            tail -n +3 agents/baseline/local-run/RoomStageProbe-source.txt > /tmp/a.txt
-            tail -n +3 ci-results/RoomStageProbe-jdk17.txt > /tmp/b.txt
-            if diff -q /tmp/a.txt /tmp/b.txt >/dev/null; then
-              echo "PROBE_IDENTICAL=yes" | tee ci-results/crosscheck.txt
-              echo "The javac-8 local route and the javac-17 runner produce IDENTICAL probe output." >> ci-results/crosscheck.txt
+          echo "probe run exit=$?" | tee -a ci-results/probe-compile.txt
+          {
+            if [ -f agents/baseline/local-run/RoomStageProbe-source.txt ]; then
+              # the first lines name the grid path, which differs by machine: compare from line 3 on
+              tail -n +3 agents/baseline/local-run/RoomStageProbe-source.txt > /tmp/a.txt
+              tail -n +3 ci-results/RoomStageProbe-jdk17.txt > /tmp/b.txt
+              if diff -q /tmp/a.txt /tmp/b.txt >/dev/null 2>&1; then
+                echo "PROBE_IDENTICAL=yes"
+                echo "The javac-8 local route and the javac-17 runner produce IDENTICAL probe output."
+              else
+                echo "PROBE_IDENTICAL=no"
+                echo "--- first 60 differing lines ---"
+                diff /tmp/a.txt /tmp/b.txt 2>&1 | head -60
+              fi
             else
-              echo "PROBE_IDENTICAL=no" | tee ci-results/crosscheck.txt
-              echo "--- first 60 differing lines ---" >> ci-results/crosscheck.txt
-              diff /tmp/a.txt /tmp/b.txt | head -60 >> ci-results/crosscheck.txt
+              echo "PROBE_IDENTICAL=unknown (no local baseline file in the checkout)"
             fi
-          else
-            echo "PROBE_IDENTICAL=unknown (no local baseline file present)" | tee ci-results/crosscheck.txt
-          fi
+          } > ci-results/crosscheck.txt 2>&1
           cat ci-results/crosscheck.txt
-          echo "IDENTICAL=$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          IDENT=$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt | head -1 | cut -d= -f2)
+          echo "IDENTICAL=${IDENT:-none}" >> "$GITHUB_OUTPUT"
+          echo "IDENTICAL=${IDENT:-none}"
+          if [ "${IDENT:-none}" != "yes" ]; then
+            echo "::error title=cross-compiler probe check::IDENTICAL=${IDENT:-none} (see ci-results/crosscheck.txt in the results commit)"
+          fi
+          exit 0
 
       - name: "5 — Headline numbers as annotations (readable through the API without any log download)"
+        if: always()
         run: |
-          set -uo pipefail
+          set +e
+          set +u
           n() { grep -h "$1" $2 2>/dev/null | head -1; }
           echo "::notice title=RoomStage build-with-sdk exit::$(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1)  apk sha256=$(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1)"
           echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
@@ -192,6 +205,7 @@ jobs:
             echo "| AmbienceCompare | $(grep -h 'SUMMARY AmbienceCompare' ci-results/run-tests.txt | head -1) |"
             echo "| HeadTrackingTest | $(grep -h 'SUMMARY HeadTrackingTest' ci-results/run-tests.txt | head -1) |"
           } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
 
       - name: "6 — Write the results back to this branch (readable from the API; no log download needed)"
         run: |
@@ -221,3 +235,4 @@ jobs:
             git push origin HEAD:arena/627b5a4a-room-stage && echo "results pushed to the branch"
           fi
           ls -l ci-results/
+          exit 0
