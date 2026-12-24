@@ -124,8 +124,32 @@ fields). Appending the two missing flags would make every already-saved room fai
 to defaults — silently destroying the user's presets. A correct fix needs a new format with migration.
 Priority: hygiene, not a user-visible defect.
 
-**1.5 FINDING — two different objects are both called "Top Center", and one of them cannot be
-selected at all (EXECUTED + EXACT SOURCE).** In every non-movie layout, `Scene.name(1)` = "Top Center"
+**1.5 REFUTED 2026-12-24 — I claimed two different objects are both named "Top Center" and that one
+of them cannot be selected. Both halves are WRONG. Withdrawn.** I re-read the complete source lines
+instead of a truncated excerpt, and then ran the app's own code over all 11 layouts. Executed result:
+
+| layout | objects drawn on screen | of those, named "Top Center" |
+|---|---|---|
+| 0 front stereo … 8 ALL objects (all nine non-cinema layouts) | 9 | **1** — object 1 |
+| 9 5.1-style | 10 | **1** — object 9 |
+| 10 7.1-style | 10 | **1** — object 9 |
+
+So there is **never more than one "Top Center" on screen**: object 1 carries that name only outside the
+cinema layouts, and object 9 only inside them. And the reason object 9 "cannot be selected" outside the
+cinema layouts is that **it is not drawn and not hit-tested there at all** — `RoomView.java` skips it in
+four separate places (`if(i==Scene.TOP&&!sc.movie())continue;` at lines 97, 247, 318, and the selection
+ring at 244/250), and `Scene.active(9)` is `movie()&&topEnabled`, so it is not a speaker in those layouts.
+**The app is right and my finding was wrong.** There is nothing to select because there is nothing there.
+
+The only true residue, and it is cosmetic: the 3×3 object grid `tabOrder={1,0,4,2,8,3,6,5,7}` contains
+"You" (8) but never "Top Center" (9); in the cinema layouts, where 9 *is* a real speaker, it is reachable
+through its own separate pill instead (`MainActivity.java` line 147). Two different ways to select a
+speaker, both of which work. Not a defect.
+
+*What this cost and what it taught: the claim came from reading `Scene.name(i)` and `tabOrder` as text
+without reading the four `RoomView` lines that hide object 9, and without running it. Fifth claim of mine
+to be withdrawn. The rule already in §9 — re-read the complete lines, and execute before asserting — is
+what caught it.* In every non-movie layout, `Scene.name(1)` = "Top Center"
 at (0, 3.2, 0.4) **and** `Scene.name(9)` = "Top Center" at (0, 3.0, 0.5). Two objects, one name, two
 places. Worse: the nine object buttons on screen are built from `tabOrder={1,0,4,2,8,3,6,5,7}` — object
 **9 is not in that list** — and the separate "Top Center · ON/OFF" button is added **only** when
@@ -322,16 +346,25 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 | | Count |
 |---|---|
-| Findings **confirmed by running the app's own code** | 1.3, 1.5, 1.6 (harmless, downgraded), 2.1, 2.2, 2.4 (open), 3.1, 3.2, 3.3, plus 1.1 and 1.2 as good news |
+| Findings **confirmed by running the app's own code** | 1.3, 1.6 (harmless, downgraded), 2.1, 2.2, 2.4 (open), 3.1, 3.2, 3.3, plus 1.1 and 1.2 as good news |
 | Findings **confirmed by exact source lines** | 1.4 (**now fixed**), 4.3, 4.4, 4.5, 4.6, 1.5 (second half) |
-| My earlier suspicions that were **wrong and are now refuted** | 4.1 position sliders, 4.2 slider numbers during drag, 3.1 ambience default, 5.1 arrow/mirror |
+| My earlier suspicions that were **wrong and are now refuted** | 4.1 position sliders, 4.2 slider numbers during drag, 3.1 ambience default, 5.1 arrow/mirror, **1.5 two objects named "Top Center" / unselectable object 9** (2026-12-24, refuted by executing all 11 layouts) |
 | Still **open** | 2.4 ear asymmetry cause, 5.2 the 3D view, everything that can only be judged by ear |
 
 ## 8a. Fixes made so far
 
+**Executable regression guards: `agents/harness/check_fixes.py`** — 49 checks, run automatically by **both**
+routes (step 7 of the local harness, step "3b" of the GitHub workflow). It re-proves after every further
+edit that (a) each fix is still in place, (b) every string the repository's own `verify-package.py` and
+`verify-balanced.py` pin is still present byte for byte, (c) the two identifiers they require to be
+absent are still absent, and (d) the 15 files I have never touched still have their original SHA-256.
+Any red guard turns the CI run red with an `::error::` annotation.
+
 | # | Finding | Change | Evidence that it is right | Sound changed? |
 |---|---|---|---|---|
 | 1 | 1.4 — wrong marker codes in 5.1-style | 4 lines in `RoomView.shortLabel` | EXACT SOURCE + real `javac` 17 compile on CI + the repository's own `verify-package.py` still passes and pins three neighbouring cases byte for byte | **no** — both fingerprints identical before and after |
+| 2 | 4.5 — leaving a cinema layout destroyed the room without asking | `MainActivity.routing()`: the destructive branch is now behind `confirmLeaveMovie()`, a dialog in the same words and style as "Reset current layout?" | EXACT SOURCE + real `javac` 17 compile on CI + all 20 strings that the repository's own audits pin in `MainActivity.java` still present + 49/49 guards in `agents/harness/check_fixes.py`. **NOT executed on a device: nobody has tapped this dialog.** What is proved is that it compiles, that the destructive line is no longer reachable from the list click, and that "Cancel" has no handler | **no** — both fingerprints identical before and after |
+
 
 ## 9. What must happen before any fix
 

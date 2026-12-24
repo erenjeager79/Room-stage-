@@ -1,0 +1,37 @@
+mode 0 0 front stereo
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left*  3:Front Right*  4:Ambience  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 1 1 whole->Vocal
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal*  1:Top Center  2:Front Left  3:Front Right  4:Ambience  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 2 2 whole->Center
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center*  2:Front Left  3:Front Right  4:Ambience  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 3 3 whole->FrontLeft
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left*  3:Front Right  4:Ambience  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 4 4 whole->FrontRight
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left  3:Front Right*  4:Ambience  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 5 5 whole->Ambience
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left  3:Front Right  4:Ambience*  5:Sub  6:Rear Left  7:Rear Right  8:You  
+mode 6 6 whole->Sub
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left  3:Front Right  4:Ambience  5:Sub*  6:Rear Left  7:Rear Right  8:You  
+mode 7 7 four corners
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal  1:Top Center  2:Front Left*  3:Front Right*  4:Ambience  5:Sub  6:Rear Left*  7:Rear Right*  8:You  
+mode 8 8 ALL objects
+   drawn on screen (TOP skipped when not movie): 9   named 'Top Center': 1
+   0:Vocal*  1:Top Center*  2:Front Left*  3:Front Right*  4:Ambience*  5:Sub*  6:Rear Left*  7:Rear Right*  8:You  
+mode 9 9 5.1-style
+   drawn on screen (TOP skipped when not movie): 10   named 'Top Center': 1
+   0:Center mid*  1:Unused L  2:Front Left*  3:Front Right*  4:Unused R  5:Bass bus*  6:Surround Left*  7:Surround Right*  8:You  9:Top Center*  
+mode 10 10 7.1-style
+   drawn on screen (TOP skipped when not movie): 10   named 'Top Center': 1
+   0:Center mid*  1:Side Left*  2:Front Left*  3:Front Right*  4:Side Right*  5:Bass bus*  6:Back Left*  7:Back Right*  8:You  9:Top Center*  
+
+tabOrder = {1,0,4,2,8,3,6,5,7} contains TOP(9)? false   contains You(8)? true
+so in cinema layouts TOP is reachable only through the separate pill (MainActivity L147);
+outside cinema layouts RoomView never draws it and never hit-tests it.

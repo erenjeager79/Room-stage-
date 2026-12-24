@@ -135,6 +135,20 @@ jobs:
               source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/ship1-fingerprint-jdk17.txt
           } 2>&1 | tee ci-results/extra-runs.txt
 
+      - name: "3b — Regression guards for every fix made in this run"
+        if: always()
+        run: |
+          set +e
+          python3 agents/harness/check_fixes.py > ci-results/check-fixes.txt 2>&1
+          RC=$?
+          cat ci-results/check-fixes.txt
+          echo "check_fixes exit=$RC"
+          echo "FIXGUARDS_TAIL=$(tail -1 ci-results/check-fixes.txt)" >> "$GITHUB_ENV"
+          if [ "$RC" -ne 0 ]; then
+            echo "::error title=A fix regression guard FAILED::$(grep '^FAIL' ci-results/check-fixes.txt | head -3 | tr '\n' ' ')"
+          fi
+          exit 0
+
       - name: "4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run"
         if: always()
         run: |
@@ -199,6 +213,7 @@ jobs:
           n() { grep -h "$1" $2 2>/dev/null | head -1; }
           echo "::notice title=RoomStage build-with-sdk exit::$(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1)  apk sha256=$(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1)"
           echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
+          echo "::notice title=Fix regression guards (every fix of this run still in place)::${FIXGUARDS_TAIL:-not run}"
           echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=cross-compiler probe check::$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt)"
@@ -238,6 +253,7 @@ jobs:
             echo; echo "================ build-with-sdk.sh output"; cat ci-results/build-with-sdk.txt
             echo; echo "================ run-tests.sh output (the repository's own script, unchanged)"; cat ci-results/run-tests.txt
             echo; echo "================ extra programs + fingerprints"; cat ci-results/extra-runs.txt
+            echo; echo "================ fix regression guards"; cat ci-results/check-fixes.txt
             echo; echo "================ cross-compiler probe check"; cat ci-results/crosscheck.txt
             echo; echo "================ RoomStageProbe output from the JDK 17 classes"; cat ci-results/RoomStageProbe-jdk17.txt
           } > ci-results/LATEST.txt

@@ -81,6 +81,17 @@ $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-cl
 "$JAVA" -Dfile.encoding=UTF-8 -cp "$WORK/classes:$WORK/probe-classes" in.roomstage.cinema.RoomStageProbe "$GRID" \
   > "$WORK/results/RoomStageProbe.txt" 2>&1
 summary RoomStageProbe "$(grep -c 'FINDING' "$WORK/results/RoomStageProbe.txt") lines marked FINDING"
+
+# 7. regression guards for every fix made in this run (text/structure checks of source/; they
+#    re-prove that no fix has been silently undone and that every pinned audit string survives)
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$ROOT/agents/harness/check_fixes.py" > "$WORK/results/check-fixes.txt" 2>&1
+  FIXRC=$?
+  summary check_fixes "$(tail -1 "$WORK/results/check-fixes.txt") exit=$FIXRC"
+  if [ $FIXRC -ne 0 ]; then grep '^FAIL' "$WORK/results/check-fixes.txt"; exit 1; fi
+else
+  echo "check_fixes.py SKIPPED (no python3)"
+fi
 echo
 echo "Full outputs: $WORK/results/  (and any files the tests generated are in $WORK, never in the repository)"
 echo "Nothing here was listened to. No device was used. This is a HOST measurement."

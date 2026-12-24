@@ -36,7 +36,7 @@ Updated 2026-12-24, after the app's code was compiled and executed in this works
 
 ## Confirmed so far (evidence class in brackets)
 1. "Center mid" and "Bass bus" are the same point in **both** cinema layouts, both active [EXECUTED].
-2. Two objects are both named "Top Center", and one of them cannot be selected outside the cinema layouts [EXECUTED + EXACT SOURCE].
+2. **REFUTED 2026-12-24 — my claim that two objects are named "Top Center" and that one cannot be selected is WRONG.** Executing all 11 layouts shows never more than one "Top Center" on screen, and object 9 is correctly not drawn and not hit-tested where it is not a speaker. Withdrawn.
 3. The listener's mute/solo flags are never saved or restored [EXECUTED].
 4. "Dialogue clarity" changes nothing outside the 5.1 / 7.1 layouts, although it is offered there [EXECUTED].
 5. In 5.1-style the drawn markers say "SL"/"SR" for the two **unused** objects and "BL"/"BR" for the real surrounds [EXACT SOURCE].
