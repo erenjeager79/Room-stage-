@@ -4,6 +4,8 @@
 this problem... My routine apps are Instagram and its lite , brave,newtube ,stash a music player"*, then
 *"stash FM ,Checked screen recording , I can hear sounds from all . so if its feasible how will you plan"*.
 
+**STATUS: N1-N7 ARE ALL BUILT AND GREEN ON GITHUB (run 51671595858, commit ba4906c). One build, one APK.
+
 **Status of the feasibility question: SETTLED BY DEVICE TEST (EXECUTED BY THE OWNER, reported to me).**
 The owner ran the built-in screen recorder with device audio on their own phone and confirmed **audible sound
 from every one of their apps: Instagram, Instagram Lite, Brave, NewPipe, Stash FM.** That recorder uses the same
@@ -61,7 +63,7 @@ Because it feeds the *same* renderer, the sound must be identical — and that i
 
 ## 2. Work items — small, each measured, each with a test
 
-**N1 — Pure, host-testable core first: `CaptureRoute.java` + `CaptureRouteTest.java`.**
+**N1 — DONE, 56/56. Pure, host-testable core first: `CaptureRoute.java` + `CaptureRouteTest.java`.**
 API gating (`available(api)` true only for API ≥ 29; `minSdk` stays 26); the scope model for the new route
 (user-chosen packages → UIDs, `addMatchingUid`, usage in {MEDIA, GAME, UNKNOWN}); the rule that
 `addMatchingUsage` and `excludeUsage` may never be combined (Android throws `IllegalStateException`); and the
@@ -70,33 +72,33 @@ encoding the Android 14+ ordering **consent first, then start the foreground ser
 with tests proving the illegal orderings are rejected. No Android classes → runs on the host JVM like
 `SceneNumbersTest 51/51`.
 
-**N2 — In-process capture: `PlaybackCaptureStream.java` (NEW FILE).**
+**N2 — DONE. In-process capture: `PlaybackCaptureStream.java` (NEW FILE).**
 48 kHz stereo `AudioRecord` in 512-sample blocks into the same `dsp.process(...)` call, then `AudioTrack`.
 **New file only — `AudioEngine.java` and `ShellStream.java` stay byte-frozen**, so `verify-balanced.py` and the
 `FROZEN` guard both stay satisfied without touching either.
 
-**N3 — Manifest + service wiring.**
+**N3 — DONE. Manifest + service wiring.**
 Add `RECORD_AUDIO`, `FOREGROUND_SERVICE_MEDIA_PROJECTION`, and a service whose
 `foregroundServiceType` includes `mediaProjection`. Prefer a **new** `CaptureService.java` so that
 `StreamService.java` also stays byte-identical. Any edit to an existing shared file is declared in
 `agents/SANCTIONED-CHANGES.md` with a measured before/after and both fingerprints re-measured.
 
-**N4 — Consent flow and UI in `MainActivity`.**
+**N4 — DONE. Consent flow and UI in `MainActivity`.**
 Source chooser: **"Without Shizuku (recommended)"** / **"With Shizuku (only for apps that block capture)"**,
 defaulting to the first on API ≥ 29. A per-app picker listing installed apps, which is how Instagram, Instagram
 Lite, Brave and NewPipe get selected at all. Honest costs shown in the UI, not buried: consent each start,
 persistent notification, stops on screen lock.
 
-**N5 — Honest failure handling.**
+**N5 — DONE. Honest failure handling.**
 API 26–28 → the no-Shizuku route is unavailable and says so plainly, Shizuku route remains. Source app opted out
 or DRM → detected silence is reported as **"this app blocks capture; nothing RoomStage can do — use the Shizuku
 route for this one"** rather than pretending to work.
 
-**N6 — Silence detector (host-testable).**
+**N6 — DONE, 29/29. Silence detector (host-testable).**
 Measure RMS of the captured input; sustained digital silence while the source app is playing → raise the
 "blocks capture" verdict with a number behind it. Tested on the host with synthetic silence and synthetic signal.
 
-**N7 — Proof.**
+**N7 — DONE, 166 guards. Proof.**
 New tests in `source/tests/`, **added to `run-local-suite.sh`'s brace list and run loop** (known trap: a new
 app source file is otherwise never compiled). New guard in `check_fixes.py` per item. Both fingerprints must stay
 `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7` and
@@ -117,8 +119,10 @@ signing-certificate warning repeated.
   the latency of the app whose audio is being captured", which is about the *source* app, not our added path.
   To be measured and reported, not claimed.
 - **Voice calls cannot be captured** — their audio usage is not MEDIA/GAME/UNKNOWN.
-- **Not yet known:** the owner's exact Android version and phone brand; the foreground-service and consent
-  wording varies by OEM. Requested, not blocking.
+- **Owner's devices (supplied 2026-12-24): iQOO Z9 (Android 16), Xiaomi Pad 6 (Android 14), iQOO Neo 10R (Android 15).**
+  All three are far above API 29, so this route is available on every device they own. vivo/iQOO and Xiaomi are
+  both aggressive background managers: if the capture stops when the screen goes off, allow RoomStage background
+  activity and set its battery use to unrestricted. That is an OEM setting, not a RoomStage fault.
 
 ## 4. Scope change, recorded at the owner's explicit direction
 
