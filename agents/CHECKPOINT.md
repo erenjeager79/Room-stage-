@@ -90,15 +90,31 @@ is **3.2 → 3.11, one build, one APK.**
   `toggle()`, so the tile and the in-app switch cannot disagree. **`EffectToggleTest 17/17`**, including
   **4000 concurrent taps from 8 threads** landing back where they started.
 
-**NOT DONE — do not claim these:**
-- **3.4** dialogue clarity in all layouts + per voice object
-- **3.5** bass bus level + 80/120 Hz split
-- **3.6** room size / speaker distance
-- **3.7** night setting + loudness target choice
-- **3.11** choice of any media app (experimental, OEM-dependent, off by default, clearly labelled)
-- the actual `TileService` wiring + its manifest entry for 3.10 — cannot be verified on a host JVM
-- wiring `ControlStage` into `AudioEngine` / `ShellStream` (needs `verify-balanced.py` approved deltas)
-- persisting `UserControls` in `MainActivity` UI
+**DONE since, all EXECUTED with measured numbers:**
+- **3.5 bass bus level + 80/120 Hz split** — `BassSplit.java`, a real Linkwitz-Riley 4th-order crossover.
+  `BassSplitTest 15/15`. Measured low-band response: **−6.02 dB at each split**, which is exactly what LR4 must give;
+  at 100 Hz the 120 split passes −3.42 dB against −10.73 dB for the 80 split; bass +6 dB measured +5.47 dB at 40 Hz;
+  a 6 kHz tone moves **0.000 dB** with bass at +12 dB.
+- **3.7 night + loudness target** — `LoudnessTarget.java`. `LoudnessTargetTest 18/18`. The achieved target is measured
+  at every choice; the limiter **refuses** an impossible boost and reports it (−28.00 dB, signed); night can only
+  lower the target; digital silence is never amplified; −18 dBFS is deliberately neutral so the shipped sound is untouched.
+- **3.3 centre voice + 3.5 bass level + 3.6 room size, on the real scene** — `SpatialControls.java`. `SpatialControlsTest 19/19`.
+  Neutral returns the **same object** (reference identity). Room size measured: surround **5.16 dB at 0.5x → 6.33 dB at 2.0x**,
+  with **total loudness drift 0.000 dB** — exactly the plan's criterion.
+- **3.4 dialogue clarity in ALL layouts and per voice object** — `DialogueObjectClarity.java`. `DialogueObjectClarityTest 17/17`.
+  Before: cinema layouts only, −120 dB (nothing) elsewhere. After: **all six layouts** get a real measured correction.
+- **3.11 choice of any media app** — `AppChoice.java`. `AppChoiceTest 29/29`. Off by default, labelled EXPERIMENTAL,
+  says it depends on the phone maker, and states the honest limit that a capture opt-out cannot be bypassed.
+- **3.10 the tile SERVICE** — `EffectTileService.java` compiles, and is declared in the manifest. The manifest change is a
+  **disclosed approved delta** in `verify-balanced.py`, frozen baseline untouched, **rejection proved by mutation both ways**
+  (see `agents/SANCTIONED-CHANGES.md`). `EffectToggleTest 17/17` still covers the shared state rule.
+
+**STILL NOT DONE — do not claim these:**
+- **The controls are not yet REACHABLE FROM THE APP.** `UserControls`, `ControlStage`, `BassSplit`, `LoudnessTarget`,
+  `SpatialControls`, `DialogueObjectClarity` and `AppChoice` are built, tested and measured, but they are **not yet wired
+  into `MainActivity`'s UI and not yet applied in `AudioEngine` / `ShellStream`**, so the owner cannot turn them on from the
+  app screen yet. This is the outstanding work, and it needs CI to compile `MainActivity`.
+- Nothing here has been listened to or run on a device. Every number above is a HOST measurement.
 
 **Deliberately NOT in Build 3:** S9 smoother direction blending (touches the core sound — prepared as a
 measured A/B and put to the owner, not shipped); S7 surround/back delay and S8 headphone crossfeed (only

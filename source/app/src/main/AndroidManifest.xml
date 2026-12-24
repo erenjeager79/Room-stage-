@@ -36,5 +36,11 @@
   <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="in.roomstage.cinema.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
   <service android:name="in.roomstage.cinema.StreamService" android:exported="false" android:foregroundServiceType="mediaPlayback" android:stopWithTask="false"/>
   <service android:name="in.roomstage.cinema.CaptureService" android:exported="false" android:foregroundServiceType="mediaProjection" android:stopWithTask="false"/>
+  <!-- 3.10 (F7) of agents/PLAN-BUILDS.md: the quick-settings tile. It flips the SAME stored value as the in-app
+       switch and owns no state of its own. BIND_QUICK_SETTINGS_TILE is the system's own permission for a tile,
+       and it is exported because the system - not another app - has to be able to bind to it. -->
+  <service android:name="in.roomstage.cinema.EffectTileService" android:exported="true" android:icon="@drawable/ic_app" android:label="RoomStage Cinema" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+   <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+  </service>
  </application>
 </manifest>

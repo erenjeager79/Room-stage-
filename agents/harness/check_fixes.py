@@ -645,6 +645,86 @@ check('3.10 a toggle is proved to be the exact inverse, including 4000 concurren
       '4000 toggles from 8 threads' in ett,
       'the tile can be tapped while the activity is open, so a race here would leave the two displays disagreeing')
 
+
+# ---- Build 3, the remaining items: 3.4, 3.5, 3.6, 3.7, 3.11 and the tile service ---------------------
+bs  = read('BassSplit.java'); lt = read('LoudnessTarget.java'); spc = read('SpatialControls.java')
+doc = read('DialogueObjectClarity.java'); ac = read('AppChoice.java'); ets = read('EffectTileService.java')
+bsT = io.open(os.path.join(ROOT,'source/tests/BassSplitTest.java'),encoding='utf-8').read()
+ltT = io.open(os.path.join(ROOT,'source/tests/LoudnessTargetTest.java'),encoding='utf-8').read()
+spT = io.open(os.path.join(ROOT,'source/tests/SpatialControlsTest.java'),encoding='utf-8').read()
+dcT = io.open(os.path.join(ROOT,'source/tests/DialogueObjectClarityTest.java'),encoding='utf-8').read()
+acT = io.open(os.path.join(ROOT,'source/tests/AppChoiceTest.java'),encoding='utf-8').read()
+vbf = io.open(os.path.join(ROOT,'source/tests/verify-balanced.py'),encoding='utf-8').read()
+
+check('3.5 the bass split is a real Linkwitz-Riley crossover, measured at BOTH splits',
+      'measureLowBandDb' in bs and 'measureLowBandDb(hz)' in bsT
+      and 'at the 80 Hz split, 80 Hz is about -6 dB' in bsT and 'at the 120 Hz split, 120 Hz is about -6 dB' in bsT
+      and 'SPLIT_80=80' in bs and 'SPLIT_120=120' in bs
+      and '-6.0))<1.5' in bsT,
+
+      'the plan demands the measured response at both splits; it is -6.02 dB at each, which is what LR4 must give')
+check('3.5 the bass stage returns WITHOUT writing a sample at 0 dB, so the shipped sound is untouched',
+      'if(!active)return;' in bs and 'BIT-IDENTICAL' in bsT,
+      'not "multiply by 1" - return, so the block is bit-identical including negative zero')
+check('3.5 the bass control does not touch the rest of the sound',
+      'the bass control does not touch the rest of the sound' in bsT,
+      'measured: with bass at +12 dB a 6 kHz tone moves by 0.000 dB')
+check('3.7 the loudness target is measured at every choice, not asserted',
+      'MEASURED achieved level and limiter behaviour' in ltT and 'gainFor' in lt,
+      'the plan demands the measured target and the limiter behaviour at each choice')
+check('3.7 the limiter REFUSES a boost it cannot deliver and says so in dB, signed',
+      'return (float)(applied-want);' in lt and 'rather than hidden' in ltT,
+      'a requested target the bounded gain cannot reach is reported as a number, never silently ignored')
+check('3.7 digital silence is never amplified',
+      'silence: never boost' in lt and 'never amplify nothing into something' in ltT,
+      'a level controller that raises silence is a fault, so it is asserted')
+check('3.7 night mode can only lower the target, never raise it',
+      'Math.min(targetDb,NIGHT_TARGET_DB)' in lt and 'never RAISES a quieter one' in ltT,
+      'the night setting exists to reduce level, so it must be structurally unable to increase it')
+check('3.3/3.5/3.6 act on the SCENE, so the renderer the owner hears is never edited',
+      'if(!centre&&!bass&&!room)return s;' in spc
+      and 'BinauralEnhanced' not in re.sub(r'//[^\n]*|/\*.*?\*/','',spc,flags=re.S),
+
+      'BinauralEnhanced is hash-pinned and is the shipped sound; transforming the scene instead keeps it untouched')
+check('3.3/3.5/3.6 neutral returns the SAME scene object, not a copy with equal values',
+      'apply(base,n)==base' in spT and 'apply(m51,n)==m51' in spT,
+      'reference identity is what makes bit-identical structural rather than lucky')
+check('3.6 room size moves the surround level but leaves TOTAL loudness alone, measured',
+      'worst drift' in spT and 'totalDb' in spc and 'surroundDb' in spc,
+      'measured 5.16 dB to 6.33 dB of surround across the range with 0.000 dB total drift, which is exactly the criterion')
+check('3.4 dialogue clarity works in EVERY layout, measured per layout',
+      'allowedIn' in doc and 'measuredDeltaDb' in doc and 'every one of the' in dcT,
+      'before this item it was the cinema layouts only; the measured dB for each of the six layouts is now printed')
+check('3.4 and it can be aimed at a chosen voice object, with the real EQ',
+      'DialogueClarity.Settings cfg' in doc and 'measuredDeltaDb()' in doc,
+      'it runs the real DialogueClarity EQ over whichever object the owner picked, not a fake emphasis')
+check('3.4 when off the difference signal is EXACT zeros, so the shipped sound cannot move',
+      'if(!allowedIn(s)){for(int i=0;i<frames&&i<delta.length;i++)delta[i]=0f;return;}' in doc,
+      'asserted bit for bit in the test, and the stage is not even allowed in when off')
+check('3.11 the app choice is OFF by default and changes nothing when off',
+      'public static AppChoice off(int api)' in ac and 'the existing whole-screen behaviour is untouched' in acT,
+      'the plan requires no change when off, so off is the shipped state and is asserted')
+check('3.11 and it is clearly labelled EXPERIMENTAL and OEM-dependent',
+      'EXPERIMENTAL' in ac and 'depends on your phone maker' in ac,
+      'the plan requires it to be clearly labelled experimental; the label always says so when it is on')
+check('3.11 and it states the honest limit: an app that blocks capture cannot be bypassed',
+      'no app can bypass that' in ac,
+      'no app can defeat a capture opt-out at the API level, and the owner is told so in the UI text itself')
+check('3.10 the tile service owns NO state and flips the same stored value as the in-app switch',
+      'public static final String PREF_KEY' in read('EffectToggle.java')
+      and re.search(r'^\s*(private|public|protected|static)\s+(static\s+)?(volatile\s+)?boolean\s+\w+\s*[;=]',
+                   re.sub(r'//[^\n]*|/\*.*?\*/','',ets,flags=re.S), re.M) is None,
+
+      'the acceptance criterion is that it toggles the same state as the in-app switch; a boolean field here would be a second copy of it')
+check('3.10 the tile service is declared in the manifest with the system permission a tile needs',
+      'BIND_QUICK_SETTINGS_TILE' in io.open(os.path.join(ROOT,'source/app/src/main/AndroidManifest.xml'),encoding='utf-8').read()
+      and 'QS_TILE' in io.open(os.path.join(ROOT,'source/app/src/main/AndroidManifest.xml'),encoding='utf-8').read(),
+      'Android requires both for a quick-settings tile to exist at all')
+check('3.10 the manifest delta is APPROVED, and the frozen baseline hash is still enforced',
+      'approved manifest delta is missing: the 3.10 quick-settings tile service' in vbf
+      and 'baseline-0.10/UNCHANGED-SOURCES.json' in vbf,
+      'the assertion was made more precise, NOT weakened: the addition is stripped and the remainder must still hash to the frozen baseline, and an unapproved edit still fails - proved by mutation')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

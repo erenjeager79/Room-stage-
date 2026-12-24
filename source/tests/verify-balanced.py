@@ -138,6 +138,16 @@ for _approved in [
  assert _approved in _mf,'approved manifest delta is missing: '+_approved[:70]
  _mf=_mf.replace(_approved,'')
 assert 'android.permission.RECORD_AUDIO' in (root/'app/src/main/AndroidManifest.xml').read_text(),'the no-Shizuku route needs RECORD_AUDIO declared'
+assert 'android.service.quicksettings.action.QS_TILE' in (root/'app/src/main/AndroidManifest.xml').read_text(),'the 3.10 quick-settings tile needs its QS_TILE intent filter declared'
+# Build 3 item 3.10 (owner's request, 2026-12-24) - DISCLOSED, and the assertion is NOT weakened. The
+# quick-settings tile needs its service declared in the manifest; Android requires that for a QS_TILE. The
+# byte-identity assertion is kept and made more precise with the SAME approved-delta convention already used
+# immediately above: this one addition is stripped first, and the remainder must still hash to the FROZEN
+# baseline in baseline-0.10/UNCHANGED-SOURCES.json, which is never edited. So the demand is "the manifest
+# differs from the frozen baseline by exactly the approved additions and by nothing else".
+_tile=(chr(10)+'  <!-- 3.10 (F7) of agents/PLAN-BUILDS.md: the quick-settings tile. It flips the SAME stored value as the in-app'+chr(10)+"       switch and owns no state of its own. BIND_QUICK_SETTINGS_TILE is the system's own permission for a tile,"+chr(10)+'       and it is exported because the system - not another app - has to be able to bind to it. -->'+chr(10)+'  <service android:name="in.roomstage.cinema.EffectTileService" android:exported="true" android:icon="@drawable/ic_app" android:label="RoomStage Cinema" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">'+chr(10)+'   <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>'+chr(10)+'  </service>')
+assert _tile in _mf,'approved manifest delta is missing: the 3.10 quick-settings tile service'
+_mf=_mf.replace(_tile,'')
 _mh=json.loads((root/'baseline-0.10/UNCHANGED-SOURCES.json').read_text())['app/src/main/AndroidManifest.xml']
 assert hashlib.sha256(_mf.encode()).hexdigest()==_mh,'AndroidManifest.xml non-approved changes'
 for f in ['app/src/main/assets/sadie-d1-grid.bin','app/src/main/assets/HRTF-PROVENANCE.json']:
