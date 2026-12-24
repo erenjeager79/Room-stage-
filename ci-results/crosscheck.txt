@@ -33,15 +33,15 @@ PROBE_IDENTICAL=no
 >   FINDING layout ALL objects · stereo-derived: object 1 and object 9 are BOTH named "Top Center"
 >   Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie · stereo-derived"]
 80,81c80,81
-<   FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+<   FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
 <   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie ? stereo-derived"]
 ---
->   FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+>   FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
 >   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie · stereo-derived"]
 93c93
-<   FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+<   FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
 ---
->   FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) — two virtual speakers on one spot
+>   FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
 110c110
 <   5.1-style Movie ? stereo-derived
 ---
