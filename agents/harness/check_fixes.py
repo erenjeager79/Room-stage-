@@ -399,6 +399,68 @@ if fp_ok is not None:
           (' both present and unchanged' if fp_ok else ' DID NOT BOTH APPEAR UNCHANGED - this is the owner\'s own definition of "not worse"'))
 
 
+
+# ---- N1 of agents/PLAN-NO-SHIZUKU.md: the no-Shizuku capture route (owner, 2026-12-24) ---------------
+# The owner's payment apps refuse to run while Developer Options / wireless debugging are on, so Shizuku
+# cannot stay mandatory. These guards pin the decisions of the new route AND, more importantly, pin that the
+# OLD route was not weakened to make room for it.
+cr  = read('CaptureRoute.java')
+cs  = read('CaptureScope.java')
+rt  = io.open(os.path.join(ROOT, 'source/tests/CaptureRouteTest.java'), encoding='utf-8').read()
+rls = io.open(os.path.join(ROOT, 'agents/harness/run-local-suite.sh'), encoding='utf-8').read()
+
+check('N1 the no-Shizuku route exists as its own file, touching nothing that already existed',
+      'public final class CaptureRoute' in cr,
+      'a separate class is why AudioEngine.java and ShellStream.java can stay byte-frozen')
+check('N1 it is pure logic with no Android import, so its rules can be executed on a host JVM',
+      'import android' not in cr and 'import androidx' not in cr,
+      'this is why CaptureRouteTest can count 56 real checks instead of hoping for a device')
+check('N1 the API floor is exactly 29, where Android added AudioPlaybackCapture',
+      'MIN_API=29' in cr and 'return api>=MIN_API' in cr,
+      'API 26-28 must never be promised a route the platform does not have')
+check('N1 only UNKNOWN/MEDIA/GAME are capturable, so a voice call is never claimed',
+      'return usage==USAGE_UNKNOWN||usage==USAGE_MEDIA||usage==USAGE_GAME' in cr,
+      'the owner was told calls cannot be captured; the code must agree with what they were told')
+check('N1 the Android 14+ ordering is encoded, not remembered',
+      'need(CONSENT_GRANTED,"startForegroundService")' in cr
+      and 'need(SERVICE_FOREGROUND,"openProjection")' in cr
+      and 'need(PROJECTION_OPEN,"startCapture")' in cr,
+      'consent, then the foreground service, then getMediaProjection - breaking this is the documented crash')
+check('N1 the consent token is single-use and a projection cannot be reused',
+      'if(consentSpent)throw new IllegalStateException' in cr
+      and 'if(projectionSpent)throw new IllegalStateException' in cr,
+      'Android 14+ throws SecurityException when a token is spent twice')
+check('N1 addMatchingUsage and excludeUsage can never be combined',
+      'cannot be used together' in cr,
+      'Android throws IllegalStateException when both are used on one configuration')
+check('N1 the route refuses the shell UID, the system UIDs and itself, exactly like the old route',
+      'uid==ownUid||uid==SHELL_UID' in cr and 'uid<FIRST_APP_UID' in cr,
+      'a new route is not an excuse to drop the safety rules that were already correct')
+
+# The one that matters most: adding a route must never quietly widen the old one.
+check('N1 GUARD the Shizuku allowlist is UNCHANGED - the eight approved packages are still exactly those eight',
+      'PACKAGES={"com.google.android.youtube","com.google.android.apps.youtube.music","com.stash.app","com.stash.app.debug","com.mochyy.mochymusic","com.mochyy.mochymusic.debug","com.mochyy.mochymusic.profileable","com.mochyy.mochymusic.fast"}' in cs,
+      'Instagram, Instagram Lite, Brave and NewPipe were NOT added here - the new route is a different mechanism, not a relaxation')
+check('N1 GUARD the Shizuku route still throws for an unlisted package',
+      'throw new SecurityException("Unknown capture scope")' in cs
+      and 'Never accepts an arbitrary target/package UID' in cs,
+      'the original safety sentence is still in the file, word for word')
+check('N1 GUARD the test asserts the old allowlist was not weakened',
+      'the Shizuku route\'s own allowlist STILL refuses Instagram, Brave and NewPipe' in rt
+      and 'CaptureScope.create still throws SecurityException for an unlisted package' in rt,
+      'the guard is executed as well as written, so it cannot be deleted without turning this red')
+check('N1 the new source is in run-local-suite.sh\'s compile list',
+      'BypassCompare,CaptureRoute}.java' in rls,
+      'a new app source is otherwise never compiled by the local route - this has bitten this repo before')
+check('N1 the new test is in run-local-suite.sh\'s run loop',
+      'BypassCompareTest CaptureRouteTest; do' in rls,
+      'otherwise the test exists but is never executed by either route')
+check('N1 the new test refuses to be loosened: it still demands all five of the owner\'s apps and every illegal order',
+      'all five are selected when they play media audio' in rt
+      and 'getMediaProjection() BEFORE the foreground service is up is refused' in rt
+      and 'starting the mediaProjection service with NO consent is refused' in rt,
+      'deleting one of these lines turns this guard red instead of quietly reducing coverage')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))
