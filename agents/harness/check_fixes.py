@@ -632,6 +632,19 @@ check('B3 every control is clamped and nonsense input becomes neutral',
       'Float.isFinite' in uc and 'clamped' in uct and 'NaN balance becomes neutral' in uct,
       'NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary')
 
+
+# ---- Build 3 item 3.10: the quick-settings tile shares ONE state with the in-app switch ----------------
+et  = read('EffectToggle.java')
+ett = io.open(os.path.join(ROOT, 'source/tests/EffectToggleTest.java'), encoding='utf-8').read()
+check('3.10 the tile and the in-app switch read and write the SAME state, not two copies of it',
+      'public static final String PREF_KEY=' in et and 'public synchronized boolean toggle()' in et
+      and 'there is only one flag' in ett,
+      'the acceptance criterion is that the tile toggles the same state as the in-app switch; one key and one '
+      'guarded toggle() is how that is guaranteed rather than hoped for')
+check('3.10 a toggle is proved to be the exact inverse, including 4000 concurrent taps from 8 threads',
+      '4000 toggles from 8 threads' in ett,
+      'the tile can be tapped while the activity is open, so a race here would leave the two displays disagreeing')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

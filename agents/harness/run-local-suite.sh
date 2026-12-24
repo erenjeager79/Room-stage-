@@ -48,7 +48,7 @@ RJ
 $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
   -classpath "$LIBS" -d "$WORK/classes" \
   "$WORK/gen/in/roomstage/cinema/R.java" \
-  $SRC/app/src/main/java/in/roomstage/cinema/{Scene,Binaural,BinauralEnhanced,MasterDynamics,DialogueClarity,AmbienceSteerer,CaptureScope,PlatformSupport,StreamProtocol,HeadTracker,AudioEngine,Fx,SpeakerTestTone,SceneNumbers,ScenePresets,BypassCompare,CaptureRoute,SilenceVerdict,PlaybackCaptureStream,CaptureService,UserControls,ControlStage}.java || exit 1
+  $SRC/app/src/main/java/in/roomstage/cinema/{Scene,Binaural,BinauralEnhanced,MasterDynamics,DialogueClarity,AmbienceSteerer,CaptureScope,PlatformSupport,StreamProtocol,HeadTracker,AudioEngine,Fx,SpeakerTestTone,SceneNumbers,ScenePresets,BypassCompare,CaptureRoute,SilenceVerdict,PlaybackCaptureStream,CaptureService,UserControls,ControlStage,EffectToggle}.java || exit 1
 
 # 4. every host test program in source/tests/
 $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
@@ -68,7 +68,7 @@ for t in DynamicsPerfSmoke Ship2PerfSmoke BalancedPerfSmoke AmbiencePerfSmoke; d
   "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
   summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
 done
-for t in AmbienceSteeringTest AmbienceCompare RendererFingerprint Ship1OutputFingerprint LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest; do
+for t in AmbienceSteeringTest AmbienceCompare RendererFingerprint Ship1OutputFingerprint LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest EffectToggleTest; do
   "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
   summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
 done
