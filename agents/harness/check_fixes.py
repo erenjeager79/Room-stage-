@@ -461,6 +461,9 @@ check('N1 the new test refuses to be loosened: it still demands all five of the 
       and 'starting the mediaProjection service with NO consent is refused' in rt,
       'deleting one of these lines turns this guard red instead of quietly reducing coverage')
 
+check('N1 the test ends in the repository\'s SUMMARY convention, which CI greps for "0 failed"',
+      'SUMMARY CaptureRouteTest: ' in rt,
+      'an earlier version ended with "ALL PASS", so CI would have reported the test FAILED while it had passed')
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

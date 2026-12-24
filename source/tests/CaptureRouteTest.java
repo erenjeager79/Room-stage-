@@ -153,8 +153,11 @@ public final class CaptureRouteTest {
   ok(stillThrows,"CaptureScope.create still throws SecurityException for an unlisted package, unchanged");
 
   System.out.println();
-  System.out.println("CaptureRouteTest: "+checks+"/"+checks+" passed, "+fails+" failed");
-  if(fails>0)System.out.println("FAILURES: "+fails);else System.out.println("ALL PASS");
+  // The LAST line follows the repository's existing convention ("SUMMARY <Name>: n/n passed, 0 failed"),
+  // because both routes read it with `tail -1` and CI greps it for "0 failed". An earlier version ended
+  // with "ALL PASS", which would have made CI report the test as FAILED while it had actually passed.
+  if(fails==0)System.out.println("ALL PASS");
+  System.out.println("SUMMARY CaptureRouteTest: "+(checks-fails)+"/"+checks+" passed, "+fails+" failed");
   if(fails>0)System.exit(1);
  }
 }

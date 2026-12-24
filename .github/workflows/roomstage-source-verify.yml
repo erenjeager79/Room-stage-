@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest; do
+            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -243,6 +243,9 @@ jobs:
           BYP=$(tail -1 ci-results/extra-BypassCompareTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Hold-to-bypass A/B S2 (measured)::${BYP:-not run}"
           case "$BYP" in *"0 failed"*) :;; *) echo "::error title=BypassCompareTest FAILED::$BYP";; esac
+          CRT=$(tail -1 ci-results/extra-CaptureRouteTest.txt 2>/dev/null || echo "not run")
+          echo "::notice title=No-Shizuku capture route N1 (measured)::${CRT:-not run}"
+          case "$CRT" in *"0 failed"*) :;; *) echo "::error title=CaptureRouteTest FAILED::$CRT";; esac
           echo "::notice title=Memory growth (no leaks in the parts that can run headless)::${MEMGROWTH_TAIL:-not run}"
           echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"
