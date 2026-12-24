@@ -1,76 +1,137 @@
-# CHECKPOINT — where the work stands (written 2026-12-24)
+# RoomStage Cinema — full state checkpoint
 
-**Branch: `arena/627b5a4a-room-stage`. Never open a pull request (owner's instruction).**
+**Written because the owner's chat was accidentally archived and recovered, and asked whether it can be
+brought back.** Whatever happens to the chat window, everything needed to continue lives in this
+repository. This file is the "remember where you left" file the owner asked for.
 
-## Latest state
-- **The no-Shizuku route is COMPLETE: N1-N7, one build, one APK.** Commit `ba4906c`, CI run
-  **`51671595858` completed/success**. Owner's instruction was explicit: build all of N2-N7 in ONE build and ONE
-  APK, in small tasks, fully autonomous, without being asked to continue.
-- Green on GitHub's real JDK 17 + Android SDK 35: `run-tests.sh exit=0`, `CaptureRouteTest 56/56`,
-  `SilenceVerdictTest 29/29`, `BypassCompareTest 16/16`, `SceneNumbersTest 51/51`, `SpeakerToneTest 106/106`,
-  `check_fixes.py 165/165` (166 locally), `MEMORY-GROWTH OK`, **both sound fingerprints bit-identical**
-  (`0209a877…` / `4dc08567…`), APK built. Classes compiled 82 → 92, exactly the 10 new classes.
+- **Repository:** `erenjeager79/Room-stage-`, branch `arena/627b5a4a-room-stage`
+- **The owner's instruction that governs everything:** work autonomously, in small tasks, one build and one
+  APK per set of items, never stop to ask.
 
-## Why this was built
-Shizuku needs Developer Options + wireless debugging, and **the owner's payment apps refuse to run while those
-are on**. Their routine apps: **Instagram, Instagram Lite, Brave, NewPipe, Stash FM**. The owner ran the built-in
-screen recorder on their own phone and **confirmed audible sound from all five**, so capture without Shizuku was
-demonstrated, not predicted. Devices: **iQOO Z9 (A16), Xiaomi Pad 6 (A14), iQOO Neo 10R (A15)** — all API 29+.
+---
 
-**Also found:** `CaptureScope` hard-coded the only eight packages the shipped route accepts (YouTube, YT Music,
-Stash x2, MochyMusic x4). Of the owner's five apps only Stash was in it, so Instagram/Lite/Brave/NewPipe were
-never capturable at all, even with Shizuku running.
+## 1. Who the owner is, and the devices
 
-## Disclosed changes to the repository's OWN audits (both made STRICTER, not weaker)
-1. `source/tests/verify-package.py` flatly forbade `RECORD_AUDIO`. `AudioPlaybackCapture` cannot exist without
-   it. The ban was replaced by a stronger guarantee: `RECORD_AUDIO` is declared **and no source file in the app
-   ever opens a microphone** (`AudioSource.MIC`, `VOICE_RECOGNITION`, `VOICE_COMMUNICATION`, `new MediaRecorder(`),
-   checked across every `.java` file; plus `setAudioSource` absent from `PlaybackCaptureStream`.
-   `INTERNET`, `MANAGE_EXTERNAL_STORAGE`, `READ_MEDIA_AUDIO` remain forbidden.
-2. `source/tests/verify-balanced.py` pinned `AndroidManifest.xml` to a frozen hash in
-   `baseline-0.10/UNCHANGED-SOURCES.json`. **That hash is NOT edited.** The three approved additions are stripped
-   first (the same approved-delta convention the file already used for `StreamProtocol`), so it now demands the
-   manifest differs from the baseline by exactly those additions and nothing else. **Proved both ways: adding a
-   `CAMERA` permission is REJECTED with `AssertionError: AndroidManifest.xml non-approved changes`.**
+Owner's own words: **"Iqoo z9 a 16, xiaomi pad 6 a14 ,iqoo neo 10r"** — iQOO Z9 (Android 16),
+Xiaomi Pad 6 (Android 14), iQOO Neo 10R. The device that sent the bug report is a **vivo I2302,
+Android 16 / API 36**, output `GHW-123P · type 22`. All three are API 29 or above.
 
-## New files
-`CaptureRoute.java` (pure: API gate, usages, scope, state machine) · `SilenceVerdict.java` (pure) ·
-`PlaybackCaptureStream.java` (capture → same DSP → AudioTrack) · `CaptureService.java` (mediaProjection FGS) ·
-tests `CaptureRouteTest.java` 56/56, `SilenceVerdictTest.java` 29/29. `MainActivity.java` gained
-"Capture an app WITHOUT Shizuku", an app picker, the consent flow and honest help text.
+Chosen capture apps, verbatim from the owner:
+`com.brave.browser, com.android.VideoPlayer, com.android.bbkmusic, com.vivo.gallery,
+com.google.android.youtube, com.instagram.lite, com.mochyy.mochymusic, com.stash.app, com.vivo.browser`
+Note: `com.instagram.android` was **absent** from that list although the owner was using Instagram.
 
-## The two gates on any audio-path or manifest edit (both must be satisfied)
-- `verify-balanced.py` — approved-delta `.replace()` chain, two-char `\n` escape, **placed FIRST** in
-  `unpatch_shell2`, comment never mid-line (both files are very long single lines).
-- `agents/harness/check_frozen_sources.py` — local net, runs the audit's own machinery without build outputs.
-  **Run it unpiped**; piping to `tail` destroys the exit code.
-- `agents/SANCTIONED-CHANGES.md` — any change to a `FROZEN` file needs a row with a measured before/after and
-  both fingerprints still exact.
+## 2. Standing rules the owner gave — never drop these
 
-## Toolchain recipe (local)
-`mkdir -p /tmp/work && cd /tmp/work && python3 -m venv venv && ./venv/bin/pip install -q jdk4py pyyaml`;
-`npm pack dataslope-tools-jar@1.0.0 && mkdir -p npmpkgs && tar xzf dataslope-tools-jar-1.0.0.tgz -C npmpkgs`;
-`mkdir -p plat && curl -sL -o p.tar.gz https://codeload.github.com/Sable/android-platforms/tar.gz/refs/heads/master
-&& tar xzf p.tar.gz -C plat --wildcards "*/android-34/android.jar"`; then
-`export JAVA=/tmp/work/venv/lib/python3.11/site-packages/jdk4py/java-runtime/bin/java
-TOOLS_JAR=/tmp/work/npmpkgs/package/tools.jar ANDROID=/tmp/work/plat/android-platforms-master/android-34/android.jar`
-and `WORK=/tmp/x bash agents/harness/run-local-suite.sh` (**redirect the log OUTSIDE $WORK — it wipes $WORK**).
-Lambdas cannot be linked under the Android bootclasspath: use anonymous inner classes in app sources and tests.
+- **"no memory leaks"** — and report "none found" honestly rather than inventing one.
+- **"don't drift , don't hallucinate"** — never state a finding not backed by executed evidence.
+- **"work in small task, without any break any permissions (autonomous mode) , correct errors immediately,
+  and predict mistakes and stop and minimize them as soon as possible"**
+- **"I can't continuously say go for every task , you must work in connum meaning fully autonomous without
+  me saying go you must continue to other task"**
+- **"build all the 3.1 to 3.11 ... all one one build or one apk update"** — **binding: one build, one APK.**
+- **"Ignore the PR branch that's a mistake"** — **never open a pull request.**
+- **"leave the ultra for now"** — do not touch Ultra files or Ultra CI workflows.
+- **"send apk"** — always disclose the signing-certificate constraint.
+- **Prompt §0, which outranks convenience:** never remove or weaken peak protection, the numeric clamp,
+  silence behaviour, or the headphone-disconnect stop.
+- **Mistake #15:** never delete or weaken an existing test, assertion or fingerprint because it fails.
 
-## Standing owner rules (never dropped)
-Everything in ONE build / ONE APK · fully autonomous, no "go" requests · small tasks · don't drift, don't
-hallucinate (every claim EXECUTED / EXACT SOURCE / COMPUTED / REFUTED / OPEN) · no memory leaks (report "none
-found" honestly) · never delete or weaken a test, assertion or fingerprint because it fails after a change ·
-never remove or weaken peak protection, the numeric clamp, silence behaviour or the headphone-disconnect stop ·
-never commit `ci-results/` or `apk/` from the sandbox · never open a pull request · repeat the APK signing
-warning every time an APK is delivered.
+## 3. What is shipped right now
 
-## What is NOT verified (state this, never imply otherwise)
-- **The no-Shizuku capture has never run on a device.** Everything above is host-executed and CI-compiled.
-  The consent dialog, the real audio path, added latency, and OEM background behaviour are **OPEN**.
-- Added latency of capture → DSP → output: **still unmeasured**. Do not claim a figure.
-- DRM, voice calls and opted-out apps cannot be captured by this route. No bypass exists.
+`apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk`, 16,062,186 bytes,
+sha256 `5b65a508be40a8dd9531d27c89c7d4601788e39ed364c7caec18838fd6eb59d4`,
+`CN = RoomStage Cinema Preview`, from CI run `51676684608` on `a573a07`.
 
-## Next
-- Owner installs the APK and reports what happens on their iQOO Z9 / Xiaomi Pad 6 / Neo 10R.
-- Then resume Build 3 items 3.2-3.10 (`agents/PLAN-BUILDS.md`), still one build at a time.
+**It is signed with a local development signature and is NOT update-compatible with the installed
+certificate.** The owner must uninstall and reinstall, losing settings, until a real signing key is added
+as a GitHub Actions secret.
+
+## 4. The three fingerprints — and the hole that was found and closed
+
+| fingerprint | value | what it actually executes |
+|---|---|---|
+| `RendererFingerprint` | `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7` | `Binaural.Bank.prepare` — **ARCHIVED renderer** |
+| `Ship1OutputFingerprint` | `4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797` | `Binaural.Processor` + `MasterDynamics` — **ARCHIVED renderer** |
+| **`ShippedSoundFingerprint`** | `1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663` | **`BinauralEnhanced.Processor` — the renderer the owner hears** |
+
+**The hole, found 2026-12-24:** the plan's promise was "both fingerprints bit-identical ⇒ the shipped
+sound is unchanged". **Both of those run the ARCHIVED `Binaural` renderer.** The path the owner actually
+hears uses `BinauralEnhanced` (`AudioEngine.java`, `PlaybackCaptureStream.java`, `ShellStream.java`).
+Neither fingerprint executed one line of it.
+
+**Proved by measurement, not assumed:** a 0.0009 dB change to `BinauralEnhanced`'s main output path
+(`output[2*n]=l;`) moved the new fingerprint `1358d62f…` → `b9221dc8…` while **both old hashes did not
+move at all**. The source was restored and the hash returned.
+
+`ShippedSoundFingerprint` is now wired into **both** `agents/harness/run-local-suite.sh` and
+`.github/workflows/roomstage-source-verify.yml`, and its value is **frozen in the workflow so CI goes red
+if the owner's sound moves.** It produced the identical hash on CI's real JDK 17.
+
+## 5. BUILD 3 — the live task, and exactly what is done
+
+The owner paused the Shizuku / no-Shizuku route. **3.1 was already shipped in `374a9d1`**, so this build
+is **3.2 → 3.11, one build, one APK.**
+
+**DONE and verified (EXECUTED, numbers below):**
+- **3.2 click-free control changes**, **3.3 left/right balance**, **3.8 fade instead of cut on stop**,
+  **3.9 safe start + maximum volume cap** — via two new files:
+  - `source/app/src/main/java/in/roomstage/cinema/UserControls.java` — every new control in one
+    immutable object, **every one neutral by default**, clamped to a stated range, NaN/infinity refused
+    at the boundary, encode/decode that round-trips and refuses damaged text. **`UserControlsTest 50/50`**.
+  - `source/app/src/main/java/in/roomstage/cinema/ControlStage.java` — applies them to real samples.
+    **At neutral `process()` returns WITHOUT writing a sample** — not multiplying by 1.0, because that is
+    equal but not bit-identical for negative zero. **`ControlStageTest 29/29`**, asserting raw float bit
+    patterns including `-0.0` and `Float.MIN_VALUE`. Measured: the −6 dBFS cap holds a peak **1.2 → 0.5011872**;
+    the stop fade reaches **exact 0.0**; across five combinations **no control makes the output louder than
+    its input, worst excess 0.0**. Nothing here can weaken peak protection or the clamp. Allocates nothing
+    per block.
+- **3.10 quick-settings tile (state rule)** — `EffectToggle.java`, one stored key and one guarded
+  `toggle()`, so the tile and the in-app switch cannot disagree. **`EffectToggleTest 17/17`**, including
+  **4000 concurrent taps from 8 threads** landing back where they started.
+
+**NOT DONE — do not claim these:**
+- **3.4** dialogue clarity in all layouts + per voice object
+- **3.5** bass bus level + 80/120 Hz split
+- **3.6** room size / speaker distance
+- **3.7** night setting + loudness target choice
+- **3.11** choice of any media app (experimental, OEM-dependent, off by default, clearly labelled)
+- the actual `TileService` wiring + its manifest entry for 3.10 — cannot be verified on a host JVM
+- wiring `ControlStage` into `AudioEngine` / `ShellStream` (needs `verify-balanced.py` approved deltas)
+- persisting `UserControls` in `MainActivity` UI
+
+**Deliberately NOT in Build 3:** S9 smoother direction blending (touches the core sound — prepared as a
+measured A/B and put to the owner, not shipped); S7 surround/back delay and S8 headphone crossfeed (only
+if measurements come out clean and off-by-default); anything about other apps' performance; anything Ultra.
+
+## 6. Still OPEN, and the owner was told so plainly
+
+**The 3D lag / stuttering from the device report is NOT solved.** The `Bank.prepare` hypothesis is
+**unproven and must be measured on the host before anything is claimed.** A row in
+`agents/SANCTIONED-CHANGES.md` is still owed for the manifest / `verify-balanced.py` change.
+
+## 7. How to work in this repository without breaking it
+
+- Toolchain: `JAVA=/tmp/work/venv/lib/python3.11/site-packages/jdk4py/java-runtime/bin/java`,
+  `TOOLS_JAR=/tmp/work/npmpkgs/package/tools.jar`,
+  `AJ=/tmp/work/plat/android-platforms-master/android-34/android.jar`. **`/tmp` IS VOLATILE.**
+- **Host tests must be written WITHOUT lambdas** (local bootclasspath cannot link `metafactory`).
+- **A test's LAST LINE is load-bearing on CI** — end with `SUMMARY <Name>: n/n passed, 0 failed`.
+- **Adding a test to `run-local-suite.sh` does NOT make CI run it** — add it in the workflow too, and
+  confirm `ci-results/extra-<Test>.txt` appears.
+- **Never `git add -A`. Commit `source agents .github` only** — `apk/` and `ci-results/` are CI-owned.
+  To rebase past them: `git checkout -- ci-results apk`, then rebase.
+- **Piping a check to `tail` destroys its exit code** — use `${PIPESTATUS[0]}`.
+- Full local suite: `WORK=/tmp/x bash agents/harness/run-local-suite.sh`, must exit 0.
+- Guards: `python3 agents/harness/check_fixes.py` — currently **186/186, REAL exit 0**.
+- CI is the only place `MainActivity.java` / `RoomView.java` genuinely compile, and the only source of
+  real JDK 17 + Android SDK 35.
+
+## 8. Earlier work already shipped and verified
+
+7 of the owner's 25 items built and verified: **F1, F4, F5, F13, F14, F9, S2 (3.1)**; 11 earlier defect
+fixes; Build 2 items 2.1–2.12; Build 4's six device-report fixes (wrong label in the movie branch,
+missing `POST_NOTIFICATIONS` on the no-Shizuku route, Notification-access vs Notifications explained,
+the stale `onStop` projection callback that killed the new session, the Android 14 "Share one app" trap,
+and real no-Shizuku diagnostics with a copy button). The no-Shizuku route N1–N7 shipped and is now
+**paused by the owner**.
