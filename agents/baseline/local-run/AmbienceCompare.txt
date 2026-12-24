@@ -1,0 +1,28 @@
+== C: renderer-focused matched-level comparison (procedural excerpts) ==
+PASS  C 01-voice-diffuse no clamp/guard events (base=false enh=false)
+PASS  C 01-voice-diffuse raw base-enh -0.003 dB (target <=0.2), match x0.9996, residual after match 0.000000 dB
+NOTE  C 01-voice-diffuse raw linkedRMS base=0.15787 enh=0.15793 ; common x1.0000 match x0.9996 ; max|out| base=0.6068 enh=0.6071
+NOTE  C5 01-voice-diffuse production master: final-1s linkedRMS base=0.12654 (-17.96 dB) enh=0.12631 (-17.97 dB) delta=+0.015 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 02-centered-dialogue no clamp/guard events (base=false enh=false)
+PASS  C 02-centered-dialogue raw base-enh -0.000 dB (target <=0.2), match x1.0000, residual after match -0.000000 dB
+NOTE  C 02-centered-dialogue raw linkedRMS base=0.10041 enh=0.10041 ; common x1.0000 match x1.0000 ; max|out| base=0.3204 enh=0.3204
+NOTE  C5 02-centered-dialogue production master: final-1s linkedRMS base=0.07349 (-22.67 dB) enh=0.07363 (-22.66 dB) delta=-0.016 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 03-wide-music no clamp/guard events (base=false enh=false)
+PASS  C 03-wide-music raw base-enh 0.007 dB (target <=0.2), match x1.0008, residual after match 0.000000 dB
+NOTE  C 03-wide-music raw linkedRMS base=0.18128 enh=0.18113 ; common x1.0000 match x1.0008 ; max|out| base=0.5500 enh=0.5553
+NOTE  C5 03-wide-music production master: final-1s linkedRMS base=0.13595 (-17.33 dB) enh=0.13579 (-17.34 dB) delta=+0.010 dB ; leveler base=1.928 enh=1.929 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 04-bass-movie no clamp/guard events (base=false enh=false)
+PASS  C 04-bass-movie raw base-enh -0.001 dB (target <=0.2), match x0.9999, residual after match -0.000000 dB
+NOTE  C 04-bass-movie raw linkedRMS base=0.23671 enh=0.23673 ; common x1.0000 match x0.9999 ; max|out| base=0.6587 enh=0.6590
+NOTE  C5 04-bass-movie production master: final-1s linkedRMS base=0.15061 (-16.44 dB) enh=0.15060 (-16.44 dB) delta=+0.000 dB ; leveler base=1.595 enh=1.598 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 05-diffuse-tails no clamp/guard events (base=false enh=false)
+PASS  C 05-diffuse-tails raw base-enh -0.084 dB (target <=0.2), match x0.9904, residual after match 0.000000 dB
+NOTE  C 05-diffuse-tails raw linkedRMS base=0.10806 enh=0.10911 ; common x1.0000 match x0.9904 ; max|out| base=0.4982 enh=0.4962
+NOTE  C5 05-diffuse-tails production master: final-1s linkedRMS base=0.08590 (-21.32 dB) enh=0.08630 (-21.28 dB) delta=-0.041 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C 06-hard-transitions no clamp/guard events (base=false enh=false)
+PASS  C 06-hard-transitions raw base-enh -0.075 dB (target <=0.2), match x0.9914, residual after match 0.000000 dB
+NOTE  C 06-hard-transitions raw linkedRMS base=0.12534 enh=0.12642 ; common x1.0000 match x0.9914 ; max|out| base=0.5086 enh=0.5099
+NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 (-22.10 dB) enh=0.07888 (-22.06 dB) delta=-0.041 dB ; leveler base=2.000 enh=2.000 ; limiter duty base=0.0000% enh=0.0000%
+PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
+
+SUMMARY AmbienceCompare: 13/13 passed, 0 failed

@@ -1,0 +1,5 @@
+HOST 10000 blocks / 53.33s audio: clarity OFF 809.64ms; ON 838.11ms. Host timing only, not Android cost/latency/battery.
+HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
+HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
+HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
+PASS: active Ship2 host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.

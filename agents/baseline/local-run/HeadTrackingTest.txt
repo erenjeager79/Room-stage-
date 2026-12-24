@@ -1,0 +1,43 @@
+PASS  wrap 0
+PASS  wrap 190 -> -170
+PASS  wrap -181 -> 179
+PASS  wrap 180 stays 180
+PASS  wrap -180 normalizes to 180
+PASS  wrap 405 -> 45
+PASS  wrap -405 -> -45
+PASS  disabled steady: no prepare
+PASS  enable transition: prepare
+PASS  disable transition: prepare (revert)
+PASS  2 deg: no prepare
+PASS  +3 deg: prepare
+PASS  -3 deg: prepare
+PASS  across-boundary 2 deg: no prepare
+PASS  across-boundary 7 deg: prepare
+PASS  HEAD codec roundtrip
+PASS  codec rejects junk
+PASS  codec rejects non-finite
+PASS  codec rejects out-of-range
+PASS  codec encode form
+PASS  west source sits at +90 (left) at yaw 0
+PASS  head-right +90 moves left source behind (sign)
+PASS  yaw0 bit-identical mode=9 ambience=false
+PASS  facing+yaw == rotated positions mode=9 yaw=30.0 ambience=false maxDiff=4.76837158203125E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=-45.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=90.0 ambience=false maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=9 yaw=179.0 ambience=false maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=9 ambience=true
+PASS  facing+yaw == rotated positions mode=9 yaw=30.0 ambience=true maxDiff=3.8743019104003906E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=-45.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  facing+yaw == rotated positions mode=9 yaw=90.0 ambience=true maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=9 yaw=179.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=10 ambience=false
+PASS  facing+yaw == rotated positions mode=10 yaw=30.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=-45.0 ambience=false maxDiff=3.5762786865234375E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=90.0 ambience=false maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=10 yaw=179.0 ambience=false maxDiff=2.384185791015625E-7
+PASS  yaw0 bit-identical mode=10 ambience=true
+PASS  facing+yaw == rotated positions mode=10 yaw=30.0 ambience=true maxDiff=4.172325134277344E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=-45.0 ambience=true maxDiff=2.384185791015625E-7
+PASS  facing+yaw == rotated positions mode=10 yaw=90.0 ambience=true maxDiff=0.0
+PASS  facing+yaw == rotated positions mode=10 yaw=179.0 ambience=true maxDiff=2.384185791015625E-7
+SUMMARY HeadTrackingTest: 42/42 passed, 0 failed

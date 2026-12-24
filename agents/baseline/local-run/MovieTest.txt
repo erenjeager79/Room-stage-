@@ -1,0 +1,150 @@
+PASS cinema: 5.1-style has exactly six/eight active virtual sources
+PASS cinema: 5.1-style starts with conservative defaults
+PASS cinema: 5.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 5.1-style label states stereo-derived
+PASS cinema: 5.1-style source 0 defaults to ear height
+PASS cinema: 5.1-style source 1 defaults to ear height
+PASS cinema: 5.1-style source 2 defaults to ear height
+PASS cinema: 5.1-style source 3 defaults to ear height
+PASS cinema: 5.1-style source 4 defaults to ear height
+PASS cinema: 5.1-style source 5 defaults to ear height
+PASS cinema: 5.1-style source 6 defaults to ear height
+PASS cinema: 5.1-style source 7 defaults to ear height
+PASS cinema: 5.1-style front/back locations correct
+PASS cinema: 5.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 5.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 5.1-style source 0 solo produces audio
+PASS cinema: 5.1-style mute 0 changes actual filters
+PASS cinema: 5.1-style position 0 changes actual filters
+PASS cinema: 5.1-style level 0 changes actual filters
+PASS cinema: 5.1-style source 2 solo produces audio
+PASS cinema: 5.1-style mute 2 changes actual filters
+PASS cinema: 5.1-style position 2 changes actual filters
+PASS cinema: 5.1-style level 2 changes actual filters
+PASS cinema: 5.1-style source 3 solo produces audio
+PASS cinema: 5.1-style mute 3 changes actual filters
+PASS cinema: 5.1-style position 3 changes actual filters
+PASS cinema: 5.1-style level 3 changes actual filters
+PASS cinema: 5.1-style source 5 solo produces audio
+PASS cinema: 5.1-style mute 5 changes actual filters
+PASS cinema: 5.1-style position 5 changes actual filters
+PASS cinema: 5.1-style level 5 changes actual filters
+PASS cinema: 5.1-style source 6 solo produces audio
+PASS cinema: 5.1-style mute 6 changes actual filters
+PASS cinema: 5.1-style position 6 changes actual filters
+PASS cinema: 5.1-style level 6 changes actual filters
+PASS cinema: 5.1-style source 7 solo produces audio
+PASS cinema: 5.1-style mute 7 changes actual filters
+PASS cinema: 5.1-style position 7 changes actual filters
+PASS cinema: 5.1-style level 7 changes actual filters
+PASS cinema: 5.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 5.1-style mono cancels from difference source 6
+PASS cinema: 5.1-style anti-phase material reaches difference source 6
+PASS cinema: 5.1-style zero difference level silences source 6
+PASS cinema: 5.1-style mono cancels from difference source 7
+PASS cinema: 5.1-style anti-phase material reaches difference source 7
+PASS cinema: 5.1-style zero difference level silences source 7
+PASS cinema: 5.1-style anti-phase cancels from center mid
+PASS cinema: 5.1-style mono reaches center mid
+PASS cinema: 5.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 5.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 5.1-style all mute silences wet and compensated bypass
+PASS cinema: 5.1-style facing changes filter geometry
+PASS cinema: 5.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 5.1-style bypass energy compensation finite and <=1
+PASS cinema: 5.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 5.1-style bypass settles with bounded output
+PASS cinema: inactive 5.1 side solo does not mute the active scene
+PASS cinema: 7.1-style has exactly six/eight active virtual sources
+PASS cinema: 7.1-style starts with conservative defaults
+PASS cinema: 7.1-style does not label derived mid/LF as recovered dialogue/LFE
+PASS cinema: 7.1-style label states stereo-derived
+PASS cinema: 7.1-style source 0 defaults to ear height
+PASS cinema: 7.1-style source 1 defaults to ear height
+PASS cinema: 7.1-style source 2 defaults to ear height
+PASS cinema: 7.1-style source 3 defaults to ear height
+PASS cinema: 7.1-style source 4 defaults to ear height
+PASS cinema: 7.1-style source 5 defaults to ear height
+PASS cinema: 7.1-style source 6 defaults to ear height
+PASS cinema: 7.1-style source 7 defaults to ear height
+PASS cinema: 7.1-style front/back locations correct
+PASS cinema: 7.1-style ROOM2 roundtrip preserves enum and layout
+PASS cinema: 7.1-style production matrix agrees with independent send table, including changed controls
+PASS cinema: 7.1-style source 0 solo produces audio
+PASS cinema: 7.1-style mute 0 changes actual filters
+PASS cinema: 7.1-style position 0 changes actual filters
+PASS cinema: 7.1-style level 0 changes actual filters
+PASS cinema: 7.1-style source 1 solo produces audio
+PASS cinema: 7.1-style mute 1 changes actual filters
+PASS cinema: 7.1-style position 1 changes actual filters
+PASS cinema: 7.1-style level 1 changes actual filters
+PASS cinema: 7.1-style source 2 solo produces audio
+PASS cinema: 7.1-style mute 2 changes actual filters
+PASS cinema: 7.1-style position 2 changes actual filters
+PASS cinema: 7.1-style level 2 changes actual filters
+PASS cinema: 7.1-style source 3 solo produces audio
+PASS cinema: 7.1-style mute 3 changes actual filters
+PASS cinema: 7.1-style position 3 changes actual filters
+PASS cinema: 7.1-style level 3 changes actual filters
+PASS cinema: 7.1-style source 4 solo produces audio
+PASS cinema: 7.1-style mute 4 changes actual filters
+PASS cinema: 7.1-style position 4 changes actual filters
+PASS cinema: 7.1-style level 4 changes actual filters
+PASS cinema: 7.1-style source 5 solo produces audio
+PASS cinema: 7.1-style mute 5 changes actual filters
+PASS cinema: 7.1-style position 5 changes actual filters
+PASS cinema: 7.1-style level 5 changes actual filters
+PASS cinema: 7.1-style source 6 solo produces audio
+PASS cinema: 7.1-style mute 6 changes actual filters
+PASS cinema: 7.1-style position 6 changes actual filters
+PASS cinema: 7.1-style level 6 changes actual filters
+PASS cinema: 7.1-style source 7 solo produces audio
+PASS cinema: 7.1-style mute 7 changes actual filters
+PASS cinema: 7.1-style position 7 changes actual filters
+PASS cinema: 7.1-style level 7 changes actual filters
+PASS cinema: 7.1-style sum of solos equals full scene without automatic gain reallocation
+PASS cinema: 7.1-style mono cancels from difference source 1
+PASS cinema: 7.1-style anti-phase material reaches difference source 1
+PASS cinema: 7.1-style zero difference level silences source 1
+PASS cinema: 7.1-style mono cancels from difference source 4
+PASS cinema: 7.1-style anti-phase material reaches difference source 4
+PASS cinema: 7.1-style zero difference level silences source 4
+PASS cinema: 7.1-style mono cancels from difference source 6
+PASS cinema: 7.1-style anti-phase material reaches difference source 6
+PASS cinema: 7.1-style zero difference level silences source 6
+PASS cinema: 7.1-style mono cancels from difference source 7
+PASS cinema: 7.1-style anti-phase material reaches difference source 7
+PASS cinema: 7.1-style zero difference level silences source 7
+PASS cinema: 7.1-style anti-phase cancels from center mid
+PASS cinema: 7.1-style mono reaches center mid
+PASS cinema: 7.1-style bass bus has low contribution only, no fullband feed
+PASS cinema: 7.1-style bass 3kHz/50Hz rejection=0.05113343023206738
+PASS cinema: 7.1-style all mute silences wet and compensated bypass
+PASS cinema: 7.1-style facing changes filter geometry
+PASS cinema: 7.1-style co-located matrix has bounded summed high band and complementary unity low band
+PASS cinema: 7.1-style bypass energy compensation finite and <=1
+PASS cinema: 7.1-style pathological input is finite and respects sample ceiling
+PASS cinema: 7.1-style bypass settles with bounded output
+PASS cinema: 7.1 zero back share silences backs
+PASS cinema: 7.1 back share changes actual filters
+PASS cinema: 5.1/7.1 produce distinct processing, not just different labels
+PASS cinema: movie switch not falsely acknowledged before eight blocks
+PASS cinema: movie switch acknowledged at completed eight-block crossfade
+PASS cinema: rapid mode changes settle on newest bank
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.0 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.25 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=0.8 rear=0.5
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.0
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.1
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.4166667
+PASS cinema: matrix abs-send budgets <=1 at width=1.0 rear=0.5
+PASS: 149 Cinema matrix/DSP/scene checks. NOT on-device capture, UI, listening, latency or compatibility verification.

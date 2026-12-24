@@ -1,0 +1,280 @@
+# RoomStage Cinema 0.5.4 — findings, each one checked (2026-12-24)
+
+This document replaces the "suspects" list in `agents/00-codebase-map.md` section 10 as the working
+truth. Every line below carries **how it was established**. Nothing here is a listening test.
+
+Owner's definition of the performance that matters (2026-12-24): *"anything related to sound quality,
+volume, clarity, surround feel, 5.1 , 7.1 speaker placements, or the buttons, the virtual speaker
+placements or presentation, the special effects"*. Other apps on the device are **out** (they appear
+only as a safety side effect, section 6).
+
+## How each statement was established
+
+| Mark | Meaning |
+|---|---|
+| **EXECUTED** | The app's own Java code was compiled unchanged and run on a real JVM in this workspace, and the number printed came out of it. Reproduce: `bash agents/harness/run-local-suite.sh` |
+| **EXACT SOURCE** | The exact line of the current `source/` file says this. Quoted in full, no truncation. |
+| **COMPUTED** | The app's own drawing arithmetic was re-implemented from the exact source lines and evaluated. |
+| **REFUTED** | I suspected it earlier; checking the code showed it is not true. Kept here so the mistake is not repeated. |
+| **OPEN** | Still not established. Needs more work or a real device. |
+
+No sound was played to anyone. No Android device was used. The app's own host tests say the same
+thing about themselves.
+
+---
+
+## 1. 5.1 / 7.1 speaker placements — EXECUTED, mostly good news
+
+**1.1 The layouts themselves are correct and symmetrical (EXECUTED).** Measured by calling the app's
+own `Scene.movie()` and computing the azimuth the renderer will use (positive = your left):
+
+| Layout | Speaker | Angle around you | Distance |
+|---|---|---|---|
+| 5.1-style | Front Left / Front Right | **+30° / −30°** (cinema standard) | 1.20 m |
+| 5.1-style | Surround Left / Surround Right | **+110° / −110°** | 1.20 m |
+| 5.1-style | Center mid, Bass bus | 0° (straight ahead) | 1.20 m |
+| 7.1-style | Front Left / Front Right | **+30° / −30°** | 1.20 m |
+| 7.1-style | Side Left / Side Right | **+90° / −90°** | 1.20 m |
+| 7.1-style | Back Left / Back Right | **+150° / −150°** | 1.20 m |
+
+Both pairs in both layouts are **exactly** mirror-symmetric, and the fronts sit at the cinema-standard
+±30°. This part is right.
+
+**1.2 Left and right really do come out of the correct ear (EXECUTED).** An impulse through the real
+renderer with a single virtual speaker active:
+
+| Speaker placed | Measured ear balance | Verdict |
+|---|---|---|
+| your left (x = −1.2) | **+15.71 dB left** | correct |
+| your right (x = +1.2) | **−16.13 dB** | correct |
+
+**1.3 FINDING — "Center mid" and "Bass bus" are the same point (EXECUTED).** In **both** 5.1-style and
+7.1-style, object 0 "Center mid" and object 5 "Bass bus" are both **active** and sit on exactly the same
+coordinates (0, 1.3, 1.2). Two virtual speakers occupy one spot. In the room view they overlap, and a
+tap there can only select one of them. This is a real placement defect in both cinema layouts.
+*Owner's words: "5.1 , 7.1 speaker placements", "the virtual speaker placements".*
+
+**1.4 FINDING — the drawn marker codes are misleading in 5.1-style (EXACT SOURCE).** `RoomView.shortLabel`
+(source line quoted in section 7) maps names to the two-letter codes drawn in the room. Executed naming
+from `Scene.name()` combined with that mapping gives:
+
+| 5.1-style object | real role | marker drawn |
+|---|---|---|
+| "Unused L" | **not used in this layout** | **SL** |
+| "Unused R" | **not used in this layout** | **SR** |
+| "Surround Left" | the actual left surround | **BL** |
+| "Surround Right" | the actual right surround | **BR** |
+
+So in 5.1-style the two *unused* objects carry the labels "SL" / "SR" (which mean Side Left / Side Right
+in 7.1-style), while the two real surrounds are labelled "BL" / "BR" (which mean Back Left / Back Right in
+7.1-style). The picture tells the user the wrong speaker names. In 7.1-style the same codes are correct.
+*Owner's words: "the virtual speaker placements or presentation".*
+
+**1.5 FINDING — two different objects are both called "Top Center", and one of them cannot be
+selected at all (EXECUTED + EXACT SOURCE).** In every non-movie layout, `Scene.name(1)` = "Top Center"
+at (0, 3.2, 0.4) **and** `Scene.name(9)` = "Top Center" at (0, 3.0, 0.5). Two objects, one name, two
+places. Worse: the nine object buttons on screen are built from `tabOrder={1,0,4,2,8,3,6,5,7}` — object
+**9 is not in that list** — and the separate "Top Center · ON/OFF" button is added **only** when
+`scene.movie()` is true. So in the default layout (ALL objects) object 9 is active, has its own position
+and level, but the user has **no way to select, mute, solo or level it**. It can only be moved by
+dragging it in the room view.
+*Owner's words: "the buttons", "the virtual speaker placements".*
+
+---
+
+## 2. Sound quality, volume, clarity — EXECUTED
+
+**2.1 FINDING — "Dialogue clarity" does nothing outside the two cinema layouts (EXECUTED).** Measured
+with a voice-like signal, clarity OFF versus ON at 50 % strength, same scene:
+
+| Layout | change in output |
+|---|---|
+| Stereo → Front L/R | **+0.000 dB** |
+| Whole input → Center | **+0.000 dB** |
+| four corners | **+0.000 dB** |
+| ALL objects (the default) | **+0.000 dB** |
+| 5.1-style Movie | −0.023 dB (acting on the centre, as intended) |
+| 7.1-style Movie | −0.021 dB (acting on the centre, as intended) |
+
+The button "Dialogue clarity · Center-mid EQ" is shown in **every** layout, and the status line the app
+itself writes says *"inactive in legacy modes"* — but the control still looks available and the strength
+slider can still be moved. Nothing happens. *Owner's words: "the buttons", "clarity".*
+
+**2.2 FINDING — "Surround difference level" changes almost nothing about loudness (EXECUTED).**
+Moving it across its entire range 0 → 100 changes the measured output level by only **0.45 dB**
+(−16.31 dB → −15.86 dB in 5.1-style; −16.83 → −16.20 in 7.1-style). It really changes how much is sent
+to the surround speakers, not a "difference level". The name does not describe what it does.
+*Owner's words: "the buttons", "surround feel".*
+
+**2.3 Good news — the level, distortion and safety behaviour is sound (EXECUTED, existing suite).** All
+21 of the repository's own host programs pass in this workspace, including: steady-tone distortion
+**0.0000 %** at 200 Hz and 997 Hz, output held to the −18 dBFS target within 0.03 dB, limiter duty 0 %,
+and **0 bytes** of steady-state allocation per block in every performance smoke test.
+
+**2.4 OPEN — a small left/right imbalance for a source placed straight ahead (EXECUTED, not yet
+explained).** With a virtual speaker placed exactly straight ahead, the measured output is **1.11 dB
+louder on the right**; placed exactly behind, 0.47 dB louder on the left. Real measured dummy-head
+ear responses are never perfectly symmetric, so this may come from the HRTF data itself rather than
+from the renderer. Not yet separated — that is the next measurement. *Owner's words: "clarity",
+"surround feel".*
+
+---
+
+## 3. The special effects — EXECUTED
+
+**3.1 CORRECTED — "Ambience steering" is OFF when the app is first installed (EXECUTED + EXACT
+SOURCE).** I earlier reported it as on by default. That was wrong. `AmbienceSteerer.Settings.defaults()`
+gives `enabled=false`, the app reads its first-run state from `Settings.decode(null)`, which returns
+the same `enabled=false`, and the app's own first-listen dialog says in plain words: *"Default OFF:
+your current sound is unchanged until you enable it."* The +1.0 dB figure is the offset applied **when
+you switch it on**, not a default. **REFUTED.**
+
+**3.2 The effect defaults, exactly as shipped (EXECUTED).**
+
+| Setting | Value on a fresh install |
+|---|---|
+| scene width ("Surround difference level" / "Width") | 0.80 |
+| scene rear ("Back share…" / "Direct stereo rear share") | 0.15 |
+| output trim | −6 dB |
+| 3D scene processing | enabled |
+| Virtual Top Center | off |
+| Ambience steering | **off** |
+| Head tracking | off |
+| Dialogue clarity | off, strength 0.5 |
+| Master dynamics | protection on, leveler on, strength 1.0, output 0 dB |
+| Both cinema layouts set rear share to | **0.4167 (41.7 %)** |
+
+**3.3 The stored room format clamps bad values safely (EXECUTED).** Out-of-range input on load becomes:
+x/z → ±3 m, y → 0…3.5 m, level → −24…+6 dB, facing → ±180°, width → 0…1, trim → −18…0 dB, rear →
+0…0.5. A truncated or empty string and a null both fall back to safe defaults without crashing.
+
+---
+
+## 4. Buttons and controls — checked against the real current source
+
+**4.1 CORRECTED — the position sliders DO exist (EXACT SOURCE).** I told the user earlier that the app
+promises position sliders but has none. That was **wrong**, caused by my own truncated reading of a long
+line. `MainActivity.java` line 148 adds them unconditionally:
+
+```java
+addSlider(panel,0,"Left to right",-3,3,.1f);addSlider(panel,1,"Height",0,3.5f,.1f);addSlider(panel,2,"Back to front",-3,3,.1f);
+```
+
+So "Left to right", "Height" and "Back to front" are on the card for whichever object is selected.
+**REFUTED.** The app's own text is accurate here, and so are the README and the room-view description.
+
+**4.2 CORRECTED — the slider numbers DO follow a drag in the room (EXACT SOURCE).** I said they did not.
+They do. Every drag calls back into the activity, and the callback calls `syncSliders()`:
+
+```java
+// RoomView, on every drag:            change.moved();
+// MainActivity line 85:              public void moved(){syncSliders();changed();}
+// MainActivity line 198:             private void syncSliders(){for(Slider s:sliders){float v=read(s.kind);s.seek.setProgress(...);s.value.setText(format(s.kind,v));}}
+```
+
+**REFUTED.**
+
+**4.3 FINDING — the same stored setting is shown under two different names (EXACT SOURCE).** Two
+values, four labels:
+
+| Stored value | Label in one layout | Label in another layout |
+|---|---|---|
+| `scene.width` | **"Surround difference level"** (5.1-style and 7.1-style) | **"Width"** (only for the Ambience object, non-movie layouts) |
+| `scene.rear` | **"Back share of surround budget"** (7.1-style only) | **"Direct stereo rear share"** (four corners and ALL objects) |
+
+Same number, different words, and different starting values (0.15 in the plain layouts, 41.7 % in both
+cinema layouts). *Owner's words: "the buttons".*
+
+**4.4 FINDING — leaving a cinema layout silently destroys the user's room (EXACT SOURCE).** In
+`routing()` (line 231) choosing any non-movie route while a cinema layout is active runs
+`scene=new Scene();` — a brand-new default scene — so every position, level, mute and solo the user set
+is thrown away **without any question**. The "Reset current layout?" dialog (line 238) does ask first.
+Two buttons, two different behaviours. *Owner's words: "the buttons".*
+
+**4.5 FINDING — opening a local song, or pressing Play, stops the system-wide effect (EXACT SOURCE).**
+Line 234 `open(Uri)` begins `if(StreamService.requested)stopService(new Intent(this,StreamService.class));`
+and line 235 `togglePlay()` begins `if(StreamService.requested){stopService(...);return;}`. So the moment
+the user opens or plays a file inside RoomStage, the background effect they had running is switched off.
+There is no message explaining why. *Owner's words: "the buttons".*
+
+**4.6 Every control that exists, with its real label (EXACT SOURCE).** Taken from the string literals of
+`renderCard()` in the current 0.5.4 file, in the order they appear on screen: "Spatial scene / 3D audio
+processing", "Background media effect", "System-wide background media effect", "Active / connecting ·
+notification has Stop" / "Effect off · enable system-wide media", "Head tracking · ON/OFF", "↺ Recenter",
+"5.1-style Movie", "7.1-style Movie", "Virtual Top Center · stereo-derived", "Ambience steering · ON/OFF",
+"Surround difference level", "Back share of surround budget", "Dynamics · limiter / leveler", "Dialogue
+clarity · Center-mid EQ", "SOURCES", nine object buttons, "Top Center · ON/OFF", "Left to right",
+"Height", "Back to front", "Facing", "Level", "Width", "Mute", "Solo", "Clear", "Direct stereo rear share",
+"Settings saved locally", "Input: …".
+
+---
+
+## 5. The virtual presentation — COMPUTED
+
+**5.1 CORRECTED — the room view is not mirrored, and the facing arrow points the right way (COMPUTED).**
+I earlier listed "the arrow may point the opposite way" as a suspect. Re-implementing the app's own
+`setupCam()` and `project()` line for line from the current source and evaluating it:
+
+* With the camera in front of the listener (yaw 0°), the speaker the renderer puts on your **left**
+  appears on the **viewer's right** — which is what you expect when you look at someone from the front.
+* With the camera behind the listener (yaw 180°), your-left speaker appears on the viewer's left.
+  Both are correct, so the projection is a proper non-mirrored view. The v0.5.3 "display-only chirality
+  fix" in the source does what it says.
+* The facing arrow is drawn at world offset `(sin(facing), cos(facing))` from the listener. A real
+  speaker placed in that same direction is drawn on the **same side of the listener** in every case
+  tested (facing 0°, +30°, −30°, +90°). And the app's own number formatting says positive facing is
+  *"right"*, which matches the DSP, where increasing `facing` moves the scene to your left, i.e. you
+  turned right. **Arrow, label and audio all agree. REFUTED.**
+
+**5.2 OPEN — the 3D (Filament) view was not executed.** It needs a device. Earlier reading found that the
+3D cabinets are drawn at a fixed height of 0.23 m while the simple view uses each object's real height,
+and that the 3D camera has a fixed elevation while the simple view is user-tiltable. That is still only
+a reading, not a measurement. *Owner's words: "the virtual speaker placements or presentation".*
+
+---
+
+## 6. Side effects on other apps — safety only, NOT Goal 3
+
+**6.1** RoomStage can capture only audio Android marks as *media*, and only these can be chosen one by
+one: `com.google.android.youtube`, `com.google.android.apps.youtube.music`, `com.stash.app`,
+`com.stash.app.debug`, `com.mochyy.mochymusic`, `com.mochyy.mochymusic.debug`,
+`com.mochyy.mochymusic.profileable`, `com.mochyy.mochymusic.fast` (executed: all eight accepted,
+`org.videolan.vlc` and any other package refused). System-wide mode captures media usage and excludes
+RoomStage itself and the shell. Background capture is enabled only on Android 14 (API 34) and Android 16
+(API 36) (executed: 14 and 16 accepted, 15, older, negative and unknown refused).
+**6.2** Switching RoomStage off can pause the media session of the app that was playing. Guardrail only;
+not a Goal-3 subject.
+
+---
+
+## 7. The exact source behind 1.4, so it can be checked by anyone
+
+```java
+// RoomView.java — the two-letter codes drawn next to each speaker marker
+static String shortLabel(String n){if(n==null)return "";switch(n){
+  case "Top Center":return "TC"; case "Center mid":return "C";
+  case "Front Left":return "FL";  case "Front Right":return "FR";
+  case "Back Left":return "BL";   case "Back Right":return "BR";
+  case "Side Left":return "SL";   case "Side Right":return "SR";
+  case "Bass bus":return "BB";    case "You":return "YOU";
+  case "Unused L":return "SL";    case "Unused R":return "SR";
+  case "Surround Left":return "BL"; case "Surround Right":return "BR";
+  default:return n;}}
+```
+
+---
+
+## 8. Score of this pass
+
+| | Count |
+|---|---|
+| Findings **confirmed by running the app's own code** | 1.3, 1.5, 2.1, 2.2, 2.4 (open), 3.1, 3.2, 3.3, plus 1.1 and 1.2 as good news |
+| Findings **confirmed by exact source lines** | 1.4, 4.3, 4.4, 4.5, 4.6, 1.5 (second half) |
+| My earlier suspicions that were **wrong and are now refuted** | 4.1 position sliders, 4.2 slider numbers during drag, 3.1 ambience default, 5.1 arrow/mirror |
+| Still **open** | 2.4 ear asymmetry cause, 5.2 the 3D view, everything that can only be judged by ear |
+
+## 9. What must happen before any fix
+
+1. Freeze this baseline properly (done: `agents/baseline/` and `agents/baseline/local-run/`).
+2. Every fix gets its own before/after number from the same harness, and the whole suite must still pass.
+3. Only then does anything change in `source/`.

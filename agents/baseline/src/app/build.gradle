@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'in.roomstage.cinema'
+ compileSdk 35
+ defaultConfig { applicationId 'in.roomstage.cinema'; minSdk 26; targetSdk 35; versionCode 30; versionName '0.5.4' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+ buildTypes { release { minifyEnabled false } }
+}
+dependencies { implementation fileTree(dir: '../third_party/libs', include: ['*.jar']) }
+// Vendored, hashed Shizuku client dependencies; no native ABI-specific code.

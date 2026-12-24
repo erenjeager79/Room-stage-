@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# RoomStage Cinema — local host suite runner (Phase 0 harness, 2026-12-24)
+#
+# Compiles the app's own Java sources and the repository's own host test programs with a REAL
+# javac, runs every one of them, then runs agents/harness/RoomStageProbe.java.
+#
+# It NEVER writes inside source/. Everything is built under $WORK (default /tmp/roomstage-build).
+#
+# Requirements (all fetched from PyPI / GitHub / npm, see agents/harness/README.md):
+#   JAVA       path to a java launcher (any JRE 8+; jdk4py from PyPI is fine)
+#   TOOLS_JAR  OpenJDK 8 tools.jar (contains com.sun.tools.javac.Main) - npm package dataslope-tools-jar
+#   ANDROID    an android.jar stub jar (API 34 works) - GitHub Sable/android-platforms
+#
+# Usage:  JAVA=... TOOLS_JAR=... ANDROID=... bash agents/harness/run-local-suite.sh
+set -uo pipefail
+cd "$(dirname "$0")/../.."
+ROOT="$PWD"; SRC="$ROOT/source"
+WORK="${WORK:-/tmp/roomstage-build}"
+JAVA="${JAVA:?set JAVA to a java launcher}"
+TOOLS_JAR="${TOOLS_JAR:?set TOOLS_JAR to OpenJDK tools.jar}"
+ANDROID="${ANDROID:?set ANDROID to an android.jar stub jar}"
+JAVAC="$JAVA -cp $TOOLS_JAR com.sun.tools.javac.Main"
+GRID="$SRC/app/src/main/assets/sadie-d1-grid.bin"
+LIBS="$(ls $SRC/third_party/libs/*.jar | tr '\n' ':')"
+rm -rf "$WORK"; mkdir -p "$WORK"/{gen,classes,test-classes,stub-classes,probe-classes,results}
+
+# 1. two small compile-only stubs so javac 8 can see java.lang.invoke.LambdaMetafactory and
+#    java.lang.management (android.jar does not carry them). They are NEVER loaded at run time:
+#    the running JVM's own java.* classes are used instead.
+$JAVAC -source 8 -target 8 -nowarn -bootclasspath "$ANDROID" -d "$WORK/stub-classes" \
+  $(find "$ROOT/agents/harness/stubs" -name '*.java') || exit 1
+
+# 2. a hand-written R.java (aapt2 is not available here). Only the 5 fields the sources reference.
+mkdir -p "$WORK/gen/in/roomstage/cinema"
+cat > "$WORK/gen/in/roomstage/cinema/R.java" <<'RJ'
+package in.roomstage.cinema;
+public final class R {
+  public static final class attr { public static int state_checked=0x010100a1; }
+  public static final class drawable { public static int ic_brand=0x7f080001; public static int ic_stat=0x7f080002; }
+  public static final class id { public static int background=0x7f090001; public static int progress=0x7f090002; }
+}
+RJ
+
+# 3. the sound engine and model classes (the ones that need no Filament). NOTE: RoomView,
+#    MainActivity, StickyRoomHost, StreamService and ShellStream are NOT compiled here - they need
+#    Filament 1.51.0 class files, which are Java 17 bytecode that javac 8 cannot read. Those are
+#    compiled and checked by the GitHub Actions workflow instead (real JDK 17 + Android SDK 35).
+$JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
+  -classpath "$LIBS" -d "$WORK/classes" \
+  "$WORK/gen/in/roomstage/cinema/R.java" \
+  $SRC/app/src/main/java/in/roomstage/cinema/{Scene,Binaural,BinauralEnhanced,MasterDynamics,DialogueClarity,AmbienceSteerer,CaptureScope,PlatformSupport,StreamProtocol,HeadTracker,AudioEngine,Fx}.java || exit 1
+
+# 4. every host test program in source/tests/
+$JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
+  -classpath "$WORK/classes:$ANDROID:$LIBS" -d "$WORK/test-classes" $SRC/tests/*.java || exit 1
+
+# 5. run them all. IMPORTANT: the working directory is $WORK, not the repository, because at least one
+#    test (AmbienceCompare) writes generated .wav files into the current directory.
+CP="$WORK/classes:$WORK/test-classes"
+cd "$WORK" || exit 1
+summary() { printf '%-26s %s\n' "$1" "$2"; }
+for t in DspTest CaptureScopeTest PlatformSupportTest FourCornerTest FullSceneTest MovieTest \
+         DynamicsTest ContinuousQualityTest DialogueTest BalancedTopTest BassVocalProbe; do
+  "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
+  summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
+done
+for t in DynamicsPerfSmoke Ship2PerfSmoke BalancedPerfSmoke AmbiencePerfSmoke; do
+  "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
+  summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
+done
+for t in AmbienceSteeringTest AmbienceCompare RendererFingerprint Ship1OutputFingerprint LevelerSequenceProbe; do
+  "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP" $t "$GRID" > "$WORK/results/$t.txt" 2>&1
+  summary "$t" "$(tail -1 "$WORK/results/$t.txt")"
+done
+"$JAVA" -Dfile.encoding=UTF-8 -cp "$CP:$ANDROID" HeadTrackingTest "$GRID" > "$WORK/results/HeadTrackingTest.txt" 2>&1
+summary HeadTrackingTest "$(tail -1 "$WORK/results/HeadTrackingTest.txt")"
+
+# 6. the measurement probe (our own, executes the app's code and prints numbers)
+$JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
+  -classpath "$WORK/classes:$ANDROID" -d "$WORK/probe-classes" "$ROOT/agents/harness/RoomStageProbe.java" || exit 1
+"$JAVA" -Dfile.encoding=UTF-8 -cp "$WORK/classes:$WORK/probe-classes" in.roomstage.cinema.RoomStageProbe "$GRID" \
+  > "$WORK/results/RoomStageProbe.txt" 2>&1
+summary RoomStageProbe "$(grep -c 'FINDING' "$WORK/results/RoomStageProbe.txt") lines marked FINDING"
+echo
+echo "Full outputs: $WORK/results/  (and any files the tests generated are in $WORK, never in the repository)"
+echo "Nothing here was listened to. No device was used. This is a HOST measurement."

@@ -1,0 +1,5 @@
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 907.34ms; ON 997.35ms. Host timing only, not Android cost/latency/battery.
+HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
+HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
+HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
+PASS: active top+clarity balanced host allocation smoke check. Does not establish device CPU, lip sync, thermal or battery behavior.
