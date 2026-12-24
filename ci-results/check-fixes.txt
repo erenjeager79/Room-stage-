@@ -45,6 +45,20 @@ PASS  repo audit pin intact: scene.topEnabled=on;changed();renderCard();  --  as
 PASS  repo audit pin intact: scene.rear=v/100  --  asserted by source/tests/verify-package.py or verify-balanced.py
 PASS  repo audit requires ABSENT: FLAG_KEEP_SCREEN_ON  --  verify-package.py asserts it is not in MainActivity
 PASS  repo audit requires ABSENT: getRequestPermission  --  verify-package.py asserts it is not in MainActivity
+PASS  leak guard MainActivity stops every callback and executor  --  the tick, the posted filter rebuilds and the worker thread all die with the Activity
+PASS  leak guard MainActivity unregisters the headphone receiver  --  a registered BroadcastReceiver outliving its Activity is a classic leak
+PASS  leak guard MainActivity closes the head tracker  --  the sensor listener must be removed when the Activity goes
+PASS  leak guard StreamService releases the wake lock  --  a held wake lock is both a leak and a battery drain
+PASS  leak guard StreamService unregisters its preference listener  --  registered in onCreate, so it must be unregistered in onDestroy
+PASS  leak guard StreamService clears its posted runnables  --  the poll runnable holds the Service
+PASS  leak guard StreamService shuts its worker down and drops the static instance  --  the static StreamService.instance must not outlive the service
+PASS  leak guard HeadTracker unregisters the sensor listener  --  SensorManager holds a strong reference to the listener until it is removed
+PASS  leak guard HeadTracker.close() really disables it  --  close() must go through the path that unregisters
+PASS  leak guard RoomView drops its callbacks and the Filament engine  --  both posted runnables hold the view
+PASS  leak guard RoomView shuts Filament down on detach  --  Filament holds native memory that the GC cannot reclaim
+PASS  leak guard the gradient cache stays bounded  --  an unbounded Shader cache would grow for ever while the camera orbits
+PASS  no non-final static collection anywhere in the app  --  a mutable static collection is the classic unbounded-growth leak; found: none
+PASS  only one RoomView is ever constructed  --  a second one on rotation would leak a whole Filament engine into native memory
 PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
 PASS  unchanged: AudioEngine.java  --  sha256 4546d429e4fb4e36 == baseline
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
@@ -61,4 +75,4 @@ PASS  unchanged: StickyRoomHost.java  --  sha256 7948c7899fbb5eae == baseline
 PASS  unchanged: StreamProtocol.java  --  sha256 c4d8f3778f8bf2c8 == baseline
 PASS  unchanged: StreamService.java  --  sha256 b8cd185e612ed8d0 == baseline
 
-check_fixes.py: 62/62 guards hold
+check_fixes.py: 76/76 guards hold
