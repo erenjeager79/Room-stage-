@@ -260,6 +260,14 @@ jobs:
           rm -f ci-results/build-with-sdk.txt.tmp
           git config user.name "roomstage-verify[bot]"
           git config user.email "actions@users.noreply.github.com"
+          # The owner asked for the APK. This repository already commits its APK under apk/, so the runner
+          # publishes the freshly built one there as well - one click to download from GitHub.
+          if [ -f source/build/RoomStage-Cinema-0.5.4.apk ]; then
+            mkdir -p apk
+            cp source/build/RoomStage-Cinema-0.5.4.apk apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk
+            sha256sum apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk
+            git add -f apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk || true
+          fi
           git add -f ci-results
           if git diff --cached --quiet; then
             echo "nothing to commit"
