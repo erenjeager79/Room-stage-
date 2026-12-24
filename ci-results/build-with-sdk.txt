@@ -1,6 +1,15 @@
-app/src/main/java/in/roomstage/cinema/MainActivity.java:20: error: illegal forward reference
- private final Runnable rebuildFilter=()->{filterScheduled=false;if(dataset==null||destroyed)return;final Scene copy=SpatialControls.apply(scene.copy(),userControls);copy.facing=HeadTracker.wrap180(copy.facing+headYawDeg);final long rev=++revision;filters.execute(()->{try{BinauralEnhanced.Bank b=BinauralEnhanced.Bank.prepare(dataset,copy,ambienceOn());ui.post(()->{if(!destroyed&&rev==revision){bank=b;engine.bank=b;}});}catch(Exception e){failed("Filter: "+e.getMessage());}});};
-                                                                                                                                                        ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
+....+...+..+.+++++++++++++++++++++++++++++++++++++++*..+..........+......+.....+.........+.+..+.........+....+++++++++++++++++++++++++++++++++++++++*.+...+.....+......+.+.....+.+.........+.....+...+.+..+.......+...+..+................+..+.........+...+...+....+...+........+...+.+........+.......+...+..+.+........+.+........+.............+.....+...+.+.....+.+...+.........+..+.+.....+.........+....+.....+.......+..+.......+.....................+...+......+......+........+.+.....+.............+.....+..........+.....+.......+.........+.....+.........................+..+...+......+...+...+.......+..+.+..............+....+...........+...+................+.....+................+.....+.........+.+...+..+.............+..................+.........+...+..+....+.........+......+.....+......+.+..+.+...........+....+..+...+.........+............+.+...........................+......+..+...+....+...+.....+........................+.+..+...+.......+..+.+............+..+......+...+......++++++
+....+..+...+....+...+..+.+..+......+..........+..+..........+..............+...+......+.......+.....+++++++++++++++++++++++++++++++++++++++*........+++++++++++++++++++++++++++++++++++++++*...+.....+....+...............+.........+........+....+.........+.........+.....+......+.+.....+...+...+............+...+..................+......++++++
+-----
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
+build-with-sdk.sh exit=0

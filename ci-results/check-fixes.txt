@@ -210,5 +210,6 @@ PASS  B3UI there is one button that returns EVERY control to neutral  --  the ow
 PASS  B3UI 3.11 is labelled experimental in the app itself, and its honest limit is shown to the owner  --  the plan requires it to be clearly labelled experimental, and requires no change when off
 PASS  B3UI the app does not claim a control is live when it is not  --  3.2 click-free fades, 3.8 stop fade and 3.9 safe start/cap are built and measured but NOT yet in the sample path, and the dialog says so plainly rather than letting the owner believe they are working
 PASS  B3UI the dialogue status text no longer says it cannot work outside the cinema layouts once 3.4 is on  --  the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing
+PASS  B3UI the Build 3 control fields are declared BEFORE rebuildFilter, which reads them  --  CI failed this once with "illegal forward reference": Java forbids a field initialiser reading a field declared later. The declaration must stay above the use, and this guard is here so it cannot drift back.
 
-check_fixes.py: 212/212 guards hold
+check_fixes.py: 213/213 guards hold
