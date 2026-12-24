@@ -153,8 +153,12 @@ jobs:
           {
             if [ -f agents/baseline/local-run/RoomStageProbe-source.txt ]; then
               # the first lines name the grid path, which differs by machine: compare from line 3 on
-              tail -n +3 agents/baseline/local-run/RoomStageProbe-source.txt > /tmp/a.txt
-              tail -n +3 ci-results/RoomStageProbe-jdk17.txt > /tmp/b.txt
+              # Normalise away the two things that legitimately differ between any two JVM runs:
+              #  (1) object identity hash codes printed by Object.toString(), e.g. Settings@1a2b3c4d
+              #  (2) any non-ASCII character, in case a console mangles it to '?'
+              norm() { sed -E 's/@[0-9a-fA-F]{4,}/@HASH/g; s/[^ -~]/?/g' "$1" | tail -n +3; }
+              norm agents/baseline/local-run/RoomStageProbe-source.txt > /tmp/a.txt
+              norm ci-results/RoomStageProbe-jdk17.txt > /tmp/b.txt
               if diff -q /tmp/a.txt /tmp/b.txt >/dev/null 2>&1; then
                 echo "PROBE_IDENTICAL=yes"
                 echo "The javac-8 local route and the javac-17 runner produce IDENTICAL probe output."
