@@ -145,5 +145,23 @@ PASS  N1 the new test is in run-local-suite.sh's run loop  --  otherwise the tes
 PASS  N1 the new test refuses to be loosened: it still demands all five of the owner's apps and every illegal order  --  deleting one of these lines turns this guard red instead of quietly reducing coverage
 PASS  N1 the test ends in the repository's SUMMARY convention, which CI greps for "0 failed"  --  an earlier version ended with "ALL PASS", so CI would have reported the test FAILED while it had passed
 PASS  N1 sync-branch.sh no longer STAGES the CI-owned files it was written to keep out  --  checking a path out of a commit writes to the index - measured: it staged 13 ci-results files - so the script itself put CI's APK and results into the commit, twice on 2026-12-24
+PASS  N2 the capture feeds the SAME renderer as the other two routes, not a copy of it  --  this is why both sound fingerprints stay bit-identical rather than being hoped about
+PASS  N2 hold-to-bypass works on this route too, using the same shared dry path  --  the owner already has this control; a new route must not silently drop it
+PASS  N2 it never opens a microphone - it configures playback capture only  --  RECORD_AUDIO is Android's gate on capturing other apps, not permission to record the room
+PASS  N2 the hidden playback-state APIs are reached by reflection, as ShellStream already does  --  they are not in the public SDK - the compiler proved it - and failure must fall back to "not playing"
+PASS  N3 the service goes foreground BEFORE it takes the projection, which Android 14+ requires  --  the opposite order is the documented SecurityException that kills the process
+PASS  N3 the service declares the mediaProjection foreground type  --  without the type Android 14+ throws MissingForegroundServiceTypeException
+PASS  N3 nothing is left behind when the service dies (owner rule: no memory leaks)  --  a static reference to a live stream holding a Context is exactly how a leak would appear here
+PASS  N3 the owner's apps are queryable without a package-wide permission  --  needed to resolve their UIDs; the Shizuku allowlist is deliberately NOT widened
+PASS  N4 the UI offers the no-Shizuku route FIRST and says what it costs  --  the owner was promised the honest costs would be on screen, not buried
+PASS  N4 the route is refused where Android cannot do it, in words  --  an Android 8-9 phone must be told, not left to fail silently
+PASS  N4 the app picker really exists and resolves UIDs rather than guessing them  --  addMatchingUid needs the real UID of the chosen app
+PASS  N5 the user is told what cannot be captured, instead of hearing nothing  --  these are platform limits the owner was told about; the app must say them too
+PASS  N6 the verdict blames the app, never the phone, and never sells a bypass  --  there is no bypass, and claiming one would be a lie
+PASS  N6 "not playing" and "blocks capture" are different verdicts and stay different  --  reporting an idle app as blocked would be a false accusation
+PASS  N6 the audio path allocates nothing per block  --  the owner's standing rule is no memory leaks; a per-block allocation is how that gets broken
+PASS  N7 GUARD the repo's own audit was made STRICTER, not weaker, about the microphone  --  the blanket ban on RECORD_AUDIO was replaced by a check that no source file ever opens a microphone - a stronger guarantee
+PASS  N7 GUARD the manifest assertion in verify-balanced.py still demands the frozen baseline hash  --  the baseline hash is never edited; only the three approved additions are stripped first, and any other edit still fails
+PASS  N7 the new sources and tests are wired into BOTH routes  --  a file that is never compiled or run proves nothing
 
-check_fixes.py: 147/147 guards hold
+check_fixes.py: 165/165 guards hold

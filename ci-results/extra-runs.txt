@@ -249,6 +249,38 @@ PASS  CaptureScope.create still throws SecurityException for an unlisted package
 
 ALL PASS
 SUMMARY CaptureRouteTest: 56/56 passed, 0 failed
+PASS  a fresh verdict is ANALYSING, claiming nothing yet [ANALYSING]
+PASS  one silent block while playing is NOT enough to accuse the app
+PASS  after about one second of silence while playing it is still ANALYSING, not BLOCKED (1000 ms)
+PASS  after 3000 ms of silence while the app plays, the verdict is BLOCKED [BLOCKED]
+PASS  and the measured silent time is reported as a number (4000 ms)
+PASS  the accusation was not made early
+PASS  silence from an app that is NOT playing gives IDLE_SOURCE, never BLOCKED [IDLE_SOURCE]
+PASS  and the silent-while-playing counter stays at zero
+PASS  the words say the app is not playing: "The app is not playing anything right now, so there is nothing to capture."
+PASS  one second of silence while playing: still only ANALYSING [ANALYSING]
+PASS  the moment real audio arrives, the verdict is SIGNAL [SIGNAL]
+PASS  everSawSignal() records that real audio was seen
+PASS  and the pending accusation is cancelled completely
+PASS  the measured RMS is above the silence floor (0.1415458)
+PASS  and it is reported in dBFS (-16.98206 dBFS)
+PASS  the words say audio is arriving
+PASS  a short gap after real audio does not immediately accuse the app
+PASS  and the earlier signal is not forgotten
+PASS  a signal far below the floor still counts as digital silence [BLOCKED]
+PASS  a signal well above the floor is real audio, not silence [SIGNAL]
+PASS  and the reported dBFS orders them correctly (-120.0 < -40.0)
+PASS  reset() returns the verdict to ANALYSING [ANALYSING]
+PASS  reset() clears the counters and the memory of signal
+PASS  a null block is refused instead of being treated as silence
+PASS  a length longer than the block is refused
+PASS  a zero-length block is refused
+PASS  the BLOCKED message points the user at the Shizuku route
+PASS  and it says plainly that no app can bypass it, so the user is never sold a workaround: "This app is playing, but it sends pure silence to a capture. It blocks audio capture (or the content is DRM-protected). Android does not allow any app to bypass that, so nothing in RoomStage can fix it. For this app, use the Shizuku route instead."
+PASS  verdicts have names for logs
+
+ALL PASS
+SUMMARY SilenceVerdictTest: 29/29 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
