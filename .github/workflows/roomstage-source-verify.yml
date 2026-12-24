@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe; do
+            for t in LevelerSequenceProbe SpeakerToneTest; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -144,6 +144,11 @@ jobs:
           cat ci-results/check-fixes.txt
           echo "check_fixes exit=$RC"
           echo "FIXGUARDS_TAIL=$(tail -1 ci-results/check-fixes.txt)" >> "$GITHUB_ENV"
+          # F1 (build 2, item 2.7): the per-speaker test tone is measured on this route too, and a
+          # failure here is raised as a real error, not buried in a log.
+          TONE=$(tail -1 ci-results/extra-SpeakerToneTest.txt 2>/dev/null || echo "not run")
+          echo "TONETEST_TAIL=$TONE" >> "$GITHUB_ENV"
+          case "$TONE" in *"0 failed"*) :;; *) echo "::error title=SpeakerToneTest FAILED::$TONE";; esac
           if [ "$RC" -ne 0 ]; then
             echo "::error title=A fix regression guard FAILED::$(grep '^FAIL' ci-results/check-fixes.txt | head -3 | tr '\n' ' ')"
           fi
@@ -230,6 +235,7 @@ jobs:
           echo "::notice title=RoomStage build-with-sdk exit::$(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1)  apk sha256=$(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1)"
           echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
           echo "::notice title=Fix regression guards (every fix of this run still in place)::${FIXGUARDS_TAIL:-not run}"
+          echo "::notice title=Per-speaker test tone F1 (measured, real DSP)::${TONETEST_TAIL:-not run}"
           echo "::notice title=Memory growth (no leaks in the parts that can run headless)::${MEMGROWTH_TAIL:-not run}"
           echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
           echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"

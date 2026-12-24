@@ -156,6 +156,37 @@ for f, gone, there in [('CINEMA-NOTES.txt','RoomStage Cinema 0.10 corrective lev
     check('2.6 ' + f + ' states the real version', gone not in t and there in t,
           'it said 0.10 while the app is 0.5.4')
 
+# ---- build 2, item 2.7: F1 per-speaker test tone --------------------------------------------------
+st = io.open(os.path.join(SRC, 'SpeakerTestTone.java'), encoding='utf-8').read()
+check('2.7 the test tone exists and is its own file', 'class SpeakerTestTone' in st,
+      'a new standalone class, so no existing code path can be changed by it')
+check('2.7 it uses the SHIPPED renderer, not the archived one',
+      'BinauralEnhanced.Bank.prepare(data,s)' in st and 'Binaural.Bank.prepare' not in st.replace('BinauralEnhanced.Bank.prepare',''),
+      'the prompt warns about fixing/using the archived Binaural.java by mistake')
+check('2.7 peak protection stays ON and the leveler is OFF for the tone',
+      'new MasterDynamics.Settings(true,false,0f,0f)' in st,
+      'a corrective leveler would have pulled a deliberately quiet tone up to the -18 dBFS target')
+check('2.7 the level is bounded twice and the numbers are stated',
+      'SOURCE_PEAK=.05f' in st and 'OUTPUT_CEILING=.5f' in st and 'Scene.clamp(v,-OUTPUT_CEILING,OUTPUT_CEILING)' in st,
+      'about -26 dBFS source, hard clamp at about -6 dBFS, independent of user settings')
+check('2.7 it fades in and out so it cannot click',
+      'FADE_FRAMES=480' in st and 'fadeOut()' in st,
+      '10 ms at 48 kHz, ending on exact digital silence')
+check('2.7 it stops itself even if nobody calls stop', 'MAX_FRAMES=RATE*20' in st,
+      'a 20 s safety net, so a tone can never be left sounding forever')
+check('2.7 the tone is placed by POSITION, not by unmuting a speaker',
+      's.x[2]=px;s.y[2]=py;s.z[2]=pz;' in st,
+      'measured: surrounds are antisymmetric in the movie matrix, so a mono tone cancelled to exactly 0 there')
+check('2.7 it is silent unless the owner asks for it',
+      'speakerTone.stop()' in ui and ui.count('speakerTone.stop()') >= 4,
+      'stopped on pause, on destroy and on every settings change')
+check('2.7 the button is not offered for the listener or a silent speaker',
+      'SpeakerTestTone.canSound(scene,selected)' in ui and 'selected!=Scene.LISTENER' in ui,
+      'no button that silently does nothing')
+check('2.7 the tone is never started automatically',
+      ui.count('speakerTone.play(') == 1,
+      'exactly one call site, and it is inside the button handler')
+
 # ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------
 # These do not claim the app is leak-free. They pin every teardown that exists today, so that removing
 # one by accident turns this red on the next run of either route. The executed measurement of actual

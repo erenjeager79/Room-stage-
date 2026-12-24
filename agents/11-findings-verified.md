@@ -353,6 +353,52 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**BUILD 2, item 2.7 — F1, the per-speaker test tone (2026-12-24). First item of the ONE build the owner
+asked for (2.7 → 2.12 together).**
+
+New file `source/app/src/main/java/in/roomstage/cinema/SpeakerTestTone.java` + host test
+`source/tests/SpeakerToneTest.java`. **Nothing that already existed calls it, so it cannot change the
+shipped sound — and both fingerprints were re-run and are still exactly `0209a877…` / `4dc08567…`.**
+
+Four real defects were found and corrected while building it. All four were caught by *executing* the
+code, not by reading it, which is the point of the owner's instruction:
+
+1. `BinauralEnhanced.prepare(...)` does not compile — `prepare` is a static factory **inside**
+   `BinauralEnhanced.Bank`, proved with a four-line reproduction and a brace-depth check. The shipped
+   pattern is `<Renderer>.Bank.prepare(...)`.
+2. The constructor was `private` while the class has instance state (`play`/`stop`); the test could not
+   instantiate it. Now public.
+3. The noise generator had two overloads and `fill()` silently bound to a deliberately-throwing one, so
+   the first run died with `AssertionError` on the first block. The trap overload was removed.
+4. **The important one.** The first design muted every other source in the owner's own layout. The host
+   test showed Rear Left, Rear Right and both Side speakers producing **exactly 0.0** in 5.1 and 7.1.
+   Cause, in the renderer: `prepareMovie` gives the surround and side taps **opposite signs for the two
+   stereo inputs** (`SURR51_W*width*sign`, sign = +1/−1), so a mono tone — identical in both inputs —
+   cancels to nothing. That is **correct behaviour for the app** (surrounds carry the left−right
+   difference signal); it just means a mono test tone can never excite them through the movie matrix.
+   The tone is now placed **by position**: `addDirection` reads coordinates from `s.x/s.y/s.z`, so a
+   symmetrically routed object is moved to the chosen speaker's own coordinates. Measured after the fix:
+   Rear Left 0.07031 vs 0.01205 (left ear louder), Rear Right 0.01303 vs 0.07265 (right ear louder).
+
+Also decided from the code rather than assumed: the tone runs through a real `MasterDynamics` with
+**protection ON and leveler OFF** — a corrective leveler would have pulled a deliberately quiet tone up
+to the −18 dBFS target. Level bounded twice: source 0.05 (≈ −26 dBFS) and a hard clamp at 0.5
+(≈ −6 dBFS), independent of any user setting. 10 ms fade in and out, ends on exact digital silence,
+and a 20 s safety net so it cannot be left sounding.
+
+Measured, `SpeakerToneTest` **106/106 passed**: not playing until asked; "You" correctly refused;
+exactly one audible source; the tone sits at that speaker's own coordinates; peak within the stated
+ceiling in all six tested layouts for every testable speaker; left/right balance follows the correct
+side (Front Left 0.10006 vs 0.02693, Front Right 0.02374 vs 0.09295, Center L/R ratio 0.9133); first
+frame silent; exact silence after fade-out; bit-identical between runs (max |diff| = 0.0); stops itself
+after 20.0 s.
+
+Verified on both routes: local `RUNNER EXIT=0` with `SpeakerToneTest 106/106` now actually compiled and
+run by the harness, **101/101 regression guards (10 new)**, memory-growth probe OK; the GitHub route runs
+the same test and fails the job if it is not "0 failed". The repository's own `source/run-tests.sh` was
+left **byte-identical** — the new test is run by the harness and by the CI workflow instead.
+
+
 **BUILD 2, items 2.3 to 2.6 (2026-12-24).**
 
 *2.3 The "Top Center · ON/OFF" pill never toggled anything.* EXACT SOURCE, `MainActivity.java:150`: it was
