@@ -46,7 +46,13 @@ public final class RoomView extends FrameLayout {
  static final int V_NOTE=0xff8b93c9,V_TEXT=0xff9ad9ff,V_DIM=0xff6f7aa3,V_GRID=0x2a6aa8ff,V_RING=0x3f7c8cff,V_RING_HI=0x66a8c8ff,V_FLOOR=0xff0a0e18,V_STROKE=0xff2a3550,V_CAB_A=0xff232c40,V_CAB_B=0xff121826;
  public Scene scene;public volatile int selected=2;public volatile float camera=DEFAULT_CAMERA;public boolean ambience=false;
  private final Change change;private final CanvasScene canvas;private final TextureView tex;private final FilamentLayer filament=new FilamentLayer();
- private final boolean reducedMotion;private final PowerManager power;
+ /** v0.5.5 (owner report 2026-12-24, from two screenshots: "the animation is gone completely").
+  *  Visual only. No audio value is read or written by any of this. */
+ private static final int MOTION_AUTO=0,MOTION_ALWAYS=1,MOTION_OFF=2;
+ public volatile int motionMode=MOTION_AUTO;   // 0 = follow the system, 1 = always animate, 2 = never animate
+ private boolean reducedMotion;                // NOT final any more: re-read every time (see refreshMotionState)
+ private boolean stepPending=false;private int slowFrame=0;
+ private final PowerManager power;
  volatile float zoom=1,pitch=DEFAULT_PITCH;private float lastX,lastY,yawVel;private boolean flinging=false,animCam=false;
  private int hit=-1;private final float[][] projected=new float[Scene.COUNT][3];private boolean two,moving;
  private float pinchStart=1;private final ScaleGestureDetector scales;
@@ -78,19 +84,59 @@ public final class RoomView extends FrameLayout {
  /** Ask for exactly one frame on the UI thread (safe from any callback, never re-entrant). */
  private void requestFrame(){if(framePending||!isAttachedToWindow())return;framePending=true;postOnAnimation(frameRunnable);}
  @Override protected void onWindowVisibilityChanged(int v){super.onWindowVisibilityChanged(v);
-  if(v==VISIBLE){filament.resume();render();postOnAnimation(step);}else{filament.pause();flinging=false;animCam=false;}}
+  if(v==VISIBLE){filament.resume();render();ensureAnimating();}else{filament.pause();flinging=false;animCam=false;}}
  @Override protected void onDetachedFromWindow(){removeCallbacks(step);removeCallbacks(frameRunnable);framePending=false;flinging=false;animCam=false;filament.shutdown();canvas.clearCaches();super.onDetachedFromWindow();}
  @Override protected void onAttachedToWindow(){super.onAttachedToWindow();filament.start();requestFrame();}
  /** Diagnostics: which layer is actually showing. */
  public String rendererMode(){return filament.healthy()&&tex.getAlpha()>.01f?"Filament PBR":"Canvas";}
- // ---- animation driver (UI thread; self-stopping, battery-aware) ----
- private boolean animAllowed(){return isAttachedToWindow()&&getWindowVisibility()==VISIBLE&&!reducedMotion&&power!=null&&!power.isPowerSaveMode();}
- private final Runnable step=new Runnable(){public void run(){boolean more=false;
+ // ---- animation driver (UI thread) ----
+ /** What was wrong, and it is exactly what the owner photographed. The loop used to be:
+  *    animAllowed() = attached && visible && !reducedMotion && power!=null && !power.isPowerSaveMode()
+  *  and `step` ended itself the moment that was false, with nothing able to start it again except a
+  *  window-visibility change or a touch. So the first time the device was in battery saver - the phone
+  *  in the screenshots is at 21% battery - or the system animator scale was 0, the animation died
+  *  permanently: switching battery saver off again did NOT bring it back. reducedMotion was also read
+  *  once in the constructor and cached in a final field, so changing that setting could never take
+  *  effect either. And nothing on the screen said any of this: the level numbers beside the view kept
+  *  updating every 350 ms while the view itself was pixel-for-pixel frozen, so the app looked broken.
+  *  Measured on the owner's two screenshots, taken 2 s apart: the 3D view area (y 200-1450) has ZERO
+  *  changed pixels, while the "Input -16 / DSP out -18 dBFS" line below it changed.
+  *  Now, five changes, all of them visual:
+  *   1. the system state is re-read on every check, never cached;
+  *   2. BATTERY SAVER NO LONGER STOPS THE ANIMATION - it halves the frame rate instead;
+  *   3. "remove animations" (an accessibility setting) is still obeyed in MOTION_AUTO, but the user can
+  *      now override it with the Room animation control;
+  *   4. ensureAnimating() re-arms the loop from the UI heartbeat, so it always comes back by itself;
+  *   5. the reason is written on the view instead of being silent. */
+ private void refreshMotionState(){try{reducedMotion=Settings.Global.getFloat(getContext().getContentResolver(),Settings.Global.ANIMATOR_DURATION_SCALE,1)==0;}catch(Exception ignored){}}
+ private boolean batterySaver(){try{return power!=null&&power.isPowerSaveMode();}catch(Exception e){return false;}}
+ private boolean animAllowed(){
+  if(motionMode==MOTION_OFF)return false;
+  if(!isAttachedToWindow()||getWindowVisibility()!=VISIBLE)return false;
+  refreshMotionState();
+  if(motionMode==MOTION_ALWAYS)return true;
+  return !reducedMotion;}
+ /** true when this frame should be skipped to halve the rate in battery saver */
+ private boolean slowFrameSkip(){if(motionMode!=MOTION_AUTO||!batterySaver())return false;return (slowFrame++&1)==1;}
+ /** Re-arm the animation loop if it is allowed and not already running. Called from the 350 ms UI tick,
+  *  so the animation always returns by itself after battery saver, a settings change or a lost frame. */
+ public void ensureAnimating(){if(!animAllowed()||stepPending)return;stepPending=true;postOnAnimation(step);}
+ /** One short line for the view and for the control panel: why the animation is off or slow. */
+ public String motionNote(){
+  if(motionMode==MOTION_OFF)return "Animation off - your choice";
+  if(!isAttachedToWindow()||getWindowVisibility()!=VISIBLE)return "";
+  refreshMotionState();
+  if(motionMode==MOTION_AUTO&&reducedMotion)return "Animation off - system 'remove animations' is on";
+  if(motionMode==MOTION_AUTO&&batterySaver())return "Animation slowed - battery saver is on";
+  if(motionMode==MOTION_ALWAYS&&reducedMotion)return "Animation on - overriding the system 'remove animations' setting";
+  return "";}
+ public boolean animationRunning(){return animAllowed();}
+ private final Runnable step=new Runnable(){public void run(){stepPending=false;boolean more=false;
   if(flinging){camera+=yawVel;yawVel*=.92f;if(Math.abs(yawVel)<.06f){flinging=false;yawVel=0;}else more=true;}
   if(animCam){float d=DEFAULT_CAMERA-camera,dp=DEFAULT_PITCH-pitch;camera+=d*.2f;zoom+=(1-zoom)*.2f;pitch+=dp*.2f;if(Math.abs(d)<.4f&&Math.abs(dp)<.01f){camera=DEFAULT_CAMERA;pitch=DEFAULT_PITCH;animCam=false;}else more=true;}
-  if(animAllowed()){canvas.postInvalidateOnAnimation();filament.frame();more=true;}
-  if(more)postOnAnimation(this);}};
- void kick(){if(!reducedMotion&&!flinging&&!animCam){flinging=true;postOnAnimation(step);}else if(reducedMotion)render();}
+  if(animAllowed()){if(!slowFrameSkip()){canvas.postInvalidateOnAnimation();filament.frame();}more=true;}
+  if(more){stepPending=true;postOnAnimation(this);}}};
+ void kick(){refreshMotionState();if(!reducedMotion&&!flinging&&!animCam){flinging=true;ensureAnimating();}else if(reducedMotion)render();}
  // ---- touch: container-level, same gesture contract as 0.2.x ----
  @Override public boolean dispatchTouchEvent(MotionEvent e){float x=e.getX(),y=e.getY();switch(e.getActionMasked()){
   case MotionEvent.ACTION_DOWN:lastX=x;lastY=y;hit=-1;moving=false;flinging=false;yawVel=0;animCam=false;pinchStart=1;
@@ -187,6 +233,8 @@ public final class RoomView extends FrameLayout {
    p.setTypeface(TF_MEDIUM);p.setTextAlign(Paint.Align.LEFT);p.setTextSize(dp(8.5f));p.setColor(V_NOTE);
    c.drawText("HOLOGRAPHIC VIEW · CAMERA ≠ LISTENER",dp(12),dp(16),p);
    if(v.ambience){p.setColor(0xff6fd8f4);c.drawText("AMBIENCE STEERING ON",dp(12),dp(27),p);}
+  String mn=v.motionNote();
+  if(mn.length()>0){p.setColor(0xffffbb77);c.drawText(mn.toUpperCase(java.util.Locale.US),dp(12),dp(v.ambience?38:27),p);}
    p.setTextAlign(Paint.Align.RIGHT);p.setColor(0x99a7b6d8);p.setTextSize(dp(8));
    c.drawText(pbr?"FILAMENT PBR · LIVE 3D":"CANVAS HOLO · PERSPECTIVE",W-dp(12),dp(16),p);p.setTextAlign(Paint.Align.LEFT);
    // ---- 3. floor: perspective disc, radial sheen, grid, energy rings, corner posts
@@ -249,9 +297,11 @@ public final class RoomView extends FrameLayout {
     while(b>=0&&depth(sc.x[drawIdx[b]],sc.z[drawIdx[b]])>kd){drawIdx[b+1]=drawIdx[b];b--;}drawIdx[b+1]=key;}
    if(selected>=0&&selected<Scene.COUNT&&(selected!=Scene.TOP||sc.movie())){int pos=-1;for(int a=0;a<dn;a++)if(drawIdx[a]==selected){pos=a;break;}
     if(pos>=0){for(int a=pos;a<dn-1;a++)drawIdx[a]=drawIdx[a+1];drawIdx[dn-1]=selected;}}
+   projectAll();
    for(int oi=0;oi<dn;oi++){int i=drawIdx[oi];
-    project(sc.x[i],sc.y[i],sc.z[i]);float atx=px,aty=py,atz=pz;project(sc.x[i],0,sc.z[i]);float flx=px,fly=py;
-    projected[i][0]=atx;projected[i][1]=aty;projected[i][2]=depth(sc.x[i],sc.z[i]);
+    project(sc.x[i],sc.y[i],sc.z[i]);float atz=pz;project(sc.x[i],0,sc.z[i]);float flx=px,fly=py;
+    projected[i][2]=depth(sc.x[i],sc.z[i]);
+    float atx=projected[i][0],aty=projected[i][1];   // already separated by separateMarkers()
     boolean active=i==Scene.LISTENER||(sc.active(i)&&sc.gain(i)>0);int col=COLORS[i];
     float fog=Scene.clamp(1.1f-(atz-5f)*.05f,.35f,1f);
     float st=i==Scene.LISTENER?1f:active?strength(sc.gain(i)):0f;
@@ -390,7 +440,25 @@ public final class RoomView extends FrameLayout {
     if(i==0)ringPath.moveTo(px,py);else ringPath.lineTo(px,py);}
    p.setColor(color);p.setStrokeWidth(width);p.setStyle(Paint.Style.STROKE);p.setPathEffect(dash?RING_DASH:null);
    c.drawPath(ringPath,p);p.setPathEffect(null);p.setStyle(Paint.Style.FILL);}
-  void projectAll(){int W=getWidth(),H=getHeight();if(W>0&&H>0)setupCam(W,H);for(int i=0;i<Scene.COUNT;i++){project(scene.x[i],scene.y[i],scene.z[i]);projected[i][0]=px;projected[i][1]=py;projected[i][2]=depth(scene.x[i],scene.z[i]);}}
+  void projectAll(){int W=getWidth(),H=getHeight();if(W>0&&H>0)setupCam(W,H);for(int i=0;i<Scene.COUNT;i++){project(scene.x[i],scene.y[i],scene.z[i]);projected[i][0]=px;projected[i][1]=py;projected[i][2]=depth(scene.x[i],scene.z[i]);}separateMarkers();}
+  /** v0.5.5 (owner request 2026-12-24, item 3): two objects can sit on exactly the same point. In the
+   *  5.1-style and 7.1-style layouts "Center mid" and "Bass bus" both do, at (0, 1.3, 1.2), so their
+   *  markers were drawn on top of each other - one dot for two speakers, neither of which could be told
+   *  apart or grabbed on its own. This is visible in the owner's own screenshot as "BB" over "C".
+   *  Lowering the Bass bus was tried first and REVERTED: it moved the renderer fingerprint (measured: a
+   *  one-ULP gain change, 8.9e-8, inaudible but bit-visible) and it broke the repository's own MovieTest,
+   *  which pins every cinema speaker to ear height. So the scene model and the audio are left exactly as
+   *  they were and the SEPARATION HAPPENS ONLY ON SCREEN: any two markers that land on top of each other
+   *  are nudged apart in projected space, and the nudged position is what is drawn, what is hit-tested and
+   *  where the label goes. The saved room, the positions the sliders show and the audio are untouched. */
+  private void separateMarkers(){float gap=dp(15);
+   for(int i=0;i<Scene.COUNT;i++){if(i==Scene.TOP&&!scene.movie())continue;
+    for(int j=0;j<i;j++){if(j==Scene.TOP&&!scene.movie())continue;
+     float dx=projected[i][0]-projected[j][0],dy=projected[i][1]-projected[j][1],d=(float)Math.hypot(dx,dy);
+     if(d<gap){if(d<.01f){dx=0;dy=-1;d=1;}
+      float push=(gap-d)*.5f+dp(1.5f);
+      projected[i][0]+=dx/d*push;projected[i][1]+=dy/d*push;
+      projected[j][0]-=dx/d*push;projected[j][1]-=dy/d*push;}}}}
  }
  /** Marker codes drawn next to each speaker. DISPLAY ONLY: no position, level, routing or
   * audio value is read from or written to this function.

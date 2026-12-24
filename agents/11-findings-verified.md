@@ -353,6 +353,50 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**2026-12-24, owner's own report from two screenshots: "the animation is gone completely".**
+Measured first, in `agents/baseline/local-run/` terms: the two screenshots are 1080x2400, taken 2 s apart.
+**2,589,287 of 2,592,000 pixels are identical.** The 3D holographic view (y 200-1450) has **ZERO changed
+pixels**, while the "Input -16 / DSP out -18 dBFS" line below it changed — so the UI thread was running
+and audio was flowing, and only the view was frozen.
+
+**Cause, EXACT SOURCE (`RoomView.java`), three defects in one.**
+1. `animAllowed()` was `attached && visible && !reducedMotion && power!=null && !power.isPowerSaveMode()`,
+   and the `step` runnable ended itself the moment it was false. Nothing could start it again except a
+   window-visibility change or a touch (`kick()`). **So the first time the device was in battery saver -
+   the owner's phone is at 21% battery - the animation died permanently; turning battery saver off again
+   did not bring it back.**
+2. `reducedMotion` was read **once in the constructor and cached in a `final` field**, so changing the
+   system "remove animations" setting could never take effect.
+3. **It was completely silent.** With `anim=false` the drawing code substitutes fixed values
+   (`float tt=anim?t:2f;`, `float phase=anim?(t*52f)%340f:0`, `anim?Math.sin(...):0`), so every frame is
+   pixel-identical - exactly what the screenshots show - and nothing on screen said why.
+`requestFrame()`/`invalidate()` only ever drew ONE frame and never restarted the loop, which is why the
+numbers next to the view kept updating while the view itself stood still.
+
+**Fixed, visual only, no audio value read or written:** the system state is re-read on every check;
+battery saver now halves the frame rate instead of stopping the animation; "remove animations" is still
+obeyed but can be overridden; `ensureAnimating()` re-arms the loop from the 350 ms UI heartbeat so it
+always comes back by itself; a `stepPending` flag stops two loops running at once (they could before);
+the reason is drawn on the view; and there is a labelled **Room animation · Automatic / Always on / Off**
+control in the card. Not executed on a device - see the honest limits in the fix table.
+
+**Item 3 of the owner's list, and a design decision discovered while doing it.** "Center mid" and "Bass
+bus" really are the same point (0, 1.3, 1.2) in both cinema layouts, and their markers are drawn on top
+of each other - visible in the owner's screenshot as "BB" over "C". I first lowered the Bass bus to the
+height the app itself uses for its "Sub" object (y=0.2). **That was reverted, for two measured reasons:**
+it broke the repository's own `MovieTest.java:42`, which asserts `s.y[n]==s.y[8]` for all eight cinema
+speakers - **every cinema speaker, Bass bus included, is deliberately at EAR HEIGHT**, and the About text
+says "Both use ear-height defaults"; and it moved the renderer fingerprint from `0209a877…` to
+`3bea25c9…`. A second attempt, moving it nearer on the same line (z 1.2 -> 0.7), kept ear height and
+kept the main filters bit-identical, but still moved the fingerprint: measured, the distance gain factor
+goes from `0.9999999602635717` to `1.0` - **one ULP, 8.9e-8 in the low band, far below audibility, but a
+bit-exact hash sees it**. So the scene model was left EXACTLY as shipped and the markers are separated
+**on screen only** (`separateMarkers()` in `RoomView`): coincident markers are nudged apart in projected
+space, and the nudged position is what is drawn, what is hit-tested and where the label goes. The saved
+room, the slider numbers and the audio are untouched, and both fingerprints stayed at their pinned
+values. Lesson recorded: a presentation defect should be fixed in the presentation layer.
+
+
 **Executable regression guards: `agents/harness/check_fixes.py`** — 49 checks, run automatically by **both**
 routes (step 7 of the local harness, step "3b" of the GitHub workflow). It re-proves after every further
 edit that (a) each fix is still in place, (b) every string the repository's own `verify-package.py` and
@@ -363,6 +407,11 @@ Any red guard turns the CI run red with an `::error::` annotation.
 | # | Finding | Change | Evidence that it is right | Sound changed? |
 |---|---|---|---|---|
 | 1 | 1.4 — wrong marker codes in 5.1-style | 4 lines in `RoomView.shortLabel` | EXACT SOURCE + real `javac` 17 compile on CI + the repository's own `verify-package.py` still passes and pins three neighbouring cases byte for byte | **no** — both fingerprints identical before and after |
+| 3 | **the room animation stopped permanently, silently** (owner's own report, 2026-12-24) | 7 changes in `RoomView.java` + a labelled **Room animation** control and a 350 ms heartbeat in `MainActivity.java` | EXACT SOURCE, and the owner's two screenshots measured pixel by pixel (0 changed pixels in the view vs 370 in the level line) | **no** — both fingerprints identical |
+| 4 | **"Center mid" and "Bass bus" drawn on top of each other** (item 3) | `separateMarkers()` in `RoomView.java` — coincident markers nudged apart **on screen only** | EXACT SOURCE + measured that the audio model was left bit-identical (renderer fingerprint still `0209a877…`) | **no** — an earlier attempt that DID change the sound was reverted and is documented above |
+| 5 | **Dialogue clarity offered everywhere, inert outside 5.1/7.1** (item 1) | the button itself now says "no effect in this layout", and the status line says exactly where it works; the old wording "inactive in legacy modes" was wrong, it is inert in ALL non-cinema layouts | EXECUTED earlier: +0.000 dB in all four non-cinema layouts | **no** |
+| 6 | **Opening a file / pressing Play switched the background effect off in silence** (item 2) | a toast each time, saying what happened and how to turn it back on | EXACT SOURCE | **no** |
+| 7 | **A room could not be carried across a reinstall** | "Copy this scene as text" and "Import a scene from text…" in Scene presets, with the field counts checked BEFORE the room is replaced, because `Scene.decode()` answers a damaged line with a fresh default room | EXACT SOURCE; this exists because an APK signed with a different certificate can only be installed after uninstalling | **no** |
 | 2 | 4.5 — leaving a cinema layout destroyed the room without asking | `MainActivity.routing()`: the destructive branch is now behind `confirmLeaveMovie()`, a dialog in the same words and style as "Reset current layout?" | EXACT SOURCE + real `javac` 17 compile on CI + all 20 strings that the repository's own audits pin in `MainActivity.java` still present + 49/49 guards in `agents/harness/check_fixes.py`. **NOT executed on a device: nobody has tapped this dialog.** What is proved is that it compiles, that the destructive line is no longer reachable from the list click, and that "Cancel" has no handler | **no** — both fingerprints identical before and after |
 
 
