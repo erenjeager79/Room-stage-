@@ -464,6 +464,16 @@ check('N1 the new test refuses to be loosened: it still demands all five of the 
 check('N1 the test ends in the repository\'s SUMMARY convention, which CI greps for "0 failed"',
       'SUMMARY CaptureRouteTest: ' in rt,
       'an earlier version ended with "ALL PASS", so CI would have reported the test FAILED while it had passed')
+sb  = io.open(os.path.join(ROOT, 'agents/harness/sync-branch.sh'), encoding='utf-8').read()
+# Only the EXECUTABLE lines count here. The script's comment quotes the old buggy line verbatim to explain
+# the bug, and the first version of this guard matched that quotation and reported a failure that was not
+# real. Comment lines are stripped before the check.
+sb_code = '\n'.join(l for l in sb.split('\n') if not l.lstrip().startswith('#'))
+check('N1 sync-branch.sh no longer STAGES the CI-owned files it was written to keep out',
+      'git checkout -q "origin/$BR" -- ci-results apk' not in sb_code
+      and 'git restore --source="origin/$BR" --worktree -- ci-results apk' in sb_code
+      and 'git restore --staged -- ci-results apk' in sb_code,
+      'checking a path out of a commit writes to the index - measured: it staged 13 ci-results files - so the script itself put CI\'s APK and results into the commit, twice on 2026-12-24')
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))
