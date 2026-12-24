@@ -176,6 +176,17 @@ jobs:
           fi
           exit 0
 
+      - name: "4b — Publish the APK and the measurement outputs as downloadable artifacts"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roomstage-jdk17-build-${{ github.run_id }}
+          path: |
+            source/build/RoomStage-Cinema-0.5.4.apk
+            ci-results/
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: "5 — Headline numbers as annotations (readable through the API without any log download)"
         if: always()
         run: |

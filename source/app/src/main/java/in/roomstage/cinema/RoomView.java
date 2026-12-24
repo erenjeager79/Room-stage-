@@ -392,7 +392,19 @@ public final class RoomView extends FrameLayout {
    c.drawPath(ringPath,p);p.setPathEffect(null);p.setStyle(Paint.Style.FILL);}
   void projectAll(){int W=getWidth(),H=getHeight();if(W>0&&H>0)setupCam(W,H);for(int i=0;i<Scene.COUNT;i++){project(scene.x[i],scene.y[i],scene.z[i]);projected[i][0]=px;projected[i][1]=py;projected[i][2]=depth(scene.x[i],scene.z[i]);}}
  }
- static String shortLabel(String n){if(n==null)return "";switch(n){case "Top Center":return "TC";case "Center mid":return "C";case "Front Left":return "FL";case "Front Right":return "FR";case "Back Left":return "BL";case "Back Right":return "BR";case "Side Left":return "SL";case "Side Right":return "SR";case "Bass bus":return "BB";case "You":return "YOU";case "Unused L":return "SL";case "Unused R":return "SR";case "Surround Left":return "BL";case "Surround Right":return "BR";default:return n;}}
+ /** Marker codes drawn next to each speaker. DISPLAY ONLY: no position, level, routing or
+  * audio value is read from or written to this function.
+  * Fixed 2026-12-24 (finding 1.4 in agents/11-findings-verified.md): in the 5.1-style layout the two
+  * UNUSED objects were drawn as "SL"/"SR" - the codes that mean Side Left / Side Right in 7.1-style -
+  * while the real surround speakers were drawn as "BL"/"BR", the codes for Back Left / Back Right.
+  * The picture therefore named the wrong speakers. Now: unused objects are "UL"/"UR", and the 5.1
+  * surrounds are "SL"/"SR", which is the standard 5.1 notation and is unambiguous inside that layout.
+  * Still true, and deliberate: "SL"/"SR" mean Surround Left/Right in 5.1-style and Side Left/Right in
+  * 7.1-style. No code can be made unique across both layouts without leaving the standard notation;
+  * the owner may prefer different codes. NOTE: source/tests/verify-package.py pins the exact text of
+  * the "Top Center"->"TC", "Bass bus"->"BB" and "You"->"YOU" cases and the method signature, so those
+  * three cases and the signature must stay byte-identical. */
+ static String shortLabel(String n){if(n==null)return "";switch(n){case "Top Center":return "TC";case "Center mid":return "C";case "Front Left":return "FL";case "Front Right":return "FR";case "Back Left":return "BL";case "Back Right":return "BR";case "Side Left":return "SL";case "Side Right":return "SR";case "Bass bus":return "BB";case "You":return "YOU";case "Unused L":return "UL";case "Unused R":return "UR";case "Surround Left":return "SL";case "Surround Right":return "SR";default:return n;}}
  /** Short marker codes (v0.5.2): display-only; Scene positions/channel mapping untouched. */
  private String label(int i){return shortLabel(scene.name(i));}
  private static int tint(int col,int a){return a<<24|(col&0xffffff);}

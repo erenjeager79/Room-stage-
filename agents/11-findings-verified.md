@@ -77,7 +77,7 @@ coordinates (0, 1.3, 1.2). Two virtual speakers occupy one spot. In the room vie
 tap there can only select one of them. This is a real placement defect in both cinema layouts.
 *Owner's words: "5.1 , 7.1 speaker placements", "the virtual speaker placements".*
 
-**1.4 FINDING — the drawn marker codes are misleading in 5.1-style (EXACT SOURCE).** `RoomView.shortLabel`
+**1.4 FIXED 2026-12-24 (first fix of this run) — the drawn marker codes were misleading in 5.1-style (EXACT SOURCE).** `RoomView.shortLabel`
 (source line quoted in section 7) maps names to the two-letter codes drawn in the room. Executed naming
 from `Scene.name()` combined with that mapping gives:
 
@@ -88,10 +88,41 @@ from `Scene.name()` combined with that mapping gives:
 | "Surround Left" | the actual left surround | **BL** |
 | "Surround Right" | the actual right surround | **BR** |
 
-So in 5.1-style the two *unused* objects carry the labels "SL" / "SR" (which mean Side Left / Side Right
-in 7.1-style), while the two real surrounds are labelled "BL" / "BR" (which mean Back Left / Back Right in
-7.1-style). The picture tells the user the wrong speaker names. In 7.1-style the same codes are correct.
+So in 5.1-style the two *unused* objects carried the labels "SL" / "SR" (which mean Side Left / Side Right
+in 7.1-style), while the two real surrounds were labelled "BL" / "BR" (which mean Back Left / Back Right in
+7.1-style). The picture told the user the wrong speaker names. In 7.1-style the same codes were correct.
 *Owner's words: "the virtual speaker placements or presentation".*
+
+**THE FIX (4 lines in `RoomView.java`, display only — no position, level, routing or audio value is read
+from or written to that function).** "Unused L" / "Unused R" are now drawn as **UL** / **UR**, and the 5.1
+surrounds as **SL** / **SR**, which is the standard 5.1 notation and is unambiguous inside that layout.
+Evidence class: **EXACT SOURCE** — the four changed cases are in the file, with a comment above the method
+that names this finding and records the reasoning. Also: the app compiles with a real `javac` 17 on the
+GitHub runner, and the repository's own `verify-package.py` still passes — and that audit **pins three of
+the very cases in this function byte for byte** (`"Top Center"->"TC"`, `"Bass bus"->"BB"`,
+`"You"->"YOU"`), so the passing pin itself proves the rest of the function was not disturbed. The audio
+fingerprints are unchanged, which is what a display-only change must produce.
+
+**Left for the owner to decide:** "SL"/"SR" still mean Surround Left/Right in 5.1-style and Side
+Left/Right in 7.1-style. No two-letter code can be unique across both layouts while keeping the standard
+notation. If you want different letters, say which.
+
+**1.6 FINDING — the listener's mute/solo flags are never saved, BUT THIS IS HARMLESS TODAY (EXECUTED,
+added 2026-12-24 and downgraded the same day after checking).** `Scene.encode()` writes the mute and solo
+flags for objects 0…7 and for Top Center (9), but **not** for object 8, the listener. Executed: setting
+`mute[8]=true` and `solo[8]=true` and then encoding and reloading gives `false` for both, while `db[8]`
+**is** restored (−24.0). So the format really does drop them.
+
+**Why it does not matter today, also executed:** `active(8)` returns **false in every mode** (default,
+ALL objects, and 7.1-style with Top Center on), so object 8 is never rendered and its mute/solo/level can
+never change the sound; and the Mute/Solo/Clear row on the card is inside the `else` branch of
+`if(selected==Scene.LISTENER)`, so it is **not even shown** when "You" is selected. The user cannot set
+these values in the first place.
+
+**And why it must not be "fixed" casually:** the room format is length-checked (`ROOM3` needs exactly 66
+fields). Appending the two missing flags would make every already-saved room fail that check and fall back
+to defaults — silently destroying the user's presets. A correct fix needs a new format with migration.
+Priority: hygiene, not a user-visible defect.
 
 **1.5 FINDING — two different objects are both called "Top Center", and one of them cannot be
 selected at all (EXECUTED + EXACT SOURCE).** In every non-movie layout, `Scene.name(1)` = "Top Center"
@@ -291,10 +322,16 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 | | Count |
 |---|---|
-| Findings **confirmed by running the app's own code** | 1.3, 1.5, 2.1, 2.2, 2.4 (open), 3.1, 3.2, 3.3, plus 1.1 and 1.2 as good news |
-| Findings **confirmed by exact source lines** | 1.4, 4.3, 4.4, 4.5, 4.6, 1.5 (second half) |
+| Findings **confirmed by running the app's own code** | 1.3, 1.5, 1.6 (harmless, downgraded), 2.1, 2.2, 2.4 (open), 3.1, 3.2, 3.3, plus 1.1 and 1.2 as good news |
+| Findings **confirmed by exact source lines** | 1.4 (**now fixed**), 4.3, 4.4, 4.5, 4.6, 1.5 (second half) |
 | My earlier suspicions that were **wrong and are now refuted** | 4.1 position sliders, 4.2 slider numbers during drag, 3.1 ambience default, 5.1 arrow/mirror |
 | Still **open** | 2.4 ear asymmetry cause, 5.2 the 3D view, everything that can only be judged by ear |
+
+## 8a. Fixes made so far
+
+| # | Finding | Change | Evidence that it is right | Sound changed? |
+|---|---|---|---|---|
+| 1 | 1.4 — wrong marker codes in 5.1-style | 4 lines in `RoomView.shortLabel` | EXACT SOURCE + real `javac` 17 compile on CI + the repository's own `verify-package.py` still passes and pins three neighbouring cases byte for byte | **no** — both fingerprints identical before and after |
 
 ## 9. What must happen before any fix
 
