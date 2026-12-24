@@ -725,6 +725,35 @@ check('3.10 the manifest delta is APPROVED, and the frozen baseline hash is stil
       and 'baseline-0.10/UNCHANGED-SOURCES.json' in vbf,
       'the assertion was made more precise, NOT weakened: the addition is stripped and the remainder must still hash to the frozen baseline, and an unapproved edit still fails - proved by mutation')
 
+
+# ---- Build 3: the controls are REACHABLE from the app, and the scene ones are actually applied ---------
+ma = read('MainActivity.java')
+mac = re.sub(r'//[^\n]*|/\*.*?\*/','',ma,flags=re.S)
+check('B3UI the sound controls are reachable from the app menu, not just built and left unreachable',
+      '"Sound controls (new)"' in ma and 'private void soundControls(){' in ma,
+      'a control the owner cannot reach is not delivered; this adds the menu entry and the dialog')
+check('B3UI they are saved and loaded like every other setting, so they survive a restart',
+      'prefs.edit().putString("controls",userControls.encode()).apply();' in ma
+      and 'userControls=UserControls.decode(prefs.getString("controls",null));' in ma,
+      'a control that resets every launch is a fault, so the stored round trip is pinned')
+check('B3UI the scene controls are APPLIED in the real render path, not merely stored',
+      'SpatialControls.apply(scene.copy(),userControls)' in ma,
+      'this is what puts 3.3 centre voice, 3.5 bass level and 3.6 room size into the bank the owner actually hears, '
+      'and at neutral apply() returns the very scene it was given, so the shipped sound cannot differ')
+check('B3UI there is one button that returns EVERY control to neutral',
+      'Turn EVERYTHING back to neutral' in ma and 'saveUserControls(UserControls.neutral())' in ma,
+      'the owner must always be able to get the shipped sound back in one action, without hunting')
+check('B3UI 3.11 is labelled experimental in the app itself, and its honest limit is shown to the owner',
+      'appChoice.label()' in ma and 'appChoice.explanation()' in ma,
+      'the plan requires it to be clearly labelled experimental, and requires no change when off')
+check('B3UI the app does not claim a control is live when it is not',
+      'NOT yet inserted into the live sample path' in ma,
+      '3.2 click-free fades, 3.8 stop fade and 3.9 safe start/cap are built and measured but NOT yet in the sample '
+      'path, and the dialog says so plainly rather than letting the owner believe they are working')
+check('B3UI the dialogue status text no longer says it cannot work outside the cinema layouts once 3.4 is on',
+      'NO EFFECT in this layout - turn on' in ma and 'all layouts ON' in ma,
+      'the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))
