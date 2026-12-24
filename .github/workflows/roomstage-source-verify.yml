@@ -1,0 +1,223 @@
+name: RoomStage source verify (AAA run — source/ only)
+
+# Added 2026-12-24 by the AAA run. This workflow builds and tests ONLY the Cinema app in `source/`.
+# It never reads, writes or dispatches anything under `ultra/`, and it never modifies `source/`:
+# it only compiles it, runs its own unchanged test suite, builds its APK, and writes the results back
+# to this branch under `ci-results/`.
+#
+# Why it exists: the workspace used by the agent has a JRE but no javac and no Android SDK, so the five
+# UI/route files (RoomView, MainActivity, StickyRoomHost, StreamService, ShellStream) could not be
+# compiled there. This runner has a real JDK 17 and the real Android SDK 35, which closes that gap.
+#
+# The runner pushes its own results with the built-in GITHUB_TOKEN. GitHub does not start a new
+# workflow run for pushes made with that token, and `paths-ignore` below is a second guard.
+
+on:
+  push:
+    branches: [ "arena/627b5a4a-room-stage" ]
+    paths-ignore: [ "ci-results/**" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roomstage-source-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: real JDK 17 + Android SDK 35 — compile, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android platform 35 and build-tools 35.0.0
+        run: |
+          set -uo pipefail
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          echo "SDK=$SDK"
+          ls "$SDK/platforms" 2>/dev/null | tr '\n' ' '; echo
+          ls "$SDK/build-tools" 2>/dev/null | tr '\n' ' '; echo
+          if [ ! -f "$SDK/platforms/android-35/android.jar" ] || [ ! -d "$SDK/build-tools/35.0.0" ]; then
+            echo "installing the missing SDK components"
+            SM=$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)
+            echo "sdkmanager=$SM"
+            yes | "$SM" --licenses >/dev/null 2>&1 || true
+            "$SM" "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          fi
+          ls -l "$SDK/platforms/android-35/android.jar"
+          ls -d "$SDK/build-tools/35.0.0"
+
+      - name: Record environment facts
+        run: |
+          mkdir -p ci-results
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          {
+            echo "=== runner facts (github-hosted ubuntu-latest)"
+            date -u
+            uname -a
+            echo "ANDROID_SDK_ROOT=$SDK"
+            java -version 2>&1
+            javac -version 2>&1
+            python3 -V
+            echo "git HEAD $(git rev-parse HEAD)"
+            echo "app source files: $(ls source/app/src/main/java/in/roomstage/cinema/*.java | wc -l)"
+            echo "host test programs: $(ls source/tests/*.java | wc -l)"
+          } | tee ci-results/env.txt
+
+      - name: 1 — Compile ALL app sources with a real JDK 17 and build the real APK (the repo's own build-with-sdk.sh, unchanged)
+        id: build
+        run: |
+          set -uo pipefail
+          cd source
+          bash ./build-with-sdk.sh > ../ci-results/build-with-sdk.txt 2>&1
+          rc=$?
+          cd ..
+          echo "build-with-sdk.sh exit=$rc" | tee -a ci-results/build-with-sdk.txt
+          {
+            echo "=== step 1: build-with-sdk.sh (unchanged) exit=$rc"
+            echo "classes compiled: $(find source/build/classes -name '*.class' 2>/dev/null | wc -l)"
+            ls -l source/build/RoomStage-Cinema-0.5.4.apk 2>/dev/null || echo "NO APK PRODUCED"
+            sha256sum source/build/RoomStage-Cinema-0.5.4.apk 2>/dev/null || true
+          } | tee ci-results/build-summary.txt
+          echo "RC=$rc" >> "$GITHUB_OUTPUT"
+          echo "APK_SHA=$(sha256sum source/build/RoomStage-Cinema-0.5.4.apk 2>/dev/null | cut -c1-64)" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: 2 — The repository's OWN test suite, unchanged (source/run-tests.sh)
+        id: tests
+        run: |
+          set -uo pipefail
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          bash source/run-tests.sh > ci-results/run-tests.txt 2>&1
+          rc=$?
+          echo "run-tests.sh exit=$rc" | tee -a ci-results/run-tests.txt
+          # collect every per-program result file the script wrote
+          mkdir -p ci-results/per-test
+          cp source/build/*results*.txt source/build/*fingerprint*.txt ci-results/per-test/ 2>/dev/null || true
+          ls ci-results/per-test/ | tr '\n' ' '; echo
+          echo "RC=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: 3 — Compile and run EVERY host program in source/tests (run-tests.sh builds 20 of the 21)
+        run: |
+          set -uo pipefail
+          export ANDROID_SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          AJ="$ANDROID_SDK_ROOT/platforms/android-35/android.jar"
+          mkdir -p /tmp/xtra/classes /tmp/xtra/test-classes
+          javac -encoding UTF-8 -source 8 -target 8 -nowarn \
+            -classpath "source/build/classes:$AJ:$(ls source/third_party/libs/*.jar | tr '\n' ':')" \
+            -d /tmp/xtra/test-classes source/tests/*.java > ci-results/extra-compile.txt 2>&1
+          echo "compile exit=$?" >> ci-results/extra-compile.txt
+          {
+            echo "=== programs the repository's run-tests.sh does NOT build or run"
+            for t in LevelerSequenceProbe; do
+              java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
+                source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
+            done
+            echo
+            echo "=== RendererFingerprint on the JDK 17 classes"
+            java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" RendererFingerprint \
+              source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/renderer-fingerprint-jdk17.txt
+            echo
+            echo "=== Ship1OutputFingerprint on the JDK 17 classes"
+            java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" Ship1OutputFingerprint \
+              source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/ship1-fingerprint-jdk17.txt
+          } 2>&1 | tee ci-results/extra-runs.txt
+
+      - name: 4 — Cross-check: our own measurement probe, compiled by javac 17, must equal the javac 8 run
+        id: crosscheck
+        run: |
+          set -uo pipefail
+          AJ="${ANDROID_SDK_ROOT:-$ANDROID_HOME}/platforms/android-35/android.jar"
+          mkdir -p /tmp/probe
+          javac -encoding UTF-8 -nowarn -cp "source/build/classes:$AJ" -d /tmp/probe \
+            agents/harness/RoomStageProbe.java > ci-results/probe-compile.txt 2>&1
+          echo "probe compile exit=$?" >> ci-results/probe-compile.txt
+          java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/probe:$AJ" in.roomstage.cinema.RoomStageProbe \
+            source/app/src/main/assets/sadie-d1-grid.bin > ci-results/RoomStageProbe-jdk17.txt 2>&1
+          echo "probe run exit=$?" >> ci-results/probe-compile.txt
+          if [ -f agents/baseline/local-run/RoomStageProbe-source.txt ]; then
+            # line 1 names the grid path, which differs by machine; compare from line 3 on
+            tail -n +3 agents/baseline/local-run/RoomStageProbe-source.txt > /tmp/a.txt
+            tail -n +3 ci-results/RoomStageProbe-jdk17.txt > /tmp/b.txt
+            if diff -q /tmp/a.txt /tmp/b.txt >/dev/null; then
+              echo "PROBE_IDENTICAL=yes" | tee ci-results/crosscheck.txt
+              echo "The javac-8 local route and the javac-17 runner produce IDENTICAL probe output." >> ci-results/crosscheck.txt
+            else
+              echo "PROBE_IDENTICAL=no" | tee ci-results/crosscheck.txt
+              echo "--- first 60 differing lines ---" >> ci-results/crosscheck.txt
+              diff /tmp/a.txt /tmp/b.txt | head -60 >> ci-results/crosscheck.txt
+            fi
+          else
+            echo "PROBE_IDENTICAL=unknown (no local baseline file present)" | tee ci-results/crosscheck.txt
+          fi
+          cat ci-results/crosscheck.txt
+          echo "IDENTICAL=$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: 5 — Headline numbers as annotations (readable through the API without any log download)
+        run: |
+          set -uo pipefail
+          n() { grep -h "$1" $2 2>/dev/null | head -1; }
+          echo "::notice title=RoomStage build-with-sdk exit::$(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1)  apk sha256=$(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1)"
+          echo "::notice title=RoomStage run-tests.sh exit::$(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1)"
+          echo "::notice title=RendererFingerprint (JDK17)::$(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1)"
+          echo "::notice title=Ship1OutputFingerprint (JDK17)::$(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1)"
+          echo "::notice title=cross-compiler probe check::$(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt)"
+          echo "::notice title=AmbienceSteeringTest::$(grep -h 'SUMMARY AmbienceSteeringTest' ci-results/run-tests.txt | head -1)"
+          echo "::notice title=AmbienceCompare::$(grep -h 'SUMMARY AmbienceCompare' ci-results/run-tests.txt | head -1)"
+          echo "::notice title=HeadTrackingTest::$(grep -h 'SUMMARY HeadTrackingTest' ci-results/run-tests.txt | head -1)"
+          {
+            echo "# RoomStage source verify — $(date -u)"
+            echo
+            echo '| what | result |'
+            echo '|---|---|'
+            echo "| build-with-sdk.sh (JDK 17, Android SDK 35) | $(grep -o 'exit=[0-9]*' ci-results/build-summary.txt | head -1) |"
+            echo "| APK sha256 | $(grep -oE '^[0-9a-f]{64}' ci-results/build-summary.txt | head -1) |"
+            echo "| run-tests.sh (the repo's own, unchanged) | $(grep -o 'run-tests.sh exit=[0-9]*' ci-results/run-tests.txt | head -1) |"
+            echo "| RendererFingerprint | $(cat ci-results/renderer-fingerprint-jdk17.txt 2>/dev/null | head -1) |"
+            echo "| Ship1OutputFingerprint | $(cat ci-results/ship1-fingerprint-jdk17.txt 2>/dev/null | head -1) |"
+            echo "| javac 8 vs javac 17 probe output | $(grep -o 'PROBE_IDENTICAL=[a-z]*' ci-results/crosscheck.txt) |"
+            echo "| AmbienceSteeringTest | $(grep -h 'SUMMARY AmbienceSteeringTest' ci-results/run-tests.txt | head -1) |"
+            echo "| AmbienceCompare | $(grep -h 'SUMMARY AmbienceCompare' ci-results/run-tests.txt | head -1) |"
+            echo "| HeadTrackingTest | $(grep -h 'SUMMARY HeadTrackingTest' ci-results/run-tests.txt | head -1) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 6 — Write the results back to this branch (readable from the API; no log download needed)
+        run: |
+          set -uo pipefail
+          {
+            echo "RoomStage source verify — results written by the GitHub runner"
+            echo "commit under test: $(git rev-parse HEAD)"
+            echo "run id: ${GITHUB_RUN_ID}   attempt: ${GITHUB_RUN_ATTEMPT}"
+            echo "UTC: $(date -u)"
+            echo
+            echo "================ env"; cat ci-results/env.txt
+            echo; echo "================ build summary"; cat ci-results/build-summary.txt
+            echo; echo "================ build-with-sdk.sh output"; cat ci-results/build-with-sdk.txt
+            echo; echo "================ run-tests.sh output (the repository's own script, unchanged)"; cat ci-results/run-tests.txt
+            echo; echo "================ extra programs + fingerprints"; cat ci-results/extra-runs.txt
+            echo; echo "================ cross-compiler probe check"; cat ci-results/crosscheck.txt
+            echo; echo "================ RoomStageProbe output from the JDK 17 classes"; cat ci-results/RoomStageProbe-jdk17.txt
+          } > ci-results/LATEST.txt
+          rm -f ci-results/build-with-sdk.txt.tmp
+          git config user.name "roomstage-verify[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f ci-results
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -q -m "ci: real JDK 17 + Android SDK 35 verify run (${GITHUB_RUN_ID})"
+            git push origin HEAD:arena/627b5a4a-room-stage && echo "results pushed to the branch"
+          fi
+          ls -l ci-results/
