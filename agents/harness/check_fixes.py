@@ -279,10 +279,10 @@ check('3.1 bypass can never get stuck on',
 ae = io.open(os.path.join(SRC, 'AudioEngine.java'), encoding='utf-8').read()
 ss = io.open(os.path.join(SRC, 'ShellStream.java'), encoding='utf-8').read()
 check('3.1 both audio routes are wired, and both keep the processed path running',
-      'if(BypassCompare.active)dry.render(b.data,out,512);' in ae and 'if(BypassCompare.active)dryBypass.render(in,out,512);' in ss,
+      'if(BypassCompare.active)dryBypassPath.render(b.data,out,512);' in ae and 'if(BypassCompare.active)dryBypassPath.render(in,out,512);' in ss,
       'so releasing the control returns to the processed sound instantly and the A/B is truly level-matched')
 check('3.1 the system-wide dry path is actually constructed, not left null',
-      'dryBypass=new BypassCompare.DryPath(48000);' in ss,
+      'dryBypassPath=new BypassCompare.DryPath(48000);' in ss,
       'declared but never assigned would have made the feature dead on the system-wide route')
 
 # ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------

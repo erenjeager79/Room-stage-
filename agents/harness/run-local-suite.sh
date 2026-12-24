@@ -75,6 +75,36 @@ done
 "$JAVA" -Dfile.encoding=UTF-8 -cp "$CP:$ANDROID" HeadTrackingTest "$GRID" > "$WORK/results/HeadTrackingTest.txt" 2>&1
 summary HeadTrackingTest "$(tail -1 "$WORK/results/HeadTrackingTest.txt")"
 
+# 5b. THE REPOSITORY'S OWN AUDITS. These were missing from this harness, and that gap let a change
+#     pass locally and then FAIL on GitHub (2026-12-24: verify-balanced.py rejected an edit to
+#     AudioEngine.java as "non-approved changes" and CI went red while this harness said exit 0).
+#     Run here, now that the classes exist, so both routes catch the same thing.
+#     Part A - the check that actually broke, which needs ONLY the source files. Run it always.
+python3 "$ROOT/agents/harness/check_frozen_sources.py" > "$WORK/results/frozen-sources.txt" 2>&1; FSRC=$?
+summary frozen-sources "exit=$FSRC $(tail -1 "$WORK/results/frozen-sources.txt" 2>/dev/null | cut -c1-90)"
+if [ "${FSRC:-0}" -ne 0 ]; then
+  echo "FROZEN-SOURCE CHECK FAILED - the repository's own audit would reject this on GitHub. Fix before pushing."
+  tail -6 "$WORK/results/frozen-sources.txt" 2>/dev/null | cut -c1-200
+  exit 1
+fi
+#     Part B - the two audits in full. They need build artefacts this route cannot produce (a real APK and
+#     source/build/renderer-fingerprint.txt), so they run only when those exist; otherwise say so plainly
+#     instead of failing, because CI is the route that produces them.
+if [ -f "$SRC/build/renderer-fingerprint.txt" ]; then
+  ( cd "$SRC" && python3 tests/verify-balanced.py > "$WORK/results/verify-balanced.txt" 2>&1 ); VBRC=$?
+  summary verify-balanced "exit=$VBRC $(tail -1 "$WORK/results/verify-balanced.txt" 2>/dev/null | cut -c1-90)"
+  if [ "${VBRC:-0}" -ne 0 ]; then tail -6 "$WORK/results/verify-balanced.txt" | cut -c1-200; exit 1; fi
+else
+  summary verify-balanced "SKIPPED here (needs source/build/renderer-fingerprint.txt) - CI runs it"
+fi
+if [ -f "$SRC/build/RoomStage-Cinema-0.5.4.apk" ]; then
+  ( cd "$SRC" && python3 tests/verify-package.py > "$WORK/results/verify-package.txt" 2>&1 ); VPRC=$?
+  summary verify-package "exit=$VPRC $(tail -1 "$WORK/results/verify-package.txt" 2>/dev/null | cut -c1-90)"
+  if [ "${VPRC:-0}" -ne 0 ]; then tail -6 "$WORK/results/verify-package.txt" | cut -c1-200; exit 1; fi
+else
+  summary verify-package "SKIPPED here (needs the built APK) - CI runs it"
+fi
+
 # 6. the measurement probe (our own, executes the app's code and prints numbers)
 $JAVAC -encoding UTF-8 -source 8 -target 8 -nowarn -bootclasspath "$WORK/stub-classes:$ANDROID" \
   -classpath "$WORK/classes:$ANDROID" -d "$WORK/probe-classes" "$ROOT/agents/harness/RoomStageProbe.java" || exit 1

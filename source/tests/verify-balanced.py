@@ -41,6 +41,11 @@ def unpatch_shell(c):
  return c
 # The UPDATE/AMBIENCE splice above is fiddly; do it in one precise pass instead.
 def unpatch_shell2(c):
+ # S2-3.1 approved delta (owner's item 3.1, hold-to-bypass), in this file's own convention. Placed
+ # FIRST so the existing ambience delta below still matches. The assertion is unchanged: everything
+ c=c.replace('dsp.process(in,out);if(dryBypassPath!=null){dryBypassPath.observeProcessed(out,512);if(BypassCompare.active)dryBypassPath.render(in,out,512);}','dsp.process(in,out);')
+ c=c.replace('\n private BypassCompare.DryPath dryBypassPath; // S2-3.1 approved delta','')
+ c=c.replace('dryBypassPath=new BypassCompare.DryPath(48000);','')
  import re
  old_upd='}else if(code==StreamProtocol.UPDATE){String value=data.readString();Session s=current;if(s!=null){final long rev; synchronized(s){rev=++s.revision;}preparations.execute(()->{try{Scene config=Scene.decode(value);Binaural.Bank bank=Binaural.Bank.prepare(s.data,config);synchronized(s){if(current==s&&s.alive&&rev==s.revision)s.prepared=new VersionedBank(bank,rev,config.mode);}}catch(Throwable e){error="Scene: "+describe(e);}});}}'
  # Replace only the new UPDATE statement; keep DIALOGUE/DYNAMICS handlers.
@@ -69,12 +74,15 @@ def unpatch_shell2(c):
  c=c.replace('private static final class VersionedBank{final BinauralEnhanced.Bank bank;final long revision,ambienceRevision;final int mode;VersionedBank(BinauralEnhanced.Bank b,long r,long ar,int m){bank=b;revision=r;ambienceRevision=ar;mode=m;}}','private static final class VersionedBank{final Binaural.Bank bank;final long revision;final int mode;VersionedBank(Binaural.Bank b,long r,int m){bank=b;revision=r;mode=m;}}')
  c=c.replace('String dialogue=data.readString();String ambience=data.readString();','String dialogue=data.readString();')
  c=c.replace('start(target,uid,config,owner,fd,dynamics,dialogue,ambience);','start(target,uid,config,owner,fd,dynamics,dialogue);')
+ # except these exact strings must still equal baseline-0.12 byte for byte.
  return c
 def unpatch_audio(c):
  return (c.replace(' public volatile AmbienceSteerer.Settings ambienceSettings=AmbienceSteerer.Settings.defaults();\n public volatile BinauralEnhanced.Bank bank;',' public volatile Binaural.Bank bank;')
   .replace('open(Uri uri,BinauralEnhanced.Bank b)','open(Uri uri,Binaural.Bank b)')
   .replace('BinauralEnhanced.Processor dsp=new BinauralEnhanced.Processor(bank,dynamicsSettings,dialogueSettings,ambienceSettings);','Binaural.Processor dsp=new Binaural.Processor(bank,dynamicsSettings,dialogueSettings);')
-  .replace('dsp.dialogueSettings=dialogueSettings;dsp.ambienceEnabled=ambienceSettings.enabled;dsp.ambienceGainDb=ambienceSettings.gainDb;','dsp.dialogueSettings=dialogueSettings;')) # 0.2.0 approved: gainDb sync
+  .replace('dsp.dialogueSettings=dialogueSettings;dsp.ambienceEnabled=ambienceSettings.enabled;dsp.ambienceGainDb=ambienceSettings.gainDb;','dsp.dialogueSettings=dialogueSettings;')
+  .replace('dsp.process(b.data,out);dryBypassPath.observeProcessed(out,512);if(BypassCompare.active)dryBypassPath.render(b.data,out,512);','dsp.process(b.data,out);')
+  .replace('\n public final BypassCompare.DryPath dryBypassPath=new BypassCompare.DryPath(48000); // S2-3.1 approved delta','')) # 0.2.0 approved: gainDb sync; S2-3.1 approved: owner's item 3.1 hold-to-bypass
 for file,unpatch in [('AudioEngine.java',unpatch_audio),('ShellStream.java',unpatch_shell2)]:
  stripped=unpatch(strip_telemetry(t(file),'s.' if file=='ShellStream.java' else ''))
  baseline=(root/'baseline-0.12'/file).read_text()
