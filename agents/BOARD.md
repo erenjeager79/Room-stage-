@@ -17,7 +17,7 @@ Updated 2026-12-24, after the app's code was compiled and executed in this works
 | 1. Codebase map | **done** — `agents/00-codebase-map.md`, corrected the same day |
 | 2. Frozen baseline + measured values | **done** — `agents/baseline/src/` (24 files, byte-identical to `source/`), `SHA256SUMS.txt`, and now real measured values in `agents/baseline/local-run/` |
 | 3. Execution paths traced | **done** by reading, and the audio chain was then executed |
-| 4. Existing test suite run unchanged | **done** — all 21 host programs compiled and run here, all PASS, in about 70 s. `RendererFingerprint` = `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7`, exactly the value the repository itself pins |
+| 4. Existing test suite run unchanged | **done twice, by two compilers.** Here (real `javac` 8 + `android.jar`): all 21 host programs, all PASS, ~70 s. On a GitHub runner (real `javac` 17 + Android SDK 35): the repository's own `run-tests.sh`, **exit 0**. `RendererFingerprint` = `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7` in **all three** — upstream pinned value, local javac 8, runner javac 17 |
 | 5. Findings verified | **started** — `agents/11-findings-verified.md`; 4 suspicions confirmed, 4 of my own earlier claims refuted |
 | 6. Nothing in `source/` changed | **true** — `git status --short source ultra .github` is empty |
 | 7. `agents/` written | **done** |
@@ -28,7 +28,11 @@ Updated 2026-12-24, after the app's code was compiled and executed in this works
   runs them, and runs `agents/harness/RoomStageProbe.java`, which measures placements, levels, effects
   and the room codec on the real code. Writes nothing inside `source/`.
 * Not compiled here: `RoomView`, `MainActivity`, `StickyRoomHost`, `StreamService`, `ShellStream` — Filament
-  1.51.0 is Java 17 bytecode. Those need a real JDK 17 (the GitHub Actions route) or exact source reading.
+  1.51.0 is Java 17 bytecode. **They ARE compiled on the GitHub runner**: workflow
+  `.github/workflows/roomstage-source-verify.yml` (added 2026-12-24) runs the repository's own
+  `build-with-sdk.sh` with JDK 17 and Android SDK 35 — exit 0, **all 17 app files compiled, real APK built**
+  (`ca80161901e2beaffd66533101d72d506d2e34c8bf27083d5c238790f05d48a7`), then its own `run-tests.sh`
+  — exit 0 — and then our measurement probe, whose 217 output lines match the local run number for number.
 
 ## Confirmed so far (evidence class in brackets)
 1. "Center mid" and "Bass bus" are the same point in **both** cinema layouts, both active [EXECUTED].
@@ -48,8 +52,14 @@ Updated 2026-12-24, after the app's code was compiled and executed in this works
 position sliders missing · slider numbers not following a drag · ambience steering on by default ·
 the room view mirrored and the arrow reversed.
 
+## GitHub route — working
+Workflow `.github/workflows/roomstage-source-verify.yml`, added 2026-12-24, runs on every push to this
+branch. It builds and tests `source/` only, never touches `ultra/`, never modifies `source/`, and writes
+its results back to this branch under `ci-results/`. Latest run `51604563119`: every step green.
+Read the results with `ci-results/LATEST.txt` and the `::notice` annotations on the run.
+
 ## Next
 1. Finish the "test one by one" pass on the remaining suspects, each with an evidence class.
-2. GitHub Actions run: real JDK 17 + Android SDK 35 → compile ALL 17 app files, run the repository's own
-   `run-tests.sh` unchanged, build the APK, and publish the numbers back to this branch.
-3. Then improvements, one at a time, each with a before/after number and the whole suite re-run.
+2. Fix the confirmed Goal-3 defects one at a time, each with a before/after number from both routes and
+   the whole suite re-run, `source/` kept runnable at every step.
+3. Then the improvements the owner asked for, one at a time, off by default, proved not to degrade anything.

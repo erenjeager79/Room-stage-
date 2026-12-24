@@ -208,8 +208,10 @@ jobs:
           exit 0
 
       - name: "6 — Write the results back to this branch (readable from the API; no log download needed)"
+        if: always()
         run: |
-          set -uo pipefail
+          set +e
+          set +u
           {
             echo "RoomStage source verify — results written by the GitHub runner"
             echo "commit under test: $(git rev-parse HEAD)"

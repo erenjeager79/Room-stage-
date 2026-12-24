@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// RoomStageProbe — executes the REAL RoomStage Cinema code on the real JVM and
+// RoomStageProbe - executes the REAL RoomStage Cinema code on the real JVM and
 // measures what it does. Written 2026-12-24 for Phase 0 / Wave 1 of the AAA prompt.
 //
 // WHAT THIS IS: a measurement harness. It calls the app's own classes (compiled
@@ -31,7 +31,7 @@ public final class RoomStageProbe {
 
   public static void main(String[] args) throws Exception {
     String grid = args.length > 0 ? args[0] : "app/src/main/assets/sadie-d1-grid.bin";
-    System.out.println("RoomStageProbe — real code, real JVM, no device, no listening.");
+    System.out.println("RoomStageProbe - real code, real JVM, no device, no listening.");
     System.out.println("HRTF grid: " + grid);
     Binaural.Dataset data;
     try (InputStream in = new FileInputStream(grid)) { data = new Binaural.Dataset(in); }
@@ -107,14 +107,14 @@ public final class RoomStageProbe {
           if (s.x[i] == s.x[j] && s.y[i] == s.y[j] && s.z[i] == s.z[j] && bothUsable)
             finding("layout " + s.routingLabel() + ": \"" + s.name(i) + "\" (object " + i + ") and \""
                 + s.name(j) + "\" (object " + j + ") are BOTH ACTIVE and sit on the SAME point ("
-                + f(s.x[i]) + "," + f(s.y[i]) + "," + f(s.z[i]) + ") — two virtual speakers on one spot");
+                + f(s.x[i]) + "," + f(s.y[i]) + "," + f(s.z[i]) + ") - two virtual speakers on one spot");
         }
     }
     ok("A: layouts enumerated from the app's own code");
   }
 
   // ------------------------------------------------------------------
-  // B. Scene encode / decode — does a saved room come back unchanged?
+  // B. Scene encode / decode - does a saved room come back unchanged?
   // ------------------------------------------------------------------
   static void partB_codec() {
     head("B. Saving and restoring a room (Scene.encode / Scene.decode, executed)");
@@ -216,7 +216,7 @@ public final class RoomStageProbe {
 
   // ------------------------------------------------------------------
   // D. RENDERED direction: impulse through the real processor, measured.
-  //    This is the sound field the app really produces — not a formula.
+  //    This is the sound field the app really produces - not a formula.
   // ------------------------------------------------------------------
   static void partD_renderedDirection(Binaural.Dataset data) {
     head("D. MEASURED: where the app actually renders a single virtual speaker");
@@ -272,7 +272,7 @@ public final class RoomStageProbe {
     head("E. The special effects, measured on the real output");
 
     // E1: does Dialogue clarity change anything in each layout?
-    System.out.println("  E1. Dialogue clarity — measured difference in output, per layout:");
+    System.out.println("  E1. Dialogue clarity - measured difference in output, per layout:");
     for (int mode : new int[]{0, 2, 7, 8, Scene.MOVIE_51, Scene.MOVIE_71}) {
       Scene s = (mode == Scene.MOVIE_51 || mode == Scene.MOVIE_71) ? Scene.movie(mode) : new Scene();
       s.mode = mode; s.enabled = true; s.trim = 0;
@@ -303,7 +303,7 @@ public final class RoomStageProbe {
     else ok("Ambience steering is off by default");
 
     // E3: what does 'Surround difference level' and 'Back share' actually do to the level?
-    System.out.println("  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) — measured:");
+    System.out.println("  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) - measured:");
     for (int mode : new int[]{Scene.MOVIE_51, Scene.MOVIE_71}) {
       StringBuilder line = new StringBuilder("    " + Scene.movie(mode).routingLabel() + "  width: ");
       for (float w : new float[]{0f, 0.4f, 0.8f, 1f}) {

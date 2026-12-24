@@ -21,6 +21,29 @@ only as a safety side effect, section 6).
 No sound was played to anyone. No Android device was used. The app's own host tests say the same
 thing about themselves.
 
+### Two independent compilers agree — this is the licence to trust the numbers
+
+The same app sources were compiled and run **twice, by two different compilers on two different machines**:
+
+| | local route in this workspace | GitHub runner (real JDK 17 + Android SDK 35) |
+|---|---|---|
+| compiler | OpenJDK 8 `tools.jar` + `android.jar` as boot classpath | `javac 17.0.21.1` (Temurin) with the real SDK 35 |
+| `RendererFingerprint` | `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7` | `0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7` |
+| `Ship1OutputFingerprint` | `4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797` | `4dc08567020218be112c4c96ca81eafe2ecf42091896a0484d5b0e22355cc797` |
+| `run-tests.sh` | not runnable here (no SDK) | **exit 0**, every program PASS |
+| our measurement probe | 217 lines of output | the same 217 lines, **every number identical** |
+
+The first fingerprint is also exactly the value **the repository itself pins**, so this is a three-way
+agreement: upstream, javac 8 here, javac 17 on the runner. The only differences between the two probe
+outputs were non-ASCII characters that my local console printed as `?`, and JVM identity hash codes in
+`Settings@…` strings. Nothing numeric differed.
+
+**And the gap is closed:** on the runner, `build-with-sdk.sh` (the repository's own, unchanged) ran with
+exit 0, compiled **all 17 app source files** — including `RoomView`, `MainActivity`, `StickyRoomHost`,
+`StreamService` and `ShellStream`, which cannot be compiled in the agent workspace — and produced a real
+APK: `ca80161901e2beaffd66533101d72d506d2e34c8bf27083d5c238790f05d48a7` (16,037,610 bytes). So the
+whole app compiles today, and any edit can now be compile-checked before it is proposed.
+
 ---
 
 ## 1. 5.1 / 7.1 speaker placements — EXECUTED, mostly good news

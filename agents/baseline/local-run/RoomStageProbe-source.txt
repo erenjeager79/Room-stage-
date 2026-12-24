@@ -1,4 +1,4 @@
-RoomStageProbe ? real code, real JVM, no device, no listening.
+RoomStageProbe - real code, real JVM, no device, no listening.
 HRTF grid: /home/user/Room-stage-/source/app/src/main/assets/sadie-d1-grid.bin
 Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
 
@@ -79,7 +79,7 @@ Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
     active objects (excluding Top Center): 6
-  FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+  FINDING layout 5.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
   Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie ? stereo-derived"]
     [0] name="Center mid"   pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
     [1] name="Side Left"    pos=(-1.2000,1.3000, 0.0000) active=true  db=0.0000
@@ -92,7 +92,7 @@ Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
     active objects (excluding Top Center): 8
-  FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) ? two virtual speakers on one spot
+  FINDING layout 7.1-style Movie ? stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
   ok    A: layouts enumerated from the app's own code
 
 ================ B. Saving and restoring a room (Scene.encode / Scene.decode, executed)
@@ -184,7 +184,7 @@ Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
   FINDING object 4 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.967 dB)
 
 ================ E. The special effects, measured on the real output
-  E1. Dialogue clarity ? measured difference in output, per layout:
+  E1. Dialogue clarity - measured difference in output, per layout:
     "Stereo ? Front L/R"               clarity OFF 0.307052  ON 0.307052  -> change  +0.000 dB
   FINDING Dialogue clarity is offered in this layout but changes NOTHING in Stereo ? Front L/R
     "Whole input ? Center"             clarity OFF 0.179926  ON 0.179926  -> change  +0.000 dB
@@ -198,7 +198,7 @@ Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
   E2. Ambience steering defaults as the app ships them: ON_DEFAULT_GAIN_DB=1.0 enabled=false gainDb=0.0 DEFAULT=in.roomstage.cinema.AmbienceSteerer$Settings@90f6bfd
       processor created with ambienceEnabled=false  steerGain=1.0000  (true/1.0 = steering is ACTIVE by default)
   ok    Ambience steering is off by default
-  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) ? measured:
+  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) - measured:
     5.1-style Movie ? stereo-derived  width: 0.0000dB=-16.306  0.4000dB=-16.138  0.8000dB=-15.953  1.0000dB=-15.855  
     5.1-style Movie ? stereo-derived  rear : 0.0000dB=-15.953  0.2500dB=-15.953  0.4167dB=-15.953  0.5000dB=-15.953  
     7.1-style Movie ? stereo-derived  width: 0.0000dB=-16.826  0.4000dB=-16.593  0.8000dB=-16.338  1.0000dB=-16.203  
