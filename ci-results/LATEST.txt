@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 44e90655decab9145528f7336130f1c995180b85
-run id: 51682556697   attempt: 1
-UTC: Thu Dec 24 23:01:20 UTC 2026
+commit under test: ce93ce1a58c5fc8701b6a8a0e7a29c4e13e79658
+run id: 51682997381   attempt: 1
+UTC: Thu Dec 24 23:03:34 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 23:00:02 UTC 2026
+Thu Dec 24 23:03:12 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,7 +13,7 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 44e90655decab9145528f7336130f1c995180b85
+git HEAD ce93ce1a58c5fc8701b6a8a0e7a29c4e13e79658
 app source files: 34
 host test programs: 35
 
@@ -24,21 +24,12 @@ classes compiled: 104
 851f6c6c2c90e498617687f3fae1004bf998bcb8439ea6e5ce494ff4111c8e47  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
+app/src/main/java/in/roomstage/cinema/MainActivity.java:20: error: illegal forward reference
+ private final Runnable rebuildFilter=()->{filterScheduled=false;if(dataset==null||destroyed)return;final Scene copy=SpatialControls.apply(scene.copy(),userControls);copy.facing=HeadTracker.wrap180(copy.facing+headYawDeg);final long rev=++revision;filters.execute(()->{try{BinauralEnhanced.Bank b=BinauralEnhanced.Bank.prepare(dataset,copy,ambienceOn());ui.post(()->{if(!destroyed&&rev==revision){bank=b;engine.bank=b;}});}catch(Exception e){failed("Filter: "+e.getMessage());}});};
+                                                                                                                                                        ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-.+......+......+.+..+.+.....+.+++++++++++++++++++++++++++++++++++++++*....+..+....+++++++++++++++++++++++++++++++++++++++*.+......+.......+..+......+..................+.......+........+.........+.+......+...+...........+......+......+.......+.....+.+......+...+.....+...++++++
-..+++++++++++++++++++++++++++++++++++++++*.........+++++++++++++++++++++++++++++++++++++++*........+...............+.........+..+...+......+.........+...+....+........+.......+.....+.+..+.......+...+..+........................+.........+...............+.+.....................+......+.........+.........+.....+....+..+.............+..+.+...+..+..........+..+............+..........+..................+...+........+.+.....+.+........+.+...+.....+...+..........+........+...................+..+...+.+............+..+......+......+.+...+.....+.........+.+...........+......+...+....+........+..........+..+.......+..............+.+......+..............+...+.++++++
------
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
-build-with-sdk.sh exit=0
+1 error
 
 ================ run-tests.sh output (the repository's own script, unchanged)
 Note: Some input files use or override a deprecated API.
@@ -2056,8 +2047,15 @@ PASS  3.11 and it states the honest limit: an app that blocks capture cannot be 
 PASS  3.10 the tile service owns NO state and flips the same stored value as the in-app switch  --  the acceptance criterion is that it toggles the same state as the in-app switch; a boolean field here would be a second copy of it
 PASS  3.10 the tile service is declared in the manifest with the system permission a tile needs  --  Android requires both for a quick-settings tile to exist at all
 PASS  3.10 the manifest delta is APPROVED, and the frozen baseline hash is still enforced  --  the assertion was made more precise, NOT weakened: the addition is stripped and the remainder must still hash to the frozen baseline, and an unapproved edit still fails - proved by mutation
+PASS  B3UI the sound controls are reachable from the app menu, not just built and left unreachable  --  a control the owner cannot reach is not delivered; this adds the menu entry and the dialog
+PASS  B3UI they are saved and loaded like every other setting, so they survive a restart  --  a control that resets every launch is a fault, so the stored round trip is pinned
+PASS  B3UI the scene controls are APPLIED in the real render path, not merely stored  --  this is what puts 3.3 centre voice, 3.5 bass level and 3.6 room size into the bank the owner actually hears, and at neutral apply() returns the very scene it was given, so the shipped sound cannot differ
+PASS  B3UI there is one button that returns EVERY control to neutral  --  the owner must always be able to get the shipped sound back in one action, without hunting
+PASS  B3UI 3.11 is labelled experimental in the app itself, and its honest limit is shown to the owner  --  the plan requires it to be clearly labelled experimental, and requires no change when off
+PASS  B3UI the app does not claim a control is live when it is not  --  3.2 click-free fades, 3.8 stop fade and 3.9 safe start/cap are built and measured but NOT yet in the sample path, and the dialog says so plainly rather than letting the owner believe they are working
+PASS  B3UI the dialogue status text no longer says it cannot work outside the cinema layouts once 3.4 is on  --  the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing
 
-check_fixes.py: 205/205 guards hold
+check_fixes.py: 212/212 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes
