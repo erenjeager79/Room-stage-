@@ -549,6 +549,44 @@ check('N7 the new sources and tests are wired into BOTH routes',
       and 'SilenceVerdictTest' in io.open(os.path.join(ROOT, '.github/workflows/roomstage-source-verify.yml'), encoding='utf-8').read(),
       'a file that is never compiled or run proves nothing')
 
+
+# ---- 2026-12-25: fixes from the owner's FIRST REAL DEVICE TEST (vivo I2302, Android 16 / API 36) -------
+# Every guard here exists because the owner saw the problem on their own phone, not because it was imagined.
+check('D1 the misleading cinema-layout label is GONE from the shipped source',
+      'Surround difference level' not in ui and 'Back share of surround budget' not in ui,
+      'the owner\'s screenshot showed "Surround difference level 80%" in 5.1 mode: build 2 item 2.10 renamed it '
+      'in the FOUR_CORNERS/ALL_OBJECTS branch but MISSED the movie-mode branch, so the misleading label - the '
+      'one in the app\'s headline layouts - was still on screen. Renamed, and this guard stops it coming back')
+check('D1b the honest label is used in the movie branch too, via the one shared helper',
+      'addSlider(card,4,spreadLabel(),0,100,5)' in ui,
+      'using the shared helper means the two branches can never drift apart again')
+check('D2 the no-Shizuku route asks for the NOTIFICATIONS permission it needs',
+      'Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)' in ui,
+      'it starts a foreground service, so on Android 13+ the capture notification cannot be shown without it - '
+      'the owner reported being asked for notifications after they had already granted them')
+check('D3 the app explains that Notification access and the Notifications permission are different things',
+      'notificationHelp' in ui and 'ACTION_APP_NOTIFICATION_SETTINGS' in ui and 'openNotificationSettings' in ui,
+      'the owner granted "Notification access" and was still asked; those are two different Android settings and '
+      'the old code just asked again with no way out')
+check('D5 the capture asks for the WHOLE display on Android 14+, not "Share one app"',
+      'createConfigForDefaultDisplay' in ui and 'MediaProjectionConfig' in ui,
+      'the owner\'s screenshot offered "Share one app"; choosing it limits the projection to one app, so the '
+      'other apps whose audio we came for could not be captured at all')
+check('D5b and it is reached by reflection, so it compiles on the local stub jar as well as the real SDK',
+      'mpm.getClass().getMethod("createConfigForDefaultDisplay")' in ui,
+      'the local android.jar does not declare it; a direct call could not have been compiled here')
+check('D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture',
+      'if(projection!=mp)return;' in csv,
+      'a second consent makes Android stop the previous projection; the old callback then tore down the NEW '
+      'session, which is exactly the "Android ended the capture session" the owner saw. An independent app hit '
+      'the identical bug: github.com/tessie1993/geode-app pull 1385')
+check('D4b a second consent releases the old capture cleanly instead of fighting it',
+      'releaseCaptureOnly' in csv,
+      'otherwise two captures compete for the same device')
+check('D6 the route the owner is actually testing has its own diagnostics',
+      'captureDiagnostics' in ui and 'NO-SHIZUKU CAPTURE' in ui and 'Copy no-Shizuku diagnostics' in ui,
+      'the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

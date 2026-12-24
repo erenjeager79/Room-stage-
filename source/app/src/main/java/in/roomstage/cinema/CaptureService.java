@@ -67,6 +67,9 @@ public final class CaptureService extends Service implements PlaybackCaptureStre
    resultCode=intent.getIntExtra(EXTRA_RESULT_CODE,0);
    resultData=(Intent)intent.getParcelableExtra(EXTRA_RESULT_DATA);
   }
+  // A second consent while a session is already running: release the OLD capture first, so the new
+  // projection does not have to fight it. The stale-callback guard above keeps the teardown harmless.
+  if(stream!=null||projection!=null){releaseCaptureOnly();}
   // 1. foreground FIRST, with the mediaProjection type, and only because consent was already granted.
   try{
    goForeground();
@@ -78,11 +81,21 @@ public final class CaptureService extends Service implements PlaybackCaptureStre
   try{
    MediaProjectionManager mpm=(MediaProjectionManager)getSystemService(Context.MEDIA_PROJECTION_SERVICE);
    if(mpm==null)throw new IllegalStateException("This device has no media projection service");
-   projection=mpm.getMediaProjection(resultCode,resultData);
-   if(projection==null)throw new IllegalStateException("The capture consent was not granted or has expired");
+   final MediaProjection mp=mpm.getMediaProjection(resultCode,resultData);
+   if(mp==null)throw new IllegalStateException("The capture consent was not granted or has expired");
+   projection=mp;
+   // FIXED 2026-12-25 after the owner's first device test: "Android ended the capture session" appeared
+   // straight away. CAUSE, and it was a real bug in this file: asking for consent a second time makes the
+   // system STOP the previous projection ("another media projection session starts"), and the old callback
+   // then ran and killed the NEW session too. An independent app hit the identical bug
+   // (github.com/tessie1993/geode-app PR #1385: "a stale onStop could stop a newer one").
+   // Each projection now gets its OWN callback, and a stop that is no longer for the current projection is
+   // ignored instead of being allowed to tear down a healthy session.
    projection.registerCallback(new MediaProjection.Callback(){@Override public void onStop(){
-    // Android ended it: the user tapped the cast chip, or the screen locked on Android 15+.
-    phase="Stopped";requested=false;verdictText="Android ended the capture session (the cast chip, or the screen locked).";
+    if(projection!=mp)return;   // a stale stop from a projection we already replaced - ignore it
+    phase="Stopped";requested=false;
+    verdictText="Android ended this capture session. That happens when you tap the cast chip, when the screen "
+     +"locks on Android 15+, or when another screen capture starts. Just tap the button to start it again.";
     stopEverything();stopSelf();
    }},null);
    startCapture();
@@ -118,6 +131,14 @@ public final class CaptureService extends Service implements PlaybackCaptureStre
   stream=new PlaybackCaptureStream(getApplicationContext(),this);
   live=stream;requested=true;
   phase="Starting";stream.start(projection,scope);
+ }
+
+ /** Release the audio capture and the projection, but keep the service alive for the next one. */
+ private void releaseCaptureOnly(){
+  PlaybackCaptureStream s=stream;stream=null;live=null;
+  if(s!=null)try{s.stop();}catch(Throwable ignored){}
+  MediaProjection p=projection;projection=null;
+  if(p!=null)try{p.stop();}catch(Throwable ignored){}
  }
 
  private void stopEverything(){

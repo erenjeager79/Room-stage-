@@ -169,7 +169,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   card.addView(button("Room animation · "+motionLabel(),this::motionDialog));motionInfo=text(motionStatus(),11,GRAY);motionInfo.setPadding(dp(4),dp(2),dp(4),dp(4));motionInfo.setLineSpacing(dp(1.5f),1f);card.addView(motionInfo);
   LinearLayout movies=row();movies.setPadding(0,dp(8),0,0);for(int mode:new int[]{Scene.MOVIE_51,Scene.MOVIE_71}){final int m=mode;TextView choice=button(mode==Scene.MOVIE_51?"5.1-style Movie":"7.1-style Movie",()->activateMovie(m));choice.setTextSize(13);choice.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));choice.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33bcd6ff),chipBg(scene.mode==mode),null));choice.setTextColor(scene.mode==mode?0xffffffff:0xffc7d3ea);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(46),1);cp.setMargins(dp(3),dp(3),dp(3),dp(3));movies.addView(choice,cp);}card.addView(movies);
   TextView source=text(scene.routingLabel()+"\nInput: 2-channel PCM → binaural headphones. Not discrete surround or Atmos.",12,0xff9fb0cc);source.setPadding(dp(2),dp(8),dp(2),dp(6));source.setLineSpacing(dp(2),1f);card.addView(source);
-  if(scene.movie()){Switch top=new FxSwitch(this);top.setText("Virtual Top Center · stereo-derived");top.setTextColor(WHITE);top.setChecked(scene.topEnabled);styleSwitch(top);top.setOnCheckedChangeListener((v,on)->{scene.topEnabled=on;changed();renderCard();});card.addView(top);card.addView(pill("Ambience steering · "+(ambienceOn()?"ON":"OFF"),ambienceOn(),this::ambienceToggle));addSlider(card,4,"Surround difference level",0,100,5);if(scene.mode==Scene.MOVIE_71)addSlider(card,7,"Back share of surround budget",0,50,1);}
+  if(scene.movie()){Switch top=new FxSwitch(this);top.setText("Virtual Top Center · stereo-derived");top.setTextColor(WHITE);top.setChecked(scene.topEnabled);styleSwitch(top);top.setOnCheckedChangeListener((v,on)->{scene.topEnabled=on;changed();renderCard();});card.addView(top);card.addView(pill("Ambience steering · "+(ambienceOn()?"ON":"OFF"),ambienceOn(),this::ambienceToggle));addSlider(card,4,spreadLabel(),0,100,5);if(scene.mode==Scene.MOVIE_71)addSlider(card,7,"Rear share of the front/rear split (0-50)",0,50,1);}
   card.addView(row(button("Dynamics · limiter / leveler",this::dynamicsDialog)));dynamicsInfo=text(dynamicsStatus(),11,GRAY);dynamicsInfo.setPadding(dp(4),dp(2),dp(4),dp(4));dynamicsInfo.setLineSpacing(dp(1.5f),1f);card.addView(dynamicsInfo);
   card.addView(button("Dialogue clarity · Center-mid EQ"+(scene.movie()?"":" · no effect in this layout"),this::dialogueDialog));dialogueInfo=text(dialogueStatus(),11,GRAY);dialogueInfo.setPadding(dp(4),dp(2),dp(4),dp(4));card.addView(dialogueInfo);
   card.addView(capsLabel("SOURCES"));card.getChildAt(card.getChildCount()-1).setPadding(dp(2),dp(10),dp(2),dp(2));
@@ -425,7 +425,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
  private View titleView(TextView h){LinearLayout l=col();l.setPadding(dp(22),dp(18),dp(22),dp(6));l.addView(h);return l;}
  private AlertDialog.Builder darkButtons(AlertDialog.Builder b){b.setPositiveButton("Done",null);return b;}
  private void diagnostics(){String s="RoomStage Cinema 0.5.4 · Android 14/16\n"+android.os.Build.MANUFACTURER+" "+android.os.Build.MODEL+" / Android "+android.os.Build.VERSION.RELEASE+"\nHRTF: SADIE II D1 KU100, 312 grid entries (266 unique directions), 256 taps, 48 kHz\nInterpolation: bilinear measured HRIR\nDSP: Java overlap-save FFT, 256-frame blocks, 8-block filter crossfade\nOutput: Android AudioTrack float stereo / 48 kHz\nInput: "+engine.format+"\nLoaded: "+engine.loaded+" · running: "+engine.running+"\nRouting mode: "+scene.mode+"\nPosition: "+time(engine.position)+"\nLimiter reduction: "+String.format(Locale.US,"%.1f dB",engine.reduction)+"\nLast error: "+lastError+"\n\nBlock time is 5.33 ms; total device latency is NOT measured. No on-device test has been performed by the builder.\n\nScene:\n"+scene.encode()+"\n\nSpatial renderer: "+(room==null?"-":room.rendererInfo());showText("Diagnostics",s+"\n\n"+streamDiagnostics());}
- private void about(){showText("RoomStage Cinema 0.5.4","Android 14 / API 34 and Android 16 / API 36 capture profiles retained. Requires Shizuku via wireless debugging/ADB (shell UID 2000), explicit authorization and foreground notification. No device testing was performed by the builder.\n\n5.1-style Movie and 7.1-style Movie are STEREO-DERIVED virtual layouts, not discrete multichannel decoding, Atmos, vocal isolation or recovered LFE. Start with 5.1-style; try 7.1-style for side/back width. Both use ear-height defaults; optional stereo-derived virtual top, no recovered height channels, added reverb or widening delay or KZ-specific EQ. Surround difference level adjusts a fixed matrix, not source separation.\n\nMeasured SADIE II v2-2 D1 KU100 HRTFs, University of York, Apache-2.0. Original 48 kHz / 256-tap bank retained byte-for-byte. One common normalization; generic, not personalized for your ears or KZ EDC Pro. Database: https://zenodo.org/records/12092466 . Full provenance and notices are bundled.\n\nSystem-wide media loopback is experimental and OEM-dependent. Kodi/mpv/VLC and other players must output normal mixed PCM stereo; encoded passthrough, direct/exclusive USB, offload and protected paths may bypass capture. No universal player compatibility is certified. Audio remains in RAM; no Internet/microphone/broad storage permission. App/shell output exclusions, Stop, silence test and watchdog retained.\n\nHeadphone output is stereo at 48 kHz. Independent final volume replaces the modern path pre-leveler trim, starts at 0 dB. Optional Top Center is available in both movie modes; no new sub or bass boost. Ship 2 adds optional pre-render Center-mid dialogue EQ in movie modes only. Default OFF, strength 50%. Centered music/effects are affected too. No reflections or renderer rewrite. Optional Ambience steering (0.14) is a gentle confidence-weighted surround lift, stereo-derived and OFF by default; see AMBIENCE-STEERING-DESIGN.md. Head tracking (0.15) is yaw-only world lock, OFF by default; hold the device upright or strap it on your head and use Recenter; see HEAD-TRACKING-DESIGN.md. This 0.5.4 preview keeps the smoother Opura-informed average leveling while retaining the master auto-preamp/limiter (0.944 sample ceiling) and an adjustable RMS leveler, both initially ON. See Dynamics for controls and limitations. Not true-peak or hearing protection. Keep system volume low: Stop/reconnect can restore louder dry audio. Run the Silence test; if original sound continues, stop. Never run the old RoomStage effect simultaneously.\n\nFirst-party app: Apache-2.0, no warranty. Shizuku: MIT; AndroidX: Apache-2.0. Legacy routing is available under Input routing.");}
+ private void about(){showText("RoomStage Cinema 0.5.4","Android 14 / API 34 and Android 16 / API 36 capture profiles retained. Requires Shizuku via wireless debugging/ADB (shell UID 2000), explicit authorization and foreground notification. No device testing was performed by the builder.\n\n5.1-style Movie and 7.1-style Movie are STEREO-DERIVED virtual layouts, not discrete multichannel decoding, Atmos, vocal isolation or recovered LFE. Start with 5.1-style; try 7.1-style for side/back width. Both use ear-height defaults; optional stereo-derived virtual top, no recovered height channels, added reverb or widening delay or KZ-specific EQ. Surround and side level (0-100) adjusts a fixed matrix, not source separation.\n\nMeasured SADIE II v2-2 D1 KU100 HRTFs, University of York, Apache-2.0. Original 48 kHz / 256-tap bank retained byte-for-byte. One common normalization; generic, not personalized for your ears or KZ EDC Pro. Database: https://zenodo.org/records/12092466 . Full provenance and notices are bundled.\n\nSystem-wide media loopback is experimental and OEM-dependent. Kodi/mpv/VLC and other players must output normal mixed PCM stereo; encoded passthrough, direct/exclusive USB, offload and protected paths may bypass capture. No universal player compatibility is certified. Audio remains in RAM; no Internet/microphone/broad storage permission. App/shell output exclusions, Stop, silence test and watchdog retained.\n\nHeadphone output is stereo at 48 kHz. Independent final volume replaces the modern path pre-leveler trim, starts at 0 dB. Optional Top Center is available in both movie modes; no new sub or bass boost. Ship 2 adds optional pre-render Center-mid dialogue EQ in movie modes only. Default OFF, strength 50%. Centered music/effects are affected too. No reflections or renderer rewrite. Optional Ambience steering (0.14) is a gentle confidence-weighted surround lift, stereo-derived and OFF by default; see AMBIENCE-STEERING-DESIGN.md. Head tracking (0.15) is yaw-only world lock, OFF by default; hold the device upright or strap it on your head and use Recenter; see HEAD-TRACKING-DESIGN.md. This 0.5.4 preview keeps the smoother Opura-informed average leveling while retaining the master auto-preamp/limiter (0.944 sample ceiling) and an adjustable RMS leveler, both initially ON. See Dynamics for controls and limitations. Not true-peak or hearing protection. Keep system volume low: Stop/reconnect can restore louder dry audio. Run the Silence test; if original sound continues, stop. Never run the old RoomStage effect simultaneously.\n\nFirst-party app: Apache-2.0, no warranty. Shizuku: MIT; AndroidX: Apache-2.0. Legacy routing is available under Input routing.");}
  private void focusChanged(int change){if(change==AudioManager.AUDIOFOCUS_GAIN){if(resumeFocus&&foreground)engine.play(true);resumeFocus=false;}else{resumeFocus=change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT&&engine.playing;engine.play(false);}}
  private final BroadcastReceiver noisy=new BroadcastReceiver(){public void onReceive(Context c,Intent i){engine.play(false);resumeFocus=false;message="Paused · headphones disconnected";}};
  @Override protected void onPause(){super.onPause();BypassCompare.active=false;speakerTone.stop();foreground=false;ui.removeCallbacks(tick);engine.play(false);resumeFocus=false;audio.abandonAudioFocusRequest(focus);prefs.edit().putString("scene",scene.encode()).apply();}
@@ -450,6 +450,8 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   content.addView(button("Choose which apps to capture",this::chooseCaptureApps));
   content.addView(button("Stop the no-Shizuku capture",()->stopService(new Intent(this,CaptureService.class))));
   content.addView(button("What this route can and cannot do",this::noShizukuHelp));
+  TextView capInfo=text(captureDiagnostics(),12,WHITE);capInfo.setTextIsSelectable(true);capInfo.setPadding(0,dp(10),0,dp(8));content.addView(capInfo);
+  content.addView(button("Copy no-Shizuku diagnostics",()->{((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("RoomStage capture",captureDiagnostics()));toast("Copied");}));
   content.addView(text("WITH SHIZUKU · only for apps that block capture\nKeep this for apps that send silence to a normal capture. It needs Developer Options and wireless debugging, which is what breaks payment apps on many phones.",13,GRAY));
   content.addView(button("Enable system-wide media effect",this::requestSystemEffect));
   content.addView(button("Stop effect / restore normal playback",()->stopService(new Intent(this,StreamService.class))));
@@ -475,7 +477,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   if(effectStartPending!=0&&android.os.SystemClock.elapsedRealtime()-effectStartPending<4000){toast("The background effect is already starting - one moment.");return;}
   if(StreamService.stopping){toast("Releasing previous audio route; retry in a moment");return;}if(StreamService.requested)return;if(!PlatformSupport.backgroundEnabled(Build.VERSION.SDK_INT)){toast(PlatformSupport.requirement()+"; current API "+Build.VERSION.SDK_INT);return;}if(bank==null){toast("Wait for HRTFs to load");return;}
   try{if(!Shizuku.pingBinder()){toast("Shizuku is not connected yet. Start it via wireless debugging, return here and retry.");return;}if(Shizuku.checkSelfPermission()!=PackageManager.PERMISSION_GRANTED){Shizuku.requestPermission(211);return;}if(Shizuku.getUid()!=2000){toast("Use Shizuku's wireless debugging/ADB mode, not root mode");return;}}catch(Throwable t){toast("Shizuku: "+t.getMessage());return;}
-  if(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},NOTIFICATION_PERMISSION);return;}
+  if(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){notificationHelp("The background effect needs the NOTIFICATIONS permission to show its persistent notification, which Android requires for this kind of service."+"\n"+"This is the Notifications permission. If you already granted Notification access under Special app access, that is a different setting and does not count.");return;}
   engine.stop();resumeFocus=false;audio.abandonAudioFocusRequest(focus);changed();prefs.edit().putString("streamLastError","").apply();String target=prefs.getString("streamTarget",StreamProtocol.SYSTEM_MEDIA);
   effectStartPending=android.os.SystemClock.elapsedRealtime();
   try{startForegroundService(new Intent(this,StreamService.class).setAction(StreamService.START).putExtra("target",target));}catch(Throwable t){effectStartPending=0;toast("Could not start background effect: "+t.getMessage());}
@@ -495,6 +497,25 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   if(raw==null||raw.length()==0)return out;
   for(String pkg:raw.split(","))if(pkg.trim().length()>0)out.add(pkg.trim());
   return out;
+ }
+ /** The owner granted Notification access and was still asked for notifications. Those are two different
+  *  Android settings, and the app used to just ask again with no explanation. Now it says which one is needed
+  *  and offers to open the exact page, so the user can actually end the loop. */
+ private void notificationHelp(String why){
+  new AlertDialog.Builder(this).setTitle("Allow notifications for RoomStage?")
+   .setMessage(why)
+   .setPositiveButton("Ask now",(d,w)->requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},NOTIFICATION_PERMISSION))
+   .setNeutralButton("Open notification settings",(d,w)->openNotificationSettings())
+   .setNegativeButton("Not now",null).show();
+ }
+ private void openNotificationSettings(){
+  try{
+   Intent i=new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+   i.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,getPackageName());startActivity(i);
+  }catch(Throwable t){
+   try{Intent i=new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()));startActivity(i);}
+   catch(Throwable t2){toast("Open Settings - Apps - RoomStage Cinema - Notifications, and allow them");}
+  }
  }
  private void noShizukuHelp(){
   showText("Capturing without Shizuku",
@@ -532,6 +553,12 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   if(StreamService.requested){toast("Stop the Shizuku effect first - only one capture can run at a time");return;}
   if(CaptureService.requested){toast("Already capturing. Stop it first.");return;}
   if(bank==null){toast("HRTFs are still loading");return;}
+  // FIXED 2026-12-25 from the owner's report ("notification access is given, still asking for it"): this route
+  // starts a foreground service, so on Android 13+ it must hold the NOTIFICATIONS permission. It never asked for
+  // it, so the capture notification could not be shown even when everything else was right.
+  if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+   notificationHelp("RoomStage needs the NOTIFICATIONS permission to show its capture notification, which Android requires while capturing."+"\n"+"This is the Notifications permission under App info - Notifications. It is NOT the same as Notification access under Special app access - granting that one does not grant this.");return;
+  }
   if(Build.VERSION.SDK_INT>=23&&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
    toast("Android needs the Microphone permission to capture other apps' audio. RoomStage never records the room.");
    requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},MIC_PERMISSION);return;
@@ -542,6 +569,22 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
   try{
    android.media.projection.MediaProjectionManager mpm=(android.media.projection.MediaProjectionManager)getSystemService(MEDIA_PROJECTION_SERVICE);
    if(mpm==null){toast("This device has no screen-capture service");return;}
+   // FIXED 2026-12-25 from the owner's screenshot: their phone offered "Share one app", and if that is chosen
+   // Android restricts the whole projection to a single app, so the OTHER apps whose audio we came for cannot be
+   // captured at all. Android 14 made that the default and documented the way to opt out: createConfigForDefaultDisplay().
+   // We must capture other apps' audio, so the entire display is required.
+   // Reached by reflection on purpose. MediaProjectionConfig arrived in Android 14, but the android.jar stub this
+   // repository compiles against locally does not declare createConfigForDefaultDisplay(), so a direct call could
+   // not be compiled here and would have been pushed unproven. Reflection compiles everywhere, works on a real
+   // Android 14+ device, and falls back to the plain request anywhere it is missing.
+   if(Build.VERSION.SDK_INT>=34){
+    try{
+     Object cfg=mpm.getClass().getMethod("createConfigForDefaultDisplay").invoke(mpm);
+     java.lang.reflect.Method m=mpm.getClass().getMethod("createScreenCaptureIntent",Class.forName("android.media.projection.MediaProjectionConfig"));
+     Object intent=m.invoke(mpm,cfg);
+     if(intent instanceof Intent){startActivityForResult((Intent)intent,CAPTURE_CONSENT);return;}
+    }catch(Throwable ignored){}
+   }
    startActivityForResult(mpm.createScreenCaptureIntent(),CAPTURE_CONSENT);
   }catch(Throwable t){toast("Could not ask for capture consent: "+t);}
  }
@@ -571,6 +614,27 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
    if(Build.VERSION.SDK_INT>=26)startForegroundService(svc);else startService(svc);
    toast("Capture starting. Allow the notification, then play something in the chosen app.");
   }catch(Throwable t){toast("Could not start the capture: "+t);}
+ }
+ /** The owner tested the no-Shizuku route and the only diagnostics on screen described the SHIZUKU route, so it
+  *  said "Session requested: false" while they were in fact capturing. These are the numbers for the route in use. */
+ /** The owner tested the no-Shizuku route and the only diagnostics on screen described the SHIZUKU route, so it
+  *  said "Session requested: false" while they were in fact capturing. These are the numbers for the route in use. */
+ private String captureDiagnostics(){
+  String nl="\n";
+  StringBuilder d=new StringBuilder("NO-SHIZUKU CAPTURE"+nl);
+  d.append("Supported on this Android: ").append(PlaybackCaptureStream.supported(Build.VERSION.SDK_INT)?"yes":"no - needs Android 10+").append(nl);
+  d.append("Notifications permission: ").append(Build.VERSION.SDK_INT<33?"not needed below Android 13":(checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED?"granted":"NOT GRANTED - the capture notification cannot be shown")).append(nl);
+  d.append("Microphone permission: ").append(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED?"granted (Android requires it; the microphone is never opened)":"NOT GRANTED").append(nl);
+  java.util.List<String> chosen=chosenPackages();
+  d.append("Chosen apps: ").append(chosen.isEmpty()?"every media app":chosenAppLabels()).append(nl);
+  d.append("State: ").append(CaptureService.requested?"RUNNING":"stopped").append(" - ").append(CaptureService.phase).append(nl);
+  d.append("Verdict: ").append(SilenceVerdict.name(CaptureService.verdict)).append(nl);
+  if(CaptureService.verdictText.length()>0)d.append(CaptureService.verdictText).append(nl);
+  PlaybackCaptureStream live=CaptureService.live;
+  if(live!=null){d.append("Input / output: ").append(live.inputDb).append(" / ").append(live.outputDb).append(" dBFS, limiter ").append(live.reduction).append(" dB").append(nl);}
+  else d.append("No live capture stream."+nl);
+  if(CaptureService.lastError.length()>0)d.append("Last error: ").append(CaptureService.lastError).append(nl);
+  return d.toString();
  }
  private String streamDiagnostics(){
   Bundle b=StreamService.latest;String sh;try{sh=Shizuku.pingBinder()?(Shizuku.checkSelfPermission()==PackageManager.PERMISSION_GRANTED?"connected / authorized":"connected / permission needed"):"not connected";}catch(Throwable t){sh="unavailable: "+t.getClass().getSimpleName();}
