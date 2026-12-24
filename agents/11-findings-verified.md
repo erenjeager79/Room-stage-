@@ -353,6 +353,41 @@ static String shortLabel(String n){if(n==null)return "";switch(n){
 
 ## 8a. Fixes made so far
 
+**BUILD 2, items 2.3 to 2.6 (2026-12-24).**
+
+*2.3 The "Top Center · ON/OFF" pill never toggled anything.* EXACT SOURCE, `MainActivity.java:150`: it was
+captioned with the ON/OFF state but its handler only ran `selected=Scene.TOP;...` and never wrote
+`scene.topEnabled`. It now toggles and selects, and confirms with a toast. The separate "Virtual Top
+Center" Switch was deliberately left byte-identical because `verify-balanced.py:94` pins its exact text.
+
+*2.4 The background effect could be started twice.* TRUE, and confirmed by reading every path:
+`startStreamingPending()` guards on `StreamService.requested`, which only becomes true once the service is
+up, so two fast taps both reached `startForegroundService()` and capture was restarted. Closed with a
+pending window that is a **timestamp, not a boolean** — so it cannot get stuck: it expires by itself
+after 4 s and is cleared the moment the effect reports in. (A boolean flag was the obvious fix and the
+wrong one; that mistake was predicted before writing the code.)
+
+*2.5 The drawn "which way you face" arrow ignored head tracking.* EXACT SOURCE: the audio builds its
+facing as `wrap180(scene.facing + headYawDeg)`, but all three drawing sites used `scene.facing` alone.
+The view now carries `headYawDeg`, set live from `onHead()` — setting it only when the screen is built
+would have left the arrow frozen, which was the predicted mistake. 0 when head tracking is off, so adding
+it unconditionally is safe.
+
+*2.6 Out-of-date version text.* About said "This 0.2.0 preview" while the app is 0.5.4;
+`CINEMA-NOTES.txt` and `NOTICE.txt` both said "0.10". All corrected. Checked first that neither file is
+content-pinned by the repository's own audits — `UNCHANGED-SOURCES.json` lists `RoomView.java`,
+`Scene.java`, `Binaural.java` and `AndroidManifest.xml` as unchanged-since-0.10, **but the audit only
+ever verifies three files** (`DialogueClarity`, `CaptureScope`, `PlatformSupport`). That is a real weak
+spot in the project's own safety net: it declares files frozen and then does not check them. It is
+probably what the owner's other agent meant by "the sound engine stays clean test reads the old engine
+file". Written up here rather than quietly relied upon.
+
+Verified for all four: local suite green, **both fingerprints still exactly `0209a877…` / `4dc08567…`**,
+91/91 regression guards (10 new), memory-growth probe OK, and a like-for-like compile comparison of the
+changed file against its pristine copy shows the **same 9 pre-existing javac-8 parse artefacts and no
+new ones**.
+
+
 **BUILD 2 (2026-12-24) — items 2.1 and 2.2 of `agents/PLAN-BUILDS.md`.**
 
 *2.1 Selecting "You" drew the 3D selection ring under Front Left.* EXACT SOURCE, `RoomView.java:641`:

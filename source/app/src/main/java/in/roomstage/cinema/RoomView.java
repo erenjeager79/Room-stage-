@@ -45,6 +45,12 @@ public final class RoomView extends FrameLayout {
  private static long gradKey(int tag,float a,float b,float c,float d,float e,int c0,int c1){long k=tag;k=k*1000003+Math.round(a*.5f);k=k*1000003+Math.round(b*.5f);k=k*1000003+Math.round(c*.5f);k=k*1000003+Math.round(d*.5f);k=k*1000003+Math.round(e*.5f);k=k*1000003+((c0>>>24)&0xf0)*(1<<16)+(c0&0xffffff);k=k*1000003+((c1>>>24)&0xf0)*(1<<16)+(c1&0xffffff);return k;}
  static final int V_NOTE=0xff8b93c9,V_TEXT=0xff9ad9ff,V_DIM=0xff6f7aa3,V_GRID=0x2a6aa8ff,V_RING=0x3f7c8cff,V_RING_HI=0x66a8c8ff,V_FLOOR=0xff0a0e18,V_STROKE=0xff2a3550,V_CAB_A=0xff232c40,V_CAB_B=0xff121826;
  public Scene scene;public volatile int selected=2;public volatile float camera=DEFAULT_CAMERA;public boolean ambience=false;
+ /** v0.5.5 build 2, item 2.5: the head yaw, in degrees, exactly as the AUDIO uses it. The renderer builds
+  *  its facing as Scene.facing + headYawDeg (MainActivity.rebuildFilter: copy.facing=wrap180(copy.facing+
+  *  headYawDeg)), but all three drawing sites used Scene.facing alone - so with head tracking on, the
+  *  soundstage turned and the drawn "which way you face" arrow did not follow it. 0 when head tracking is
+  *  off, which is why adding it unconditionally is safe. Visual only. */
+ public volatile float headYawDeg=0;
  private final Change change;private final CanvasScene canvas;private final TextureView tex;private final FilamentLayer filament=new FilamentLayer();
  /** v0.5.5 (owner report 2026-12-24, from two screenshots: "the animation is gone completely").
   *  Visual only. No audio value is read or written by any of this. */
@@ -259,7 +265,7 @@ public final class RoomView extends FrameLayout {
      for(int n=0;n<=40;n++){double a=n*2*Math.PI/40;project(sc.x[Scene.LISTENER]+(float)Math.cos(a)*rr,.03f,sc.z[Scene.LISTENER]+(float)Math.sin(a)*rr);if(n==0)ringPath.moveTo(px,py);else ringPath.lineTo(px,py);}
      p.setColor((al<<24)|0x9ab4ff);p.setStrokeWidth(dp(1));p.setStyle(Paint.Style.STROKE);c.drawPath(ringPath,p);p.setStyle(Paint.Style.FILL);}}
    // ---- 5. heading cone on the floor (world-lock cue, ±35°)
-   arcPath.rewind();boolean first=true;for(int n=-7;n<=7;n++){double a=Math.toRadians(sc.facing+n*5);
+   arcPath.rewind();boolean first=true;for(int n=-7;n<=7;n++){double a=Math.toRadians(sc.facing+v.headYawDeg+n*5);
     project(sc.x[Scene.LISTENER]+(float)Math.sin(a)*.72f,.02f,sc.z[Scene.LISTENER]+(float)Math.cos(a)*.72f);
     if(first){arcPath.moveTo(px,py);first=false;}else arcPath.lineTo(px,py);}
    p.setColor(0x8a9ad9ff);p.setStrokeWidth(dp(1.3f));p.setStyle(Paint.Style.STROKE);c.drawPath(arcPath,p);p.setStyle(Paint.Style.FILL);
@@ -316,7 +322,7 @@ public final class RoomView extends FrameLayout {
     if(i==Scene.LISTENER){
      p.setColor(col);p.setAlpha(active?255:75);
      p.setShader(rad(21,atx-radius*.35f,aty-radius*.35f,radius*1.9f,0xffffffff,0xffb9a4f5));c.drawCircle(atx,aty,radius,p);p.setShader(null);p.setAlpha(255);
-     double facing=Math.toRadians(sc.facing);project(sc.x[i]+(float)Math.sin(facing)*.55f,sc.y[i],sc.z[i]+(float)Math.cos(facing)*.55f);
+     double facing=Math.toRadians(sc.facing+v.headYawDeg);project(sc.x[i]+(float)Math.sin(facing)*.55f,sc.y[i],sc.z[i]+(float)Math.cos(facing)*.55f);
      p.setColor(0xff17131f);p.setStrokeWidth(dp(3));c.drawLine(atx,aty,px,py,p);p.setColor(0xffe6ddff);p.setStrokeWidth(dp(2));c.drawLine(atx,aty,px,py,p);
      p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(1.1f));p.setColor(0x8ac9b2f5);c.drawCircle(atx,aty,radius+dp(4),p);
      if(anim){float pr=radius+dp(6)+dp(5)*((t*.8f)%1f);p.setColor((int)(120*(1-((t*.8f)%1f)))<<24|0xb8a5f0);c.drawCircle(atx,aty,pr,p);}
@@ -633,7 +639,7 @@ public final class RoomView extends FrameLayout {
     cam.lookAt(ex,ey,ez,lx,ly,lz,0,1,0);
     // transforms from real scene data
     setTransform(listenerEnt,lx,ly,lz,1,1,1,0,0,0);
-    double facing=Math.toRadians(sc.facing);
+    double facing=Math.toRadians(sc.facing+headYawDeg);
     setTransform(noseEnt,lx-(float)Math.sin(facing)*.5f,ly,lz+(float)Math.cos(facing)*.5f,1,1,1,0,0,0); // mirrored facing offset
     setTransform(orbEnt,-sc.x[Scene.TOP],sc.y[Scene.TOP],sc.z[Scene.TOP],1,1,1,0,0,0);
     // v0.5.5 build 2, item 2.2: every cabinet used to be placed at a hard-coded y=0.23, so lifting a

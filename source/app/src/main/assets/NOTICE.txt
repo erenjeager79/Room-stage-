@@ -1,4 +1,4 @@
-RoomStage Cinema 0.10-leveler-fix-preview
+RoomStage Cinema 0.5.4-leveler-fix-preview
 Corrective leveler: asymmetric attack/recovery, gain hold/deadband and pause rearm.
 Existing auto-preamp, sample-limiter and knee code retained; measured HRTFs,
 spatial/dialogue processors, capture scope and platform profiles unchanged.

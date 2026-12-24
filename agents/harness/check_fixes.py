@@ -121,6 +121,41 @@ check('2.2 this changed no audio',
       'sc.y[i]' not in open(os.path.join(SRC, 'BinauralEnhanced.java'), encoding='utf-8').read().split('addDirection')[0],
       'the renderer was not touched; both fingerprints must still be at their pinned values')
 
+# ---- build 2, item 2.3: the "Top Center · ON/OFF" pill really toggles ------------------------------
+check('2.3 the Top Center pill actually toggles topEnabled',
+      'scene.topEnabled=!scene.topEnabled' in ui,
+      'it was captioned ON/OFF but only selected the object')
+check('2.3 the pinned Virtual Top Center switch text still stands',
+      'scene.topEnabled=on;changed();renderCard();' in ui and 'Virtual Top Center' in ui,
+      'source/tests/verify-balanced.py:94 pins this text; the pill change had to leave it alone')
+
+# ---- build 2, item 2.4: the effect cannot be started twice ------------------------------------------
+check('2.4 there is a pending window on starting the effect',
+      'effectStartPending' in ui and 'already starting' in ui,
+      'two fast taps both passed the old StreamService.requested guard')
+check('2.4 the pending window is a timestamp, so it cannot get stuck',
+      'elapsedRealtime()-effectStartPending<4000' in ui and 'effectStartPending=0;' in ui,
+      'it expires by itself after 4 s and is cleared when the effect reports in')
+
+# ---- build 2, item 2.5: the drawn facing follows head tracking -------------------------------------
+check('2.5 the view knows the head yaw', 'public volatile float headYawDeg=0;' in rv,
+      'set from the same value the audio uses')
+check('2.5 all three drawing sites include the head yaw',
+      rv.count('sc.facing+v.headYawDeg') >= 2 and 'sc.facing+headYawDeg' in rv,
+      'the heading cone, the 2D listener nose and the 3D nose all follow the head now')
+check('2.5 the view is told the yaw live, from onHead',
+      'room.headYawDeg=headYawDeg;room.invalidate()' in ui,
+      'setting it only at build time would have left the arrow frozen')
+
+# ---- build 2, item 2.6: the version text the user reads is correct ----------------------------------
+check('2.6 About no longer says 0.2.0', 'This 0.2.0 preview' not in ui and 'This 0.5.4 preview' in ui,
+      'the app is 0.5.4 and its own About text said 0.2.0')
+for f, gone, there in [('CINEMA-NOTES.txt','RoomStage Cinema 0.10 corrective leveler preview.','RoomStage Cinema 0.5.4 corrective leveler preview.'),
+                       ('NOTICE.txt','RoomStage Cinema 0.10-leveler-fix-preview','RoomStage Cinema 0.5.4-leveler-fix-preview')]:
+    t = io.open(os.path.join(ROOT, 'source/app/src/main/assets/' + f), encoding='utf-8').read()
+    check('2.6 ' + f + ' states the real version', gone not in t and there in t,
+          'it said 0.10 while the app is 0.5.4')
+
 # ---- memory-leak guards (owner instruction 2026-12-24: "no memory leaks") ------------------------
 # These do not claim the app is leak-free. They pin every teardown that exists today, so that removing
 # one by accident turns this red on the next run of either route. The executed measurement of actual

@@ -1,4 +1,4 @@
-RoomStage Cinema 0.10 corrective leveler preview.
+RoomStage Cinema 0.5.4 corrective leveler preview.
 Android 14/API34 and Android 16/API36 background capture profiles.
 5.1-style and 7.1-style Movie modes process captured STEREO, not discrete movie channels.
 Use Shizuku via wireless debugging/ADB; normal mixed PCM stereo from your player.
@@ -22,7 +22,7 @@ Only 5.1/7.1-style movies. Centered music/effects are affected; no dialogue extr
 Complete binaural mix response is phase-dependent; forward/clear speech is not certified.
 Ship 1 algorithm, scene matrices and measured HRTFs retained. No reflections added.
 
-0.10 replaces the slow controller with 10 ms measurement smoothing, asymmetric
+0.5.4 replaces the slow controller with 10 ms measurement smoothing, asymmetric
 8 ms detector attack / 350 ms release and 12 ms gain reduction / 1.5 s recovery.
 200 ms recovery hold; 0.35 dB deadband; 600 ms silence rearm; retained boost
 returns toward unity in silence, never raises previously attenuated gain.
