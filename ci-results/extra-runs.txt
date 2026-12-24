@@ -387,6 +387,153 @@ PASS  4000 toggles from 8 threads at once land back on the starting state - the 
 
 ALL PASS
 SUMMARY EffectToggleTest: 17/17 passed, 0 failed
+PASS  at 0 dB the stage reports itself inactive
+PASS  at 0 dB the block is BIT-IDENTICAL, including -0.0 and Float.MIN_VALUE - the shipped sound is untouched
+      MEASURED low-band response, bass level 0 dB (LR4 crossover):
+         Hz     split 80 Hz      split 120 Hz
+         40 Hz      -0.53 dB         -0.11 dB
+         80 Hz      -6.02 dB         -1.57 dB
+        120 Hz     -15.65 dB         -6.02 dB
+        250 Hz     -39.68 dB        -25.95 dB
+PASS  at the 80 Hz split, 80 Hz is about -6 dB, which is what a Linkwitz-Riley crossover must give (measured -6.02 dB)
+PASS  at the 120 Hz split, 120 Hz is about -6 dB (measured -6.02 dB)
+PASS  well inside the 80 Hz split the low band passes almost everything (-0.53 dB at 40 Hz)
+PASS  well outside it the low band is rejected (-39.68 dB at 250 Hz)
+PASS  and the 120 Hz split behaves the same way, just higher (-0.11 dB at 40 Hz, -25.95 dB at 250 Hz)
+PASS  the two splits are genuinely different: at 100 Hz the 120 split passes -3.42 dB against -10.73 dB - that is the selectable split doing real work
+PASS  bass +6 dB raises the low band by about 6 dB (measured 5.47 dB at 40 Hz)
+PASS  bass -6 dB lowers it by about 6 dB (measured -6.53 dB at 40 Hz)
+PASS  with bass at +12 dB a 6 kHz tone is changed by 0.000 dB - the bass control does not touch the rest of the sound
+PASS  the bass level is clamped to +/-12.0 dB
+PASS  NaN becomes neutral, not NaN in the audio path
+PASS  an unknown split falls back to the current 80 Hz rather than being trusted
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+
+ALL PASS
+SUMMARY BassSplitTest: 15/15 passed, 0 failed
+PASS  at the shipped -18 dBFS with night off the stage reports itself neutral
+PASS  and it returns a gain of exactly 1.0, bit for bit, so the shipped sound is untouched
+      MEASURED achieved level and limiter behaviour, input tone at -26 dBFS:
+         target      achieved     error    limiter
+       -24.0 dBFS    -24.00 dBFS   -0.00    +0.00 dB
+       -18.0 dBFS    -26.00 dBFS   -8.00    +0.00 dB
+       -12.0 dBFS    -20.00 dBFS   -8.00    -8.00 dB
+        -9.0 dBFS    -20.00 dBFS  -11.00   -11.00 dB
+PASS  asking for -24 dBFS from a -26 dBFS input lands at -24.00 dBFS - the target is genuinely reached
+PASS  asking for the CURRENT -18 dBFS deliberately changes nothing at all: a -26 dBFS input stays at -26.00 dBFS, which is what keeps the shipped sound bit-identical
+PASS  and -18 dBFS with night off is exactly the neutral state
+PASS  asking for -6 dBFS from a very quiet -40 dBFS input is REFUSED by the bounded gain, and the refusal is reported as -28.00 dB (negative = a boost was held back) rather than hidden
+PASS  so the output lands at -34.00 dBFS, not at -6 - the boost limit of 6.0 dB is real and enforced
+PASS  the gain can never exceed the stated boost limit of 6.0 dB (measured gain 1.995)
+PASS  and the limiter reports that it is holding back, in dB, rather than silently doing it
+PASS  night pulls a -12 dBFS target down to -26.0 dBFS
+PASS  but it never RAISES a quieter one - -30 dBFS stays -30 dBFS
+PASS  with night on the stage is not neutral, so it really does act
+PASS  measured with night on, a -10 dBFS input ends at -22.00 dBFS, quieter than the input - the night setting genuinely reduces level
+PASS  digital silence always returns a gain of exactly 1.0 - it can never amplify nothing into something
+PASS  the target is clamped at the top to -6.0 dBFS
+PASS  and at the bottom to -30.0 dBFS
+PASS  NaN becomes the current target, not NaN in the audio path
+PASS  a null block returns exactly 1.0 rather than crashing the audio thread
+
+ALL PASS
+SUMMARY LoudnessTargetTest: 18/18 passed, 0 failed
+PASS  with every control neutral, apply() returns the SAME scene object, not a copy - that is what makes the shipped sound structurally unable to move
+PASS  and null controls are ignored rather than crashing
+PASS  and a null scene is passed straight through
+PASS  a real centre-voice change produces a modified copy, leaving the caller's scene alone
+PASS  and the original scene was NOT mutated
+PASS  centre voice -6 dB lands on the centre object's level exactly (-6.0 dB)
+PASS  and no other object was touched
+PASS  bass bus -6 dB lands on the Bass bus object exactly (-6.0 dB)
+PASS  and the centre voice was untouched by the bass control
+      MEASURED room size, on the real 7.1 movie scene:
+         size    surround      total      rear     width
+       0.50x      5.16 dB    10.01 dB   0.2083   1.0000
+       1.00x      6.04 dB    10.01 dB   0.4167   0.8000
+       1.50x      6.33 dB    10.01 dB   0.5000   0.6532
+       2.00x      6.33 dB    10.01 dB   0.5000   0.5657
+PASS  the surround level genuinely changes across the control: 5.16 dB at 0.5x against 6.33 dB at 2.0x
+PASS  and the TOTAL level stays where it was, worst drift 0.000 dB across the whole range - which is exactly what the plan requires: surround level moves, total loudness does not
+PASS  a bigger room really does increase the surround/rear amount (0.41666666 -> 0.5)
+PASS  and narrows the front stage slightly (0.8 -> 0.56568545)
+PASS  room size exactly 1.0 is neutral and returns the same object
+PASS  even with every control pushed to its limit, every level and every position stays inside the scene's own bounds
+PASS  and the rear amount stays inside its bounds too (0.5)
+PASS  and every value is finite - no NaN can reach the renderer through these controls
+PASS  neutral is still reference-identical in the 5.1 layout
+PASS  and the bass bus control works in 5.1 too
+
+ALL PASS
+SUMMARY SpatialControlsTest: 19/19 passed, 0 failed
+PASS  when the control is off it reports itself inactive
+PASS  when off the difference signal is written as EXACT zeros, bit for bit - so nothing at all is added and the shipped sound cannot move
+PASS  and it is not even allowed in, so a caller can skip the work entirely
+      MEASURED size of the dialogue EQ correction relative to the stem, strength 0.8, real speech-band signal:
+      (negative is correct: it is the difference signal measured against the stem it corrects)
+         layout                     cinema-only   all-layouts
+         Stereo front L/R             -120.00 dB      -8.58 dB
+         Whole input -> Vocal         -120.00 dB      -8.58 dB
+         Four corners                 -120.00 dB      -8.58 dB
+         All objects                  -120.00 dB      -8.58 dB
+         5.1-style movie                -8.58 dB      -8.58 dB
+         7.1-style movie                -8.58 dB      -8.58 dB
+PASS  BEFORE: in the cinema layouts it already worked, correcting the stem by -8.58 dB relative to it
+PASS  BEFORE: outside the cinema layouts it added nothing at all (-120.0 dB) - that was the restriction the owner asked to remove
+PASS  AFTER: with 'all layouts' on, the 'All objects' layout now gets a real correction of -8.58 dB relative to its stem, where before it got none at all
+PASS  AFTER: every one of the 6 layouts the app offers now gets real dialogue clarity, not just the cinema ones
+      MEASURED correction when aimed at different voice objects (7.1 movie):
+         object                                  added
+         Center mid                                -8.58 dB
+         Front Left                                -8.58 dB
+         Front Right                               -8.58 dB
+         Back Left                                 -8.58 dB
+         Back Right                                -8.58 dB
+PASS  aiming it at the centre, the front pair or the surround pair all produce a real, measured difference - that is 'per voice object' doing actual work, not just being selectable
+PASS  and the chosen object is remembered as object 6, the back left
+PASS  an impossible object falls back to the current default rather than being trusted
+PASS  and a negative one does too
+PASS  full strength corrects far harder than a fifth strength (-6.64 dB against -20.62 dB) - the control is real across its range
+PASS  strength 0 is treated as off, so it cannot sit in the audio path doing nothing
+PASS  NaN strength becomes the documented default, not NaN in the audio path
+PASS  and strength is clamped to at most 1.0, so it can never be pushed beyond what was tested
+PASS  null stems, null deltas and impossible frame counts are ignored rather than crashing the audio thread
+PASS  a null scene is not allowed rather than throwing
+
+ALL PASS
+SUMMARY DialogueObjectClarityTest: 17/17 passed, 0 failed
+PASS  the experimental per-app choice is OFF by default
+PASS  and when off it is not used at all, so the existing whole-screen behaviour is untouched
+PASS  and no app is chosen
+PASS  and the label says plainly that it is the whole screen, not something experimental
+PASS  switched on, on a device that supports it, it is used
+PASS  the label ALWAYS contains the word EXPERIMENTAL when it is on: "Capture choice: one app (EXPERIMENTAL - depends on your phone maker)"
+PASS  and the explanation beside it says so too
+PASS  and it states the honest limit: some apps block capture and no app can bypass that
+PASS  on Android 11 the system cannot offer a per-app choice, so switching it on still does not use it
+PASS  and the label says exactly why: "Capture choice: one app (EXPERIMENTAL - needs Android 14 or newer)"
+PASS  the label says it depends on the phone maker, which is the OEM dependency the plan requires to be disclosed
+PASS  Android 14 and newer are treated as supporting it
+PASS  and Android 13 is not
+PASS  two real package names are accepted
+PASS  and both are remembered
+PASS  adding the same app twice does not duplicate it
+PASS  removing one leaves the other
+PASS  removing something absent changes nothing
+PASS  asking past the end returns null rather than throwing
+PASS  nonsense package names are refused, not stored - 0 were accepted out of 6 attempts
+PASS  surrounding whitespace is trimmed rather than making a second, different entry
+PASS  the list is bounded at 64, so it can never grow without limit
+PASS  the whole choice survives encode -> decode unchanged (APP1,1,2,com.brave.browser,com.vivo.gallery)
+PASS  a missing setting decodes to OFF, the shipped state
+PASS  a damaged setting decodes to OFF with nothing chosen, rather than throwing
+PASS  a count that disagrees with the list is refused rather than half-believed
+PASS  an unknown version decodes to OFF
+PASS  a damaged package inside the list refuses the whole setting rather than keeping part of it
+PASS  the original object is unchanged - these are immutable
+
+ALL PASS
+SUMMARY AppChoiceTest: 29/29 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)

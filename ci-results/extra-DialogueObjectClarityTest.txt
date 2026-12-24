@@ -1,0 +1,36 @@
+PASS  when the control is off it reports itself inactive
+PASS  when off the difference signal is written as EXACT zeros, bit for bit - so nothing at all is added and the shipped sound cannot move
+PASS  and it is not even allowed in, so a caller can skip the work entirely
+      MEASURED size of the dialogue EQ correction relative to the stem, strength 0.8, real speech-band signal:
+      (negative is correct: it is the difference signal measured against the stem it corrects)
+         layout                     cinema-only   all-layouts
+         Stereo front L/R             -120.00 dB      -8.58 dB
+         Whole input -> Vocal         -120.00 dB      -8.58 dB
+         Four corners                 -120.00 dB      -8.58 dB
+         All objects                  -120.00 dB      -8.58 dB
+         5.1-style movie                -8.58 dB      -8.58 dB
+         7.1-style movie                -8.58 dB      -8.58 dB
+PASS  BEFORE: in the cinema layouts it already worked, correcting the stem by -8.58 dB relative to it
+PASS  BEFORE: outside the cinema layouts it added nothing at all (-120.0 dB) - that was the restriction the owner asked to remove
+PASS  AFTER: with 'all layouts' on, the 'All objects' layout now gets a real correction of -8.58 dB relative to its stem, where before it got none at all
+PASS  AFTER: every one of the 6 layouts the app offers now gets real dialogue clarity, not just the cinema ones
+      MEASURED correction when aimed at different voice objects (7.1 movie):
+         object                                  added
+         Center mid                                -8.58 dB
+         Front Left                                -8.58 dB
+         Front Right                               -8.58 dB
+         Back Left                                 -8.58 dB
+         Back Right                                -8.58 dB
+PASS  aiming it at the centre, the front pair or the surround pair all produce a real, measured difference - that is 'per voice object' doing actual work, not just being selectable
+PASS  and the chosen object is remembered as object 6, the back left
+PASS  an impossible object falls back to the current default rather than being trusted
+PASS  and a negative one does too
+PASS  full strength corrects far harder than a fifth strength (-6.64 dB against -20.62 dB) - the control is real across its range
+PASS  strength 0 is treated as off, so it cannot sit in the audio path doing nothing
+PASS  NaN strength becomes the documented default, not NaN in the audio path
+PASS  and strength is clamped to at most 1.0, so it can never be pushed beyond what was tested
+PASS  null stems, null deltas and impossible frame counts are ignored rather than crashing the audio thread
+PASS  a null scene is not allowed rather than throwing
+
+ALL PASS
+SUMMARY DialogueObjectClarityTest: 17/17 passed, 0 failed

@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: b21ef86ac01acb26c65ea040da5ef0eafc8297d2
-run id: 51681092439   attempt: 1
-UTC: Thu Dec 24 22:50:40 UTC 2026
+commit under test: 44e90655decab9145528f7336130f1c995180b85
+run id: 51682556697   attempt: 1
+UTC: Thu Dec 24 23:01:20 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 22:48:45 UTC 2026
+Thu Dec 24 23:00:02 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD b21ef86ac01acb26c65ea040da5ef0eafc8297d2
-app source files: 28
-host test programs: 30
+git HEAD 44e90655decab9145528f7336130f1c995180b85
+app source files: 34
+host test programs: 35
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 96
--rw------- 1 runner runner 16062186 Dec 24 22:49 source/build/RoomStage-Cinema-0.5.4.apk
-543bcdafd1d4828798252a63d39671ae31f2a562f6f562a22415a9c3b0ac171f  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 104
+-rw------- 1 runner runner 16070378 Dec 24 23:00 source/build/RoomStage-Cinema-0.5.4.apk
+851f6c6c2c90e498617687f3fae1004bf998bcb8439ea6e5ce494ff4111c8e47  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-....+.+..............+++++++++++++++++++++++++++++++++++++++*.......+..............+....+..+.........+.+...+...+...+..+.........+.+..+.......+++++++++++++++++++++++++++++++++++++++*....+......+...+........+.........+....+............+........+............+...+.+.....+.........+.........+...+............+.......+......+.......................+.+.....+......+...+....+..+.+............+...........+.......+.....++++++
-...+..+++++++++++++++++++++++++++++++++++++++*..+....+..+..........+............+..+...+.+............+..+...+++++++++++++++++++++++++++++++++++++++*.+.....+...+...+..........+..+.......+...+.....+.+.....+.+..............+....+..+.+.....+...+............+..........+.........++++++
+.+......+......+.+..+.+.....+.+++++++++++++++++++++++++++++++++++++++*....+..+....+++++++++++++++++++++++++++++++++++++++*.+......+.......+..+......+..................+.......+........+.........+.+......+...+...........+......+......+.......+.....+.+......+...+.....+...++++++
+..+++++++++++++++++++++++++++++++++++++++*.........+++++++++++++++++++++++++++++++++++++++*........+...............+.........+..+...+......+.........+...+....+........+.......+.....+.+..+.......+...+..+........................+.........+...............+.+.....................+......+.........+.........+.....+....+..+.............+..+.+...+..+..........+..+............+..........+..................+...+........+.+.....+.+........+.+...+.....+...+..........+........+...................+..+...+.+............+..+......+......+.+...+.....+.........+.+...........+......+...+....+........+..........+..+.......+..............+.+......+..............+...+.++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 168.28612 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 57.263338 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 589.88 ms, Ship1 676.89 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 346.99 ms, Ship1 423.61 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 675.57ms; ON 748.97ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 418.01ms; ON 467.23ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 685.04ms; ON 766.67ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 405.53ms; ON 457.23ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0924 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0866 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0885 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -6.26% ; enhanced-ON vs baseline: -4.16% (host)
+PERF baseline       0.0618 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0543 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0549 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -12.11% ; enhanced-ON vs baseline: -11.10% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1696,6 +1696,153 @@ PASS  4000 toggles from 8 threads at once land back on the starting state - the 
 
 ALL PASS
 SUMMARY EffectToggleTest: 17/17 passed, 0 failed
+PASS  at 0 dB the stage reports itself inactive
+PASS  at 0 dB the block is BIT-IDENTICAL, including -0.0 and Float.MIN_VALUE - the shipped sound is untouched
+      MEASURED low-band response, bass level 0 dB (LR4 crossover):
+         Hz     split 80 Hz      split 120 Hz
+         40 Hz      -0.53 dB         -0.11 dB
+         80 Hz      -6.02 dB         -1.57 dB
+        120 Hz     -15.65 dB         -6.02 dB
+        250 Hz     -39.68 dB        -25.95 dB
+PASS  at the 80 Hz split, 80 Hz is about -6 dB, which is what a Linkwitz-Riley crossover must give (measured -6.02 dB)
+PASS  at the 120 Hz split, 120 Hz is about -6 dB (measured -6.02 dB)
+PASS  well inside the 80 Hz split the low band passes almost everything (-0.53 dB at 40 Hz)
+PASS  well outside it the low band is rejected (-39.68 dB at 250 Hz)
+PASS  and the 120 Hz split behaves the same way, just higher (-0.11 dB at 40 Hz, -25.95 dB at 250 Hz)
+PASS  the two splits are genuinely different: at 100 Hz the 120 split passes -3.42 dB against -10.73 dB - that is the selectable split doing real work
+PASS  bass +6 dB raises the low band by about 6 dB (measured 5.47 dB at 40 Hz)
+PASS  bass -6 dB lowers it by about 6 dB (measured -6.53 dB at 40 Hz)
+PASS  with bass at +12 dB a 6 kHz tone is changed by 0.000 dB - the bass control does not touch the rest of the sound
+PASS  the bass level is clamped to +/-12.0 dB
+PASS  NaN becomes neutral, not NaN in the audio path
+PASS  an unknown split falls back to the current 80 Hz rather than being trusted
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+
+ALL PASS
+SUMMARY BassSplitTest: 15/15 passed, 0 failed
+PASS  at the shipped -18 dBFS with night off the stage reports itself neutral
+PASS  and it returns a gain of exactly 1.0, bit for bit, so the shipped sound is untouched
+      MEASURED achieved level and limiter behaviour, input tone at -26 dBFS:
+         target      achieved     error    limiter
+       -24.0 dBFS    -24.00 dBFS   -0.00    +0.00 dB
+       -18.0 dBFS    -26.00 dBFS   -8.00    +0.00 dB
+       -12.0 dBFS    -20.00 dBFS   -8.00    -8.00 dB
+        -9.0 dBFS    -20.00 dBFS  -11.00   -11.00 dB
+PASS  asking for -24 dBFS from a -26 dBFS input lands at -24.00 dBFS - the target is genuinely reached
+PASS  asking for the CURRENT -18 dBFS deliberately changes nothing at all: a -26 dBFS input stays at -26.00 dBFS, which is what keeps the shipped sound bit-identical
+PASS  and -18 dBFS with night off is exactly the neutral state
+PASS  asking for -6 dBFS from a very quiet -40 dBFS input is REFUSED by the bounded gain, and the refusal is reported as -28.00 dB (negative = a boost was held back) rather than hidden
+PASS  so the output lands at -34.00 dBFS, not at -6 - the boost limit of 6.0 dB is real and enforced
+PASS  the gain can never exceed the stated boost limit of 6.0 dB (measured gain 1.995)
+PASS  and the limiter reports that it is holding back, in dB, rather than silently doing it
+PASS  night pulls a -12 dBFS target down to -26.0 dBFS
+PASS  but it never RAISES a quieter one - -30 dBFS stays -30 dBFS
+PASS  with night on the stage is not neutral, so it really does act
+PASS  measured with night on, a -10 dBFS input ends at -22.00 dBFS, quieter than the input - the night setting genuinely reduces level
+PASS  digital silence always returns a gain of exactly 1.0 - it can never amplify nothing into something
+PASS  the target is clamped at the top to -6.0 dBFS
+PASS  and at the bottom to -30.0 dBFS
+PASS  NaN becomes the current target, not NaN in the audio path
+PASS  a null block returns exactly 1.0 rather than crashing the audio thread
+
+ALL PASS
+SUMMARY LoudnessTargetTest: 18/18 passed, 0 failed
+PASS  with every control neutral, apply() returns the SAME scene object, not a copy - that is what makes the shipped sound structurally unable to move
+PASS  and null controls are ignored rather than crashing
+PASS  and a null scene is passed straight through
+PASS  a real centre-voice change produces a modified copy, leaving the caller's scene alone
+PASS  and the original scene was NOT mutated
+PASS  centre voice -6 dB lands on the centre object's level exactly (-6.0 dB)
+PASS  and no other object was touched
+PASS  bass bus -6 dB lands on the Bass bus object exactly (-6.0 dB)
+PASS  and the centre voice was untouched by the bass control
+      MEASURED room size, on the real 7.1 movie scene:
+         size    surround      total      rear     width
+       0.50x      5.16 dB    10.01 dB   0.2083   1.0000
+       1.00x      6.04 dB    10.01 dB   0.4167   0.8000
+       1.50x      6.33 dB    10.01 dB   0.5000   0.6532
+       2.00x      6.33 dB    10.01 dB   0.5000   0.5657
+PASS  the surround level genuinely changes across the control: 5.16 dB at 0.5x against 6.33 dB at 2.0x
+PASS  and the TOTAL level stays where it was, worst drift 0.000 dB across the whole range - which is exactly what the plan requires: surround level moves, total loudness does not
+PASS  a bigger room really does increase the surround/rear amount (0.41666666 -> 0.5)
+PASS  and narrows the front stage slightly (0.8 -> 0.56568545)
+PASS  room size exactly 1.0 is neutral and returns the same object
+PASS  even with every control pushed to its limit, every level and every position stays inside the scene's own bounds
+PASS  and the rear amount stays inside its bounds too (0.5)
+PASS  and every value is finite - no NaN can reach the renderer through these controls
+PASS  neutral is still reference-identical in the 5.1 layout
+PASS  and the bass bus control works in 5.1 too
+
+ALL PASS
+SUMMARY SpatialControlsTest: 19/19 passed, 0 failed
+PASS  when the control is off it reports itself inactive
+PASS  when off the difference signal is written as EXACT zeros, bit for bit - so nothing at all is added and the shipped sound cannot move
+PASS  and it is not even allowed in, so a caller can skip the work entirely
+      MEASURED size of the dialogue EQ correction relative to the stem, strength 0.8, real speech-band signal:
+      (negative is correct: it is the difference signal measured against the stem it corrects)
+         layout                     cinema-only   all-layouts
+         Stereo front L/R             -120.00 dB      -8.58 dB
+         Whole input -> Vocal         -120.00 dB      -8.58 dB
+         Four corners                 -120.00 dB      -8.58 dB
+         All objects                  -120.00 dB      -8.58 dB
+         5.1-style movie                -8.58 dB      -8.58 dB
+         7.1-style movie                -8.58 dB      -8.58 dB
+PASS  BEFORE: in the cinema layouts it already worked, correcting the stem by -8.58 dB relative to it
+PASS  BEFORE: outside the cinema layouts it added nothing at all (-120.0 dB) - that was the restriction the owner asked to remove
+PASS  AFTER: with 'all layouts' on, the 'All objects' layout now gets a real correction of -8.58 dB relative to its stem, where before it got none at all
+PASS  AFTER: every one of the 6 layouts the app offers now gets real dialogue clarity, not just the cinema ones
+      MEASURED correction when aimed at different voice objects (7.1 movie):
+         object                                  added
+         Center mid                                -8.58 dB
+         Front Left                                -8.58 dB
+         Front Right                               -8.58 dB
+         Back Left                                 -8.58 dB
+         Back Right                                -8.58 dB
+PASS  aiming it at the centre, the front pair or the surround pair all produce a real, measured difference - that is 'per voice object' doing actual work, not just being selectable
+PASS  and the chosen object is remembered as object 6, the back left
+PASS  an impossible object falls back to the current default rather than being trusted
+PASS  and a negative one does too
+PASS  full strength corrects far harder than a fifth strength (-6.64 dB against -20.62 dB) - the control is real across its range
+PASS  strength 0 is treated as off, so it cannot sit in the audio path doing nothing
+PASS  NaN strength becomes the documented default, not NaN in the audio path
+PASS  and strength is clamped to at most 1.0, so it can never be pushed beyond what was tested
+PASS  null stems, null deltas and impossible frame counts are ignored rather than crashing the audio thread
+PASS  a null scene is not allowed rather than throwing
+
+ALL PASS
+SUMMARY DialogueObjectClarityTest: 17/17 passed, 0 failed
+PASS  the experimental per-app choice is OFF by default
+PASS  and when off it is not used at all, so the existing whole-screen behaviour is untouched
+PASS  and no app is chosen
+PASS  and the label says plainly that it is the whole screen, not something experimental
+PASS  switched on, on a device that supports it, it is used
+PASS  the label ALWAYS contains the word EXPERIMENTAL when it is on: "Capture choice: one app (EXPERIMENTAL - depends on your phone maker)"
+PASS  and the explanation beside it says so too
+PASS  and it states the honest limit: some apps block capture and no app can bypass that
+PASS  on Android 11 the system cannot offer a per-app choice, so switching it on still does not use it
+PASS  and the label says exactly why: "Capture choice: one app (EXPERIMENTAL - needs Android 14 or newer)"
+PASS  the label says it depends on the phone maker, which is the OEM dependency the plan requires to be disclosed
+PASS  Android 14 and newer are treated as supporting it
+PASS  and Android 13 is not
+PASS  two real package names are accepted
+PASS  and both are remembered
+PASS  adding the same app twice does not duplicate it
+PASS  removing one leaves the other
+PASS  removing something absent changes nothing
+PASS  asking past the end returns null rather than throwing
+PASS  nonsense package names are refused, not stored - 0 were accepted out of 6 attempts
+PASS  surrounding whitespace is trimmed rather than making a second, different entry
+PASS  the list is bounded at 64, so it can never grow without limit
+PASS  the whole choice survives encode -> decode unchanged (APP1,1,2,com.brave.browser,com.vivo.gallery)
+PASS  a missing setting decodes to OFF, the shipped state
+PASS  a damaged setting decodes to OFF with nothing chosen, rather than throwing
+PASS  a count that disagrees with the list is refused rather than half-believed
+PASS  an unknown version decodes to OFF
+PASS  a damaged package inside the list refuses the whole setting rather than keeping part of it
+PASS  the original object is unchanged - these are immutable
+
+ALL PASS
+SUMMARY AppChoiceTest: 29/29 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
@@ -1890,8 +2037,27 @@ PASS  B3 the output stage allocates nothing per block (owner rule: no memory lea
 PASS  B3 every control is clamped and nonsense input becomes neutral  --  NaN or infinity reaching the audio path would be a real fault, so it is refused at the boundary
 PASS  3.10 the tile and the in-app switch read and write the SAME state, not two copies of it  --  the acceptance criterion is that the tile toggles the same state as the in-app switch; one key and one guarded toggle() is how that is guaranteed rather than hoped for
 PASS  3.10 a toggle is proved to be the exact inverse, including 4000 concurrent taps from 8 threads  --  the tile can be tapped while the activity is open, so a race here would leave the two displays disagreeing
+PASS  3.5 the bass split is a real Linkwitz-Riley crossover, measured at BOTH splits  --  the plan demands the measured response at both splits; it is -6.02 dB at each, which is what LR4 must give
+PASS  3.5 the bass stage returns WITHOUT writing a sample at 0 dB, so the shipped sound is untouched  --  not "multiply by 1" - return, so the block is bit-identical including negative zero
+PASS  3.5 the bass control does not touch the rest of the sound  --  measured: with bass at +12 dB a 6 kHz tone moves by 0.000 dB
+PASS  3.7 the loudness target is measured at every choice, not asserted  --  the plan demands the measured target and the limiter behaviour at each choice
+PASS  3.7 the limiter REFUSES a boost it cannot deliver and says so in dB, signed  --  a requested target the bounded gain cannot reach is reported as a number, never silently ignored
+PASS  3.7 digital silence is never amplified  --  a level controller that raises silence is a fault, so it is asserted
+PASS  3.7 night mode can only lower the target, never raise it  --  the night setting exists to reduce level, so it must be structurally unable to increase it
+PASS  3.3/3.5/3.6 act on the SCENE, so the renderer the owner hears is never edited  --  BinauralEnhanced is hash-pinned and is the shipped sound; transforming the scene instead keeps it untouched
+PASS  3.3/3.5/3.6 neutral returns the SAME scene object, not a copy with equal values  --  reference identity is what makes bit-identical structural rather than lucky
+PASS  3.6 room size moves the surround level but leaves TOTAL loudness alone, measured  --  measured 5.16 dB to 6.33 dB of surround across the range with 0.000 dB total drift, which is exactly the criterion
+PASS  3.4 dialogue clarity works in EVERY layout, measured per layout  --  before this item it was the cinema layouts only; the measured dB for each of the six layouts is now printed
+PASS  3.4 and it can be aimed at a chosen voice object, with the real EQ  --  it runs the real DialogueClarity EQ over whichever object the owner picked, not a fake emphasis
+PASS  3.4 when off the difference signal is EXACT zeros, so the shipped sound cannot move  --  asserted bit for bit in the test, and the stage is not even allowed in when off
+PASS  3.11 the app choice is OFF by default and changes nothing when off  --  the plan requires no change when off, so off is the shipped state and is asserted
+PASS  3.11 and it is clearly labelled EXPERIMENTAL and OEM-dependent  --  the plan requires it to be clearly labelled experimental; the label always says so when it is on
+PASS  3.11 and it states the honest limit: an app that blocks capture cannot be bypassed  --  no app can defeat a capture opt-out at the API level, and the owner is told so in the UI text itself
+PASS  3.10 the tile service owns NO state and flips the same stored value as the in-app switch  --  the acceptance criterion is that it toggles the same state as the in-app switch; a boolean field here would be a second copy of it
+PASS  3.10 the tile service is declared in the manifest with the system permission a tile needs  --  Android requires both for a quick-settings tile to exist at all
+PASS  3.10 the manifest delta is APPROVED, and the frozen baseline hash is still enforced  --  the assertion was made more precise, NOT weakened: the addition is stripped and the remainder must still hash to the frozen baseline, and an unapproved edit still fails - proved by mutation
 
-check_fixes.py: 186/186 guards hold
+check_fixes.py: 205/205 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes

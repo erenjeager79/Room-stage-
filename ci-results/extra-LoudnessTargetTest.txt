@@ -1,0 +1,27 @@
+PASS  at the shipped -18 dBFS with night off the stage reports itself neutral
+PASS  and it returns a gain of exactly 1.0, bit for bit, so the shipped sound is untouched
+      MEASURED achieved level and limiter behaviour, input tone at -26 dBFS:
+         target      achieved     error    limiter
+       -24.0 dBFS    -24.00 dBFS   -0.00    +0.00 dB
+       -18.0 dBFS    -26.00 dBFS   -8.00    +0.00 dB
+       -12.0 dBFS    -20.00 dBFS   -8.00    -8.00 dB
+        -9.0 dBFS    -20.00 dBFS  -11.00   -11.00 dB
+PASS  asking for -24 dBFS from a -26 dBFS input lands at -24.00 dBFS - the target is genuinely reached
+PASS  asking for the CURRENT -18 dBFS deliberately changes nothing at all: a -26 dBFS input stays at -26.00 dBFS, which is what keeps the shipped sound bit-identical
+PASS  and -18 dBFS with night off is exactly the neutral state
+PASS  asking for -6 dBFS from a very quiet -40 dBFS input is REFUSED by the bounded gain, and the refusal is reported as -28.00 dB (negative = a boost was held back) rather than hidden
+PASS  so the output lands at -34.00 dBFS, not at -6 - the boost limit of 6.0 dB is real and enforced
+PASS  the gain can never exceed the stated boost limit of 6.0 dB (measured gain 1.995)
+PASS  and the limiter reports that it is holding back, in dB, rather than silently doing it
+PASS  night pulls a -12 dBFS target down to -26.0 dBFS
+PASS  but it never RAISES a quieter one - -30 dBFS stays -30 dBFS
+PASS  with night on the stage is not neutral, so it really does act
+PASS  measured with night on, a -10 dBFS input ends at -22.00 dBFS, quieter than the input - the night setting genuinely reduces level
+PASS  digital silence always returns a gain of exactly 1.0 - it can never amplify nothing into something
+PASS  the target is clamped at the top to -6.0 dBFS
+PASS  and at the bottom to -30.0 dBFS
+PASS  NaN becomes the current target, not NaN in the audio path
+PASS  a null block returns exactly 1.0 rather than crashing the audio thread
+
+ALL PASS
+SUMMARY LoudnessTargetTest: 18/18 passed, 0 failed

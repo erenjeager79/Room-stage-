@@ -1,0 +1,28 @@
+PASS  with every control neutral, apply() returns the SAME scene object, not a copy - that is what makes the shipped sound structurally unable to move
+PASS  and null controls are ignored rather than crashing
+PASS  and a null scene is passed straight through
+PASS  a real centre-voice change produces a modified copy, leaving the caller's scene alone
+PASS  and the original scene was NOT mutated
+PASS  centre voice -6 dB lands on the centre object's level exactly (-6.0 dB)
+PASS  and no other object was touched
+PASS  bass bus -6 dB lands on the Bass bus object exactly (-6.0 dB)
+PASS  and the centre voice was untouched by the bass control
+      MEASURED room size, on the real 7.1 movie scene:
+         size    surround      total      rear     width
+       0.50x      5.16 dB    10.01 dB   0.2083   1.0000
+       1.00x      6.04 dB    10.01 dB   0.4167   0.8000
+       1.50x      6.33 dB    10.01 dB   0.5000   0.6532
+       2.00x      6.33 dB    10.01 dB   0.5000   0.5657
+PASS  the surround level genuinely changes across the control: 5.16 dB at 0.5x against 6.33 dB at 2.0x
+PASS  and the TOTAL level stays where it was, worst drift 0.000 dB across the whole range - which is exactly what the plan requires: surround level moves, total loudness does not
+PASS  a bigger room really does increase the surround/rear amount (0.41666666 -> 0.5)
+PASS  and narrows the front stage slightly (0.8 -> 0.56568545)
+PASS  room size exactly 1.0 is neutral and returns the same object
+PASS  even with every control pushed to its limit, every level and every position stays inside the scene's own bounds
+PASS  and the rear amount stays inside its bounds too (0.5)
+PASS  and every value is finite - no NaN can reach the renderer through these controls
+PASS  neutral is still reference-identical in the 5.1 layout
+PASS  and the bass bus control works in 5.1 too
+
+ALL PASS
+SUMMARY SpatialControlsTest: 19/19 passed, 0 failed

@@ -1,0 +1,24 @@
+PASS  at 0 dB the stage reports itself inactive
+PASS  at 0 dB the block is BIT-IDENTICAL, including -0.0 and Float.MIN_VALUE - the shipped sound is untouched
+      MEASURED low-band response, bass level 0 dB (LR4 crossover):
+         Hz     split 80 Hz      split 120 Hz
+         40 Hz      -0.53 dB         -0.11 dB
+         80 Hz      -6.02 dB         -1.57 dB
+        120 Hz     -15.65 dB         -6.02 dB
+        250 Hz     -39.68 dB        -25.95 dB
+PASS  at the 80 Hz split, 80 Hz is about -6 dB, which is what a Linkwitz-Riley crossover must give (measured -6.02 dB)
+PASS  at the 120 Hz split, 120 Hz is about -6 dB (measured -6.02 dB)
+PASS  well inside the 80 Hz split the low band passes almost everything (-0.53 dB at 40 Hz)
+PASS  well outside it the low band is rejected (-39.68 dB at 250 Hz)
+PASS  and the 120 Hz split behaves the same way, just higher (-0.11 dB at 40 Hz, -25.95 dB at 250 Hz)
+PASS  the two splits are genuinely different: at 100 Hz the 120 split passes -3.42 dB against -10.73 dB - that is the selectable split doing real work
+PASS  bass +6 dB raises the low band by about 6 dB (measured 5.47 dB at 40 Hz)
+PASS  bass -6 dB lowers it by about 6 dB (measured -6.53 dB at 40 Hz)
+PASS  with bass at +12 dB a 6 kHz tone is changed by 0.000 dB - the bass control does not touch the rest of the sound
+PASS  the bass level is clamped to +/-12.0 dB
+PASS  NaN becomes neutral, not NaN in the audio path
+PASS  an unknown split falls back to the current 80 Hz rather than being trusted
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+
+ALL PASS
+SUMMARY BassSplitTest: 15/15 passed, 0 failed

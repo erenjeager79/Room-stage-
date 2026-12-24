@@ -1,0 +1,32 @@
+PASS  the experimental per-app choice is OFF by default
+PASS  and when off it is not used at all, so the existing whole-screen behaviour is untouched
+PASS  and no app is chosen
+PASS  and the label says plainly that it is the whole screen, not something experimental
+PASS  switched on, on a device that supports it, it is used
+PASS  the label ALWAYS contains the word EXPERIMENTAL when it is on: "Capture choice: one app (EXPERIMENTAL - depends on your phone maker)"
+PASS  and the explanation beside it says so too
+PASS  and it states the honest limit: some apps block capture and no app can bypass that
+PASS  on Android 11 the system cannot offer a per-app choice, so switching it on still does not use it
+PASS  and the label says exactly why: "Capture choice: one app (EXPERIMENTAL - needs Android 14 or newer)"
+PASS  the label says it depends on the phone maker, which is the OEM dependency the plan requires to be disclosed
+PASS  Android 14 and newer are treated as supporting it
+PASS  and Android 13 is not
+PASS  two real package names are accepted
+PASS  and both are remembered
+PASS  adding the same app twice does not duplicate it
+PASS  removing one leaves the other
+PASS  removing something absent changes nothing
+PASS  asking past the end returns null rather than throwing
+PASS  nonsense package names are refused, not stored - 0 were accepted out of 6 attempts
+PASS  surrounding whitespace is trimmed rather than making a second, different entry
+PASS  the list is bounded at 64, so it can never grow without limit
+PASS  the whole choice survives encode -> decode unchanged (APP1,1,2,com.brave.browser,com.vivo.gallery)
+PASS  a missing setting decodes to OFF, the shipped state
+PASS  a damaged setting decodes to OFF with nothing chosen, rather than throwing
+PASS  a count that disagrees with the list is refused rather than half-believed
+PASS  an unknown version decodes to OFF
+PASS  a damaged package inside the list refuses the whole setting rather than keeping part of it
+PASS  the original object is unchanged - these are immutable
+
+ALL PASS
+SUMMARY AppChoiceTest: 29/29 passed, 0 failed
