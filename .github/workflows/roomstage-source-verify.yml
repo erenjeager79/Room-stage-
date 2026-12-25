@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest EffectToggleTest BassSplitTest LoudnessTargetTest SpatialControlsTest DialogueObjectClarityTest AppChoiceTest; do
+            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest EffectToggleTest BassSplitTest LoudnessTargetTest SpatialControlsTest DialogueObjectClarityTest AppChoiceTest SamplePathFingerprint; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -270,6 +270,9 @@ jobs:
           ACT=$(tail -1 ci-results/extra-AppChoiceTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=3.11 app choice experimental, off by default, labelled::${ACT:-not run}"
           case "$ACT" in *"0 failed"*) :;; *) echo "::error title=AppChoiceTest FAILED::$ACT";; esac
+          SPF=$(tail -1 ci-results/extra-SamplePathFingerprint.txt 2>/dev/null || echo "not run")
+          echo "::notice title=Build 3 LIVE SAMPLE PATH - neutral is bit-identical, every control proved to move the sound::${SPF:-not run}"
+          case "$SPF" in *"0 failed"*) :;; *) echo "::error title=SamplePathFingerprint FAILED::$SPF";; esac
           SHIPFP=$(head -1 ci-results/extra-ShippedSoundFingerprint.txt 2>/dev/null || echo "not run")
           echo "::notice title=Shipped-sound fingerprint (the sound the owner hears)::${SHIPFP:-not run}"
           case "$SHIPFP" in 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663*) :;; *) echo "::error title=ShippedSoundFingerprint CHANGED - the owner's sound moved::$SHIPFP";; esac

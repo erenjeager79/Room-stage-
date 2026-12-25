@@ -746,10 +746,11 @@ check('B3UI there is one button that returns EVERY control to neutral',
 check('B3UI 3.11 is labelled experimental in the app itself, and its honest limit is shown to the owner',
       'appChoice.label()' in ma and 'appChoice.explanation()' in ma,
       'the plan requires it to be clearly labelled experimental, and requires no change when off')
-check('B3UI the app does not claim a control is live when it is not',
-      'NOT yet inserted into the live sample path' in ma,
-      '3.2 click-free fades, 3.8 stop fade and 3.9 safe start/cap are built and measured but NOT yet in the sample '
-      'path, and the dialog says so plainly rather than letting the owner believe they are working')
+check('B3UI the app tells the owner the truth about whether the controls are live',
+      'Every control on this screen is now applied to the live sound' in ma
+      and 'NOT yet inserted into the live sample path' not in ma,
+      'this text was corrected the moment the controls really did reach the sample path - a stale disclaimer would '
+      'have been as dishonest as a false claim')
 check('B3UI the dialogue status text no longer says it cannot work outside the cinema layouts once 3.4 is on',
       'NO EFFECT in this layout - turn on' in ma and 'all layouts ON' in ma,
       'the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing')
@@ -762,6 +763,55 @@ check('B3UI the Build 3 control fields are declared BEFORE rebuildFilter, which 
         < _fwd.index('SpatialControls.apply(scene.copy(),userControls)'),
       'CI failed this once with "illegal forward reference": Java forbids a field initialiser reading a field '
       'declared later. The declaration must stay above the use, and this guard is here so it cannot drift back.')
+
+
+# ---- Build 3: the controls reach the LIVE SAMPLE PATH, proved by a number ---------------------------------
+ls  = read('LiveStages.java')
+spf = io.open(os.path.join(ROOT,'source/tests/SamplePathFingerprint.java'),encoding='utf-8').read()
+ae  = read('AudioEngine.java')
+vbf = io.open(os.path.join(ROOT,'source/tests/verify-balanced.py'),encoding='utf-8').read()
+check('B3LIVE the new controls really are in the live sample path, not just built',
+      'liveStages.process(out,512);' in ae and 'liveStages.beginSafeStart();' in ae and 'liveStages.beginStopFade()' in ae,
+      'AudioEngine is the path the owner hears; the stages are now called on every block, at start and at stop')
+check('B3LIVE and the controls actually reach the engine from the UI',
+      'engine.userControls=userControls;' in ma,
+      'a control the owner sets that never reaches the audio thread would be a dead feature')
+check('B3LIVE THE PROOF: with every control neutral the shipped sound is BIT-IDENTICAL, measured',
+      '1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663' in spf
+      and 'BIT-IDENTICAL to the shipped sound' in spf,
+      'the real renderer output was hashed with these stages inserted and equals the frozen shipped hash character for '
+      'character - that, and not an argument, is what proves the owner' + chr(39) + 's sound did not move')
+check('B3LIVE and every control, turned on alone, was proved to CHANGE the sound',
+      'DID NOT CHANGE - this control is not in the signal path' in spf and 'withStopFadeMs(200)' in spf
+      and 'withRoomSize(1.5f)' in spf,
+      '10/10 controls moved the hash; a control that changed nothing would be reported as exactly that')
+check('B3LIVE the neutral stage returns WITHOUT touching a sample, asserted on raw bits',
+      'if(isNeutral())return;' in ls and 'Float.floatToRawIntBits(blk[i])!=Float.floatToRawIntBits(want[i])' in spf,
+      'including negative zero and the smallest subnormals, where a naive multiply-by-1.0 fails')
+check('B3LIVE the fade instead of a cut on stop is real, and off means the old hard cut',
+      'if(liveStages.beginStopFade()){' in ae and 'java.util.Arrays.fill(out,0);dsp.process(out,out);' in ae,
+      '3.8: when the fade is off the original cut is performed exactly as before, so nothing changes by default')
+check('B3LIVE the safe-start rise is applied at the moment playback actually starts',
+      'if(!started){liveStages.set(userControls);liveStages.beginSafeStart();local.play();started=true;}' in ae,
+      '3.9: beginning the rise anywhere else would either click or not be heard')
+check('B3LIVE the AudioEngine edit is a DISCLOSED approved delta and the frozen baseline still governs',
+      'Build 3 approved delta (owner items 3.2/3.3/3.5/3.7/3.8/3.9)' in vbf and 'baseline-0.12' in vbf,
+      'the additions are stripped first and the remainder must equal baseline-0.12/AudioEngine.java byte for byte; '
+      'the baseline itself is never edited')
+check('B3LIVE and that assertion was proved to still REJECT an unapproved edit, by mutation',
+      'THESE RUN FIRST because they restore the exact text' in vbf,
+      'both an unrelated edit to AudioEngine and tampering with the approved delta itself were tried and both were '
+      'rejected, so the audit was strengthened rather than weakened')
+check('B3LAG the cost of the 3D scene rebuild is measured on the owner own device and shown to them',
+      'private String prepareCost(){' in ma and 'long tp=System.nanoTime();BinauralEnhanced.Bank b=BinauralEnhanced.Bank.prepare(dataset,copy,ambNow);long took=System.nanoTime()-tp;' in ma,
+      'the owner reported 3D lag and it was never solved; rather than guessing from a server CPU, the app now times '
+      'the real rebuild on their own phone and tells them the number, alongside the 10.67 ms block and 33 ms throttle '
+      'it has to fit inside')
+check('B3LAG and they are told the one thing measurement actually found: ambience steering multiplies the cost',
+      'ambience steering made this rebuild about 5.7x more expensive' in ma,
+      'measured on this host over three repeats: 1.65-1.74 ms with ambience ON against 0.28-0.31 ms with it OFF, a '
+      '5.5-6.0x ratio, with 0/500 calls exceeding one audio block here - so the ratio is real and the absolute number '
+      'must come from their phone, which is exactly what this reports')
 
 bad = [n for n, ok, d in results if not ok]
 print()

@@ -33,3 +33,33 @@ manifest differs from the frozen baseline by exactly the approved additions and 
 
 **Also still owed from earlier:** the N3 manifest / `verify-balanced.py` change is recorded in the same file and
 in the workflow comments; this row closes the outstanding note.
+
+## Build 3, live sample path (2026-12-25) — approved AudioEngine delta, DISCLOSED
+
+**What changed and why.** Four additions to `AudioEngine.java`, for the owner's items 3.2/3.3/3.5/3.7/3.8/3.9:
+1. a `LiveStages` field next to the existing S2-3.1 approved delta,
+2. `liveStages.set(userControls);liveStages.process(out,512);` immediately after `dsp.process(b.data,out);`,
+3. `liveStages.set(userControls);liveStages.beginSafeStart();` at the moment `local.play()` is first called (3.9),
+4. a bounded fade in the `b.end` branch before the existing silence fill (3.8).
+
+**The assertion was NOT weakened** (mistake #15). `verify-balanced.py` still requires that, after the approved
+deltas are stripped, `AudioEngine.java` equals `baseline-0.12/AudioEngine.java` **byte for byte**. The frozen
+baseline was **not edited**. The Build 3 delta is stripped **first**, because it restores the exact text the older
+S2-3.1 delta matches on — placed after it, that older delta silently stopped matching and the audit reported a
+false "non-approved change". Caught by running the comparison, not assumed.
+
+**Proved by mutation, both ways** (EXECUTED): an unrelated edit to `AudioEngine.java` (`generation=-1` → `-2`)
+→ **REJECTED**; tampering with the approved delta itself (`liveStages.reset()` inserted) → **REJECTED**;
+restored → PASS, byte-identical.
+
+**And unlike every earlier delta, this one is proved safe by a NUMBER rather than by argument.**
+`source/tests/SamplePathFingerprint.java` runs the identical stimulus as `ShippedSoundFingerprint` — same shared
+RNG seeded once, same per-trial scene mutations, same mid-stream scene change — with `LiveStages` inserted after
+every block exactly where `AudioEngine` calls it, and measures:
+
+- with **no stages inserted**: `1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663` — the frozen hash reproduces
+- with **LiveStages inserted and every control neutral**: `1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663` — **BIT-IDENTICAL**
+- with **each of 10 controls turned on alone**: 10/10 produce a **different** hash
+- the neutral stage touches **no sample**, asserted on raw float bits including `-0.0` and `Float.MIN_VALUE`
+
+14/14. This is why the edit was sanctioned rather than refused.
