@@ -1,6 +1,6 @@
-PERF baseline       0.0917 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0813 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0922 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -11.36% ; enhanced-ON vs baseline: +0.55% (host)
+PERF baseline       0.0799 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0757 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0756 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -5.32% ; enhanced-ON vs baseline: -5.44% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.

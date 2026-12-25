@@ -39,7 +39,7 @@ PASS  a volume cap above 0 dBFS is clamped to 0, meaning no cap - it can never b
 PASS  NaN balance becomes neutral, not NaN in the audio path
 PASS  infinite room size becomes neutral, not infinity in the audio path
 PASS  negative infinite bass becomes neutral
-PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0)
+PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0,0.0,0.0)
 PASS  and the individual fields really came back
 PASS  a missing setting decodes to neutral, not to a guess
 PASS  an empty setting decodes to neutral

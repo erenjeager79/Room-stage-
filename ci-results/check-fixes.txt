@@ -244,5 +244,8 @@ PASS  B5-F6b a layout can be shared to any other app  --  mail, notes, a messeng
 PASS  B5-F6c the export carries the SOUND CONTROLS too, not just the scene line  --  copy-as-text used to save only the room geometry; a reinstall now restores the sound as well
 PASS  B5-S9 smoother direction blending is handed over as an A/B and is NOT in the shipped app  --  it changes the core sound, so it is an A/B for the owner's ear rather than something shipped without them
 PASS  B5-S9b nothing in the app calls the A/B renderer  --  the shipped sound is untouched; only a test class contains it
+PASS  B5-ERR a leaked python variable name cannot sit in the shipped Java source  --  a bare identifier nl appeared in MainActivity outside the one method that declares it as a local, and it broke the real JDK 17 build while the local stub compile hid it; occurrences found at lines: []
+PASS  B5-ERR and the layout export builds its newlines from a literal, not a variable  --  layoutExport() and pictureTruth() now use the escape directly, which is what fixed CI run 51754939234
+PASS  B5-ERR the export really writes the bytes the owner chose  --  the picker opening was not enough - without the write it would have been the same class of defect as the 3.11 switch that did nothing
 
-check_fixes.py: 246/246 guards hold
+check_fixes.py: 249/249 guards hold

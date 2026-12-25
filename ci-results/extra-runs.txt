@@ -323,7 +323,7 @@ PASS  a volume cap above 0 dBFS is clamped to 0, meaning no cap - it can never b
 PASS  NaN balance becomes neutral, not NaN in the audio path
 PASS  infinite room size becomes neutral, not infinity in the audio path
 PASS  negative infinite bass becomes neutral
-PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0)
+PASS  every control survives encode -> decode unchanged (UC1,30,-3.0,2.0,1,4,1.5,120,1.4,1,-23.0,250,600,-4.0,0.0,0.0)
 PASS  and the individual fields really came back
 PASS  a missing setting decodes to neutral, not to a guess
 PASS  an empty setting decodes to neutral
@@ -558,11 +558,13 @@ PASS  3.9 volume cap -6 dBFS                 changed 08f099e615549d74…
 PASS  3.2 click-free 30 ms with balance -6 dB changed 95a60a9bf4f74eea…
 PASS  3.8 stop fade 200 ms                   changed 2929e9687d9ca509…
 PASS  3.7 loudness target -12 dBFS           changed b4403052bb266cff…
+PASS  5.7 headphone crossfeed 0.5            changed 594a918f7a956db4…
+PASS  5.6 surround delay 8 ms                changed 2924d7cfb39ad759…
 PASS  the neutral stage does not touch one sample, asserted bit for bit including -0.0 and Float.MIN_VALUE
 PASS  and it reports itself neutral, so the audio thread can skip the work entirely
 
 ALL PASS
-SUMMARY SamplePathFingerprint: 14/14 passed, 0 failed  [10/10 controls proved to move the shipped sound]
+SUMMARY SamplePathFingerprint: 16/16 passed, 0 failed  [12/12 controls proved to move the shipped sound]
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
