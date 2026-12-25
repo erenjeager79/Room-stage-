@@ -1,4 +1,4 @@
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 115
--rw------- 1 runner runner 16074474 Dec 24 23:09 source/build/RoomStage-Cinema-0.5.4.apk
-41602def5974e515a8f22ab86e188c96459507b3fef359f8d5ffc7f4d0752f74  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 116
+-rw------- 1 runner runner 16074474 Dec 25 07:13 source/build/RoomStage-Cinema-0.5.4.apk
+9eed55f53135a50a5fa51f941821c136d40a15c3e0034b87d99c33f2e1ca4532  source/build/RoomStage-Cinema-0.5.4.apk

@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 5126dcd6e62d02762c64554e077cc4c3eb2cf52a
-run id: 51683846994   attempt: 1
-UTC: Thu Dec 24 23:11:31 UTC 2026
+commit under test: ba2478af8bf19ac4457764356cdd2bbc3cd599a9
+run id: 51745505659   attempt: 1
+UTC: Fri Dec 25 07:15:09 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Thu Dec 24 23:09:30 UTC 2026
+Fri Dec 25 07:13:16 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 5126dcd6e62d02762c64554e077cc4c3eb2cf52a
-app source files: 34
-host test programs: 35
+git HEAD ba2478af8bf19ac4457764356cdd2bbc3cd599a9
+app source files: 35
+host test programs: 36
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
-classes compiled: 115
--rw------- 1 runner runner 16074474 Dec 24 23:09 source/build/RoomStage-Cinema-0.5.4.apk
-41602def5974e515a8f22ab86e188c96459507b3fef359f8d5ffc7f4d0752f74  source/build/RoomStage-Cinema-0.5.4.apk
+classes compiled: 116
+-rw------- 1 runner runner 16074474 Dec 25 07:13 source/build/RoomStage-Cinema-0.5.4.apk
+9eed55f53135a50a5fa51f941821c136d40a15c3e0034b87d99c33f2e1ca4532  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-.......+.................+...+............+.+..+.......+...+...+.....+......+...+.+............+........+.+......+............+...+...+..+........................+....+..+....+...+...+...+..+.......+.....+.+......+........+...+....+.....+......+....+.....+....+.........+++++++++++++++++++++++++++++++++++++++*......+............+.....+.......+...+......+++++++++++++++++++++++++++++++++++++++*.+.....+.+..++++++
-..+........+...+..........+............+...+......+...........+...+......+.+..+..........+..+.+.....+..........+++++++++++++++++++++++++++++++++++++++*....+...+.+........+......+....+++++++++++++++++++++++++++++++++++++++*..+......+.+..................+..+....+........+.+......+.....+...+.+..............+...+.........+.+.....+...+.+..............+....+..+.+...+.........+..+.........+..........+.........+..+.+........+......+.+........+.........+.......+.....+......+.......+..+.....................+...+.......+..+...+...................+.....+.........+....+............+...........+...+....+......+.........+..+....+..+....+.....................+........+...................+...+.......................+....+...+...+...........+....+..+...+....+........+....+...+..+.+..............+...+.......+.....+......+....+.........+..+..........+..+............+......+...+.........+.+.........+...+..+.....................+.+...+..+.+........+.+...+...+..................+...........+....+.........+.....+...+...+.+.....++++++
+......+......+......+.+..................+..............+...+...+.......+........+....+..+.+++++++++++++++++++++++++++++++++++++++*...+...+++++++++++++++++++++++++++++++++++++++*.....+....+...........+.+......+.....+..........+.....+...+.+...........+.......+..+.+............+......+..+........................+...+.+......+......+..+.+.....+......+.+.....+.........+....+.........+.....++++++
+.....+....+.....+...+...+...+.......+++++++++++++++++++++++++++++++++++++++*........+.+.........+.....+................+......+.....+.+.....+...+.+.....+.........+.+...+...+...+.....+..........+.........+..+....+..+....+...+...+++++++++++++++++++++++++++++++++++++++*.....+...+..+.......++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 171.662729 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 125.708846 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 588.36 ms, Ship1 669.00 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 467.54 ms, Ship1 569.47 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 659.39ms; ON 746.36ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 539.61ms; ON 608.14ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 669.02ms; ON 771.93ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 533.18ms; ON 605.72ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0904 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0914 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0987 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: +1.08% ; enhanced-ON vs baseline: +9.16% (host)
+PERF baseline       0.0711 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0706 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0697 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -0.58% ; enhanced-ON vs baseline: -1.97% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1844,6 +1844,29 @@ PASS  the original object is unchanged - these are immutable
 ALL PASS
 SUMMARY AppChoiceTest: 29/29 passed, 0 failed
 
+PASS  the frozen shipped-sound hash reproduces exactly without the stages inserted
+        expected 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663
+        measured 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663
+PASS  WITH LiveStages inserted and every control neutral, the hash is BIT-IDENTICAL to the shipped sound
+        expected 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663
+        measured 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663
+        each control turned on ALONE must change the sound:
+PASS  3.3 balance +6 dB                      changed b254def61e9c26eb…
+PASS  3.5 bass +6 dB at 80 Hz                changed d022320d73553f01…
+PASS  3.5 bass -6 dB at 120 Hz               changed 82dc7d9baaf0ddfa…
+PASS  3.6 room size 1.5x                     changed ce7e978c5659297a…
+PASS  3.7 night on                           changed 78449fa32cbdb6b6…
+PASS  3.9 safe start 200 ms                  changed 3716bdc0899137f5…
+PASS  3.9 volume cap -6 dBFS                 changed 08f099e615549d74…
+PASS  3.2 click-free 30 ms with balance -6 dB changed 95a60a9bf4f74eea…
+PASS  3.8 stop fade 200 ms                   changed 2929e9687d9ca509…
+PASS  3.7 loudness target -12 dBFS           changed b4403052bb266cff…
+PASS  the neutral stage does not touch one sample, asserted bit for bit including -0.0 and Float.MIN_VALUE
+PASS  and it reports itself neutral, so the audio thread can skip the work entirely
+
+ALL PASS
+SUMMARY SamplePathFingerprint: 14/14 passed, 0 failed  [10/10 controls proved to move the shipped sound]
+
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
 
@@ -1966,7 +1989,7 @@ PASS  leak guard the gradient cache stays bounded  --  an unbounded Shader cache
 PASS  no non-final static collection anywhere in the app  --  a mutable static collection is the classic unbounded-growth leak; found: none
 PASS  only one RoomView is ever constructed  --  a second one on rotation would leak a whole Filament engine into native memory
 PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
-PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 f235fa33fffadb5f != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 66f51ff5ccb780d6 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
 PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
@@ -2061,11 +2084,22 @@ PASS  B3UI they are saved and loaded like every other setting, so they survive a
 PASS  B3UI the scene controls are APPLIED in the real render path, not merely stored  --  this is what puts 3.3 centre voice, 3.5 bass level and 3.6 room size into the bank the owner actually hears, and at neutral apply() returns the very scene it was given, so the shipped sound cannot differ
 PASS  B3UI there is one button that returns EVERY control to neutral  --  the owner must always be able to get the shipped sound back in one action, without hunting
 PASS  B3UI 3.11 is labelled experimental in the app itself, and its honest limit is shown to the owner  --  the plan requires it to be clearly labelled experimental, and requires no change when off
-PASS  B3UI the app does not claim a control is live when it is not  --  3.2 click-free fades, 3.8 stop fade and 3.9 safe start/cap are built and measured but NOT yet in the sample path, and the dialog says so plainly rather than letting the owner believe they are working
+PASS  B3UI the app tells the owner the truth about whether the controls are live  --  this text was corrected the moment the controls really did reach the sample path - a stale disclaimer would have been as dishonest as a false claim
 PASS  B3UI the dialogue status text no longer says it cannot work outside the cinema layouts once 3.4 is on  --  the old text would have been a lie after 3.4 was built, so it was corrected rather than left standing
 PASS  B3UI the Build 3 control fields are declared BEFORE rebuildFilter, which reads them  --  CI failed this once with "illegal forward reference": Java forbids a field initialiser reading a field declared later. The declaration must stay above the use, and this guard is here so it cannot drift back.
+PASS  B3LIVE the new controls really are in the live sample path, not just built  --  AudioEngine is the path the owner hears; the stages are now called on every block, at start and at stop
+PASS  B3LIVE and the controls actually reach the engine from the UI  --  a control the owner sets that never reaches the audio thread would be a dead feature
+PASS  B3LIVE THE PROOF: with every control neutral the shipped sound is BIT-IDENTICAL, measured  --  the real renderer output was hashed with these stages inserted and equals the frozen shipped hash character for character - that, and not an argument, is what proves the owner's sound did not move
+PASS  B3LIVE and every control, turned on alone, was proved to CHANGE the sound  --  10/10 controls moved the hash; a control that changed nothing would be reported as exactly that
+PASS  B3LIVE the neutral stage returns WITHOUT touching a sample, asserted on raw bits  --  including negative zero and the smallest subnormals, where a naive multiply-by-1.0 fails
+PASS  B3LIVE the fade instead of a cut on stop is real, and off means the old hard cut  --  3.8: when the fade is off the original cut is performed exactly as before, so nothing changes by default
+PASS  B3LIVE the safe-start rise is applied at the moment playback actually starts  --  3.9: beginning the rise anywhere else would either click or not be heard
+PASS  B3LIVE the AudioEngine edit is a DISCLOSED approved delta and the frozen baseline still governs  --  the additions are stripped first and the remainder must equal baseline-0.12/AudioEngine.java byte for byte; the baseline itself is never edited
+PASS  B3LIVE and that assertion was proved to still REJECT an unapproved edit, by mutation  --  both an unrelated edit to AudioEngine and tampering with the approved delta itself were tried and both were rejected, so the audit was strengthened rather than weakened
+PASS  B3LAG the cost of the 3D scene rebuild is measured on the owner own device and shown to them  --  the owner reported 3D lag and it was never solved; rather than guessing from a server CPU, the app now times the real rebuild on their own phone and tells them the number, alongside the 10.67 ms block and 33 ms throttle it has to fit inside
+PASS  B3LAG and they are told the one thing measurement actually found: ambience steering multiplies the cost  --  measured on this host over three repeats: 1.65-1.74 ms with ambience ON against 0.28-0.31 ms with it OFF, a 5.5-6.0x ratio, with 0/500 calls exceeding one audio block here - so the ratio is real and the absolute number must come from their phone, which is exactly what this reports
 
-check_fixes.py: 213/213 guards hold
+check_fixes.py: 224/224 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes
