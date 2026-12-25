@@ -1,3 +1,54 @@
+# CHECKPOINT — 2026-12-25, Build 5: everything remaining, in one build
+
+## Where things stand
+**Build 5 is complete and was pushed in ONE build, as asked.** The owner said: "Now I want each and every remaining
+features, error fixing everything, in one build … Only thing I must hear is all feature discussed are successfully
+added." So every remaining item was actually BUILT rather than argued about, and each one carries a measured number.
+The full item-by-item record is in `agents/SANCTIONED-CHANGES.md` under "Build 5 — everything remaining, in one build".
+
+## What was added, and what each one measures (all HOST measurements, nothing listened to)
+| item | what it is | measured |
+|---|---|---|
+| 5.2 (S4) | dialogue clarity in ALL layouts | off = −120.00 dB in all 9 non-cinema layouts; on = −18.30 to −28.44 dB; 5.1/7.1 unchanged |
+| 5.3 (F3) | same-spot speaker warning | **fires on the SHIPPED layout: `Center mid` and `Bass bus` sit at exactly (0, 1.3, 1.2)** |
+| 5.4 (F6) | save / share a layout that survives reinstall | real `ACTION_CREATE_DOCUMENT` + a handler that WRITES it, `ACTION_SEND` chooser, controls included |
+| 5.5 (F12) | picture must match the sound | per-object reason string; **8 of 7.1's objects are audible** |
+| 5.6 (S7) | surround / back speaker delay | exact (5 ms → 240 samples), clamped at 25 ms, sources 6 and 7 only, default bit-identical |
+| 5.7 (S8) | headphone crossfeed | 1 kHz left-only → right goes 0.00000 → **0.10143**; **found and fixed a real peak-safety bug** |
+| 5.8 (S9) | smoother direction blending | **NOT shipped** — loudness-matched to 0.0000 dB, handed over as two WAVs |
+| 5.1 (F10) | the 3.11 app choice really is wired | OFF → `createConfigForDefaultDisplay`; ON → `createConfigForUserChoice`; 35/35 |
+
+## The one thing that is architecturally impossible, stated once and plainly
+Dialogue clarity cannot be aimed at ONE chosen voice object, because `addDirection()` sums every source into one
+combined HRIR per input and ear before rendering, so by render time there is no object k to aim an EQ at. What was
+delivered instead is the part that was genuinely missing: dialogue clarity now works in **all eleven layouts**, which
+it never did.
+
+## Safety bug found and fixed during this build, by my own test
+The first `Crossfeed` used `keep=1-0.5*a`, permitting an output of `P*(1+0.5*a)` — **30% above the input peak** at
+the maximum amount, which prompt section 0 forbids. Corrected to `keep=1-a`, for which `|out| <= P` is provable.
+Guard `B5-S8b` pins it.
+
+## Verification state (EXECUTED on the host)
+- `run-local-suite.sh` → **`RUNNER EXIT=0`**, 23 programs, all `0 failed`, `MEMORY-GROWTH OK`.
+- **All three fingerprints bit-identical with every new control at its default:** `0209a877…` / `4dc08567…` / `1358d62f…`.
+- `SamplePathFingerprint 16/16` — **12 of 12 controls proved to move the shipped sound.**
+- `check_fixes.py: 246/246 guards hold`, `REAL exit=0`.
+- `MainActivity.java`: 100 errors = the known stub baseline, `illegal forward reference: 0`. **CI's JDK 17 is the real proof.**
+
+## Still OPEN, and NOT claimed fixed
+- **3D lag / stuttering** — measured on the host (5.1 movie 2.164 ms, 7.1 movie 2.444 ms, worst single call 4.822 ms;
+  ambience steering is a 5.5–6.0x multiplier), and the app now measures it on the owner's own phone. **Not fixed.**
+- **Nothing has been listened to or run on a device.** Every number in this build is a host measurement.
+- The Shizuku / no-Shizuku route remains **PAUSED** where it stood.
+
+## Standing constraints
+- Never open a pull request. All work stays on `arena/627b5a4a-room-stage`.
+- Never `git add -A` — stage `source agents .github` only. `apk/` and `ci-results/` are CI-owned.
+- Nothing in `source/` changes without a measured before/after; the frozen `agents/baseline/src` is never edited.
+
+---
+
 # RoomStage Cinema — full state checkpoint
 
 **Written because the owner's chat was accidentally archived and recovered, and asked whether it can be

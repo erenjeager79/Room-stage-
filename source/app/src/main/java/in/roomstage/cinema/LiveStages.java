@@ -27,6 +27,7 @@ public final class LiveStages {
  private final ControlStage controls=new ControlStage();
  private final BassSplit bass=new BassSplit();
  private final LoudnessTarget target;
+ private final Crossfeed crossfeed=new Crossfeed();
  private volatile UserControls applied=UserControls.neutral();
 
  public LiveStages(int rate){target=new LoudnessTarget(rate);}
@@ -40,6 +41,7 @@ public final class LiveStages {
   bass.setLevelDb(c.bassDb);
   target.setTargetDb(c.loudnessTargetDb);
   target.setNight(c.nightMode);
+  crossfeed.setAmount(c.crossfeed);
  }
 
  public UserControls applied(){return applied;}
@@ -49,7 +51,7 @@ public final class LiveStages {
   * under which {@link #process} must not touch a single sample.
   */
  public boolean isNeutral(){
-  return applied.isNeutral()&&!bass.isActive()&&!controls.settling();
+  return applied.isNeutral()&&!bass.isActive()&&!controls.settling()&&!crossfeed.isActive();
  }
 
  /** 3.9 F8: begin the quiet rise at the start of playback. Does nothing when safe start is off. */
@@ -87,6 +89,7 @@ public final class LiveStages {
    int n=Math.min(length,out.length);
    for(int i=0;i<n;i++)out[i]=out[i]*g;  // only ever runs when the gain is genuinely not unity
   }
+  if(crossfeed.isActive())crossfeed.process(out,length);
   controls.process(out,length);
  }
 }

@@ -78,10 +78,14 @@ public final class UserControls {
  public final int safeStartMs;
  /** 3.9 F8: maximum volume cap in dBFS, or 0 for no cap. */
  public final float volumeCapDb;
+ /** 5.7 S8: headphone crossfeed amount. 0 = off. */
+ public final float crossfeed;
+ /** 5.6 S7: delay on the surround and back speakers, in ms. 0 = off. */
+ public final float surroundDelayMs;
 
  private UserControls(int clickFreeMs,float balanceDb,float centreVoiceDb,boolean dialogueAllLayouts,int dialogueObject,
                       float bassDb,int bassSplitHz,float roomSize,boolean nightMode,float loudnessTargetDb,
-                      int stopFadeMs,int safeStartMs,float volumeCapDb){
+                      int stopFadeMs,int safeStartMs,float volumeCapDb,float crossfeed,float surroundDelayMs){
   this.clickFreeMs=clampMs(clickFreeMs);
   this.balanceDb=clamp(balanceDb,-BALANCE_LIMIT_DB,BALANCE_LIMIT_DB,0f);
   this.centreVoiceDb=clamp(centreVoiceDb,-CENTRE_LIMIT_DB,CENTRE_LIMIT_DB,0f);
@@ -95,11 +99,13 @@ public final class UserControls {
   this.stopFadeMs=clampMs(stopFadeMs);
   this.safeStartMs=clampMs(safeStartMs);
   this.volumeCapDb=clamp(volumeCapDb,CAP_MIN_DB,CAP_MAX_DB,0f);
+  this.crossfeed=clamp(crossfeed,0f,Crossfeed.MAX_AMOUNT,0f);
+  this.surroundDelayMs=clamp(surroundDelayMs,0f,SurroundDelay.MAX_MS,0f);
  }
 
  /** The shipped state: every new control neutral, every new behaviour off. This is what the fingerprints measure. */
  public static UserControls neutral(){
-  return new UserControls(0,0f,0f,false,-1,0f,SPLIT_80,1f,false,-18f,0,0,0f);
+  return new UserControls(0,0f,0f,false,-1,0f,SPLIT_80,1f,false,-18f,0,0,0f,0f,0f);
  }
 
  private static float clamp(float v,float lo,float hi,float fallback){
@@ -112,19 +118,21 @@ public final class UserControls {
  public boolean isNeutral(){
   return clickFreeMs==0&&balanceDb==0f&&centreVoiceDb==0f&&!dialogueAllLayouts&&dialogueObject<0
       &&bassDb==0f&&bassSplitHz==SPLIT_80&&roomSize==1f&&!nightMode&&loudnessTargetDb==-18f
-      &&stopFadeMs==0&&safeStartMs==0&&volumeCapDb==0f;
+      &&stopFadeMs==0&&safeStartMs==0&&volumeCapDb==0f&&crossfeed==0f&&surroundDelayMs==0f;
  }
 
  /** A copy with one control changed. Each of these returns a new object; nothing is mutated in place. */
- public UserControls withClickFreeMs(int v){return new UserControls(v,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withBalanceDb(float v){return new UserControls(clickFreeMs,v,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withCentreVoiceDb(float v){return new UserControls(clickFreeMs,balanceDb,v,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withDialogueAllLayouts(boolean on,int object){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,on,object,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withBass(float db,int splitHz){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,db,splitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withRoomSize(float v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,v,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withNight(boolean on,float targetDb){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,on,targetDb,stopFadeMs,safeStartMs,volumeCapDb);}
- public UserControls withStopFadeMs(int v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,v,safeStartMs,volumeCapDb);}
- public UserControls withSafeStart(int ms,float capDb){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,ms,capDb);}
+ public UserControls withClickFreeMs(int v){return new UserControls(v,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withBalanceDb(float v){return new UserControls(clickFreeMs,v,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withCentreVoiceDb(float v){return new UserControls(clickFreeMs,balanceDb,v,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withDialogueAllLayouts(boolean on,int object){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,on,object,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withBass(float db,int splitHz){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,db,splitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withRoomSize(float v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,v,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withNight(boolean on,float targetDb){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,on,targetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withStopFadeMs(int v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,v,safeStartMs,volumeCapDb,crossfeed,surroundDelayMs);}
+ public UserControls withSafeStart(int ms,float capDb){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,ms,capDb,crossfeed,surroundDelayMs);}
+ public UserControls withCrossfeed(float v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,v,surroundDelayMs);}
+ public UserControls withSurroundDelayMs(float v){return new UserControls(clickFreeMs,balanceDb,centreVoiceDb,dialogueAllLayouts,dialogueObject,bassDb,bassSplitHz,roomSize,nightMode,loudnessTargetDb,stopFadeMs,safeStartMs,volumeCapDb,crossfeed,v);}
 
  // ---------------------------------------------------------------------------------- the gain arithmetic
  // These are the only places a control turns into a number, and each returns EXACTLY the neutral value when the
@@ -167,7 +175,7 @@ public final class UserControls {
  public String encode(){
   return "UC1,"+clickFreeMs+","+balanceDb+","+centreVoiceDb+","+(dialogueAllLayouts?1:0)+","+dialogueObject
         +","+bassDb+","+bassSplitHz+","+roomSize+","+(nightMode?1:0)+","+loudnessTargetDb
-        +","+stopFadeMs+","+safeStartMs+","+volumeCapDb;
+        +","+stopFadeMs+","+safeStartMs+","+volumeCapDb+","+crossfeed+","+surroundDelayMs;
  }
 
  /** Reads what {@link #encode()} wrote. Anything unreadable or missing becomes the neutral value, never a guess. */
@@ -176,11 +184,11 @@ public final class UserControls {
   if(value==null)return n;
   try{
    String[] a=value.split(",");
-   if(a.length!=14||!"UC1".equals(a[0]))return n;
+   if(a.length!=16||!"UC1".equals(a[0]))return n;
    return new UserControls(
     Integer.parseInt(a[1]),Float.parseFloat(a[2]),Float.parseFloat(a[3]),"1".equals(a[4]),Integer.parseInt(a[5]),
     Float.parseFloat(a[6]),Integer.parseInt(a[7]),Float.parseFloat(a[8]),"1".equals(a[9]),Float.parseFloat(a[10]),
-    Integer.parseInt(a[11]),Integer.parseInt(a[12]),Float.parseFloat(a[13]));
+    Integer.parseInt(a[11]),Integer.parseInt(a[12]),Float.parseFloat(a[13]),Float.parseFloat(a[14]),Float.parseFloat(a[15]));
   }catch(Throwable t){return n;}
  }
 }

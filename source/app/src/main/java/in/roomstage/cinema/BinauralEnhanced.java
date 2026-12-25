@@ -133,14 +133,14 @@ public final class BinauralEnhanced {
   public static Bank prepare(Binaural.Dataset data,Scene s,boolean ambience){if(s.movie())return prepareMovie(data,s,ambience);if(s.mode==Scene.ALL_OBJECTS)return prepareAll(data,s);float[][] h=new float[4][256];for(int input=0;input<2;input++){
     if(s.mode==Scene.FOUR_CORNERS){addDirection(data,s,h,input,2+input,1-s.rear,0);addDirection(data,s,h,input,6+input,s.rear,0);}
     else {int source=s.mode==0?2+input:s.mode-1;addDirection(data,s,h,input,source,s.mode==0?1:.5f,s.mode==5?(input==0?1:-1)*s.width*60:0);}
-   }return new Bank(h,(float)Math.pow(10,s.trim/20),s.enabled,s.mode==6);}
+   }if(dialogueAllLayouts)return new Bank(h,null,centerFor(data,s),(float)Math.pow(10,s.trim/20),s.enabled);return new Bank(h,(float)Math.pow(10,s.trim/20),s.enabled,s.mode==6);}
   private static Bank prepareAll(Binaural.Dataset data,Scene s){float[][] main=new float[4][256],low=new float[4][256];for(int input=0;input<2;input++){
    addDirection(data,s,main,input,2+input,.8f*(1-s.rear),0);addDirection(data,s,main,input,6+input,.8f*s.rear,0);
    addDirection(data,s,main,input,0,.08f,0);addDirection(data,s,main,input,1,.04f,0);
    float sign=input==0?1:-1;addDirection(data,s,main,input,4,.04f*sign,s.width*60);addDirection(data,s,main,input,4,-.04f*sign,-s.width*60);
    addDirection(data,s,low,input,2+input,.75f,0);addDirection(data,s,low,input,5,.25f,0);
   }for(int path=0;path<4;path++)for(int n=0;n<256;n++)low[path][n]-=main[path][n];
-   return new Bank(main,low,(float)Math.pow(10,s.trim/20),s.enabled);}
+   if(dialogueAllLayouts)return new Bank(main,low,centerFor(data,s),(float)Math.pow(10,s.trim/20),s.enabled);return new Bank(main,low,(float)Math.pow(10,s.trim/20),s.enabled);}
   /** Movie matrix: baseline weights except surround/side levels calibrated in 0.2.0
    * against the Phase-2 discrete-render reference (phase2-render/report.md; worst
    * surround |ΔILD| improved toward the ≤0.5 dB target, fronts/center untouched).
@@ -194,13 +194,43 @@ public final class BinauralEnhanced {
    }
    return new Bank(front,lowStored,center,(float)Math.pow(10,s.trim/20),s.enabled,main,low,surr);
   }
+  /** 5.2 of Build 5 (owner item S4): the centre path for the non-cinema layouts, built from whichever source that
+   *  layout treats as its own voice. Only ever called when dialogueAllLayouts is on, so at the shipped default this
+   *  never runs and the bank is bit-identical. */
+  private static float[][] centerFor(Binaural.Dataset data,Scene s){
+   float[][] center=new float[4][256];
+   if(s.mode==Scene.ALL_OBJECTS)addDirection(data,s,center,0,0,.24f,0);
+   else if(s.mode==Scene.FOUR_CORNERS){addDirection(data,s,center,0,2,.12f,0);addDirection(data,s,center,0,3,.12f,0);}
+   else if(s.mode==0){addDirection(data,s,center,0,2,.12f,0);addDirection(data,s,center,0,3,.12f,0);}
+   else{int source=s.mode-1;if(source>=0&&source<Scene.SOURCES)addDirection(data,s,center,0,source,.24f,0);}
+   return center;
+  }
   private static void addDirection(Binaural.Dataset data,Scene s,float[][] h,int input,int source,float weight,float spread){
    double dx=s.x[source]-s.x[Scene.LISTENER],dy=s.y[source]-s.y[Scene.LISTENER],dz=s.z[source]-s.z[Scene.LISTENER];double dist=Math.sqrt(dx*dx+dy*dy+dz*dz),horizontal=Math.hypot(dx,dz);
    double az=Math.toDegrees(Math.atan2(-dx,dz))+s.facing+spread,el=Math.toDegrees(Math.atan2(dy,horizontal));float[] l=new float[256],r=new float[256];data.interpolate(az,el,l,r);
-   float gain=s.gain(source)*(float)Math.min(1,1.2/Math.max(.35,dist))*weight;for(int n=0;n<256;n++){h[2*input][n]+=l[n]*gain;h[2*input+1][n]+=r[n]*gain;}
+   float gain=s.gain(source)*(float)Math.min(1,1.2/Math.max(.35,dist))*weight;
+   int dly=(surroundDelayMs>0f&&SurroundDelay.affects(source))?SurroundDelay.samples(surroundDelayMs):0;
+   if(dly<=0){for(int n=0;n<256;n++){h[2*input][n]+=l[n]*gain;h[2*input+1][n]+=r[n]*gain;}}
+   else{for(int n=0;n<256;n++){int m=n+dly;if(m<256){h[2*input][m]+=l[n]*gain;h[2*input+1][m]+=r[n]*gain;}}}
   }
 
  }
+ /** 5.2 of Build 5 (owner item S4): dialogue clarity in ALL layouts, not only the cinema ones.
+  *
+  *  OFF by default, and while it is off nothing runs, so the prepared bank and therefore the shipped sound are
+  *  bit-identical. The reason clarity never worked outside 5.1/7.1 is that only prepareMovie() ever built a centre
+  *  path, and render() gates the whole dialogue path on bank.centerR!=null. When this is on, the other prepares
+  *  build the same kind of centre path, so the real DialogueClarity EQ finally has something to act on.
+  *
+  *  What this does NOT do: it cannot aim the EQ at an arbitrary chosen voice object. addDirection() sums every
+  *  source into one combined HRIR per input and ear, so per-object identity is gone by prepare time. That half of
+  *  S4 is refused with its reason in agents/SANCTIONED-CHANGES.md. */
+ public static volatile boolean dialogueAllLayouts=false;
+ /** 5.6 of Build 5 (owner item S7): delay on the surround and back speakers, in ms. 0 = off.
+  *  Applied where the objects still exist, as a sample-accurate delay baked into the HRIR taps of sources 6 and 7,
+  *  because per-object identity is gone once the bank has summed everything. At 0 the original branch runs and the
+  *  bank is bit-identical. */
+ public static volatile float surroundDelayMs=0f;
  public static final class Processor {
   private final FFT fft=new FFT();private final float[][] xr=new float[5][N],xi=new float[5][N],prev=new float[5][B];
   private final float[][] workR=new float[2][N],workI=new float[2][N];

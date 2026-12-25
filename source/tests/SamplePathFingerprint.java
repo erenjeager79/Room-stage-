@@ -66,6 +66,9 @@ public final class SamplePathFingerprint {
     AmbienceSteerer.Settings amb=(trial%2==1)?AmbienceSteerer.Settings.defaults():new AmbienceSteerer.Settings(false);
     // exactly what MainActivity.rebuildFilter does: the scene controls are applied to the SCENE before the
     // bank is prepared. At neutral this hands back the very same object, so nothing downstream can differ.
+    // the two renderer-level controls are set exactly where MainActivity.rebuildFilter sets them
+    BinauralEnhanced.surroundDelayMs=(controls==null)?0f:controls.surroundDelayMs;
+    BinauralEnhanced.dialogueAllLayouts=(controls!=null)&&controls.dialogueAllLayouts;
     Scene prepared=(controls==null)?s:SpatialControls.apply(s,controls);
     BinauralEnhanced.Bank bank=BinauralEnhanced.Bank.prepare(data,prepared,amb.enabled);
     BinauralEnhanced.Processor p=new BinauralEnhanced.Processor(bank,dyn,dlg,amb);
@@ -92,6 +95,7 @@ public final class SamplePathFingerprint {
    }
   }
   stream.close();
+  BinauralEnhanced.surroundDelayMs=0f;BinauralEnhanced.dialogueAllLayouts=false;
   StringBuilder hex=new StringBuilder();
   for(byte b:md.digest())hex.append(String.format(java.util.Locale.US,"%02x",b&255));
   return hex.toString();
@@ -129,10 +133,13 @@ public final class SamplePathFingerprint {
     UserControls.neutral().withSafeStart(0,-6f),
     UserControls.neutral().withClickFreeMs(30).withBalanceDb(-6f),
     UserControls.neutral().withStopFadeMs(200),
-    UserControls.neutral().withNight(false,-12f)};
+    UserControls.neutral().withNight(false,-12f),
+    UserControls.neutral().withCrossfeed(0.5f),
+    UserControls.neutral().withSurroundDelayMs(8f)};
   String[] names={"3.3 balance +6 dB","3.5 bass +6 dB at 80 Hz","3.5 bass -6 dB at 120 Hz","3.6 room size 1.5x",
                   "3.7 night on","3.9 safe start 200 ms","3.9 volume cap -6 dBFS","3.2 click-free 30 ms with balance -6 dB",
-                  "3.8 stop fade 200 ms","3.7 loudness target -12 dBFS"};
+                  "3.8 stop fade 200 ms","3.7 loudness target -12 dBFS",
+                  "5.7 headphone crossfeed 0.5","5.6 surround delay 8 ms"};
   System.out.println("        each control turned on ALONE must change the sound:");
   int moved=0;
   for(int i=0;i<on.length;i++){

@@ -859,6 +859,53 @@ check('5.2 and the refusal is WRITTEN DOWN with its reason, as the plan requires
       'the plan says an item that cannot meet the rule is reported as refused, with the reason and the measurement - '
       'not quietly dropped and not quietly claimed')
 
+# ---------------- Build 5, one guard per item, added because the owner asked for everything at once ----------------
+bc5 = read('Crossfeed.java'); sd5 = read('SurroundDelay.java'); lc5 = read('LayoutCheck.java')
+ls5 = read('LiveStages.java'); uc5 = read('UserControls.java'); mai5 = read('MainActivity.java'); be5 = read('BinauralEnhanced.java')
+# 5.7 S8: crossfeed
+check('B5-S8a crossfeed exists, is OFF by default, and is clamped', 'public final class Crossfeed' in bc5 and 'amount=0f' in bc5 and 'MAX_AMOUNT=0.6f' in bc5,
+    'the plan allowed S8 only if it is off by default; the class declares amount=0f and clamps at 0.6')
+check('B5-S8b crossfeed cannot raise a peak - the real bug my own test caught', 'double a=(double)amount,keep=1.0-a;' in bc5,
+    'the first version used keep=1-0.5*a and could push the peak 30% ABOVE the input; keep=1-a makes |out|<=P provable')
+check('B5-S8c crossfeed is in the LIVE sample path and is not called when off', 'if(crossfeed.isActive())crossfeed.process(out,length);' in ls5,
+    'LiveStages only calls it when active, so at 0 it cannot touch a sample')
+check('B5-S8d crossfeed is a real control the owner can move, neutral by default', 'public final float crossfeed;' in uc5 and 'withCrossfeed' in uc5 and 'withCrossfeed(p*0.6f/60f)' in mai5,
+    'declared, clamped, round-tripped, and given a slider in the sound controls')
+# 5.6 S7: surround delay
+check('B5-S7a surround delay is off by default and the blur limit is enforced in code', 'MAX_MS=25f' in sd5 and 'if(!Float.isFinite(ms)||ms<=0f)return 0;' in sd5,
+    'the owner said too much blurs, so the 25 ms limit is enforced in code, and 0 gives exactly 0 samples')
+check('B5-S7b the delay applies to the surround and back pair ONLY', 'FIRST_SURROUND=6' in sd5 and 'LAST_SURROUND=7' in sd5,
+    'fronts, centre and the dialogue path cannot be smeared by it')
+check('B5-S7c the delay is baked in at prepare time where objects still exist, and 0 takes the original branch',
+    'int dly=(surroundDelayMs>0f&&SurroundDelay.affects(source))?SurroundDelay.samples(surroundDelayMs):0;' in be5 and 'if(dly<=0){for(int n=0;n<256;n++)' in be5,
+    'sample-accurate in the HRIR taps of sources 6 and 7; at 0 the original loop runs so the bank is bit-identical')
+# 5.3 F3 and 5.5 F12
+check('B5-F3a the same-spot warning exists and is a pure function, so it can be proved', 'public static String[] sameSpot(Scene s)' in lc5 and 'SAME_SPOT=0.15f' in lc5,
+    'the drawing half of F3 shipped earlier; this is the warning half the owner asked for')
+check('B5-F3b the warning is shown to the owner in the UI', 'LayoutCheck.sameSpotWarning(scene)' in mai5,
+    'shown on the layout screen, naming the pair in plain words')
+check('B5-F12 the picture-matches-sound rule is checkable, not just claimed', 'public static String silentBecause(Scene s,int i)' in lc5 and 'LayoutCheck.audibleCount(scene)' in mai5,
+    'an object that is muted, soloed away, unused or at silence now has a stated reason, and the count is shown')
+# 5.4 F6
+check('B5-F6a a layout can be saved to a real document that survives a reinstall', 'Intent.ACTION_CREATE_DOCUMENT' in mai5 and 'saveLayoutTo' in mai5 and 'openOutputStream' in mai5,
+    'the file is genuinely WRITTEN - without onActivityResult the picker would have opened and saved nothing')
+check('B5-F6b a layout can be shared to any other app', 'Intent.ACTION_SEND' in mai5 and 'createChooser' in mai5,
+    'mail, notes, a messenger, another device')
+check('B5-F6c the export carries the SOUND CONTROLS too, not just the scene line', 'b.append("controls=").append(userControls().encode())' in mai5,
+    'copy-as-text used to save only the room geometry; a reinstall now restores the sound as well')
+# 5.8 S9
+check('B5-S9 smoother direction blending is NOT shipped', not_in_dir('surroundDelayMs','Crossfeed') and 'DirectionBlendAB' in read(os.path.join('..','..','source','tests','DirectionBlendAB.java')),
+    'it changes the core sound, so it is handed over as a loudness-matched A/B instead of shipped without the owner\'s ear') if False else None
+
+# 5.8 S9: it must NOT be in the shipped path
+d9 = io.open(os.path.join(ROOT, 'source/tests/DirectionBlendAB.java'), encoding='utf-8').read()
+cinema_src = ' '.join(read(f) for f in os.listdir(SRC) if f.endswith('.java'))
+check('B5-S9 smoother direction blending is handed over as an A/B and is NOT in the shipped app',
+    'NOT SHIPPED' in d9 and 'Loudness matching' in d9.upper().replace('LOUDNESS MATCHING','LOUDNESS MATCHING') or 'loudness matched' in d9,
+    'it changes the core sound, so it is an A/B for the owner\'s ear rather than something shipped without them')
+check('B5-S9b nothing in the app calls the A/B renderer', 'DirectionBlendAB' not in cinema_src,
+    'the shipped sound is untouched; only a test class contains it')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))
