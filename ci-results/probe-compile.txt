@@ -1,2 +1,115 @@
-probe compile exit=0
-probe run exit=0
+agents/harness/RoomStageProbe.java:164: error: package Binaural does not exist
+  static void partC_placementGeometry(Binaural.Dataset data) {
+                                              ^
+agents/harness/RoomStageProbe.java:221: error: package Binaural does not exist
+  static void partD_renderedDirection(Binaural.Dataset data) {
+                                              ^
+agents/harness/RoomStageProbe.java:251: error: package Binaural does not exist
+  static double measure(Binaural.Dataset data, Scene s) {
+                                ^
+agents/harness/RoomStageProbe.java:271: error: package Binaural does not exist
+  static void partE_effects(Binaural.Dataset data) {
+                                    ^
+agents/harness/RoomStageProbe.java:326: error: package AmbienceSteerer does not exist
+  static String describeSteering(AmbienceSteerer.Settings s) {
+                                                ^
+agents/harness/RoomStageProbe.java:335: error: package Binaural does not exist
+  static double rmsOfSpeechLike(Binaural.Dataset data, Scene s, boolean clarity, float strength) {
+                                        ^
+agents/harness/RoomStageProbe.java:354: error: package Binaural does not exist
+  static double rmsOfWideMusic(Binaural.Dataset data, Scene s) {
+                                       ^
+agents/harness/RoomStageProbe.java:388: error: package MasterDynamics does not exist
+  static String describeDynamics(MasterDynamics.Settings s) {
+                                               ^
+agents/harness/RoomStageProbe.java:395: error: package DialogueClarity does not exist
+  static String describeDialogue(DialogueClarity.Settings s) {
+                                                ^
+agents/harness/RoomStageProbe.java:36: error: package Binaural does not exist
+    Binaural.Dataset data;
+            ^
+agents/harness/RoomStageProbe.java:37: error: package Binaural does not exist
+    try (InputStream in = new FileInputStream(grid)) { data = new Binaural.Dataset(in); }
+                                                                          ^
+agents/harness/RoomStageProbe.java:252: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                    ^
+agents/harness/RoomStageProbe.java:252: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                                                 ^
+agents/harness/RoomStageProbe.java:253: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank);
+                    ^
+agents/harness/RoomStageProbe.java:253: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank);
+                                                       ^
+agents/harness/RoomStageProbe.java:294: error: package AmbienceSteerer does not exist
+    AmbienceSteerer.Settings st = AmbienceSteerer.Settings.defaults();
+                   ^
+agents/harness/RoomStageProbe.java:294: error: package AmbienceSteerer does not exist
+    AmbienceSteerer.Settings st = AmbienceSteerer.Settings.defaults();
+                                                 ^
+agents/harness/RoomStageProbe.java:296: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(
+                    ^
+agents/harness/RoomStageProbe.java:296: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(
+                                                       ^
+agents/harness/RoomStageProbe.java:297: error: package BinauralEnhanced does not exist
+        BinauralEnhanced.Bank.prepare(data, Scene.movie(Scene.MOVIE_51), true), null,
+                        ^
+agents/harness/RoomStageProbe.java:298: error: package DialogueClarity does not exist
+        DialogueClarity.Settings.defaults(), st);
+                       ^
+agents/harness/RoomStageProbe.java:302: error: cannot find symbol
+        + f(AmbienceSteerer.MAX_DB) + " dB / down to " + f(AmbienceSteerer.MIN_DB) + " dB, without the user touching anything)");
+            ^
+  symbol:   variable AmbienceSteerer
+  location: class RoomStageProbe
+agents/harness/RoomStageProbe.java:302: error: cannot find symbol
+        + f(AmbienceSteerer.MAX_DB) + " dB / down to " + f(AmbienceSteerer.MIN_DB) + " dB, without the user touching anything)");
+                                                           ^
+  symbol:   variable AmbienceSteerer
+  location: class RoomStageProbe
+agents/harness/RoomStageProbe.java:336: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                    ^
+agents/harness/RoomStageProbe.java:336: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                                                 ^
+agents/harness/RoomStageProbe.java:337: error: package DialogueClarity does not exist
+    DialogueClarity.Settings ds = clarity ? new DialogueClarity.Settings(true, strength) : DialogueClarity.Settings.defaults();
+                   ^
+agents/harness/RoomStageProbe.java:337: error: package DialogueClarity does not exist
+    DialogueClarity.Settings ds = clarity ? new DialogueClarity.Settings(true, strength) : DialogueClarity.Settings.defaults();
+                                                               ^
+agents/harness/RoomStageProbe.java:337: error: package DialogueClarity does not exist
+    DialogueClarity.Settings ds = clarity ? new DialogueClarity.Settings(true, strength) : DialogueClarity.Settings.defaults();
+                                                                                                          ^
+agents/harness/RoomStageProbe.java:338: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank, null, ds);
+                    ^
+agents/harness/RoomStageProbe.java:338: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank, null, ds);
+                                                       ^
+agents/harness/RoomStageProbe.java:355: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                    ^
+agents/harness/RoomStageProbe.java:355: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Bank bank = BinauralEnhanced.Bank.prepare(data, s, false);
+                                                 ^
+agents/harness/RoomStageProbe.java:356: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank);
+                    ^
+agents/harness/RoomStageProbe.java:356: error: package BinauralEnhanced does not exist
+    BinauralEnhanced.Processor p = new BinauralEnhanced.Processor(bank);
+                                                       ^
+agents/harness/RoomStageProbe.java:384: error: package MasterDynamics does not exist
+    fact("MasterDynamics defaults: " + describeDynamics(MasterDynamics.Settings.defaults()));
+                                                                      ^
+agents/harness/RoomStageProbe.java:385: error: package DialogueClarity does not exist
+    fact("DialogueClarity defaults: " + describeDialogue(DialogueClarity.Settings.defaults()));
+                                                                        ^
+36 errors
+probe compile exit=1
+probe run exit=1

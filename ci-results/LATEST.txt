@@ -1,21 +1,21 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: aae4dd39dd4a1e3c739d92bfc2fe49603b1dc3c1
-run id: 51746947103   attempt: 1
-UTC: Fri Dec 25 07:26:51 UTC 2026
+commit under test: e0f9a094d7094071b3a16f68e85cb3b0970017e2
+run id: 51754939234   attempt: 1
+UTC: Fri Dec 25 08:25:57 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Fri Dec 25 07:24:48 UTC 2026
-Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+Fri Dec 25 08:25:47 UTC 2026
+Linux ip-10-0-135-165 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD aae4dd39dd4a1e3c739d92bfc2fe49603b1dc3c1
-app source files: 35
-host test programs: 36
+git HEAD e0f9a094d7094071b3a16f68e85cb3b0970017e2
+app source files: 38
+host test programs: 41
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
@@ -24,21 +24,34 @@ classes compiled: 116
 67a73c405559f7804c2afa4995ff1a9e603aadecdac8a843ffc9dc1d61fabff0  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
+app/src/main/java/in/roomstage/cinema/MainActivity.java:292: error: cannot find symbol
+  Scene s=scene;StringBuilder b=new StringBuilder("ROOMSTAGE-LAYOUT-1"+nl);
+                                                                       ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:293: error: cannot find symbol
+  b.append("scene=").append(s.encode()).append(nl);
+                                               ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:294: error: cannot find symbol
+  b.append("controls=").append(userControls().encode()).append(nl);
+                                                               ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:295: error: cannot find symbol
+  b.append("app=").append(appChoice.encode()).append(nl);
+                                                     ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:334: error: cannot find symbol
+   +nl+"You can hear "+LayoutCheck.audibleCount(scene)+" of the objects in this layout right now. Anything else drawn here is not reaching the sound.";
+    ^
+  symbol:   variable nl
+  location: class MainActivity
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-....+.....+.+...........+...+.+...+..+++++++++++++++++++++++++++++++++++++++*...+.+......+..+.+++++++++++++++++++++++++++++++++++++++*...+.+...+..+....+.........+......+.........+.........+.....+................+.........+.....+.............+...+.....+............++++++
-....+...+....+........+.......+++++++++++++++++++++++++++++++++++++++*.+.+.....+.......+++++++++++++++++++++++++++++++++++++++*................+................+..+................+...........+.+.....+.......+........+...............+...+....+...++++++
------
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
-build-with-sdk.sh exit=0
+5 errors
 
 ================ run-tests.sh output (the repository's own script, unchanged)
 Note: Some input files use or override a deprecated API.
@@ -1998,7 +2011,8 @@ PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
 PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 66f51ff5ccb780d6 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
-PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
+PASS  changed-but-sanctioned: BinauralEnhanced.java  --  sha256 a3c2357d1261e617 != baseline 88ab686ef7521cd6; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  baseline reference not moved: BinauralEnhanced.java  --  frozen reference copy still hashes 88ab686ef7521cd6; the baseline is never edited to meet the code
 PASS  unchanged: CaptureScope.java  --  sha256 f9bd7f1758900e17 == baseline
 PASS  unchanged: DialogueClarity.java  --  sha256 b6beff02df2b711e == baseline
 PASS  unchanged: Fx.java  --  sha256 c840619eeb72f157 == baseline
@@ -2110,229 +2124,88 @@ PASS  5.1 and the decision is proved on the host, not merely present in the acti
 PASS  5.2 FACT per-object identity is destroyed at prepare time, so a per-voice-object EQ is architecturally impossible  --  addDirection() sums every source into ONE combined HRIR per input and ear, so by render time there is no object k to aim an EQ at. This is why 3.4 per-voice-object is REFUSED rather than faked - and this guard exists so nobody, including me, can later claim it works without rewriting the bank
 PASS  5.2 FACT the centre path is built ONLY in the cinema layouts, which is why clarity has never worked elsewhere  --  the four-corners, single-object and ALL_OBJECTS prepares all return a Bank with centerPaths null, and render() gates the dialogue path on bank.centerR!=null - that is the exact mechanism behind the measured +0.000 dB, now pinned to source lines instead of merely observed
 PASS  5.2 and the refusal is WRITTEN DOWN with its reason, as the plan requires  --  the plan says an item that cannot meet the rule is reported as refused, with the reason and the measurement - not quietly dropped and not quietly claimed
+PASS  B5-S8a crossfeed exists, is OFF by default, and is clamped  --  the plan allowed S8 only if it is off by default; the class declares amount=0f and clamps at 0.6
+PASS  B5-S8b crossfeed cannot raise a peak - the real bug my own test caught  --  the first version used keep=1-0.5*a and could push the peak 30% ABOVE the input; keep=1-a makes |out|<=P provable
+PASS  B5-S8c crossfeed is in the LIVE sample path and is not called when off  --  LiveStages only calls it when active, so at 0 it cannot touch a sample
+PASS  B5-S8d crossfeed is a real control the owner can move, neutral by default  --  declared, clamped, round-tripped, and given a slider in the sound controls
+PASS  B5-S7a surround delay is off by default and the blur limit is enforced in code  --  the owner said too much blurs, so the 25 ms limit is enforced in code, and 0 gives exactly 0 samples
+PASS  B5-S7b the delay applies to the surround and back pair ONLY  --  fronts, centre and the dialogue path cannot be smeared by it
+PASS  B5-S7c the delay is baked in at prepare time where objects still exist, and 0 takes the original branch  --  sample-accurate in the HRIR taps of sources 6 and 7; at 0 the original loop runs so the bank is bit-identical
+PASS  B5-F3a the same-spot warning exists and is a pure function, so it can be proved  --  the drawing half of F3 shipped earlier; this is the warning half the owner asked for
+PASS  B5-F3b the warning is shown to the owner in the UI  --  shown on the layout screen, naming the pair in plain words
+PASS  B5-F12 the picture-matches-sound rule is checkable, not just claimed  --  an object that is muted, soloed away, unused or at silence now has a stated reason, and the count is shown
+PASS  B5-F6a a layout can be saved to a real document that survives a reinstall  --  the file is genuinely WRITTEN - without onActivityResult the picker would have opened and saved nothing
+PASS  B5-F6b a layout can be shared to any other app  --  mail, notes, a messenger, another device
+PASS  B5-F6c the export carries the SOUND CONTROLS too, not just the scene line  --  copy-as-text used to save only the room geometry; a reinstall now restores the sound as well
+PASS  B5-S9 smoother direction blending is handed over as an A/B and is NOT in the shipped app  --  it changes the core sound, so it is an A/B for the owner's ear rather than something shipped without them
+PASS  B5-S9b nothing in the app calls the A/B renderer  --  the shipped sound is untouched; only a test class contains it
 
-check_fixes.py: 230/230 guards hold
+check_fixes.py: 246/246 guards hold
 
 ================ cross-compiler probe check
-PROBE_IDENTICAL=yes
-The javac-8 local route and the javac-17 runner produce IDENTICAL probe output.
+PROBE_IDENTICAL=no
+--- first 60 differing lines ---
+1,216d0
+< Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
+< 
+< ================ A. Speaker layout as the app itself defines it (Scene.java, executed)
+<   Default scene (what a fresh install starts with): mode=8 (ALL objects ? stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
+<     [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000 gain=1.0000
+<     [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000 gain=1.0000
+<     [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
+<     [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
+<     [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=true  db=0.0000 gain=1.0000
+<     [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=true  db=0.0000 gain=1.0000
+<     [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
+<     [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
+<     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000 gain=1.0000
+<     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000 gain=1.0000
+<   FINDING default scene: object 1 and object 9 are BOTH named "Top Center" but sit at different places (0.0000,3.2000,0.4000) vs (0.0000,3.0000,0.5000)
+<   Layout: Stereo -> Front L/R   [routingLabel: "Stereo ? Front L/R"]
+<     [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+<     [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
+<     [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+<     [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
+<     [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+<     [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+<     [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
+<     [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
+<     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+<     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+<     active objects (excluding Top Center): 2
+<   FINDING layout Stereo ? Front L/R: object 1 and object 9 are BOTH named "Top Center"
+<   Layout: Whole input -> Front Left   [routingLabel: "Whole input ? Center"]
+<     [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+<     [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
+<     [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=false db=0.0000
+<     [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=false db=0.0000
+<     [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+<     [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+<     [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
+<     [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
+<     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+<     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+<     active objects (excluding Top Center): 1
+<   FINDING layout Whole input ? Center: object 1 and object 9 are BOTH named "Top Center"
+<   Layout: four corners   [routingLabel: "Stereo ? front/rear (derived)"]
+<     [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
+<     [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
+<     [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+<     [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
+<     [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
+<     [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
+<     [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000
+<     [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000
+<     [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
+<     [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
+<     active objects (excluding Top Center): 4
+<   FINDING layout Stereo ? front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
+<   Layout: ALL objects (default)   [routingLabel: "ALL objects ? stereo-derived"]
+<     [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000
+<     [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
+<     [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
+<     [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
 
 ================ RoomStageProbe output from the JDK 17 classes
-RoomStageProbe - real code, real JVM, no device, no listening.
-HRTF grid: source/app/src/main/assets/sadie-d1-grid.bin
-Dataset loaded: 256-sample ear responses, 24 azimuths x 13 elevations, 48 kHz.
-
-================ A. Speaker layout as the app itself defines it (Scene.java, executed)
-  Default scene (what a fresh install starts with): mode=8 (ALL objects · stereo-derived)  facing=0.0000 width=0.8000 rear=0.1500 trim=-6.0000 topEnabled=false
-    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000 gain=1.0000
-    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000 gain=1.0000
-    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
-    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000 gain=1.0000
-    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=true  db=0.0000 gain=1.0000
-    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=true  db=0.0000 gain=1.0000
-    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
-    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000 gain=1.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000 gain=1.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000 gain=1.0000
-  FINDING default scene: object 1 and object 9 are BOTH named "Top Center" but sit at different places (0.0000,3.2000,0.4000) vs (0.0000,3.0000,0.5000)
-  Layout: Stereo -> Front L/R   [routingLabel: "Stereo → Front L/R"]
-    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
-    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
-    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
-    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
-    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
-    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 2
-  FINDING layout Stereo → Front L/R: object 1 and object 9 are BOTH named "Top Center"
-  Layout: Whole input -> Front Left   [routingLabel: "Whole input → Center"]
-    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
-    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
-    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=false db=0.0000
-    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=false db=0.0000
-    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
-    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
-    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=false db=0.0000
-    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=false db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 1
-  FINDING layout Whole input → Center: object 1 and object 9 are BOTH named "Top Center"
-  Layout: four corners   [routingLabel: "Stereo → front/rear (derived)"]
-    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=false db=0.0000
-    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=false db=0.0000
-    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=false db=0.0000
-    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=false db=0.0000
-    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000
-    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 4
-  FINDING layout Stereo → front/rear (derived): object 1 and object 9 are BOTH named "Top Center"
-  Layout: ALL objects (default)   [routingLabel: "ALL objects · stereo-derived"]
-    [0] name="Vocal"        pos=( 0.0000,1.4000, 2.3000) active=true  db=0.0000
-    [1] name="Top Center"   pos=( 0.0000,3.2000, 0.4000) active=true  db=0.0000
-    [2] name="Front Left"   pos=(-1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [3] name="Front Right"  pos=( 1.2000,1.3000, 2.1000) active=true  db=0.0000
-    [4] name="Ambience"     pos=( 0.0000,2.6000,-2.4000) active=true  db=0.0000
-    [5] name="Sub"          pos=( 0.0000,0.2000, 1.2000) active=true  db=0.0000
-    [6] name="Rear Left"    pos=(-1.2000,1.3000,-2.1000) active=true  db=0.0000
-    [7] name="Rear Right"   pos=( 1.2000,1.3000,-2.1000) active=true  db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 8
-  FINDING layout ALL objects · stereo-derived: object 1 and object 9 are BOTH named "Top Center"
-  Layout: 5.1-style Movie   [routingLabel: "5.1-style Movie · stereo-derived"]
-    [0] name="Center mid"   pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
-    [1] name="Unused L"     pos=(-1.2000,1.3000, 0.0000) active=false db=0.0000
-    [2] name="Front Left"   pos=(-0.6000,1.3000, 1.0392) active=true  db=0.0000
-    [3] name="Front Right"  pos=( 0.6000,1.3000, 1.0392) active=true  db=0.0000
-    [4] name="Unused R"     pos=( 1.2000,1.3000, 0.0000) active=false db=0.0000
-    [5] name="Bass bus"     pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
-    [6] name="Surround Left" pos=(-1.1276,1.3000,-0.4104) active=true  db=0.0000
-    [7] name="Surround Right" pos=( 1.1276,1.3000,-0.4104) active=true  db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 6
-  FINDING layout 5.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
-  Layout: 7.1-style Movie   [routingLabel: "7.1-style Movie · stereo-derived"]
-    [0] name="Center mid"   pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
-    [1] name="Side Left"    pos=(-1.2000,1.3000, 0.0000) active=true  db=0.0000
-    [2] name="Front Left"   pos=(-0.6000,1.3000, 1.0392) active=true  db=0.0000
-    [3] name="Front Right"  pos=( 0.6000,1.3000, 1.0392) active=true  db=0.0000
-    [4] name="Side Right"   pos=( 1.2000,1.3000, 0.0000) active=true  db=0.0000
-    [5] name="Bass bus"     pos=(-0.0000,1.3000, 1.2000) active=true  db=0.0000
-    [6] name="Back Left"    pos=(-0.6000,1.3000,-1.0392) active=true  db=0.0000
-    [7] name="Back Right"   pos=( 0.6000,1.3000,-1.0392) active=true  db=0.0000
-    [8] name="You"          pos=( 0.0000,1.3000, 0.0000) active=false db=0.0000
-    [9] name="Top Center"   pos=( 0.0000,3.0000, 0.5000) active=false db=0.0000
-    active objects (excluding Top Center): 8
-  FINDING layout 7.1-style Movie · stereo-derived: "Center mid" (object 0) and "Bass bus" (object 5) are BOTH ACTIVE and sit on the SAME point (-0.0000,1.3000,1.2000) - two virtual speakers on one spot
-  ok    A: layouts enumerated from the app's own code
-
-================ B. Saving and restoring a room (Scene.encode / Scene.decode, executed)
-  FINDING ROOM3 round trip LOSES data for mode 0: differences in mute/solo[8]
-  FINDING ROOM3 round trip LOSES data for mode 2: differences in mute/solo[8]
-  FINDING ROOM3 round trip LOSES data for mode 7: differences in mute/solo[8]
-  FINDING ROOM3 round trip LOSES data for mode 8: differences in mute/solo[8]
-  FINDING ROOM3 round trip LOSES data for mode 9: differences in mute/solo[8]
-  FINDING ROOM3 round trip LOSES data for mode 10: differences in mute/solo[8]
-  FACT  out-of-range values are clamped on load: x[2] 99 -> 3.0000, y[2] 99 -> 3.5000, z[2] -99 -> -3.0000, db[2] 99 -> 6.0000, facing 999 -> 180.0000, width 9 -> 1.0000, trim -99 -> -18.0000, rear 9 -> 0.5000
-  ok    a malformed saved room falls back to safe defaults
-  ok    a null saved room falls back to safe defaults
-
-================ C. Placement geometry of the 5.1-style and 7.1-style layouts (executed)
-  Convention in the app's own notes: +90 degrees = the listener's LEFT,
-  azimuth measured from straight ahead, elevation from the listener's ear level.
-  5.1-style Movie · stereo-derived
-    [0] "Center mid"   position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
-    [1] "Unused L"     not used in this layout
-    [2] "Front Left"   position=(-0.6000,1.3000,1.0392) -> azimuth   30.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
-    [3] "Front Right"  position=(0.6000,1.3000,1.0392) -> azimuth  -30.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
-    [4] "Unused R"     not used in this layout
-    [5] "Bass bus"     position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
-    [6] "Surround Left" position=(-1.1276,1.3000,-0.4104) -> azimuth  110.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
-    [7] "Surround Right" position=(1.1276,1.3000,-0.4104) -> azimuth -110.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
-    [8] "You"          not used in this layout
-    [9] "Top Center"   not used in this layout
-  7.1-style Movie · stereo-derived
-    [0] "Center mid"   position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
-    [1] "Side Left"    position=(-1.2000,1.3000,0.0000) -> azimuth   90.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
-    [2] "Front Left"   position=(-0.6000,1.3000,1.0392) -> azimuth   30.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
-    [3] "Front Right"  position=(0.6000,1.3000,1.0392) -> azimuth  -30.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
-    [4] "Side Right"   position=(1.2000,1.3000,0.0000) -> azimuth  -90.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
-    [5] "Bass bus"     position=(-0.0000,1.3000,1.2000) -> azimuth    0.00 deg (straight ahead), elevation   0.00 deg, distance 1.2000
-    [6] "Back Left"    position=(-0.6000,1.3000,-1.0392) -> azimuth  150.00 deg (to your LEFT), elevation   0.00 deg, distance 1.2000
-    [7] "Back Right"   position=(0.6000,1.3000,-1.0392) -> azimuth -150.00 deg (to your RIGHT), elevation   0.00 deg, distance 1.2000
-    [8] "You"          not used in this layout
-    [9] "Top Center"   not used in this layout
-  ok    5.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
-  ok    5.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (110.0000 / -110.0000 deg)
-  ok    5.1-style Movie · stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
-  ok    7.1-style Movie · stereo-derived: the front pair is exactly symmetric (30.0000 / -30.0000 deg)
-  ok    7.1-style Movie · stereo-derived: the surround/back pair is exactly symmetric (150.0000 / -150.0000 deg)
-  ok    7.1-style Movie · stereo-derived: front speakers sit at the cinema-standard +/-30 degrees
-  Difference between 5.1-style and 7.1-style as the app builds it:
-    [1] 5.1: Unused L (-1.2000,0.0000) active=false   |   7.1: Side Left (-1.2000,0.0000) active=true
-    [4] 5.1: Unused R (1.2000,0.0000) active=false   |   7.1: Side Right (1.2000,0.0000) active=true
-    [6] 5.1: Surround Left (-1.1276,-0.4104) active=true   |   7.1: Back Left (-0.6000,-1.0392) active=true
-    [7] 5.1: Surround Right (1.1276,-0.4104) active=true   |   7.1: Back Right (0.6000,-1.0392) active=true
-
-================ D. MEASURED: where the app actually renders a single virtual speaker
-  Method: build a scene where only one object is active, run an impulse through
-  the real BinauralEnhanced processor at 48 kHz, then measure left/right energy
-  and arrival-time difference of the real output samples.
-  Positive result = the LEFT ear leads / is louder, i.e. the sound is on your LEFT.
-    object 2 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
-    object 2 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
-    object 2 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 2 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
-    object 2 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
-  FINDING object 2 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
-    object 3 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
-    object 3 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
-    object 3 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 3 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
-    object 3 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
-  FINDING object 3 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
-    object 6 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +0.7547 dB -> LEFT   AGREES
-    object 6 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -0.4979 dB -> RIGHT   AGREES
-    object 6 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.3103 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 6 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.310 dB)
-    object 6 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance -0.0375 dB -> centred   AGREES
-    object 7 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +0.7635 dB -> LEFT   AGREES
-    object 7 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -0.1135 dB -> centred   AGREES
-    object 7 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.2024 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 7 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.202 dB)
-    object 7 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.1034 dB -> centred   AGREES
-    object 1 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +15.7059 dB -> LEFT   AGREES
-    object 1 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -16.1272 dB -> RIGHT   AGREES
-    object 1 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -1.1059 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 1 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -1.106 dB)
-    object 1 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.4661 dB -> LEFT   *** DISAGREES ***
-  FINDING object 1 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.466 dB)
-    object 4 at (-1.2000,1.3000,0.0000): intended to your LEFT (  90.00 deg) | measured ear balance +11.0887 dB -> LEFT   AGREES
-    object 4 at (1.2000,1.3000,0.0000): intended to your RIGHT ( -90.00 deg) | measured ear balance -12.8456 dB -> RIGHT   AGREES
-    object 4 at (0.0000,1.3000,1.2000): intended straight ahead (   0.00 deg) | measured ear balance -0.8862 dB -> RIGHT   *** DISAGREES ***
-  FINDING object 4 at (0.0000,1.3000,1.2000): the app says straight ahead but the rendered audio is on the other side (measured -0.886 dB)
-    object 4 at (0.0000,1.3000,-1.2000): intended straight behind (-180.00 deg) | measured ear balance +0.9672 dB -> LEFT   *** DISAGREES ***
-  FINDING object 4 at (0.0000,1.3000,-1.2000): the app says straight behind but the rendered audio is on the other side (measured +0.967 dB)
-
-================ E. The special effects, measured on the real output
-  E1. Dialogue clarity - measured difference in output, per layout:
-    "Stereo → Front L/R"               clarity OFF 0.307052  ON 0.307052  -> change  +0.000 dB
-  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Stereo → Front L/R
-    "Whole input → Center"             clarity OFF 0.179926  ON 0.179926  -> change  +0.000 dB
-  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Whole input → Center
-    "Stereo → front/rear (derived)"    clarity OFF 0.299692  ON 0.299692  -> change  +0.000 dB
-  FINDING Dialogue clarity is offered in this layout but changes NOTHING in Stereo → front/rear (derived)
-    "ALL objects · stereo-derived"     clarity OFF 0.270220  ON 0.270220  -> change  +0.000 dB
-  FINDING Dialogue clarity is offered in this layout but changes NOTHING in ALL objects · stereo-derived
-    "5.1-style Movie · stereo-derived" clarity OFF 0.424303  ON 0.423174  -> change  -0.023 dB
-    "7.1-style Movie · stereo-derived" clarity OFF 0.423140  ON 0.422121  -> change  -0.021 dB
-  E2. Ambience steering defaults as the app ships them: ON_DEFAULT_GAIN_DB=1.0 enabled=false gainDb=0.0 DEFAULT=in.roomstage.cinema.AmbienceSteerer$Settings@6576fe71
-      processor created with ambienceEnabled=false  steerGain=1.0000  (true/1.0 = steering is ACTIVE by default)
-  ok    Ambience steering is off by default
-  E3. 'Surround difference level' (Scene.width) and 'Back share of surround budget' (Scene.rear) - measured:
-    5.1-style Movie · stereo-derived  width: 0.0000dB=-16.306  0.4000dB=-16.138  0.8000dB=-15.953  1.0000dB=-15.855  
-    5.1-style Movie · stereo-derived  rear : 0.0000dB=-15.953  0.2500dB=-15.953  0.4167dB=-15.953  0.5000dB=-15.953  
-    7.1-style Movie · stereo-derived  width: 0.0000dB=-16.826  0.4000dB=-16.593  0.8000dB=-16.338  1.0000dB=-16.203  
-    7.1-style Movie · stereo-derived  rear : 0.0000dB=-16.344  0.2500dB=-16.345  0.4167dB=-16.338  0.5000dB=-16.331  
-  ok    E: effects measured on real output samples
-
-================ F. Starting values as the app ships them (executed)
-  FACT  default scene: width=0.8000 rear=0.1500 trim=-6.0000 facing=0.0000 enabled=true topEnabled=false
-  FACT  5.1-style: width=0.8000 rear=0.4167 (41.6667 % of the surround budget) trim=-6.0000
-  FACT  7.1-style: width=0.8000 rear=0.4167 (41.6667 % of the surround budget) trim=-6.0000
-  FACT  MasterDynamics defaults: protection=true leveler=true strength=1.0 outputDb=0.0 DEFAULT=in.roomstage.cinema.MasterDynamics$Settings@21b8d17c
-  FACT  DialogueClarity defaults: enabled=false strength=0.5 DEFAULT=in.roomstage.cinema.DialogueClarity$Settings@6433a2
-
-================ SUMMARY
-checks printed: 44 ; lines marked FINDING: 27
-Every line above was produced by executing the app's own code.
-Nothing here was listened to, and nothing was measured on a device.
+Error: Could not find or load main class in.roomstage.cinema.RoomStageProbe
+Caused by: java.lang.ClassNotFoundException: in.roomstage.cinema.RoomStageProbe

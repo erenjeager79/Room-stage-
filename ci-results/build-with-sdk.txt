@@ -1,15 +1,28 @@
+app/src/main/java/in/roomstage/cinema/MainActivity.java:292: error: cannot find symbol
+  Scene s=scene;StringBuilder b=new StringBuilder("ROOMSTAGE-LAYOUT-1"+nl);
+                                                                       ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:293: error: cannot find symbol
+  b.append("scene=").append(s.encode()).append(nl);
+                                               ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:294: error: cannot find symbol
+  b.append("controls=").append(userControls().encode()).append(nl);
+                                                               ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:295: error: cannot find symbol
+  b.append("app=").append(appChoice.encode()).append(nl);
+                                                     ^
+  symbol:   variable nl
+  location: class MainActivity
+app/src/main/java/in/roomstage/cinema/MainActivity.java:334: error: cannot find symbol
+   +nl+"You can hear "+LayoutCheck.audibleCount(scene)+" of the objects in this layout right now. Anything else drawn here is not reaching the sound.";
+    ^
+  symbol:   variable nl
+  location: class MainActivity
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-....+.....+.+...........+...+.+...+..+++++++++++++++++++++++++++++++++++++++*...+.+......+..+.+++++++++++++++++++++++++++++++++++++++*...+.+...+..+....+.........+......+.........+.........+.....+................+.........+.....+.............+...+.....+............++++++
-....+...+....+........+.......+++++++++++++++++++++++++++++++++++++++*.+.+.....+.......+++++++++++++++++++++++++++++++++++++++*................+................+..+................+...........+.+.....+.......+........+...............+...+....+...++++++
------
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): true
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-Created build/RoomStage-Cinema-0.5.4.apk (local development signature — NOT update-compatible with the installed certificate; set ROOMSTAGE_SIGNING_KEY/ROOMSTAGE_SIGNING_CERT for the original certificate).
-build-with-sdk.sh exit=0
+5 errors

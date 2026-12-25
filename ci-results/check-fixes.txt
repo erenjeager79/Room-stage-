@@ -116,7 +116,8 @@ PASS  unchanged: AmbienceSteerer.java  --  sha256 6e675ce018721ecf == baseline
 PASS  changed-but-sanctioned: AudioEngine.java  --  sha256 66f51ff5ccb780d6 != baseline 4546d429e4fb4e36; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
 PASS  baseline reference not moved: AudioEngine.java  --  frozen reference copy still hashes 4546d429e4fb4e36; the baseline is never edited to meet the code
 PASS  unchanged: Binaural.java  --  sha256 c6b38ddd9e69d89b == baseline
-PASS  unchanged: BinauralEnhanced.java  --  sha256 88ab686ef7521cd6 == baseline
+PASS  changed-but-sanctioned: BinauralEnhanced.java  --  sha256 a3c2357d1261e617 != baseline 88ab686ef7521cd6; listed in agents/SANCTIONED-CHANGES.md with a measured before/after
+PASS  baseline reference not moved: BinauralEnhanced.java  --  frozen reference copy still hashes 88ab686ef7521cd6; the baseline is never edited to meet the code
 PASS  unchanged: CaptureScope.java  --  sha256 f9bd7f1758900e17 == baseline
 PASS  unchanged: DialogueClarity.java  --  sha256 b6beff02df2b711e == baseline
 PASS  unchanged: Fx.java  --  sha256 c840619eeb72f157 == baseline
@@ -228,5 +229,20 @@ PASS  5.1 and the decision is proved on the host, not merely present in the acti
 PASS  5.2 FACT per-object identity is destroyed at prepare time, so a per-voice-object EQ is architecturally impossible  --  addDirection() sums every source into ONE combined HRIR per input and ear, so by render time there is no object k to aim an EQ at. This is why 3.4 per-voice-object is REFUSED rather than faked - and this guard exists so nobody, including me, can later claim it works without rewriting the bank
 PASS  5.2 FACT the centre path is built ONLY in the cinema layouts, which is why clarity has never worked elsewhere  --  the four-corners, single-object and ALL_OBJECTS prepares all return a Bank with centerPaths null, and render() gates the dialogue path on bank.centerR!=null - that is the exact mechanism behind the measured +0.000 dB, now pinned to source lines instead of merely observed
 PASS  5.2 and the refusal is WRITTEN DOWN with its reason, as the plan requires  --  the plan says an item that cannot meet the rule is reported as refused, with the reason and the measurement - not quietly dropped and not quietly claimed
+PASS  B5-S8a crossfeed exists, is OFF by default, and is clamped  --  the plan allowed S8 only if it is off by default; the class declares amount=0f and clamps at 0.6
+PASS  B5-S8b crossfeed cannot raise a peak - the real bug my own test caught  --  the first version used keep=1-0.5*a and could push the peak 30% ABOVE the input; keep=1-a makes |out|<=P provable
+PASS  B5-S8c crossfeed is in the LIVE sample path and is not called when off  --  LiveStages only calls it when active, so at 0 it cannot touch a sample
+PASS  B5-S8d crossfeed is a real control the owner can move, neutral by default  --  declared, clamped, round-tripped, and given a slider in the sound controls
+PASS  B5-S7a surround delay is off by default and the blur limit is enforced in code  --  the owner said too much blurs, so the 25 ms limit is enforced in code, and 0 gives exactly 0 samples
+PASS  B5-S7b the delay applies to the surround and back pair ONLY  --  fronts, centre and the dialogue path cannot be smeared by it
+PASS  B5-S7c the delay is baked in at prepare time where objects still exist, and 0 takes the original branch  --  sample-accurate in the HRIR taps of sources 6 and 7; at 0 the original loop runs so the bank is bit-identical
+PASS  B5-F3a the same-spot warning exists and is a pure function, so it can be proved  --  the drawing half of F3 shipped earlier; this is the warning half the owner asked for
+PASS  B5-F3b the warning is shown to the owner in the UI  --  shown on the layout screen, naming the pair in plain words
+PASS  B5-F12 the picture-matches-sound rule is checkable, not just claimed  --  an object that is muted, soloed away, unused or at silence now has a stated reason, and the count is shown
+PASS  B5-F6a a layout can be saved to a real document that survives a reinstall  --  the file is genuinely WRITTEN - without onActivityResult the picker would have opened and saved nothing
+PASS  B5-F6b a layout can be shared to any other app  --  mail, notes, a messenger, another device
+PASS  B5-F6c the export carries the SOUND CONTROLS too, not just the scene line  --  copy-as-text used to save only the room geometry; a reinstall now restores the sound as well
+PASS  B5-S9 smoother direction blending is handed over as an A/B and is NOT in the shipped app  --  it changes the core sound, so it is an A/B for the owner's ear rather than something shipped without them
+PASS  B5-S9b nothing in the app calls the A/B renderer  --  the shipped sound is untouched; only a test class contains it
 
-check_fixes.py: 230/230 guards hold
+check_fixes.py: 246/246 guards hold

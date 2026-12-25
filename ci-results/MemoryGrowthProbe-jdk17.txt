@@ -1,17 +1,2 @@
-MemoryGrowthProbe - RoomStage's own code, headless, no device, nothing listened to
-A leak = retained heap that keeps growing across rounds. Limit 512 KB per workload.
-
-Scene.encode() + Scene.decode() x40000         retained   2894.8 KB ->   2733.4 KB   growth   -161.4 KB   bounded
-Scene.copy() x40000                            retained   2950.8 KB ->   2950.8 KB   growth      0.0 KB   bounded
-BinauralEnhanced.Bank.prepare(), all 11 modes  retained   2956.0 KB ->   2956.0 KB   growth      0.0 KB   bounded
-BinauralEnhanced.Processor.process() x24000 blocks retained   2961.1 KB ->   2961.1 KB   growth      0.0 KB   bounded
-Binaural (legacy) Bank.prepare + process       retained   2964.8 KB ->   2964.8 KB   growth      0.0 KB   bounded
-MasterDynamics.process() x40000                retained   2965.4 KB ->   2965.4 KB   growth      0.0 KB   bounded
-DialogueClarity.process() x40000               retained   2965.9 KB ->   2965.9 KB   growth      0.0 KB   bounded
-AmbienceSteerer x40000                         retained   2966.5 KB ->   2966.5 KB   growth      0.0 KB   bounded
-settings encode/decode x20000                  retained   2967.9 KB ->   2967.9 KB   growth      0.0 KB   bounded
-malformed input x20000 (must not cache garbage) retained   3004.4 KB ->   3004.4 KB   growth      0.0 KB   bounded
-
-MEMORY-GROWTH OK: no unbounded growth in any of the 10 workloads that can run headless.
-NOT PROVED HERE: RoomView/CanvasScene drawing, Filament native engine, AudioTrack/MediaCodec
-native buffers, Shizuku binders. Those need a device and are listed as open in the findings doc.
+Error: Could not find or load main class in.roomstage.cinema.MemoryGrowthProbe
+Caused by: java.lang.ClassNotFoundException: in.roomstage.cinema.MemoryGrowthProbe
