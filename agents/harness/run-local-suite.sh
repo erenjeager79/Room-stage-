@@ -90,7 +90,10 @@ fi
 #     Part B - the two audits in full. They need build artefacts this route cannot produce (a real APK and
 #     source/build/renderer-fingerprint.txt), so they run only when those exist; otherwise say so plainly
 #     instead of failing, because CI is the route that produces them.
-if [ -f "$SRC/build/renderer-fingerprint.txt" ]; then
+# Both inputs are needed: the fingerprint AND the built APK that verify-balanced opens. Checking only the
+# first meant a checkout that carried the fingerprint ran it locally and failed on the missing APK, which is a
+# CI-only artefact. The skip condition now matches what the program actually opens; CI still runs it in full.
+if [ -f "$SRC/build/renderer-fingerprint.txt" ] && [ -f "$SRC/build/RoomStage-Cinema-0.5.4.apk" ]; then
   ( cd "$SRC" && python3 tests/verify-balanced.py > "$WORK/results/verify-balanced.txt" 2>&1 ); VBRC=$?
   summary verify-balanced "exit=$VBRC $(tail -1 "$WORK/results/verify-balanced.txt" 2>/dev/null | cut -c1-90)"
   if [ "${VBRC:-0}" -ne 0 ]; then tail -6 "$WORK/results/verify-balanced.txt" | cut -c1-200; exit 1; fi
