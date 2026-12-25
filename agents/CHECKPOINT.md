@@ -40,8 +40,12 @@ Note: `com.instagram.android` was **absent** from that list although the owner w
 ## 3. What is shipped right now
 
 `apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk`, 16,074,474 bytes,
-sha256 `62a93c73c8e7a4ef0959d01f20bb23e5bbc52c16e3e64a1921aab3f53681c7e7`, signed `DEVELOPM.RSA`
-(the local development key), from CI run `51683367147` on `9b4d867`, `classes compiled: 115`.
+sha256 `bd7b1af49cca215872b649dbe8c20ceb861ca3e6e046b11e74bf614861c9f4aa`, signed `DEVELOPM.RSA`
+(the local development key), from CI run `51745505659` on `ba2478a`, `classes compiled: 116`.
+CI on that commit: `check_fixes.py: 224/224 guards hold`, `run-tests.sh exit=0` with `verify-balanced.py`
+and `verify-package.py` both PASSING **including the approved AudioEngine delta**, `build-with-sdk exit=0`,
+`SamplePathFingerprint 14/14 [10/10 controls proved to move the shipped sound]`, and all three fingerprints
+bit-identical (`0209a877…`, `4dc08567…`, `1358d62f…`).
 CI on that commit: `check_fixes.py: 213/213 guards hold`, `run-tests.sh exit=0` with
 `verify-balanced.py` and `verify-package.py` both PASSING including the approved manifest delta,
 `build-with-sdk exit=0`, all three fingerprints bit-identical, and all eight Build 3 host test
@@ -161,7 +165,7 @@ if measurements come out clean and off-by-default); anything about other apps' p
   To rebase past them: `git checkout -- ci-results apk`, then rebase.
 - **Piping a check to `tail` destroys its exit code** — use `${PIPESTATUS[0]}`.
 - Full local suite: `WORK=/tmp/x bash agents/harness/run-local-suite.sh`, must exit 0.
-- Guards: `python3 agents/harness/check_fixes.py` — currently **212/212, REAL exit 0**.
+- Guards: `python3 agents/harness/check_fixes.py` — currently **224/224, REAL exit 0**.
 - CI is the only place `MainActivity.java` / `RoomView.java` genuinely compile, and the only source of
   real JDK 17 + Android SDK 35.
 
