@@ -1,0 +1,21 @@
+PASS  the control is OFF by default, so nothing changes for anybody who does not ask for it
+      MEASURED dialogue correction per layout (real BinauralEnhanced output, full strength):
+         layout                        OFF (shipped)     ON (all layouts)
+         Stereo front L/R                 -120.00 dB         -28.44 dB
+         Whole input -> Vocal             -120.00 dB         -22.23 dB
+         Whole input -> Center            -120.00 dB         -22.86 dB
+         Whole input -> Front L           -120.00 dB         -22.27 dB
+         Whole input -> Front R           -120.00 dB         -22.09 dB
+         Whole stereo -> Ambience         -120.00 dB         -18.30 dB
+         Whole input -> Sub               -120.00 dB         -21.96 dB
+         Four corners                     -120.00 dB         -27.19 dB
+         All objects                      -120.00 dB         -24.43 dB
+         5.1-style movie                   -23.95 dB         -23.95 dB
+         7.1-style movie                   -23.35 dB         -23.35 dB
+PASS  BEFORE: outside the cinema layouts the correction was EXACTLY nothing - worst of them -120.0 dB, which is the +0.000 dB B4.1 measured and the source lines explained
+PASS  AFTER: every one of the 11 layouts the app offers now gets a real, measured dialogue correction - not just the two cinema ones
+PASS  and the cinema layouts themselves are BIT-IDENTICAL to before, so turning this on cannot alter the sound of somebody who already had clarity working
+PASS  the gate is back off, which is the shipped state
+
+ALL PASS
+SUMMARY DialogueAllLayoutsTest: 5/5 passed, 0 failed

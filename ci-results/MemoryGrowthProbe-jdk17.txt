@@ -1,7 +1,7 @@
 MemoryGrowthProbe - RoomStage's own code, headless, no device, nothing listened to
 A leak = retained heap that keeps growing across rounds. Limit 512 KB per workload.
 
-Scene.encode() + Scene.decode() x40000         retained   2894.8 KB ->   2733.4 KB   growth   -161.4 KB   bounded
+Scene.encode() + Scene.decode() x40000         retained   2895.6 KB ->   2733.4 KB   growth   -162.1 KB   bounded
 Scene.copy() x40000                            retained   2950.8 KB ->   2950.8 KB   growth      0.0 KB   bounded
 BinauralEnhanced.Bank.prepare(), all 11 modes  retained   2956.4 KB ->   2956.4 KB   growth      0.0 KB   bounded
 BinauralEnhanced.Processor.process() x24000 blocks retained   2961.4 KB ->   2961.4 KB   growth      0.0 KB   bounded

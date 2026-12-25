@@ -1,33 +1,33 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 3c2fae743d3e857880c04fbc2896d27b4b5164f1
-run id: 51755518376   attempt: 1
-UTC: Fri Dec 25 08:31:45 UTC 2026
+commit under test: 09c65e9c47d2ae4ecdf2b86799503159f5df8c46
+run id: 51756157585   attempt: 1
+UTC: Fri Dec 25 08:36:19 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Fri Dec 25 08:30:08 UTC 2026
-Linux ip-10-0-133-239 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+Fri Dec 25 08:34:52 UTC 2026
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 3c2fae743d3e857880c04fbc2896d27b4b5164f1
+git HEAD 09c65e9c47d2ae4ecdf2b86799503159f5df8c46
 app source files: 38
 host test programs: 41
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 121
--rw------- 1 runner runner 16078570 Dec 25 08:30 source/build/RoomStage-Cinema-0.5.4.apk
-50e9f787845137597d97b6876d5997e2c280f76346085752eba549809ee30a6b  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16078570 Dec 25 08:35 source/build/RoomStage-Cinema-0.5.4.apk
+21bf808f78e36258b122a3e86bcece62e2caea585e2db9a6db76eaf479e968dc  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-......+........+...+.........+.+..+++++++++++++++++++++++++++++++++++++++*.....+...+++++++++++++++++++++++++++++++++++++++*..+..+...+.+..................+...............+.....+.+..+....+.....+......+.......+...+..+...+.........+...+.+.....+......+...............+.+.....+...+....+......+.....+.......+.....+....+..................+.....+.+.....+....+...++++++
-...+...+............+..+++++++++++++++++++++++++++++++++++++++*..+..+.+..+...+......+++++++++++++++++++++++++++++++++++++++*..................+.....+....+..+.......+...+.........+.........+.....+.+......+...+.....+.+........+.......+......+............+..+.+..+................+..+.......+...+.......................+......+....+.....+.......+..+...+.........+....+..+...+............+.........+...+.............+..+.............+..................+.........+........+....+..............+.......+.........+........+.............+..+.......+...+..+...++++++
+......+.......+.....+.+...+..+.......+.....+.+......+........+.+..+...+....+...+.....+............+.+......+.........+..+...+......+.+............+........+...+....+..+.+..+..........+..+......+....+.......................+......+.+.....+....+++++++++++++++++++++++++++++++++++++++*...+.+++++++++++++++++++++++++++++++++++++++*..+......++++++
+.....+.....+.......+........+...+.+..............+....+..+.+..............+.+...+++++++++++++++++++++++++++++++++++++++*..+.+........+.+...+..+.+++++++++++++++++++++++++++++++++++++++*....+...........+...+.......+........+....+........+.........+.............+......+.....+.+.....+.+........+......+....+.........+........+....+.........+..+..........+.....+............+......+.........+...+...+......+.+..+.......+......+..+.......+.....+...+..........+........+.......+.....+................+......+...+...+...+.....+.+.....+....+............+.....+....+...........+...+............+.......+............+...+...........+....+...+..+.+..+.............+.....++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 109.990041 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 49.759457 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 438.69 ms, Ship1 553.79 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 363.03 ms, Ship1 427.96 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 544.67ms; ON 609.19ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 420.19ms; ON 477.44ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 582.70ms; ON 643.98ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 419.75ms; ON 478.33ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0799 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0757 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0756 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -5.32% ; enhanced-ON vs baseline: -5.44% (host)
+PERF baseline       0.0630 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0606 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0653 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -3.83% ; enhanced-ON vs baseline: +3.55% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1874,6 +1874,83 @@ PASS  and it reports itself neutral, so the audio thread can skip the work entir
 
 ALL PASS
 SUMMARY SamplePathFingerprint: 16/16 passed, 0 failed  [12/12 controls proved to move the shipped sound]
+PASS  the control is OFF by default, so nothing changes for anybody who does not ask for it
+      MEASURED dialogue correction per layout (real BinauralEnhanced output, full strength):
+         layout                        OFF (shipped)     ON (all layouts)
+         Stereo front L/R                 -120.00 dB         -28.44 dB
+         Whole input -> Vocal             -120.00 dB         -22.23 dB
+         Whole input -> Center            -120.00 dB         -22.86 dB
+         Whole input -> Front L           -120.00 dB         -22.27 dB
+         Whole input -> Front R           -120.00 dB         -22.09 dB
+         Whole stereo -> Ambience         -120.00 dB         -18.30 dB
+         Whole input -> Sub               -120.00 dB         -21.96 dB
+         Four corners                     -120.00 dB         -27.19 dB
+         All objects                      -120.00 dB         -24.43 dB
+         5.1-style movie                   -23.95 dB         -23.95 dB
+         7.1-style movie                   -23.35 dB         -23.35 dB
+PASS  BEFORE: outside the cinema layouts the correction was EXACTLY nothing - worst of them -120.0 dB, which is the +0.000 dB B4.1 measured and the source lines explained
+PASS  AFTER: every one of the 11 layouts the app offers now gets a real, measured dialogue correction - not just the two cinema ones
+PASS  and the cinema layouts themselves are BIT-IDENTICAL to before, so turning this on cannot alter the sound of somebody who already had clarity working
+PASS  the gate is back off, which is the shipped state
+
+ALL PASS
+SUMMARY DialogueAllLayoutsTest: 5/5 passed, 0 failed
+PASS  crossfeed is OFF by default, which is what the plan requires before it may ship at all
+PASS  and while off it does not touch ONE sample - bit-identical including -0.0 and Float.MIN_VALUE
+PASS  before: the right channel is silent, as it was fed (0.0)
+PASS  after: the right channel now carries real signal crossed from the left (0.10143) - the control genuinely does something
+PASS  and the left came down, because the mix is normalised (0.35355 -> 0.17678)
+PASS  across four amounts a single block's output peak never exceeds its input peak (worst excess 0.0) - so peak protection and the numeric clamp are untouched
+PASS  even at the MAXIMUM amount of 0.6 a full-scale input of 1.0 comes out at 1.0000 - it can only ever fall, and the bound keep=1-a makes that provable rather than hopeful
+PASS  a 12 kHz tone crosses at 0.01372 while a 200 Hz tone crosses at 0.20396 - the crossed signal really is duller, as a real head shadow makes it
+PASS  the amount is clamped to 0.6, beyond which the image would collapse to mono
+PASS  a negative amount becomes off rather than inverting the channels
+PASS  NaN becomes off, not NaN in the audio path
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+PASS  reset() clears the delay line so no stale audio can leak into the next session
+
+ALL PASS
+SUMMARY CrossfeedTest: 13/13 passed, 0 failed
+PASS  0 ms gives exactly 0 samples, so the prepare path takes the original branch and the shipped sound is bit-identical
+PASS  a negative delay gives 0, not a negative index into the impulse response
+PASS  NaN gives 0 rather than NaN in the audio path
+PASS  infinity gives 0 rather than an impossible buffer
+      MEASURED delay, at 48 kHz:
+         asked      samples      actual ms
+          1.0 ms       48         1.000 ms
+          3.0 ms      144         3.000 ms
+          5.0 ms      240         5.000 ms
+         10.0 ms      480        10.000 ms
+         25.0 ms     1200        25.000 ms
+PASS  every setting produces the delay asked for, to within half a sample - it is exact, not approximate
+PASS  asking for 1000 ms is clamped to the 25.0 ms limit, i.e. 1200 samples - the blur limit is enforced in code, not just mentioned
+PASS  and that limit is 25 ms, above which the rear field audibly smears
+PASS  it applies to Rear/Back Left and Rear/Back Right
+PASS  and to nothing else - fronts, centre, bass bus, ambience, the listener and Top Center are all untouched, so the dialogue and front image cannot be smeared by it
+
+ALL PASS
+SUMMARY SurroundDelayTest: 9/9 passed, 0 failed
+PASS  in the SHIPPED 7.1 layout exactly one pair shares a spot (Center mid and Bass bus) - this is finding B1.1 and the warning is telling the truth, not crying wolf
+PASS  and it is Center mid and Bass bus, which sit at exactly the same coordinates in both cinema layouts
+PASS  so the owner is warned about it in plain words: "These sit on the same spot, so you will not hear them separately: Center mid and Bass bus"
+PASS  moving Front Right onto Front Left adds exactly one more clash, so 2 in total
+PASS  and the new pair is named in the owner's own words
+PASS  a layout with every object separated produces no warning at all
+PASS  two objects 0.05 apart DO count as the same spot, because you cannot tell them apart by ear
+PASS  but 1.0 apart does not, so the threshold is a real one and not a blanket warning
+PASS  two objects sharing a spot when one of them is NOT used in this layout is not reported - that is not a fault
+PASS  in the shipped layout Front Left is genuinely audible, so the picture is telling the truth
+PASS  and no reason is given for it being silent, because it is not
+PASS  muting it is reported as "it is muted", so the UI can stop drawing it as though it were playing
+PASS  soloing another is reported as "another object is soloed"
+PASS  Top Center, which is off by default, is reported as "it is not used in this layout"
+PASS  and in the shipped layout at least one object is audible, so the check is not trivially always-silent
+PASS  the audible count is a real number (8 of the objects in 7.1 are audible), which is what the status line can show
+PASS  asking about an object that does not exist is answered rather than crashing
+PASS  and a null scene is handled rather than throwing
+
+ALL PASS
+SUMMARY LayoutCheckTest: 18/18 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)

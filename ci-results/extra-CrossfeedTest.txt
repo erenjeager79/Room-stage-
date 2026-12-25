@@ -1,0 +1,16 @@
+PASS  crossfeed is OFF by default, which is what the plan requires before it may ship at all
+PASS  and while off it does not touch ONE sample - bit-identical including -0.0 and Float.MIN_VALUE
+PASS  before: the right channel is silent, as it was fed (0.0)
+PASS  after: the right channel now carries real signal crossed from the left (0.10143) - the control genuinely does something
+PASS  and the left came down, because the mix is normalised (0.35355 -> 0.17678)
+PASS  across four amounts a single block's output peak never exceeds its input peak (worst excess 0.0) - so peak protection and the numeric clamp are untouched
+PASS  even at the MAXIMUM amount of 0.6 a full-scale input of 1.0 comes out at 1.0000 - it can only ever fall, and the bound keep=1-a makes that provable rather than hopeful
+PASS  a 12 kHz tone crosses at 0.01372 while a 200 Hz tone crosses at 0.20396 - the crossed signal really is duller, as a real head shadow makes it
+PASS  the amount is clamped to 0.6, beyond which the image would collapse to mono
+PASS  a negative amount becomes off rather than inverting the channels
+PASS  NaN becomes off, not NaN in the audio path
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+PASS  reset() clears the delay line so no stale audio can leak into the next session
+
+ALL PASS
+SUMMARY CrossfeedTest: 13/13 passed, 0 failed

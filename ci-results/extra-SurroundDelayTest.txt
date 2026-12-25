@@ -1,0 +1,19 @@
+PASS  0 ms gives exactly 0 samples, so the prepare path takes the original branch and the shipped sound is bit-identical
+PASS  a negative delay gives 0, not a negative index into the impulse response
+PASS  NaN gives 0 rather than NaN in the audio path
+PASS  infinity gives 0 rather than an impossible buffer
+      MEASURED delay, at 48 kHz:
+         asked      samples      actual ms
+          1.0 ms       48         1.000 ms
+          3.0 ms      144         3.000 ms
+          5.0 ms      240         5.000 ms
+         10.0 ms      480        10.000 ms
+         25.0 ms     1200        25.000 ms
+PASS  every setting produces the delay asked for, to within half a sample - it is exact, not approximate
+PASS  asking for 1000 ms is clamped to the 25.0 ms limit, i.e. 1200 samples - the blur limit is enforced in code, not just mentioned
+PASS  and that limit is 25 ms, above which the rear field audibly smears
+PASS  it applies to Rear/Back Left and Rear/Back Right
+PASS  and to nothing else - fronts, centre, bass bus, ambience, the listener and Top Center are all untouched, so the dialogue and front image cannot be smeared by it
+
+ALL PASS
+SUMMARY SurroundDelayTest: 9/9 passed, 0 failed

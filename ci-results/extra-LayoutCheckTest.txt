@@ -1,0 +1,21 @@
+PASS  in the SHIPPED 7.1 layout exactly one pair shares a spot (Center mid and Bass bus) - this is finding B1.1 and the warning is telling the truth, not crying wolf
+PASS  and it is Center mid and Bass bus, which sit at exactly the same coordinates in both cinema layouts
+PASS  so the owner is warned about it in plain words: "These sit on the same spot, so you will not hear them separately: Center mid and Bass bus"
+PASS  moving Front Right onto Front Left adds exactly one more clash, so 2 in total
+PASS  and the new pair is named in the owner's own words
+PASS  a layout with every object separated produces no warning at all
+PASS  two objects 0.05 apart DO count as the same spot, because you cannot tell them apart by ear
+PASS  but 1.0 apart does not, so the threshold is a real one and not a blanket warning
+PASS  two objects sharing a spot when one of them is NOT used in this layout is not reported - that is not a fault
+PASS  in the shipped layout Front Left is genuinely audible, so the picture is telling the truth
+PASS  and no reason is given for it being silent, because it is not
+PASS  muting it is reported as "it is muted", so the UI can stop drawing it as though it were playing
+PASS  soloing another is reported as "another object is soloed"
+PASS  Top Center, which is off by default, is reported as "it is not used in this layout"
+PASS  and in the shipped layout at least one object is audible, so the check is not trivially always-silent
+PASS  the audible count is a real number (8 of the objects in 7.1 are audible), which is what the status line can show
+PASS  asking about an object that does not exist is answered rather than crashing
+PASS  and a null scene is handled rather than throwing
+
+ALL PASS
+SUMMARY LayoutCheckTest: 18/18 passed, 0 failed

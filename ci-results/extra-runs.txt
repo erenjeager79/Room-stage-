@@ -565,6 +565,83 @@ PASS  and it reports itself neutral, so the audio thread can skip the work entir
 
 ALL PASS
 SUMMARY SamplePathFingerprint: 16/16 passed, 0 failed  [12/12 controls proved to move the shipped sound]
+PASS  the control is OFF by default, so nothing changes for anybody who does not ask for it
+      MEASURED dialogue correction per layout (real BinauralEnhanced output, full strength):
+         layout                        OFF (shipped)     ON (all layouts)
+         Stereo front L/R                 -120.00 dB         -28.44 dB
+         Whole input -> Vocal             -120.00 dB         -22.23 dB
+         Whole input -> Center            -120.00 dB         -22.86 dB
+         Whole input -> Front L           -120.00 dB         -22.27 dB
+         Whole input -> Front R           -120.00 dB         -22.09 dB
+         Whole stereo -> Ambience         -120.00 dB         -18.30 dB
+         Whole input -> Sub               -120.00 dB         -21.96 dB
+         Four corners                     -120.00 dB         -27.19 dB
+         All objects                      -120.00 dB         -24.43 dB
+         5.1-style movie                   -23.95 dB         -23.95 dB
+         7.1-style movie                   -23.35 dB         -23.35 dB
+PASS  BEFORE: outside the cinema layouts the correction was EXACTLY nothing - worst of them -120.0 dB, which is the +0.000 dB B4.1 measured and the source lines explained
+PASS  AFTER: every one of the 11 layouts the app offers now gets a real, measured dialogue correction - not just the two cinema ones
+PASS  and the cinema layouts themselves are BIT-IDENTICAL to before, so turning this on cannot alter the sound of somebody who already had clarity working
+PASS  the gate is back off, which is the shipped state
+
+ALL PASS
+SUMMARY DialogueAllLayoutsTest: 5/5 passed, 0 failed
+PASS  crossfeed is OFF by default, which is what the plan requires before it may ship at all
+PASS  and while off it does not touch ONE sample - bit-identical including -0.0 and Float.MIN_VALUE
+PASS  before: the right channel is silent, as it was fed (0.0)
+PASS  after: the right channel now carries real signal crossed from the left (0.10143) - the control genuinely does something
+PASS  and the left came down, because the mix is normalised (0.35355 -> 0.17678)
+PASS  across four amounts a single block's output peak never exceeds its input peak (worst excess 0.0) - so peak protection and the numeric clamp are untouched
+PASS  even at the MAXIMUM amount of 0.6 a full-scale input of 1.0 comes out at 1.0000 - it can only ever fall, and the bound keep=1-a makes that provable rather than hopeful
+PASS  a 12 kHz tone crosses at 0.01372 while a 200 Hz tone crosses at 0.20396 - the crossed signal really is duller, as a real head shadow makes it
+PASS  the amount is clamped to 0.6, beyond which the image would collapse to mono
+PASS  a negative amount becomes off rather than inverting the channels
+PASS  NaN becomes off, not NaN in the audio path
+PASS  null and empty blocks are ignored rather than crashing the audio thread
+PASS  reset() clears the delay line so no stale audio can leak into the next session
+
+ALL PASS
+SUMMARY CrossfeedTest: 13/13 passed, 0 failed
+PASS  0 ms gives exactly 0 samples, so the prepare path takes the original branch and the shipped sound is bit-identical
+PASS  a negative delay gives 0, not a negative index into the impulse response
+PASS  NaN gives 0 rather than NaN in the audio path
+PASS  infinity gives 0 rather than an impossible buffer
+      MEASURED delay, at 48 kHz:
+         asked      samples      actual ms
+          1.0 ms       48         1.000 ms
+          3.0 ms      144         3.000 ms
+          5.0 ms      240         5.000 ms
+         10.0 ms      480        10.000 ms
+         25.0 ms     1200        25.000 ms
+PASS  every setting produces the delay asked for, to within half a sample - it is exact, not approximate
+PASS  asking for 1000 ms is clamped to the 25.0 ms limit, i.e. 1200 samples - the blur limit is enforced in code, not just mentioned
+PASS  and that limit is 25 ms, above which the rear field audibly smears
+PASS  it applies to Rear/Back Left and Rear/Back Right
+PASS  and to nothing else - fronts, centre, bass bus, ambience, the listener and Top Center are all untouched, so the dialogue and front image cannot be smeared by it
+
+ALL PASS
+SUMMARY SurroundDelayTest: 9/9 passed, 0 failed
+PASS  in the SHIPPED 7.1 layout exactly one pair shares a spot (Center mid and Bass bus) - this is finding B1.1 and the warning is telling the truth, not crying wolf
+PASS  and it is Center mid and Bass bus, which sit at exactly the same coordinates in both cinema layouts
+PASS  so the owner is warned about it in plain words: "These sit on the same spot, so you will not hear them separately: Center mid and Bass bus"
+PASS  moving Front Right onto Front Left adds exactly one more clash, so 2 in total
+PASS  and the new pair is named in the owner's own words
+PASS  a layout with every object separated produces no warning at all
+PASS  two objects 0.05 apart DO count as the same spot, because you cannot tell them apart by ear
+PASS  but 1.0 apart does not, so the threshold is a real one and not a blanket warning
+PASS  two objects sharing a spot when one of them is NOT used in this layout is not reported - that is not a fault
+PASS  in the shipped layout Front Left is genuinely audible, so the picture is telling the truth
+PASS  and no reason is given for it being silent, because it is not
+PASS  muting it is reported as "it is muted", so the UI can stop drawing it as though it were playing
+PASS  soloing another is reported as "another object is soloed"
+PASS  Top Center, which is off by default, is reported as "it is not used in this layout"
+PASS  and in the shipped layout at least one object is audible, so the check is not trivially always-silent
+PASS  the audible count is a real number (8 of the objects in 7.1 are audible), which is what the status line can show
+PASS  asking about an object that does not exist is answered rather than crashing
+PASS  and a null scene is handled rather than throwing
+
+ALL PASS
+SUMMARY LayoutCheckTest: 18/18 passed, 0 failed
 
 === RendererFingerprint on the JDK 17 classes
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
