@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 09c65e9c47d2ae4ecdf2b86799503159f5df8c46
-run id: 51756157585   attempt: 1
-UTC: Fri Dec 25 08:36:19 UTC 2026
+commit under test: 5e14581d60e9c979bdddd0805388e3d9224c980c
+run id: 51756491870   attempt: 1
+UTC: Fri Dec 25 08:38:43 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Fri Dec 25 08:34:52 UTC 2026
+Fri Dec 25 08:37:24 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 09c65e9c47d2ae4ecdf2b86799503159f5df8c46
+git HEAD 5e14581d60e9c979bdddd0805388e3d9224c980c
 app source files: 38
 host test programs: 41
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 121
--rw------- 1 runner runner 16078570 Dec 25 08:35 source/build/RoomStage-Cinema-0.5.4.apk
-21bf808f78e36258b122a3e86bcece62e2caea585e2db9a6db76eaf479e968dc  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16078570 Dec 25 08:37 source/build/RoomStage-Cinema-0.5.4.apk
+72b76f111f7c4725b8acb75411fbdb53eddb831bcbabf4ebe6aba824b10a3241  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-......+.......+.....+.+...+..+.......+.....+.+......+........+.+..+...+....+...+.....+............+.+......+.........+..+...+......+.+............+........+...+....+..+.+..+..........+..+......+....+.......................+......+.+.....+....+++++++++++++++++++++++++++++++++++++++*...+.+++++++++++++++++++++++++++++++++++++++*..+......++++++
-.....+.....+.......+........+...+.+..............+....+..+.+..............+.+...+++++++++++++++++++++++++++++++++++++++*..+.+........+.+...+..+.+++++++++++++++++++++++++++++++++++++++*....+...........+...+.......+........+....+........+.........+.............+......+.....+.+.....+.+........+......+....+.........+........+....+.........+..+..........+.....+............+......+.........+...+...+......+.+..+.......+......+..+.......+.....+...+..........+........+.......+.....+................+......+...+...+...+.....+.+.....+....+............+.....+....+...........+...+............+.......+............+...+...........+....+...+..+.+..+.............+.....++++++
+...+...+..+......+....+...............+...+.....+++++++++++++++++++++++++++++++++++++++*....+............+...+....+........+.......+...+...+..+.+..+.......+..+.+........+.........+......+++++++++++++++++++++++++++++++++++++++*.........+..+..........+.....+....+...........+.+...+..+.......+........+.......+.....+.+.........+..+.+........+.......+..+...+..........+..+......+.+......+............+......+.........+.....+................+.........+......+..............+..........+..+.+........+....+.......................+.........+...+...+...+.+...+...+.....+.......+...........+.+......+...+.....+.+.....+......+...........................+...+....+.....+...++++++
+......+..............+.+..............+++++++++++++++++++++++++++++++++++++++*....................+.+.....+...+.+...+..+...............+.+..+...............+.+..+..........+.....+.........+.+..+++++++++++++++++++++++++++++++++++++++*........+......+...........+...............+....+..+....+...+......+.........+..+.+........+............+...............+...+..........+.....+....+........+.......+.....+......+..........+.........+.....+.......+......+..+.............+..+...+....+.....+......+...+....+..+...+.+..+...............+...+.+.........+.....+.+...++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 49.759457 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 101.10362 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 363.03 ms, Ship1 427.96 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 356.95 ms, Ship1 458.93 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 420.19ms; ON 477.44ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 408.38ms; ON 459.57ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 419.75ms; ON 478.33ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 407.39ms; ON 459.85ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0630 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0606 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0653 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -3.83% ; enhanced-ON vs baseline: +3.55% (host)
+PERF baseline       0.0554 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0614 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0561 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: +10.84% ; enhanced-ON vs baseline: +1.32% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
