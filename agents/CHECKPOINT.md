@@ -1,5 +1,31 @@
 # CHECKPOINT — 2026-12-25, Build 5: everything remaining, in one build
 
+## CI CONFIRMED ON REAL JDK 17 + ANDROID SDK 35 (run 51756157585, commit 09c65e9, EXECUTED)
+- `build-with-sdk.sh (unchanged) exit=0`, **classes compiled: 121**, app source files 38, host test programs 41.
+- **`check_fixes.py: 249/249 guards hold`** on the runner.
+- **All four new Build 5 tests pass on JDK 17:** `DialogueAllLayoutsTest 5/5`, `CrossfeedTest 13/13`,
+  `SurroundDelayTest 9/9`, `LayoutCheckTest 18/18`. Every one of the 18 host programs reports `0 failed`.
+- **All three fingerprints bit-identical on JDK 17:** `0209a877…` / `4dc08567…` / `1358d62f…`.
+- `SamplePathFingerprint 16/16` — **12 of 12 controls proved to move the shipped sound.**
+- **Build 5 APK: `apk/RoomStage-Cinema-0.5.5-preview1-unsigned-key.apk`, 16,078,570 bytes,
+  sha256 `22f41f682456624a49fc707d464b423e1881f02ba3e2fb5c31a80275b4d4af9f`**, signed with the local development
+  key (`META-INF/DEVELOPM.RSA`) — **NOT update-compatible; uninstall/reinstall loses settings until a real key is
+  added as a GitHub Actions secret.**
+
+### Two defects in my OWN work, found and fixed during this build (stated, not hidden)
+1. **A real CI failure.** CI run `51754939234` failed compiling `MainActivity`: a python variable called `nl` had
+   been written into the Java source as a bare identifier in `layoutExport()` and `pictureTruth()`, where no such
+   variable exists. The local stub compile HID it, because that environment already reports 100 errors and an equal
+   count is not equal correctness. Fixed, and `MainActivity` now compiles cleanly against stubs for Shizuku, R and
+   RoomView — the only remaining local error is the pre-existing source-8 lambda limitation in `AudioEngine`.
+   Three guards (`B5-ERR`) now pin that whole class of bug.
+2. **A meaningless green, caught before it was reported.** Run `51755518376` was `conclusion=success` and produced a
+   real APK, but `ci-results/` contained no result file for any of the four new tests — the edit adding them to the
+   `for t in …` loop had been lost when an earlier script aborted on a failed assertion before writing the file, and
+   the `::error` annotations said "not run" without failing the step. **It was caught by reading `ci-results` rather
+   than trusting the green tick.** Fixed: the tests are in the loop, and a missing or failing result now writes
+   `B5_FAILED` and exits 1, so "green but never ran" cannot happen again.
+
 ## Where things stand
 **Build 5 is complete and was pushed in ONE build, as asked.** The owner said: "Now I want each and every remaining
 features, error fixing everything, in one build … Only thing I must hear is all feature discussed are successfully
