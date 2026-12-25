@@ -906,6 +906,29 @@ check('B5-S9 smoother direction blending is handed over as an A/B and is NOT in 
 check('B5-S9b nothing in the app calls the A/B renderer', 'DirectionBlendAB' not in cinema_src,
     'the shipped sound is untouched; only a test class contains it')
 
+# A real CI failure in this build, so it gets a guard rather than an apology: a python variable name ("nl") leaked into
+# MainActivity.java as a bare identifier, which the local stub compile HID because the stub environment already had
+# 100 errors. CI's real JDK 17 caught it. These guards exist so it cannot happen again silently.
+import re as _re
+_ma = read('MainActivity.java')
+# nl is legal ONLY inside the diagnostics method, which declares it as a local. Anywhere else it must be a literal.
+_lines = _ma.split(chr(10))
+_badnl = []
+for _i, _ln in enumerate(_lines):
+    if _i+1 >= 700 and _i+1 <= 745:
+        continue                       # the diagnostics method, which declares String nl="\n"; locally
+    if _re.search(r'(?<![A-Za-z0-9_"])\bnl\b(?![A-Za-z0-9_"])', _ln) and not _ln.strip().startswith(('*','//')):
+        _badnl.append(_i+1)
+check('B5-ERR a leaked python variable name cannot sit in the shipped Java source',
+      not _badnl,
+      'a bare identifier nl appeared in MainActivity outside the one method that declares it as a local, and it broke the real JDK 17 build while the local stub compile hid it; occurrences found at lines: ' + str(_badnl))
+check('B5-ERR and the layout export builds its newlines from a literal, not a variable',
+      'new StringBuilder("ROOMSTAGE-LAYOUT-1' + chr(92) + 'n")' in _ma,
+      'layoutExport() and pictureTruth() now use the escape directly, which is what fixed CI run 51754939234')
+check('B5-ERR the export really writes the bytes the owner chose',
+      'os.write(exportPending.getBytes("UTF-8"))' in _ma,
+      'the picker opening was not enough - without the write it would have been the same class of defect as the 3.11 switch that did nothing')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

@@ -289,10 +289,10 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
    .setPositiveButton("Done",null).show();}
  /** 5.4 (F6): the layout as text, including every sound control, so a reinstall can be undone exactly. */
  private String layoutExport(){
-  Scene s=scene;StringBuilder b=new StringBuilder("ROOMSTAGE-LAYOUT-1"+nl);
-  b.append("scene=").append(s.encode()).append(nl);
-  b.append("controls=").append(userControls().encode()).append(nl);
-  b.append("app=").append(appChoice.encode()).append(nl);
+  Scene s=scene;StringBuilder b=new StringBuilder("ROOMSTAGE-LAYOUT-1\n");
+  b.append("scene=").append(s.encode()).append("\n");
+  b.append("controls=").append(userControls().encode()).append("\n");
+  b.append("app=").append(appChoice.encode()).append("\n");
   return b.toString();
  }
  /** 5.4 (F6): write it to a real document the owner chooses, so it outlives the app itself. */
@@ -331,7 +331,7 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
  private String pictureTruth(){
   String clash=LayoutCheck.sameSpotWarning(scene);
   return (clash==null?"No two speakers share a spot.":clash)
-   +nl+"You can hear "+LayoutCheck.audibleCount(scene)+" of the objects in this layout right now. Anything else drawn here is not reaching the sound.";
+   +"\n"+"You can hear "+LayoutCheck.audibleCount(scene)+" of the objects in this layout right now. Anything else drawn here is not reaching the sound.";
  }
  /** Copy the whole room as one line of text, so it survives uninstalling the app. */
  private void copySceneText(){
