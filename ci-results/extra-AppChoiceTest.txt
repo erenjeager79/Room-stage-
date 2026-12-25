@@ -27,6 +27,12 @@ PASS  a count that disagrees with the list is refused rather than half-believed
 PASS  an unknown version decodes to OFF
 PASS  a damaged package inside the list refuses the whole setting rather than keeping part of it
 PASS  the original object is unchanged - these are immutable
+PASS  OFF asks for the WHOLE DISPLAY, which is exactly the Build 4 behaviour that escaped the 'Share one app' trap
+PASS  and it says so plainly
+PASS  ON asks the system for its own per-app picker - the switch now genuinely changes the request, where before it changed nothing at all
+PASS  and it no longer asks for the whole display
+PASS  ON but on Android 11, which cannot offer a picker, falls back to the whole display rather than asking for something that does not exist
+PASS  switching it on and off 20 times flips the real request every single time - the control is genuinely wired, not decorative
 
 ALL PASS
-SUMMARY AppChoiceTest: 29/29 passed, 0 failed
+SUMMARY AppChoiceTest: 35/35 passed, 0 failed

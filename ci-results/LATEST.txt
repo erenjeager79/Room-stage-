@@ -1,11 +1,11 @@
 RoomStage source verify — results written by the GitHub runner
-commit under test: 494d6ffcec699e74343f09cf381dc76dd79ae3e5
-run id: 51745945487   attempt: 1
-UTC: Fri Dec 25 07:18:26 UTC 2026
+commit under test: aae4dd39dd4a1e3c739d92bfc2fe49603b1dc3c1
+run id: 51746947103   attempt: 1
+UTC: Fri Dec 25 07:26:51 UTC 2026
 
 ================ env
 === runner facts (github-hosted ubuntu-latest)
-Fri Dec 25 07:16:30 UTC 2026
+Fri Dec 25 07:24:48 UTC 2026
 Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 openjdk version "17.0.21.1" 2026-11-17
@@ -13,21 +13,21 @@ OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
 javac 17.0.21.1
 Python 3.14.4
-git HEAD 494d6ffcec699e74343f09cf381dc76dd79ae3e5
+git HEAD aae4dd39dd4a1e3c739d92bfc2fe49603b1dc3c1
 app source files: 35
 host test programs: 36
 
 ================ build summary
 === step 1: build-with-sdk.sh (unchanged) exit=0
 classes compiled: 116
--rw------- 1 runner runner 16074474 Dec 25 07:16 source/build/RoomStage-Cinema-0.5.4.apk
-b37770aa3c67f2df58849509772e21c53317e7aed8fe60014044cd07cf5cdeb8  source/build/RoomStage-Cinema-0.5.4.apk
+-rw------- 1 runner runner 16074474 Dec 25 07:25 source/build/RoomStage-Cinema-0.5.4.apk
+67a73c405559f7804c2afa4995ff1a9e603aadecdac8a843ffc9dc1d61fabff0  source/build/RoomStage-Cinema-0.5.4.apk
 
 ================ build-with-sdk.sh output
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-.+............+.......+...+++++++++++++++++++++++++++++++++++++++*...+.+..+.+..+..........+++++++++++++++++++++++++++++++++++++++*....+....+..................+..............+.............+.....+...+......................+..+....+......+........+..........+...+........+.+.....+....+.........+....................+......................+...+..+...+.......+.........+......+...........+...+.+.....+................+..+.+.........+..+.........+...............+.+...+..+........................+....+..+...+...+...+.......+........+....+...+..+.......+.....+.............+...........+.+...+.................+.+..+.+..+....+......+..+...+...............+............+...+....+...+..+....+..+...+.+........+.+.....+.........+......+......+...+...+............+...+....+...+...+...+.....+................+...........+...+.......+..+...............+......+......+.+...+..+....+...+..+.............+..+.+...+..+..........+.........+.........+...............+..+....+...+.....+.+.....+......+......+...+.+.....+.+..+..........+....................+.+.........+...........++++++
-....+.....+...+++++++++++++++++++++++++++++++++++++++*..+...+.......+...+++++++++++++++++++++++++++++++++++++++*.+..+......+.....................+.............+..+....+.....+.......+.........+..............+.......+........+.+........+..................+...+....+....................+......+.++++++
+....+.....+.+...........+...+.+...+..+++++++++++++++++++++++++++++++++++++++*...+.+......+..+.+++++++++++++++++++++++++++++++++++++++*...+.+...+..+....+.........+......+.........+.........+.....+................+.........+.....+.............+...+.....+............++++++
+....+...+....+........+.......+++++++++++++++++++++++++++++++++++++++*.+.+.....+.......+++++++++++++++++++++++++++++++++++++++*................+................+..+................+...........+.+.....+.......+........+...............+...+....+...++++++
 -----
 Verifies
 Verified using v1 scheme (JAR signing): false
@@ -87,7 +87,7 @@ PASS Sub one-pole low-pass response ratio 1kHz/50Hz=0.12894070120397894
 PASS scene/preset serialization round trip
 PASS malformed scene falls back to safe defaults
 PASS scene snapshots are independent
-HOST benchmark: 127.207424 ms / 1000 blocks (NOT Android/device performance)
+HOST benchmark: 185.653958 ms / 1000 blocks (NOT Android/device performance)
 PASS: 33 DSP/routing/resampler/preset checks. Device playback and listening NOT tested.
 PASS scope specification: global mode has no selected-app UID
 PASS scope specification: global mode permits different apps' media without package selection
@@ -610,14 +610,14 @@ PASS dialogue: legacy mode 6 remains unchanged by clarity control
 PASS dialogue: legacy mode 7 remains unchanged by clarity control
 PASS dialogue: legacy mode 8 remains unchanged by clarity control
 PASS: 85 Ship 2 dialogue EQ/automation/source-isolation/pre-render/integration checks. NOT device listening, UI, capture, latency or battery validation.
-HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 533.57 ms, Ship1 647.73 ms. Not Android timing or battery data.
+HOST throughput 10000 blocks / 53.33 seconds audio: raw spatial 595.71 ms, Ship1 677.64 ms. Not Android timing or battery data.
 Allocation-counter empty-probe overhead: 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 0: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 1: observed 0 bytes, minus probe overhead = 0 bytes.
 HOST production Ship1 process loop across 10000 blocks, pass 2: observed 0 bytes, minus probe overhead = 0 bytes.
 PASS: Ship1 host steady-state allocation smoke check. Does not establish OEM scheduling, underruns, thermal/battery cost or lip sync.
 0209a877a8bb15507842953478677eef58f6a8116f3b65a8e79c509db323c5e7  132 prepared renderer banks (all 11 modes)
-HOST 10000 blocks / 53.33s audio: clarity OFF 625.50ms; ON 709.13ms. Host timing only, not Android cost/latency/battery.
+HOST 10000 blocks / 53.33s audio: clarity OFF 684.50ms; ON 759.55ms. Host timing only, not Android cost/latency/battery.
 HOST clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -824,7 +824,7 @@ MEASURE bass-vocal production rate96000 ch2 bass100Hz: voice-range 0.2998dB min 
 MEASURE bass-vocal Opura-math-model rate96000 ch2 bass100Hz: voice-range 0.4702dB min -17.807 max -17.337
 PASS bass-vocal: rate 96000 ch 2 bass 100 voice modulation 0.2998037255713406 dB (current acceptance <1dB)
 PASS: 18 bass/vocal-output modulation cases. Synthetic signal, not listening/device acceptance; Opura math model is not APK execution.
-HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 634.87ms; ON 706.40ms. Host timing only, not Android cost/latency/battery.
+HOST top ON mode7.1 10000 blocks / 53.33s audio: clarity OFF 665.79ms; ON 763.84ms. Host timing only, not Android cost/latency/battery.
 HOST top+clarity ON 10000 blocks pass 0: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 1: observed 0, probe overhead 0, net 0 bytes.
 HOST top+clarity ON 10000 blocks pass 2: observed 0, probe overhead 0, net 0 bytes.
@@ -1206,10 +1206,10 @@ NOTE  C5 06-hard-transitions production master: final-1s linkedRMS base=0.07851 
 PASS  C worst raw base-vs-enh linked RMS delta 0.084 dB <= 0.6 dB across excerpts (0.2.0 approved ON lift; was 0.2)
 
 SUMMARY AmbienceCompare: 13/13 passed, 0 failed
-PERF baseline       0.0873 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF   0.0843 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-ON    0.0810 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
-PERF enhanced-OFF vs baseline: -3.35% ; enhanced-ON vs baseline: -7.21% (host)
+PERF baseline       0.0917 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF   0.0813 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-ON    0.0922 ms/block (avg of 3) ; max steady alloc over 4000 blocks = 0 bytes
+PERF enhanced-OFF vs baseline: -11.36% ; enhanced-ON vs baseline: +0.55% (host)
 PASS  steady-state allocation within 4096-byte measurement tolerance (no per-block allocation pattern)
 NOTE  host benchmark only: no Android scheduling, battery, thermal, capture or lip-sync evidence.
 PASS  wrap 0
@@ -1840,9 +1840,15 @@ PASS  a count that disagrees with the list is refused rather than half-believed
 PASS  an unknown version decodes to OFF
 PASS  a damaged package inside the list refuses the whole setting rather than keeping part of it
 PASS  the original object is unchanged - these are immutable
+PASS  OFF asks for the WHOLE DISPLAY, which is exactly the Build 4 behaviour that escaped the 'Share one app' trap
+PASS  and it says so plainly
+PASS  ON asks the system for its own per-app picker - the switch now genuinely changes the request, where before it changed nothing at all
+PASS  and it no longer asks for the whole display
+PASS  ON but on Android 11, which cannot offer a picker, falls back to the whole display rather than asking for something that does not exist
+PASS  switching it on and off 20 times flips the real request every single time - the control is genuinely wired, not decorative
 
 ALL PASS
-SUMMARY AppChoiceTest: 29/29 passed, 0 failed
+SUMMARY AppChoiceTest: 35/35 passed, 0 failed
 
 PASS  the frozen shipped-sound hash reproduces exactly without the stages inserted
         expected 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663
@@ -2044,7 +2050,7 @@ PASS  D1b the honest label is used in the movie branch too, via the one shared h
 PASS  D2 the no-Shizuku route asks for the NOTIFICATIONS permission it needs  --  it starts a foreground service, so on Android 13+ the capture notification cannot be shown without it - the owner reported being asked for notifications after they had already granted them
 PASS  D3 the app explains that Notification access and the Notifications permission are different things  --  the owner granted "Notification access" and was still asked; those are two different Android settings and the old code just asked again with no way out
 PASS  D5 the capture asks for the WHOLE display on Android 14+, not "Share one app"  --  the owner's screenshot offered "Share one app"; choosing it limits the projection to one app, so the other apps whose audio we came for could not be captured at all
-PASS  D5b and it is reached by reflection, so it compiles on the local stub jar as well as the real SDK  --  the local android.jar does not declare it; a direct call could not have been compiled here
+PASS  D5b both capture configurations are reached by reflection, so it compiles on the local stub jar as well as the real SDK  --  the local android.jar declares neither method; a direct call could not have been compiled here, and reflection is what let this be pushed unproven-free - now asserted for both branches rather than for one literal
 PASS  D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture  --  a second consent makes Android stop the previous projection; the old callback then tore down the NEW session, which is exactly the "Android ended the capture session" the owner saw. An independent app hit the identical bug: github.com/tessie1993/geode-app pull 1385
 PASS  D4b a second consent releases the old capture cleanly instead of fighting it  --  otherwise two captures compete for the same device
 PASS  D6 the route the owner is actually testing has its own diagnostics  --  the panel only described the Shizuku route, so it said "Session requested: false" while they were capturing
@@ -2098,8 +2104,14 @@ PASS  B3LIVE the AudioEngine edit is a DISCLOSED approved delta and the frozen b
 PASS  B3LIVE and that assertion was proved to still REJECT an unapproved edit, by mutation  --  both an unrelated edit to AudioEngine and tampering with the approved delta itself were tried and both were rejected, so the audit was strengthened rather than weakened
 PASS  B3LAG the cost of the 3D scene rebuild is measured on the owner own device and shown to them  --  the owner reported 3D lag and it was never solved; rather than guessing from a server CPU, the app now times the real rebuild on their own phone and tells them the number, alongside the 10.67 ms block and 33 ms throttle it has to fit inside
 PASS  B3LAG and they are told the one thing measurement actually found: ambience steering multiplies the cost  --  measured on this host over three repeats: 1.65-1.74 ms with ambience ON against 0.28-0.31 ms with it OFF, a 5.5-6.0x ratio, with 0/500 calls exceeding one audio block here - so the ratio is real and the absolute number must come from their phone, which is exactly what this reports
+PASS  5.1 the experimental app choice really changes the capture request, instead of being decorative  --  THIS WAS A SHIPPED DEFECT: the switch was labelled, stored and shown in the UI, but the consent request always asked for the whole display, so turning it on changed nothing at all
+PASS  5.1 and OFF still asks for the WHOLE DISPLAY, preserving the Build 4 fix for the Share-one-app trap  --  turning a new control on must never silently undo an earlier fix, so the off branch is pinned by a test
+PASS  5.1 and the decision is proved on the host, not merely present in the activity  --  a pure method plus a test, because this activity can only be compiled on CI and a decorative control is exactly what slipped through last time
+PASS  5.2 FACT per-object identity is destroyed at prepare time, so a per-voice-object EQ is architecturally impossible  --  addDirection() sums every source into ONE combined HRIR per input and ear, so by render time there is no object k to aim an EQ at. This is why 3.4 per-voice-object is REFUSED rather than faked - and this guard exists so nobody, including me, can later claim it works without rewriting the bank
+PASS  5.2 FACT the centre path is built ONLY in the cinema layouts, which is why clarity has never worked elsewhere  --  the four-corners, single-object and ALL_OBJECTS prepares all return a Bank with centerPaths null, and render() gates the dialogue path on bank.centerR!=null - that is the exact mechanism behind the measured +0.000 dB, now pinned to source lines instead of merely observed
+PASS  5.2 and the refusal is WRITTEN DOWN with its reason, as the plan requires  --  the plan says an item that cannot meet the rule is reported as refused, with the reason and the measurement - not quietly dropped and not quietly claimed
 
-check_fixes.py: 224/224 guards hold
+check_fixes.py: 230/230 guards hold
 
 ================ cross-compiler probe check
 PROBE_IDENTICAL=yes
