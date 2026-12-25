@@ -52,6 +52,23 @@ public final class AppChoice {
   return "Capture choice: one app (EXPERIMENTAL - depends on your phone maker)";
  }
 
+ /**
+  * 5.1: WHICH system configuration the capture consent must ask for, decided here so it can be PROVED on the host
+  * rather than only read in the activity.
+  *
+  * <p><b>This exists because of a real defect.</b> Until Build 5 the 3.11 switch was labelled, stored and shown, but
+  * the consent request always asked for the whole display, so the control did nothing whatsoever. The decision now
+  * lives in this one pure method and the activity calls it, so {@code AppChoiceTest} can assert both branches.</p>
+  *
+  * @return {@code createConfigForUserChoice} only when the owner turned the experimental choice on AND the device
+  *         can offer it; otherwise {@code createConfigForDefaultDisplay}, which is the whole-display request that
+  *         Build 4 introduced to escape the "Share one app" trap. OFF must keep that behaviour exactly.
+  */
+ public String consentConfigMethod(){return usesPerAppChoice()?"createConfigForUserChoice":"createConfigForDefaultDisplay";}
+
+ /** True when the request that will be made is the whole display, i.e. the shipped Build 4 behaviour. */
+ public boolean asksForWholeDisplay(){return !usesPerAppChoice();}
+
  /** A one-line explanation shown next to it, so the label is not the only warning. */
  public String explanation(){
   return "Experimental. Your phone decides whether the app picker appears, and some apps block audio capture entirely - no app can bypass that.";

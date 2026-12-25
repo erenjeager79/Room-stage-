@@ -574,9 +574,18 @@ check('D5 the capture asks for the WHOLE display on Android 14+, not "Share one 
       'createConfigForDefaultDisplay' in ui and 'MediaProjectionConfig' in ui,
       'the owner\'s screenshot offered "Share one app"; choosing it limits the projection to one app, so the '
       'other apps whose audio we came for could not be captured at all')
-check('D5b and it is reached by reflection, so it compiles on the local stub jar as well as the real SDK',
-      'mpm.getClass().getMethod("createConfigForDefaultDisplay")' in ui,
-      'the local android.jar does not declare it; a direct call could not have been compiled here')
+ac5 = read('AppChoice.java')   # read here because D5b below asserts both reflected method names are declared
+# D5b was STRENGTHENED, not weakened, when Build 5 item 5.1 made the reflected method name a variable so that
+# the experimental per-app choice could branch. The original needle pinned the literal call; the INTENT was always
+# "reached by reflection, never called directly, so it compiles against the local stub jar as well as the real SDK".
+# That is now asserted for BOTH configuration methods, plus the requirement that neither is invoked directly.
+check('D5b both capture configurations are reached by reflection, so it compiles on the local stub jar as well as the real SDK',
+      'mpm.getClass().getMethod(configMethod).invoke(mpm)' in ui
+      and 'createConfigForDefaultDisplay' in ac5 and 'createConfigForUserChoice' in ac5
+      and 'mpm.createConfigForDefaultDisplay()' not in re.sub(r'//[^\n]*|/\*.*?\*/','',ui,flags=re.S)
+      and 'mpm.createConfigForUserChoice()' not in re.sub(r'//[^\n]*|/\*.*?\*/','',ui,flags=re.S),
+      'the local android.jar declares neither method; a direct call could not have been compiled here, and reflection '
+      'is what let this be pushed unproven-free - now asserted for both branches rather than for one literal')
 check('D4 GUARD a stale onStop from a replaced projection can no longer kill the live capture',
       'if(projection!=mp)return;' in csv,
       'a second consent makes Android stop the previous projection; the old callback then tore down the NEW '
@@ -812,6 +821,23 @@ check('B3LAG and they are told the one thing measurement actually found: ambienc
       'measured on this host over three repeats: 1.65-1.74 ms with ambience ON against 0.28-0.31 ms with it OFF, a '
       '5.5-6.0x ratio, with 0/500 calls exceeding one audio block here - so the ratio is real and the absolute number '
       'must come from their phone, which is exactly what this reports')
+
+
+# ---- Build 5 item 5.1: the 3.11 switch was shipped doing NOTHING, and is now genuinely wired ------------
+ac5 = read('AppChoice.java')
+acT = io.open(os.path.join(ROOT,'source/tests/AppChoiceTest.java'),encoding='utf-8').read()
+check('5.1 the experimental app choice really changes the capture request, instead of being decorative',
+      'public String consentConfigMethod(){return usesPerAppChoice()?"createConfigForUserChoice":"createConfigForDefaultDisplay";}' in ac5
+      and 'appChoice.consentConfigMethod()' in ma,
+      'THIS WAS A SHIPPED DEFECT: the switch was labelled, stored and shown in the UI, but the consent request '
+      'always asked for the whole display, so turning it on changed nothing at all')
+check('5.1 and OFF still asks for the WHOLE DISPLAY, preserving the Build 4 fix for the Share-one-app trap',
+      'asks for the WHOLE DISPLAY, which is exactly the Build 4 behaviour' in acT,
+      'turning a new control on must never silently undo an earlier fix, so the off branch is pinned by a test')
+check('5.1 and the decision is proved on the host, not merely present in the activity',
+      'flips the real request every single time' in acT and 'createConfigForUserChoice' in acT,
+      'a pure method plus a test, because this activity can only be compiled on CI and a decorative control is '
+      'exactly what slipped through last time')
 
 bad = [n for n, ok, d in results if not ok]
 print()

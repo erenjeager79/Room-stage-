@@ -624,9 +624,18 @@ public final class MainActivity extends Activity implements AudioEngine.Listener
    // repository compiles against locally does not declare createConfigForDefaultDisplay(), so a direct call could
    // not be compiled here and would have been pushed unproven. Reflection compiles everywhere, works on a real
    // Android 14+ device, and falls back to the plain request anywhere it is missing.
+   // 5.1 of agents/PLAN-BUILDS.md Build 5. Until now the 3.11 "choice of any media app" switch was labelled,
+   // stored and shown in the UI but NEVER reached this request - it always asked for the whole display, so the
+   // control did nothing at all. That was a defect in shipped work and it is fixed here.
+   // OFF (the shipped default): behave EXACTLY as Build 4 fixed it - the whole display, because a single-app
+   // projection cannot capture the OTHER apps whose audio we came for.
+   // ON and supported: ask the system for its own per-app picker instead. Still EXPERIMENTAL and OEM-dependent,
+   // as the label says, and it cannot defeat an app that opts out of audio capture - nothing can.
    if(Build.VERSION.SDK_INT>=34){
     try{
-     Object cfg=mpm.getClass().getMethod("createConfigForDefaultDisplay").invoke(mpm);
+     String configMethod=(appChoice!=null)?appChoice.consentConfigMethod():"createConfigForDefaultDisplay";
+     Object cfg=mpm.getClass().getMethod(configMethod).invoke(mpm);
+     if(appChoice!=null&&appChoice.usesPerAppChoice())toast("Experimental: your phone will offer an app picker. Apps that block audio capture still cannot be captured.");
      java.lang.reflect.Method m=mpm.getClass().getMethod("createScreenCaptureIntent",Class.forName("android.media.projection.MediaProjectionConfig"));
      Object intent=m.invoke(mpm,cfg);
      if(intent instanceof Intent){startActivityForResult((Intent)intent,CAPTURE_CONSENT);return;}

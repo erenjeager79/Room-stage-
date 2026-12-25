@@ -59,6 +59,26 @@ public final class AppChoiceTest {
   base.withPackage("com.a.b").withExperimentalPerApp(true);
   ok(base.count()==0&&!base.experimentalPerApp,"the original object is unchanged - these are immutable");
 
+  // ---- 7. 5.1: the switch REALLY changes the capture request (this was a shipped defect) ----
+  AppChoice def=AppChoice.off(36);
+  ok("createConfigForDefaultDisplay".equals(def.consentConfigMethod()),
+     "OFF asks for the WHOLE DISPLAY, which is exactly the Build 4 behaviour that escaped the 'Share one app' trap");
+  ok(def.asksForWholeDisplay(),"and it says so plainly");
+  AppChoice exp=AppChoice.off(36).withExperimentalPerApp(true);
+  ok("createConfigForUserChoice".equals(exp.consentConfigMethod()),
+     "ON asks the system for its own per-app picker - the switch now genuinely changes the request, where before it changed nothing at all");
+  ok(!exp.asksForWholeDisplay(),"and it no longer asks for the whole display");
+  AppChoice oldApi=AppChoice.off(31).withExperimentalPerApp(true);
+  ok("createConfigForDefaultDisplay".equals(oldApi.consentConfigMethod()),
+     "ON but on Android 11, which cannot offer a picker, falls back to the whole display rather than asking for something that does not exist");
+  boolean flips=true;
+  AppChoice t=AppChoice.off(36);
+  for(int i=0;i<20;i++){t=t.withExperimentalPerApp(i%2==0);
+   String m=t.consentConfigMethod();
+   if((i%2==0)&&!"createConfigForUserChoice".equals(m))flips=false;
+   if((i%2==1)&&!"createConfigForDefaultDisplay".equals(m))flips=false;}
+  ok(flips,"switching it on and off 20 times flips the real request every single time - the control is genuinely wired, not decorative");
+
   System.out.println();
   if(fails==0)System.out.println("ALL PASS");
   System.out.println("SUMMARY AppChoiceTest: "+(checks-fails)+"/"+checks+" passed, "+fails+" failed");
