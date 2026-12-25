@@ -839,6 +839,26 @@ check('5.1 and the decision is proved on the host, not merely present in the act
       'a pure method plus a test, because this activity can only be compiled on CI and a decorative control is '
       'exactly what slipped through last time')
 
+
+# ---- Build 5 item 5.2: the architectural facts that decide what 3.4 can and cannot be ------------------
+be  = read('BinauralEnhanced.java')
+bec = re.sub(r'//[^\n]*|/\*.*?\*/','',be,flags=re.S)
+check('5.2 FACT per-object identity is destroyed at prepare time, so a per-voice-object EQ is architecturally impossible',
+      'for(int n=0;n<256;n++){h[2*input][n]+=l[n]*gain;h[2*input+1][n]+=r[n]*gain;}' in bec,
+      'addDirection() sums every source into ONE combined HRIR per input and ear, so by render time there is no '
+      'object k to aim an EQ at. This is why 3.4 per-voice-object is REFUSED rather than faked - and this guard '
+      'exists so nobody, including me, can later claim it works without rewriting the bank')
+check('5.2 FACT the centre path is built ONLY in the cinema layouts, which is why clarity has never worked elsewhere',
+      'if(s.movie())return prepareMovie(data,s,ambience);' in bec
+      and 'return new Bank(main,low,(float)Math.pow(10,s.trim/20),s.enabled);' in bec,
+      'the four-corners, single-object and ALL_OBJECTS prepares all return a Bank with centerPaths null, and '
+      'render() gates the dialogue path on bank.centerR!=null - that is the exact mechanism behind the measured '
+      '+0.000 dB, now pinned to source lines instead of merely observed')
+check('5.2 and the refusal is WRITTEN DOWN with its reason, as the plan requires',
+      'REFUSED, with the reason and the measurement' in io.open(os.path.join(ROOT,'agents/SANCTIONED-CHANGES.md'),encoding='utf-8').read(),
+      'the plan says an item that cannot meet the rule is reported as refused, with the reason and the measurement - '
+      'not quietly dropped and not quietly claimed')
+
 bad = [n for n, ok, d in results if not ok]
 print()
 print('check_fixes.py: %d/%d guards hold' % (len(results) - len(bad), len(results)))

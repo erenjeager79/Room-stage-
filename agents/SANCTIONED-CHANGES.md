@@ -63,3 +63,47 @@ every block exactly where `AudioEngine` calls it, and measures:
 - the neutral stage touches **no sample**, asserted on raw float bits including `-0.0` and `Float.MIN_VALUE`
 
 14/14. This is why the edit was sanctioned rather than refused.
+
+## Build 5 item 5.2 — 3.4 "per voice object" is REFUSED, with the reason and the measurement
+
+The plan's own instruction: *"If any item cannot meet the rule, it is reported as refused, with the reason and
+the measurement."* This is that report. It was found by reading the renderer, not by assuming.
+
+### Refused: "dialogue clarity aimed at a chosen voice object"
+
+**Reason, at the source-line level.** In `BinauralEnhanced.Bank`, `addDirection()` (line 197) accumulates every
+source into ONE combined HRIR per input and per ear:
+
+    for(int n=0;n<256;n++){h[2*input][n]+=l[n]*gain;h[2*input+1][n]+=r[n]*gain;}
+
+Per-object identity is therefore destroyed at **prepare** time. By the time `Processor.render()` runs there is no
+"object k" left in the signal to aim an EQ at — only a summed spectrum. The dialogue path that does exist works by
+adding the *centre* stem's spectrum (`xr[4]`) convolved with `centerR/centerI`, which is special-cased at prepare
+time. Aiming it at an arbitrary object would require the bank to keep a separate path per object: a rewrite of the
+shipped sound engine's architecture, not a gated addition. The plan forbids changing the core sound without a
+measured A/B and the owner's ear, and `BinauralEnhanced.java` is content-hash pinned
+(`88ab686ef7521cd6`) precisely because it IS the shipped sound.
+
+**What IS delivered instead, and is live:** the scene-level aiming (`UserControls.dialogueObject`) — the chosen
+voice object's level is emphasised in the real scene that reaches the renderer — plus a real, measured
+`DialogueClarity` EQ in `DialogueObjectClarity.java` (`DialogueObjectClarityTest 17/17`) which any caller can run
+over a mono stem it holds. What cannot be done is inserting that per-object EQ into the rendered mix, because the
+mix no longer contains separate objects.
+
+### Confirmed deliverable, and the defect it explains: "dialogue clarity in ALL layouts"
+
+The reason dialogue clarity has never done anything outside the cinema layouts is now pinned to exact lines:
+
+- `prepare()` line 133 → `if(s.movie())return prepareMovie(...)`
+- four-corners and single-object layouts, line 136 → `new Bank(h, trim, enabled, lowpass)` → **centerPaths is null**
+- `ALL_OBJECTS`, line 143 → `new Bank(main, low, trim, enabled)` → **centerPaths is null**
+- movie layouts, lines 176 and 195 → pass `center` → `centerR` is built
+
+and `render()` gates the whole dialogue path on `if(dialogueSignal&&bank.centerR!=null)`. So outside the cinema
+layouts `centerR` is null and the EQ literally cannot fire. That is the exact mechanism behind the measured
++0.000 dB that B4.1 recorded, and it is now explained rather than merely observed.
+
+Building a centre path in the non-movie prepares, gated so that at the shipped default `centerR` stays null, is a
+contained and provable change — it is the next item of work, and it must satisfy the same proof as the
+`AudioEngine` delta: at default the frozen shipped-sound hash `1358d62f…` unchanged, and a measured difference
+when switched on.
