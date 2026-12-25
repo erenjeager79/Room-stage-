@@ -121,7 +121,7 @@ jobs:
           echo "compile exit=$?" >> ci-results/extra-compile.txt
           {
             echo "=== programs the repository's run-tests.sh does NOT build or run"
-            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest EffectToggleTest BassSplitTest LoudnessTargetTest SpatialControlsTest DialogueObjectClarityTest AppChoiceTest SamplePathFingerprint; do
+            for t in LevelerSequenceProbe SpeakerToneTest SceneNumbersTest BypassCompareTest CaptureRouteTest SilenceVerdictTest ShippedSoundFingerprint UserControlsTest ControlStageTest EffectToggleTest BassSplitTest LoudnessTargetTest SpatialControlsTest DialogueObjectClarityTest AppChoiceTest SamplePathFingerprint DialogueAllLayoutsTest CrossfeedTest SurroundDelayTest LayoutCheckTest; do
               java -Dfile.encoding=UTF-8 -cp "source/build/classes:/tmp/xtra/test-classes" $t \
                 source/app/src/main/assets/sadie-d1-grid.bin 2>&1 | tee ci-results/extra-$t.txt
             done
@@ -272,19 +272,25 @@ jobs:
           case "$ACT" in *"0 failed"*) :;; *) echo "::error title=AppChoiceTest FAILED::$ACT";; esac
           DALT=$(tail -1 ci-results/extra-DialogueAllLayoutsTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Build 5.2 dialogue clarity measured in ALL eleven layouts::${DALT:-not run}"
-          case "$DALT" in *"0 failed"*) :;; *) echo "::error title=DialogueAllLayoutsTest FAILED::$DALT";; esac
+          case "$DALT" in *"0 failed"*) :;; *) echo "::error title=DialogueAllLayoutsTest FAILED::$DALT"; echo "DALT_FAILED=1" >> $GITHUB_ENV;; esac
           CFT=$(tail -1 ci-results/extra-CrossfeedTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Build 5.7 S8 headphone crossfeed, off by default and never raises a peak::${CFT:-not run}"
-          case "$CFT" in *"0 failed"*) :;; *) echo "::error title=CrossfeedTest FAILED::$CFT";; esac
+          case "$CFT" in *"0 failed"*) :;; *) echo "::error title=CrossfeedTest FAILED::$CFT"; echo "B5_FAILED=1" >> $GITHUB_ENV;; esac
           SDT=$(tail -1 ci-results/extra-SurroundDelayTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Build 5.6 S7 surround delay, off by default with the blur limit enforced::${SDT:-not run}"
-          case "$SDT" in *"0 failed"*) :;; *) echo "::error title=SurroundDelayTest FAILED::$SDT";; esac
+          case "$SDT" in *"0 failed"*) :;; *) echo "::error title=SurroundDelayTest FAILED::$SDT"; echo "B5_FAILED=1" >> $GITHUB_ENV;; esac
           LCT=$(tail -1 ci-results/extra-LayoutCheckTest.txt 2>/dev/null || echo "not run")
           echo "::notice title=Build 5.3 F3 same-spot warning and 5.5 F12 picture matches sound::${LCT:-not run}"
-          case "$LCT" in *"0 failed"*) :;; *) echo "::error title=LayoutCheckTest FAILED::$LCT";; esac
+          case "$LCT" in *"0 failed"*) :;; *) echo "::error title=LayoutCheckTest FAILED::$LCT"; echo "B5_FAILED=1" >> $GITHUB_ENV;; esac
           SPF=$(tail -1 ci-results/extra-SamplePathFingerprint.txt 2>/dev/null || echo "not run")
           echo "::notice title=Build 3 LIVE SAMPLE PATH - neutral is bit-identical, every control proved to move the sound::${SPF:-not run}"
           case "$SPF" in *"0 failed"*) :;; *) echo "::error title=SamplePathFingerprint FAILED::$SPF";; esac
+          # A missing result file used to print an annotation and let the job go GREEN - which is exactly how the
+          # four new Build 5 tests were silently never run in run 51755518376. From now on it fails the step.
+          if [ "${B5_FAILED:-0}" = "1" ] || [ "${DALT_FAILED:-0}" = "1" ]; then
+            echo "::error title=Build 5 tests did not pass on the real JDK 17::one or more of DialogueAllLayoutsTest / CrossfeedTest / SurroundDelayTest / LayoutCheckTest did not report 0 failed, or was never run"
+            exit 1
+          fi
           SHIPFP=$(head -1 ci-results/extra-ShippedSoundFingerprint.txt 2>/dev/null || echo "not run")
           echo "::notice title=Shipped-sound fingerprint (the sound the owner hears)::${SHIPFP:-not run}"
           case "$SHIPFP" in 1358d62f55ab92d68e587eac5bd8f55dc926a9f02447d96df44b81d3632af663*) :;; *) echo "::error title=ShippedSoundFingerprint CHANGED - the owner's sound moved::$SHIPFP";; esac
